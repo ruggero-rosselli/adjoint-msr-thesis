@@ -1,0 +1,27 @@
+# LaTeX build artifacts
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.lof
+*.log
+*.lot
+*.out
+*.pdf
+*.run.xml
+*.synctex.gz
+*.toc
+*.xdv
+
+# Latexmk
+*.dvi
+*.ps
+
+# Editors and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
