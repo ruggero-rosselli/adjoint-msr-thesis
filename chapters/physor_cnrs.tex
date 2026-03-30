@@ -1,0 +1,263 @@
+\chapter[Lid-Driven Cavity MSR Benchmark]{Finite Element Simulation of the 2D Lid-Driven Cavity Molten Salt Reactor Benchmark Using FreeFEM}
+\label{chap:physor-cnrs}
+
+\graphicspath{{PHYSOR2026/}}
+
+\noindent\textbf{Abstract.}
+The multi-physics nature of Molten Salt Reactors (MSRs) requires the development of advanced simulation tools that accurately take into account the strong coupling between the different physics at play. Several coupling strategies between existing industrial codes have been implemented and are present in the literature. For research purposes however, such as testing new models and numerical methods, it can be convenient to use more flexible simulation platforms. One such platform is the finite elements code FreeFEM, which is used to implement a coupled stationary neutronics-thermal hydraulics model of MSR using the native Lagrange elements provided by FreeFEM. The 2D lid-driven cavity benchmark is calculated and the results compared to the solutions present in the literature. Qualitatively, the agreement between the different codes is excellent for all the benchmark steps. Some discrepancies are observed, mainly due to different modelling choices but also due to the different numerical schemes used. The maximum discrepancies on the outputs of interest are of the order of \SI{2}{\percent}, verifying the model developed in FreeFEM. Some improvements are nonetheless advised, including upwinding, using different types of elements and adaptative mesh refinement. Overall, FreeFEM proves to be a flexible and efficient platform to rapidly prototype and test reactor physics models.
+
+\section{Introduction}\label{sec:physor-intro}
+\acp{MSR} are a type of nuclear reactor where the nuclear fuel is dissolved in a molten salt, which also serves as the primary coolant by circulating in a so-called fuel circuit. For this reason, the neutronics and thermal-hydraulics of \acp{MSR} are strongly coupled, requiring advanced simulation tools to accurately model their behaviour.
+Many different codes and coupling strategies are presented in the literature. A few of them are summarized in \cite{Tiberga2020}, where they are compared on a benchmark case.
+For research purposes, however, it is often convenient to use more flexible platforms to rapidly prototype and test numerical reactor physics models and methods. One such platform is the finite element code FreeFEM, which can solve partial differential equations using weak formulations and arbitrary finite element spaces on arbitrary unstructured and adapted meshes \cite{FreeFEM}.
+In this work, a coupled neutronics-thermal hydraulics model of \ac{MSR} core is implemented in FreeFEM using the native Lagrange elements provided. This model is developed to solve the 2D lid-driven cavity MSR (``CNRS'') benchmark \cite{Tiberga2020}, which consists of several steps of increasing complexity, starting from steady-state single-physics problems up to fully-coupled transient multi-physics simulations. For this reason, and due to the nature of FreeFEM, the model is effectively divided into separate physics modules, which are then coupled together as needed.
+\Cref{sec:physor-benchmark} describes consecutively the different steps of the benchmark together with the associated FreeFEM implementations.
+For each step, the results obtained are compared to those present in the literature in \Cref{sec:physor-results}. Some conclusions and perspectives are finally drawn in \Cref{sec:physor-conclusions}.
+
+\section{Benchmark}\label{sec:physor-benchmark}
+The lid-driven cavity problem is well-known in fluid dynamics and serves as a benchmark for testing numerical methods. We consider a $\SI{2}{\metre} \times \SI{2}{\metre}$ square cavity (whose domain we call $\Omega$) filled with a fissile, Molten Salt Fast Reactor (MSFR)-like molten salt. The top lid is moved at a constant velocity $u_\text{lid} = \SI{0.5}{\metre\per\second}$ while the other walls are kept stationary. The neutronics is solved using 6 energy groups. For brevity, the full details of the benchmark are omitted here, but can be found in \cite{Tiberga2020}.
+
+\subsection{Step 0.1}
+First, the incompressible Navier-Stokes equations are solved for the salt velocity $u$ and pressure $p$. They can be written as:
+
+\vspace{-\abovedisplayskip}
+\begin{minipage}{0.59\linewidth}
+    \begin{align}
+        \div\p{p\Id - \mu\p{\symgrad{u}}} + \rho\p{u\cdot\grad}u & = 0 & \text{in } \Omega \label{eq:navier_stokes:momentum} \\
+        -\div{u}                                                 & = 0 & \text{in } \Omega \label{eq:navier_stokes:mass}
+    \end{align}
+\end{minipage}\hfill
+\begin{minipage}{0.39\linewidth}
+    \begin{align}
+        u & = u_\text{lid} & \text{on the lid,} \label{eq:navier_stokes:bc_lid}                              \\
+        u & = 0            & \text{on } \partial\Omega\setminus \text{lid} \label{eq:navier_stokes:bc_walls}
+    \end{align}
+\end{minipage}
+
+\noindent
+where $\mu$ and $\rho$ are the salt viscosity and density, respectively.
+The problem is implemented in FreeFEM using P2 spaces for the components of the velocity $u$ and P1 for the pressure $p$, granting compatibility under the Ladyzhenskaya-Babuska-Brezzi (LBB) inf-sup condition. Since no Neumann boundary condition is specified, the pressure $p$ is only determined up to a constant offset. Hence, we add a stabilisation term $+\varepsilon p$ to \Cref{eq:navier_stokes:mass}, taking $\varepsilon = \num{e-10}$.
+Since this problem has a Reynolds number $\Re = 40$, a laminar flow is expected. The problem is then initialised solving first a reduced Stokes problem (no velocity advection) to impose \Cref{eq:navier_stokes:bc_lid,eq:navier_stokes:bc_walls}. Then, using a Newton method, the linearised Navier-Stokes problem is solved iteratively until convergence.
+
+\subsection{Step 0.2}
+Secondly, the neutronics generalised eigenvalue problem is solved for the neutron flux $\phi$ and effective multiplication factor $\keff$ with static salt and uniform temperature. In this work, multi-group diffusion theory is used. Hence, the void boundary condition imposed on $\partial\Omega$ translates to a Robin boundary condition on the neutron flux \cite{reuss_neutron_2008}. We then have:
+
+\begin{minipage}{0.49\linewidth}
+    \begin{equation}\label{eq:neutronics}
+        \p{\mathcal{L} - \mathcal{H}}\phi = \frac{1}{\keff} \mathcal{F}\phi
+        \quad \text{in } \Omega,
+    \end{equation}
+\end{minipage}\hfill
+\begin{minipage}{0.49\linewidth}
+    \begin{equation}\label{eq:neutronics_bc}
+        J^-_g = \frac{1}{4} \phi_g + \frac{D^g}{2} \pdv{\phi_g}{n} = 0
+        \quad \text{on } \partial\Omega,
+    \end{equation}
+\end{minipage}
+
+\noindent
+where $\mathcal{L}$ is the loss operator, $\mathcal{H}$ the scattering operator, $\mathcal{F}$ the fission operator, $J^-_g$ the incoming neutron current for group $g$, $D^g$ the diffusion coefficient for group $g$ and $\pdv*{\,\cdot\,}{n}$ the normal derivative at the boundary $\partial\Omega$.
+The problem is solved using the \texttt{EigenValue} function available in FreeFEM (based on ARPACK) using P2 elements for the flux $\phi$, introducing \Cref{eq:neutronics_bc} directly in the weak formulation.
+
+\subsection{Step 0.3}
+The velocity field $u$ and power $p_\text{fis}$ calculated in Steps 0.1 and 0.2, respectively, are now used to solve the heat transport problem for the temperature distribution $T$ with adiabatic walls:
+
+\begin{minipage}{0.64\linewidth}
+    \begin{equation}
+        -\div\p{k\grad{T}} + \rho c_p \p{u\cdot\grad}T = p_\text{fis} - \gamma\p{T - T_\text{ref}} \quad \text{in } \Omega,
+    \end{equation}
+\end{minipage}\hfill
+\begin{minipage}{0.34\linewidth}
+    \begin{equation}
+        -k \pdv*{T}{n} = 0 \quad \text{on } \partial\Omega,
+    \end{equation}
+\end{minipage}
+
+\noindent
+where $k$ is the salt thermal conductivity, $c_p$ its specific heat capacity, $\gamma$ the heat exchange coefficient and $T_\text{ref}$ the exchanger temperature.
+In FreeFEM, P2 elements were used for the temperature $T$.
+
+\subsection{Step 1.1}
+Next, the neutronics problem is solved taking into account the displacement of the \acp{DNP} due to the (fixed) salt velocity $u$ calculated in Step 0.1. In FreeFEM, the same solver for Step 0.2 is adapted to include the explicit calculation of the diffusion-advection-decay equations for 8 \ac{DNP} groups concentrations, again using P2 elements.
+
+\subsection{Step 1.2}
+The neutronics problem as described in Step 1.1 is now coupled to the temperature equation, effectively introducing a two-way coupling between neutronics and thermal-hydraulics, all while keeping the fixed velocity field $u$ from Step 0.1. In FreeFEM, the solver from Step 1.1 is modified to include the temperature feedback directly in the cross sections and coupled iteratively to the temperature solver from Step 0.3.
+
+\subsection{Step 1.3}
+Then, buoyancy is taken into account in a simplified setting (no-slip boundary conditions on all walls, including the lid, i.e. $u_\text{lid}^{1.3} \equiv 0$).
+In FreeFEM, the velocity field $u$ is then calculated solving the Navier-Stokes equations adding the buoyancy term $-g\alpha\p{T - T_\text{ref}}$ in the momentum equation, where $g$ is the gravitational acceleration and $\alpha$ the thermal expansion coefficient. The Navier-Stokes and temperature equations are solved together (monolithically), via Newton iterations until convergence as in Step 0.1. The calculated velocity and temperature are then given as input to the neutronics solver from Step 1.2, which is then used without modifications to calculate the flux and power distribution in the cavity. The calculated power distribution is then sent back to the thermal-hydraulics solver, iterating until convergence.
+
+\subsection{Step 1.4}
+In this final step, the complete, fully coupled, stationary problem is solved for varying lid velocities $u_\text{lid} \in \left[0.0, 0.1, 0.2, 0.3, 0.4, 0.5\right]\si{\metre\per\second}$ and power levels $P_\text{fis} \in \left[0.2, 0.4, 0.6, 0.8, 1.0\right]\si{\giga\watt}$. The same approach from Step 1.3 is used in FreeFEM, with minimal differences to take into account $u_\text{lid}$ and $P_\text{fis}$.
+
+\section{Results}\label{sec:physor-results}
+Here we present the results obtained with FreeFEM obtained at each step of the benchmark, systematically comparing them to the results from the other participants. Since activities were carried out at CEA to develop a neutronics-thermo-hydraulics coupling between industrial codes APOLLO3 and TrioCFD dedicated to \acp{MSR}, their benchmark results are also included in the following \cite{Greiner2023}. The differences between these codes are expected to be more significant in the neutronics steps of the benchmark, while they should be negligible in the thermal-hydraulics steps.
+No particular mesh is prescribed for the benchmark, so the participants have all chosen different meshes. A uniform structured triangular $100 \times 100$ mesh is used for all steps, obtained by bisecting each cell of a $100 \times 100$ square grid (triangular elements are native to FreeFEM).
+The complete set of FreeFEM results can be found in \cite{rosselli_2025_freefem_msr_cavity}.
+
+\subsection{Step 0.1}
+The solution of \Cref{eq:navier_stokes:momentum,eq:navier_stokes:mass} calculated by FreeFEM is shown in \Cref{fig:streamlines}.
+The solutions along the horizontal cut $y = \SI{1}{m}$ (AA') and the vertical cut $x = \SI{1}{m}$ (BB') are compared to the solutions calculated by the benchmark participants (including CEA's TrioCFD) and shown in \Cref{fig:ux_AA_all_step_01,fig:uy_BB_all_step_01}. Qualitatively, the agreement is excellent for all the four profiles and between all codes.
+\begin{figure}[htb]
+    \centering
+    \begin{minipage}[t]{0.365\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Cavity/Step_0.1/streamlines}
+        \caption{Step 0.1: FreeFEM calculated velocity streamlines.}
+        \label{fig:streamlines}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.322\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Cavity/Step_0.1/ux_AA_all}
+        \caption{Step 0.1: horizontal velocity profile along AA'.}
+        \label{fig:ux_AA_all_step_01}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.295\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Cavity/Step_0.1/uy_BB_all}
+        \caption{Step 0.1: vertical velocity profile along BB'.}
+        \label{fig:uy_BB_all_step_01}
+    \end{minipage}
+\end{figure}
+The L2 discrepancies were also calculated and are reported in \Cref{tab:step_01_discrepancies}. It is noted that the discrepancies are all around \SI{1}{\percent}, with a maximum of \SI{1.30}{\percent} for $u_y\p{\text{BB'}}$.
+Although a finer meshing partially improves these discrepancies slightly, for simplicity the $100\times100$ mesh is retained for the following steps as it provides a good balance between accuracy and computational cost.
+Additionally, a second calculation was also performed using the \texttt{convect} FreeFEM operator, which introduces upwinding for the velocity advection. The difference with the previous Newton method solution is negligible, within \SI{0.01}{\percent}, so it is not reported here for brevity.
+Several possible improvements can be considered for the current implementation: (i) different types of elements and solution schemes; (ii) adaptative meshing to have a non-uniform mesh, finer at the boundaries and near the bottom corners of the cavity; (iii) parallelisation via the \texttt{PETSc} library to introduce finer meshes.
+\begin{table}[htb]
+    \centering
+    \caption{Step 0.1: discrepancies $\p{\si{\percent}}$ between FreeFEM and participants' codes on the velocity profiles.}
+    \label{tab:step_01_discrepancies}
+    \begin{tabularx}{\linewidth}{l*{5}{Z}}
+        \toprule
+        Quantity            & CNRS & PoliMi & PSI  & TUD  & TrioCFD \\
+        \midrule
+        $u_x\p{\text{AA'}}$ & 1.11 & 0.92   & 0.55 & 1.16 & 0.68    \\
+        $u_y\p{\text{AA'}}$ & 0.81 & 0.70   & 0.52 & 0.88 & 0.69    \\
+        $u_x\p{\text{BB'}}$ & 0.67 & 1.16   & 0.80 & 0.69 & 0.82    \\
+        $u_y\p{\text{BB'}}$ & 0.71 & 0.97   & 1.30 & 0.86 & 1.12    \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Step 0.2}
+The power distribution in the cavity calculated by FreeFEM is shown in \Cref{fig:power_distribution}, while the comparison of the calculated fission rate profiles with other participants' codes is presented in \Cref{fig:step02}. Notably, PoliMi and PSI use diffusion solvers, while CNRS use simplified transport SP$_N$ solvers and TUD use discrete ordinates S$_N$ solvers.
+Three different CEA solvers were chosen for the comparison, namely a diffusion solver (CEA-diff), and higher order solvers (CEA-SP$_3$ and CEA-S$_8$).
+Qualitatively, the different codes are in excellent agreement on the calculated fission rate profiles.
+\begin{figure}[htb]
+    \centering
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.7\linewidth]{Cavity/Step_0.2/power}
+        \caption{Step 0.2: FreeFEM power distribution.}
+        \label{fig:power_distribution}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=0.85\linewidth]{Cavity/Step_0.2/fisrate_AA_all}
+        \caption{Step 0.2: fission rates.}
+        \label{fig:step02}
+    \end{minipage}
+\end{figure}
+The discrepancies are reported in \Cref{tab:discrepancies}.
+We note that FreeFEM has its smallest discrepancy of \SI{0.11}{\percent} with CEA-diff, which is the most similar to the FreeFEM implementation. In general, the discrepancies are all below \SI{1}{\percent}, with a maximum of \SI{0.79}{\percent} for PoliMi.
+The calculated reactivities are also reported in \Cref{tab:reactivities}.
+We note that all codes calculate about \SI{400}{\pcm} of reactivity. In particular, those codes taking into account higher orders of anisotropy (in particular TUD-S$_6$, CEA-SP$_3$ and CEA-S$_8$) calculate higher reactivities, of about \SI{580}{\pcm}. It is also noted that FreeFEM predicts the same value as CEA-diff (both diffusion solvers using the same mesh), with only a \SI{0.1}{\pcm} difference, which is encouraging and suggests a correct implementation of the problem in FreeFEM.
+The FreeFEM solver can be improved in several ways:
+(i) using different types of elements,
+(ii) adopting alternative eigenvalue strategies (e.g. inverse or shift-and-invert Krylov methods instead of standard Arnoldi iterations),
+(iii) improving the linear algebra treatment of the multi-group system through suitable iterative solvers and preconditioning, and
+(iv) exploiting parallelisation via the SLEPc/PETSc libraries.
+As noted, more accurate transport solvers give better results, but would be an unnecessary complication for this study. The current implementation also suffers from relatively high computational costs due to the dimension of the multi-group problem matrices. This issue becomes particularly relevant when adding more variables (i.e. starting from Step 1.1).
+
+\input{PHYSOR2026/discrepancies.tex}
+
+\input{PHYSOR2026/reactivities.tex}
+
+\subsection{Step 0.3}
+The temperature distribution calculated by FreeFEM is shown in \Cref{fig:step_03_temperature_distribution}, while \Cref{fig:step_03_T_BB_all,fig:step_03_T_BB_all_zoom} present the comparison of the calculated temperature profiles along the BB' cut.
+\begin{figure}[htb]
+    \centering
+    \begin{minipage}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Cavity/Step_0.3/temperature}
+        \caption{Step 0.3: FreeFEM temperature distribution.}
+        \label{fig:step_03_temperature_distribution}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.36\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Cavity/Step_0.3/T_BB_all}
+        \caption{Step 0.3: temperature profile along BB'.}
+        \label{fig:step_03_T_BB_all}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.27\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{Cavity/Step_0.3/T_BB_all_zoom}
+        \caption{Step 0.3: zoom of \Cref{fig:step_03_T_BB_all}.}
+        \label{fig:step_03_T_BB_all_zoom}
+    \end{minipage}
+\end{figure}
+The AA' profiles are in excellent agreement, and are not shown here. From \Cref{fig:step_03_T_BB_all} it is noted that FreeFEM predicts a lower temperature at the top of the cavity $\p{x=\SI{1}{\metre}, y=\SI{2}{\metre}}$. This is likely due to the different numerical methods adopted. \Cref{fig:step_03_T_BB_all_zoom} shows a zoom of the center of the cavity, where some small spatial fluctuations can be observed in the FreeFEM solution. These are likely due to the lack of upwinding in the advection term of the heat equation, which can lead to spurious oscillations in convection-dominated problems.
+The discrepancies between FreeFEM and other codes are reported in \Cref{tab:discrepancies}. The discrepancies are all below \SI{0.5}{\percent}, but for all codes higher for the $T\p{\text{BB'}}$ profiles, which is consistent with the observations above.
+
+\subsection{Step 1.1}
+Albeit part of a larger eigenvalue problem, the \ac{DNP} balance equations are of the same type as the heat equation solved in Step 0.3 (diffusion-advection-decay). Hence, since the velocity field $u$ is common, the \ac{DNP} activity distribution is very similar to the temperature distribution in \Cref{fig:step_03_temperature_distribution}.
+Indeed, it can be shown that the profiles of the total \ac{DNP} activity along the AA' and BB' calculated by FreeFEM are in good agreement with the other codes, though again some numerical oscillations appear along BB' similarly to those observed for $T$ in Step 0.3.
+\Cref{tab:discrepancies} reports the discrepancies between FreeFEM and the other codes.
+These discrepancies are relatively higher with respect to the previous steps, and once again are higher for the vertical cut BB'. The maximum discrepancy is \SI{1.51}{\percent} for CEA-SP$_3$ and CEA-S$_8$ on the BB' profile.
+% The discrepancies observed in this step of the benchmark are possibly due to the incompatibility of the chosen types of finite elements to discretise the variables of the coupled problem (P2, P1 for velocity and pressure, P2 for fluxes and \ac{DNP} concentrations).
+Overall, however, the discrepancies remain acceptable, especially considering the ``second order'' role of the \acp{DNP} in the global physics of the system.
+\Cref{tab:reactivities} reports the calculated reactivity differences $\eval{\Delta\rho}^{1.1}_{0.2} = \rho^{1.1} - \rho^{0.2}$ with respect to Step 0.2.
+The reactivity losses of around \SI{60}{\pcm} are expected and are due to the circulation of \acp{DNP} to less reactive zones of the core. It is shown that the FreeFEM calculation is in fair agreement with the other codes, although it undershoots the reactivity loss by about \SI{3}{\pcm} with respect to the other codes, which is probably due to the discrepancies on the \ac{DNP} concentrations described above.
+While the FreeFEM implementation works, further verification is envisaged. Upwinding should be introduced to correct numerical oscillations. A different strategy to solve for the \ac{DNP} groups concentrations could be sought, using different element types and mesh configurations.
+
+\subsection{Step 1.2}
+The temperature and fission rate change $\eval{\Delta R_\text{fis}}^{1.2}_{0.2} = R_\text{fis}^{1.2} - R_\text{fis}^{0.2}$ with respect to Step 0.2 are calculated with FreeFEM and the discrepancies with other codes along the cuts AA' and BB' are shown in \Cref{tab:discrepancies}.
+While the discrepancies are very low for the temperature profiles, they can rise up to about \SI{3}{\percent} for the fission rate changes. This is likely due to the accumulation of the discrepancies already observed in Steps 0.3 and 1.1.
+The calculated reactivity differences $\eval{\Delta\rho}^{1.2}_{1.1}$ with respect to Step 1.1 are reported in \Cref{tab:reactivities}. The reactivity loss in this step is much higher than in Step 1.1 (about \SI{1000}{\pcm} vs about \SI{60}{\pcm}), due to the relative higher strength of thermal feedbacks with respect to the \acp{DNP} flow feedbacks.
+The FreeFEM calculation is in fair agreement with the other codes and is in particular close to the diffusion codes (PoliMi, PSI and CEA-diff).
+Overall, the implementation of the thermal feedback in FreeFEM appears to work well and is deemed satisfactory for the purposes of this benchmark.
+
+\subsection{Step 1.3}
+The velocity, temperature and precursors activities distributions are calculated with FreeFEM and compared to the other codes along the two cuts AA' and BB'.
+The discrepancies are reported in \Cref{tab:discrepancies}.
+Here, we note that the calculated temperatures are in excellent agreement, with all discrepancies below \SI{0.2}{\percent}.
+The discrepancies on the velocity profiles are considerably higher than in Step 0.1, rising to about \SI{2}{\percent} for $u_x\p{\text{AA'}}$.
+Similarly, the discrepancies on the total \ac{DNP} activity profiles are also higher than in Step 1.1, rising to about \SI{2.5}{\percent}.
+This is likely due to the different schemes used for the solution of the coupled thermal-hydraulics problem and the different flow conditions in the cavity.
+The calculated reactivity differences $\eval{\Delta\rho}^{1.3}_{0.2}$ with respect to Step 0.2 are reported in \Cref{tab:reactivities}.
+The calculated reactivity losses are all in good agreement. In particular, we note that the FreeFEM result is again close to CEA-diff.
+The higher order transport codes (TUD-S$_6$ and CEA-S$_8$) again predict lower reactivity losses, of about \SI{-1185}{\pcm}.
+
+\subsection{Step 1.4}
+For brevity, only the calculated reactivity for the case with $u_\text{lid} = \SI{0.5}{\metre\per\second}$ and $P_\text{fis} = \SI{1}{\giga\watt}$ is reported in \Cref{tab:reactivities}.
+The FreeFEM result is in good agreement with the other codes, and again close to CEA-diff, with a discrepancy of about \SI{1}{\pcm}.
+The discrepancies between FreeFEM and a selection of participants' codes on the reactivities calculated at all $u_\text{lid}$ and $P_\text{fis}$ are shown in \Cref{fig:step_14_FFvsCEA-diff,fig:step_14_FF_vs_TUD-S2,fig:step_14_FF_vs_TUD-S6}.
+In particular, \Cref{fig:step_14_FFvsCEA-diff} shows that the discrepancy with CEA-diff increases for higher $u_\text{lid}$ and lower $P_\text{fis}$.
+This is possibly due to the different treatments of the thermal-hydraulics. The discrepancies decrease again at higher $P_\text{fis}$, likely due to the dominance of the thermal effects over the flow effects.
+\Cref{fig:step_14_FF_vs_TUD-S2,fig:step_14_FF_vs_TUD-S6} show the discrepancies with the finite elements TUD-S$_2$ and TUD-S$_6$ transport solvers, respectively. \Cref{fig:step_14_FF_vs_TUD-S2} shows that the discrepancies with TUD-S$_2$ are flat at about \SI{2}{\pcm}, while those with TUD-S$_6$ increase rapidly for higher $P_\text{fis}$, independently of $u_\text{lid}$.
+\begin{figure}[htb]
+    \centering
+    \begin{minipage}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{Cavity/Step_1.4/FFvsCEA-diff.pdf}
+        \caption{Step 1.4: reactivity discrepancies between FreeFEM and CEA-diff.}
+        \label{fig:step_14_FFvsCEA-diff}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{Cavity/Step_1.4/FF_vs_TUD-S2.pdf}
+        \caption{Step 1.4: reactivity discrepancies between FreeFEM and TUD-S$_2$.}
+        \label{fig:step_14_FF_vs_TUD-S2}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.32\linewidth}
+        \centering
+        \includegraphics[width=0.9\linewidth]{Cavity/Step_1.4/FF_vs_TUD-S6.pdf}
+        \caption{Step 1.4: reactivity discrepancies between FreeFEM and TUD-S$_6$.}
+        \label{fig:step_14_FF_vs_TUD-S6}
+    \end{minipage}
+\end{figure}
+
+\section{Conclusion}\label{sec:physor-conclusions}
+A multiphysics model of stationary neutronics - thermal hydraulics \ac{MSR} was implemented in FreeFEM. The code was compared to other participants to the 2D lid driven cavity benchmark, showing overall good agreement on all the calculated profiles, with maximum discrepancies with other benchmark participants' codes of about \SI{1}{\percent} and a global maximum of about \SI{3}{\percent}. All the calculated reactivities are also in good agreement with other codes, considering the differences in the neutronics models used.
+Some discrepancies are nonetheless observed, mainly due to the treatment in FreeFEM of the advection terms in the thermal-hydraulics and \ac{DNP} balance equations. These will be improved by introducing upwinding schemes in the current implementation.
+Due to the nature of the FreeFEM platform, the current implementation is specific to the case studied here and would require some modifications to the variational formulations to be adapted to other geometries and boundary conditions. However, the flexibility of FreeFEM allowed for a rapid development of the multiphysics model, which will serve as a base for the development of adjoint methods for the sensitivity analysis of \acp{MSR} in future works \cite{rosselli_adjoint_2025}.

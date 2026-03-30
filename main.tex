@@ -12,6 +12,15 @@
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{siunitx}
+\usepackage{physics}
+\usepackage{mathtools}
+\usepackage{dsfont}
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{acro}
+\usepackage{xcolor}
+\usepackage{stmaryrd}
 \usepackage{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage[backend=biber,style=authoryear]{biblatex}
@@ -19,6 +28,49 @@
 \geometry{margin=2.5cm}
 \onehalfspacing
 \addbibresource{bibliography/references.bib}
+\addbibresource{NSE_MC2025/bibliography.bib}
+\addbibresource{PHYSOR2026/main.bib}
+
+\DeclareAcronym{MSR}{short=MSR,long=Molten Salt Reactor}
+\DeclareAcronym{MSFR}{short=MSFR,long=Molten Salt Fast Reactor}
+\DeclareAcronym{GIF}{short=GIF,long=Generation IV International Forum}
+\DeclareAcronym{TH}{short=TH,long=Thermal-Hydraulics}
+\DeclareAcronym{CFD}{short=CFD,long=Computational Fluid Dynamics}
+\DeclareAcronym{FSE}{short=FSE,long=Forward Sensitivity Equation}
+\DeclareAcronym{ASE}{short=ASE,long=Adjoint Sensitivity Equation}
+\DeclareAcronym{FSAP}{short=FSAP,long=Forward Sensitivity Analysis Procedure}
+\DeclareAcronym{ASAP}{short=ASAP,long=Adjoint Sensitivity Analysis Procedure}
+\DeclareAcronym{FEM}{short=FEM,long=Finite Element Method}
+\DeclareAcronym{DNP}{short=DNP,long=Delayed Neutron Precursor}
+\DeclareAcronym{DHP}{short=DHP,long=Decay Heat Precursor}
+\DeclareAcronym{FD}{short=FD,long=Finite Differences}
+\DeclareAcronym{vf}{short=v.f.,long=variational formulation}
+\DeclareAcronym{DPT}{short=DPT,long=Depletion Perturbation Theory}
+\DeclareAcronym{GPT}{short=GPT,long=Generalized Perturbation Theory}
+
+\DeclarePairedDelimiter{\p}{(}{)}
+\DeclarePairedDelimiter{\br}{[}{]}
+\DeclarePairedDelimiter{\cubra}{\{}{\}}
+\DeclarePairedDelimiter{\an}{\langle}{\rangle}
+\renewcommand{\a}[1]{\an*{#1}}
+\renewcommand{\b}[1]{\br*{#1}}
+\newcommand{\cb}[1]{\cubra*{#1}}
+\newcommand{\bb}[1]{\left\llbracket #1 \right\rrbracket}
+\newcommand{\sprod}[2]{\a{#1,#2}}
+\newcommand{\transp}{\mathsf{T}}
+\newcommand{\Id}{\mathds{1}}
+\newcommand{\symgrad}[1]{\grad{#1} + \grad^\transp{#1}}
+\newcommand{\keff}{k_\text{eff}}
+\newcommand{\Lagr}{\mathcal{L}}
+\DeclareMathOperator{\spn}{span}
+\DeclareSIUnit\pcm{pcm}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{Z}{>{\centering\arraybackslash}X}
+\newcolumntype{R}{S[round-mode=places, round-precision=1, table-format=4.1, drop-zero-decimal=false]}
+\newcolumntype{D}{S[round-mode=places, round-precision=2, table-format=1.2, drop-zero-decimal=false]}
+\newcolumntype{F}{S[round-mode=places, round-precision=3]}
+\newcolumntype{P}{S[round-mode=figures, round-precision=2]}
 
 \title{PhD Thesis Title}
 \author{Your Name}
@@ -43,6 +95,8 @@
 \input{chapters/03_methodology}
 \input{chapters/04_results}
 \input{chapters/05_discussion}
+\input{chapters/nse_mc2025}
+\input{chapters/physor_cnrs}
 \input{chapters/06_conclusion}
 
 \appendix
