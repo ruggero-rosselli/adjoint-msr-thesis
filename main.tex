@@ -62,8 +62,28 @@
 \newcommand{\symgrad}[1]{\grad{#1} + \grad^\transp{#1}}
 \newcommand{\keff}{k_\text{eff}}
 \newcommand{\Lagr}{\mathcal{L}}
+
+% Math operators
+\DeclareMathOperator{\Ima}{Im}
 \DeclareMathOperator{\spn}{span}
+
+
 \DeclareSIUnit\pcm{pcm}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newtheorem*{remark}{Remark}
+
+% Variables
+\newcommand{\intvol}{\int_{\Omega} \dd{x}}
+\newcommand{\intbnd}{\int_{\partial\Omega} \dd{s}}
+\newcommand{\intbndD}{\int_{\Gamma_D} \dd{s}}
+\newcommand{\intbndN}{\int_{\Gamma_N} \dd{s}}
+\newcommand{\jvol}{j_{\Omega}}
+\newcommand{\jbnd}{j_{\partial\Omega}}
 
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{Z}{>{\centering\arraybackslash}X}

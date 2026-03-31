@@ -1,0 +1,436 @@
+\section{Optimization of a diffusion problem}\label{sec:gregoire_pb}
+This chapter treats the sensitivity analysis of a diffusion problem with respect to the coefficients of the problem. We first consider the case of a non-critical problem, and then generalise to the critical case. The approach followed is based on the Lagrangian formalism \autocite{allaire2005analyse}.
+
+\subsection{Source problem}
+Let $\Omega\in\mathbb{R}^d$ be a regular bounded open set. We consider the following diffusion problem:
+\begin{equation}\label{eq:gregoire_pb}
+  \left\{
+  \begin{aligned}
+    -\div{D\grad{\phi}} + \Sigma_a\phi & = S & \text{in } \Omega,        \\
+    \phi                               & = 0 & \text{on } \partial\Omega
+  \end{aligned}
+  \right.
+\end{equation}
+where $S$ is the neutron source, $\Sigma_a\geq 0$ is the macroscopic absorption cross-section, and $D\p{x}\geq D_0\geq 0$ is the diffusion coefficient.
+We may define the operator $\mathcal{H}$ associated to \Cref{eq:gregoire_pb} via
+\begin{equation}
+  \mathcal{H}\p{\phi} = -\div{D\grad{\phi}} + \Sigma_a\phi.
+\end{equation}
+Multiplying the first equation in \Cref{eq:gregoire_pb} by a test function $\psi$ and integrating over $\Omega$ yields the variational formulation of the problem: find $\phi\in H^1_0\p{\Omega}$ such that
+\begin{equation}\label{eq:gregoire_var}
+  \int_{\Omega}D\grad{\phi}\cdot\grad{\psi} + \int_{\Omega}\Sigma_a\phi\psi = \int_{\Omega}S\psi \quad \forall\psi\in H^1_0\p{\Omega}
+\end{equation}
+with $H^1_0\p{\Omega} = \cb{\psi\in L^2\p{\Omega} \mid \grad{\psi}\in L^2\p{\Omega} \text{ and } \psi = 0 \text{ on } \partial\Omega}$.
+If $\psi\in L^2\p{\Omega}$, then there exists a unique solution $\phi\in H^1_0\p{\Omega}$ to \Cref{eq:gregoire_var}.
+Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a function $\alpha\p{x}\colon\Omega\to\mathbb{R}$.
+Suppose also that for all functions $\alpha\p{x}$
+\begin{align}
+  D\p{\alpha}        & \geq D_0 > 0,            \\
+  \Sigma_a\p{\alpha} & \geq 0                   \\
+  S\p{\alpha}        & \geq 0 \in L^2\p{\Omega}
+\end{align}
+The function $\alpha\p{x}$ is called the \emph{optimization variable}.
+We want to solve the following optimization problem:
+\begin{equation}\label{eq:gregoire_opt_pb}
+  \min_{\alpha\p{x}} J\p{\alpha\p{x}} = \min_{\alpha\p{x}}\int_\Omega\dd{x}j\p{\alpha,\phi\p{x}}
+\end{equation}
+with $j\colon\mathbb{R}\to\mathbb{R}$ a regular function which verifies growth conditions.
+Clearly, since $\phi$ is the solution to \Cref{eq:gregoire_pb}, it indirectly depends on $\alpha$.
+We may additionally suppose that $\alpha\in L^2\p{\Omega}$, which is a Hilbert space, although not necessary.
+The goal is to compute the gradient of $J$ with respect to $\alpha$, i.e. $J'\p{\alpha}$.
+\begin{remark}
+  While $J$ is a functional (for each function $\alpha$, $J\p{\alpha}$ is a real number), $J'$ is a function (for each function $\alpha$, $J'\p{\alpha}$ is also a function on $\Omega$).
+\end{remark}
+We introduce the Lagrangian
+\begin{equation}\label{eq:gregoire_lagrangian}
+  \mathcal{L}\p{\alpha,\hat{\phi},\hat{p}} = \int_\Omega\dd{x}j\p{\alpha,\hat{\phi}} + \int_\Omega\dd{x}\p{D\p{\alpha}\grad{\hat{\phi}}\cdot\grad{\hat{p}} + \Sigma_a\p{\alpha}\hat{\phi}\hat{p} - S\p{\alpha}\hat{p}}
+\end{equation}
+for $\alpha\in L^2\p{\Omega}$ and for the generic functions $\hat{\phi},\,\hat{p}\in H^1_0\p{\Omega}$.
+The Lagrangian introduced is such that
+\begin{equation}\label{eq:gregoire_lagrangian_def}
+  \sprod{\pdv{\mathcal{L}}{p}}{\psi} = 0 \quad \forall\psi\in H^1_0\p{\Omega} \quad \iff \quad \text{variational formulation for the solution } \phi
+\end{equation}
+We find the adjoint state by calculating
+\begin{equation}\label{eq:gregoire_adjoint}
+  \begin{aligned}
+    \sprod{\pdv{\mathcal{L}}{\phi}}{\psi} & = \int_\Omega\dd{x}\pdv{j}{\phi}\psi + \int_\Omega\dd{x}\p{D\p{\alpha}\grad{\psi}\cdot\grad{p} + \Sigma_a\p{\alpha}\psi p} \\
+                                          & = 0 \quad \forall\psi\in H^1_0\p{\Omega}
+  \end{aligned}
+\end{equation}
+so that the adjoint state $p\in H^1_0\p{\Omega}$ is the solution to the equivalent problem
+\begin{equation}\label{eq:gregoire_adjoint_var}
+  \left\{
+  \begin{aligned}
+    -\div{D\p{\alpha}\grad{p}} + \Sigma_a\p{\alpha} p & = -\pdv{j}{\phi} \quad \text{in } \Omega, \\
+    p                                                 & = 0 \quad \text{on } \partial\Omega
+  \end{aligned}
+  \right.
+\end{equation}
+where we may introduce the adjoint operator $\mathcal{H}^\dagger$ associated to the adjoint problem via
+\begin{equation}
+  \mathcal{H}^\dagger\p{p} = -\div{D\p{\alpha}\grad{p}} + \Sigma_a\p{\alpha} p.
+\end{equation}
+\begin{remark}
+  Since \Cref{eq:gregoire_pb} is a linear problem, the adjoint operator $\mathcal{H}^\dagger$ is independent of the solution of the direct problem $\phi$ -- which disappears entirely when calculating \Cref{eq:gregoire_adjoint}. Furthermore, in this simple case, the operator $\mathcal{H}$ is self-adjoint, so that $\mathcal{H}^\dagger = \mathcal{H}$.
+\end{remark}
+\begin{theorem}
+  The sensitivity $J'\p{\alpha}$ is given by
+  \begin{equation}\label{eq:gregoire_gradient}
+    J'\p{\alpha} = \pdv{j}{\alpha} + D'\p{\alpha}\grad{\phi}\cdot\grad{p} + \Sigma_a'\p{\alpha}\phi p - S'\p{\alpha}p
+  \end{equation}
+  where $\phi$ is the solution to \Cref{eq:gregoire_pb} and $p$ is the solution to \Cref{eq:gregoire_adjoint_var}.
+\end{theorem}
+\begin{proof}
+  Choosing $\hat{\phi} = \phi$ in \Cref{eq:gregoire_lagrangian_def} yields
+  \begin{equation}
+    J\p{\alpha} = \int_\Omega\dd{x}j\p{\alpha,\phi} = \mathcal{L}\p{\alpha,\phi,\hat{p}} \quad \forall\hat{p}\in H^1_0\p{\Omega}
+  \end{equation}
+  so that
+  \begin{equation}
+    \sprod{J'\p{\alpha}}{\psi} = \sprod{\pdv{\mathcal{L}}{\alpha}\p{\alpha,\phi,\hat{p}}}{\psi} + \sprod{\pdv{\mathcal{L}}{\phi}\p{\alpha,\phi,\hat{p}}}{\pdv{\phi}{\alpha}\p{\psi}}
+  \end{equation}
+  where $\pdv{\phi}{\alpha}\p{\psi}$ is the derivative of $\phi$ with respect to $\alpha$ in the direction $\psi$.
+  We choose $\hat{p} = p$ to note that
+  \begin{equation}
+    \sprod{\pdv{\mathcal{L}}{\phi}\p{\alpha,\phi,p}}{\pdv{\phi}{\alpha}\p{\psi}} = 0
+  \end{equation}
+  since it is the variational formulation for the test function $\pdv{\phi}{\alpha}\p{\psi}$.
+  Moreover, we have
+  \begin{equation}
+    \pdv{\mathcal{L}}{\alpha}\p{\alpha,\phi,p} = \pdv{j}{\alpha} + D'\p{\alpha}\grad{\phi}\cdot\grad{p} + \Sigma_a'\p{\alpha}\phi p - S'\p{\alpha}p = J'\p{\alpha}.
+  \end{equation}
+\end{proof}
+
+% \paragraph{Example: non-linearity}
+% Let us imagine a problem in which the absorption term is non-linear, i.e.
+% \begin{equation}
+%   \left\{
+%   \begin{aligned}
+%     -\div{D\p{\alpha}\grad{\phi}} + \Sigma_a\p{\alpha}\frac{\phi^2}{\phi_0} & = S\p{\alpha} & \text{in } \Omega,        \\
+%     \phi                                                                    & = 0           & \text{on } \partial\Omega
+%   \end{aligned}
+%   \right.
+% \end{equation}
+% where $\phi_0$ is a reference value.
+% As a response, we may consider the total rate of absorption, i.e.
+% \begin{equation}
+%   J\p{\alpha} = \int_\Omega\dd{x}\Sigma_a\p{\alpha}\frac{\phi^2}{\phi_0}.
+% \end{equation}
+% The adjoint problem then reads
+% \begin{equation}
+%   \left\{
+%   \begin{aligned}
+%     -\div{D\p{\alpha}\grad{p}} + 2\Sigma_a\p{\alpha}\frac{\phi}{\phi_0} p & = -2\Sigma_a\p{\alpha}\frac{\phi}{\phi_0} & \text{in } \Omega,         \\
+%     p                                                                     & = 0                                       & \text{on } \partial\Omega.
+%   \end{aligned}
+%   \right.
+% \end{equation}
+% % Considering for simplicity
+% % \begin{equation}
+% %   \Sigma_a\p{\alpha} = \alpha
+% % \end{equation}
+% The sensitivity of the absorption term with respect to $\alpha$ is then given by
+% \begin{align}
+%   J'\p{\alpha} & = \p{\Sigma'\p{\alpha}\frac{\phi^2}{\phi_0}} + \p{D'\p{\alpha}\grad{\phi}\cdot\grad{p} + \Sigma'\p{\alpha}\frac{\phi^2}{\phi_0} p - S'\p{\alpha}p} \\
+%                & = D'\p{\alpha}\grad{\phi}\cdot\grad{p} + 2\Sigma'\p{\alpha}\frac{\phi^2}{\phi_0} p - S'\p{\alpha}p
+% \end{align}
+% where $\phi$ is the solution to the direct problem and $p$ is the solution to the adjoint problem.
+% So far, we have not specified the form of the functions $D$, $\Sigma_a$, and $S$ and their dependence on $\alpha$.
+% To illustrate, let us take flat $D = D_0$ and $S = S_0$ (independent of $\alpha$) and a $\Sigma_a$ which depends on a flat $\alpha\p{x} = \Sigma_{a,0}$ as
+% \begin{equation}
+%   \Sigma_a\p{\alpha} = \alpha.
+% \end{equation}
+% The sensitivity of the absorption term with respect to $\alpha$ is then given by
+% \begin{equation}
+%   J'\p{\alpha} = 2\frac{\phi^2}{\phi_0} p.
+% \end{equation}
+% The \ac{FEM} is used to solve the non-linear direct problem and linear adjoint problem. \Cref{fig:FEM_NL_conv} compares the behaviour of Fixed Point (Picard) and Newton's methods for the non-linear problem, showing that the latter converges faster.
+% \Cref{fig:FEM_NL_SA_sens_500} shows the sensitivity of the absorption term with respect to the absorption cross-section itself. The sensitivity is null at the centre of the slab since all neutrons are absorbed there. The sensitivity increases at the boundary, where higher absorption cross-sections lead to more absorption.
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\textwidth]{FEM_NL_conv.pdf}
+%   \caption{Convergence of the \ac{FEM} for the non-linear problem (half-slab).}
+%   \label{fig:FEM_NL_conv}
+% \end{figure}
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\textwidth]{FEM_NL_SA_sens_500.pdf}
+%   \caption{Sensitivity analysis for the non-linear problem (half-slab).}
+%   \label{fig:FEM_NL_SA_sens_500}
+% \end{figure}
+
+
+\subsection{Generalisation to the critical problem}
+Let us introduce the criticality problem
+\begin{equation}\label{eq:gregoire_pb_crit}
+  \left\{
+  \begin{aligned}
+    -\div{D\grad{\phi}} + \Sigma\phi & = \lambda\nu\Sigma_f\phi & \text{in } \Omega,        \\
+    \phi                             & = 0                      & \text{on } \partial\Omega
+  \end{aligned}
+  \right.
+\end{equation}
+where $\p{\lambda, \phi}$ is the first (smallest) eigenpair of the operator
+\begin{align}
+  \mathcal{M}                           & = \mathcal{F}^{-1}\mathcal{H}      \\
+  \intertext{where} \mathcal{F}\p{\phi} & = \nu\Sigma_f\phi,                 \\
+  \mathcal{H}\p{\phi}                   & = -\div{D\grad{\phi}} + \Sigma\phi
+\end{align}
+with $\phi \neq 0$.
+\begin{lemma}[Krein-Rutman or Perron-Frobenius]\label{lem:krein_rutman}
+  There exists a first simple eigenvalue (i.e. with multiplicity 1) $\lambda$ of $\mathcal{M}$, and the corresponding eigenfunction $\phi$ is positive in $\Omega$.
+\end{lemma}
+We wish to solve the following optimization problem:
+\begin{equation}\label{eq:gregoire_opt_pb_crit}
+  \min_{\alpha\p{x}} J\p{\alpha\p{x}} = \min_{\alpha\p{x}} \p{k\p{\lambda} + \int_\Omega\dd{x}j\p{\alpha,\varphi}}
+\end{equation}
+where the neutron flux $\varphi$ is normalized as follows:
+\begin{equation}
+  \varphi\p{\phi\p{x}} = \frac{\phi\p{x}}{\norm{\phi}_{L^2\p{\Omega}}}.
+\end{equation}
+This normalization is necessary because $\phi$ is only defined up to a multiplicative constant.
+The Lagrangian is introduced as
+\begin{equation}\label{eq:gregoire_lagrangian_crit}
+  \begin{aligned}
+    \mathcal{L}\p{\alpha,\hat{\lambda},\hat{\phi},\hat{p}} & = k\p{\hat{\lambda}} + \int_\Omega\dd{x}j\p{\alpha,\varphi}                                                                                                \\
+                                                           & + \int_\Omega\dd{x}\p{D\p{\alpha}\grad{\hat{\phi}}\cdot\grad{\hat{p}} + \Sigma\p{\alpha}\hat{\phi}\hat{p} - \lambda\nu\Sigma_f\p{\alpha}\hat{\phi}\hat{p}}
+  \end{aligned}
+\end{equation}
+which allows us to find the variational formulation for the solution $\phi$ to \Cref{eq:gregoire_pb_crit} via
+\begin{align}
+  \sprod{\pdv{\mathcal{L}}{p}}{\psi}                                                                  & = 0 \quad \forall\psi\in H^1_0\p{\Omega} \\
+  \intertext{and the adjoint state $p$ via} \sprod{\pdv{\mathcal{L}}{\phi}}{\psi}                     & = 0 \quad \forall\psi\in H^1_0\p{\Omega} \\
+  \intertext{and its normalisation condition via} \pdv{\mathcal{L}}{\lambda}\p{\alpha,\lambda,\phi,p} & = 0.
+\end{align}
+We have
+\begin{equation}\label{eq:gregoire_adjoint_crit}
+  \begin{aligned}
+    \sprod{\pdv{\mathcal{L}}{\phi}}{\psi} & = \int_\Omega\dd{x}\pdv{j}{\varphi}\p{\frac{\psi}{\norm{\phi}} - \frac{\phi}{\norm{\phi}}\int_\Omega\dd{x}\frac{\phi\psi}{\norm{\phi}}} \\
+                                          & + \int_\Omega\dd{x}\p{D\p{\alpha}\grad{\psi}\cdot\grad{p} + \Sigma\p{\alpha}\psi p - \lambda\nu\Sigma_f\p{\alpha}\psi p} = 0
+  \end{aligned}
+\end{equation}
+where the first term on the right-hand side is calculated via the chain rule, using the definition $\norm{\phi}_{L^2\p{\Omega}} = \p{\int_\Omega\dd{x}\phi^2}^{1/2}$.
+Rearranging \Cref{eq:gregoire_adjoint_crit} and using scalar product notation, we may formulate an equivalent problem for the adjoint state $p$:
+\begin{equation}\label{eq:gregoire_adjoint_var_crit}
+  \left\{
+  \begin{aligned}
+    -\div{D\p{\alpha}\grad{p}} + \p{\Sigma\p{\alpha} - \lambda\nu\Sigma_f\p{\alpha}} p & =                                                          % \underbrace{\frac{1}{\norm{\phi}}\p{\frac{\phi}{\norm{\phi}}\sprod{j'\p{\frac{\phi}{\norm{\phi}}}}{\frac{\phi}{\norm{\phi}}} - j'\p{\frac{\phi}{\norm{\phi}}}}}_{\coloneq g\p{\phi}} \quad \text{in } \Omega, \\
+    \underbrace{\frac{1}{\norm{\phi}}\p{\varphi\sprod{\pdv{j}{\varphi}}{\varphi} - \pdv{j}{\varphi}}}_{\coloneq g\p{\phi}} \quad \text{in } \Omega, \\
+    p                                                                                  & = 0 \quad \text{on } \partial\Omega.
+  \end{aligned}
+  \right.
+\end{equation}
+\begin{remark}
+  The kernel of the operator associated to the adjoint problem is generated by $\phi$, i.e. $\ker{\mathcal{A}} = \spn\cb{\phi}$.
+\end{remark}
+The normalisation condition for $p$ is calculated as
+\begin{equation}\label{eq:gregoire_adjoint_crit_lambda}
+  \pdv{\mathcal{L}}{\lambda}\p{\alpha,\lambda,\phi,p} = k'\p{\lambda} - \int_\Omega\dd{x}\nu\Sigma_f\p{\alpha}\phi p = 0.
+\end{equation}
+\begin{lemma}
+  There exists a unique solution $p\in H^1_0\p{\Omega}$ to \Cref{eq:gregoire_adjoint_var_crit} that verifies \Cref{eq:gregoire_adjoint_crit_lambda}.
+\end{lemma}
+\begin{proof}
+  Intuitively, the Fredholm alternative in finite dimensions states that for a matrix $A\in\mathbb{R}^{n\times n}$ with $\ker{A}\neq\cb{0}$, the equation $Ax = b$ has a solution if and only if $b\in\Ima{A}=\p{\ker{A^\top}}^\perp$.
+  Let $\mathcal{A}$ be the operator associated to \Cref{eq:gregoire_adjoint_var_crit}:
+  \begin{equation}
+    \mathcal{A}\p{p} = -\div{D\p{\alpha}\grad{p}} + \p{\Sigma\p{\alpha} - \lambda\nu\Sigma_f\p{\alpha}} p
+  \end{equation}
+  We have $\mathcal{A} = \mathcal{A}^\top$ and $\ker{\mathcal{A}} = \spn\cb{\phi}$.
+  Consequently,
+  \begin{equation}
+    \exists\,p \text{ solution to \Cref{eq:gregoire_adjoint_var_crit}} \quad \iff \quad \sprod{g\p{\phi}}{\phi} = 0.
+  \end{equation}
+  Hence, we calculate
+  % \begin{align}
+  %   \sprod{g\p{\phi}}{\phi}               & = -\frac{1}{\norm{\phi}}\sprod{j'\p{\frac{\phi}{\norm{\phi}}}}{\phi} + \frac{\sprod{\phi}{\phi}}{\norm{\phi}^3}\sprod{j'\p{\frac{\phi}{\norm{\phi}}}}{\phi} \\
+  %   \intertext{which algebraically gives} & = 0
+  % \end{align}
+  \begin{equation}
+    \begin{aligned}
+      \sprod{g\p{\phi}}{\phi} & = \sprod{\frac{1}{\norm{\phi}}\p{\varphi\sprod{\pdv{j}{\varphi}}{\varphi} - \pdv{j}{\varphi}}}{\phi}           \\
+                              & = \underbrace{\sprod{\varphi}{\varphi}}_1\sprod{\pdv{j}{\varphi}}{\varphi} - \sprod{\pdv{j}{\varphi}}{\varphi} \\
+                              & = 0
+    \end{aligned}
+  \end{equation}
+  so $\exists\,p_0$ solution to \Cref{eq:gregoire_adjoint_var_crit}. Since $\ker{\mathcal{A}} = \spn\cb{\phi}$, the solution is of the form
+  \begin{equation}
+    p = p_0 + c\phi
+  \end{equation}
+  where the constant $c$ is fixed by the normalisation condition \Cref{eq:gregoire_adjoint_crit_lambda}.
+\end{proof}
+\begin{theorem}
+  The sensitivity is given by
+  \begin{equation}\label{eq:gregoire_gradient_crit}
+    J'\p{\alpha} = \pdv{j}{\alpha} + D'\p{\alpha}\grad{\phi}\cdot\grad{p} + \Sigma'\p{\alpha}\phi p - \lambda\nu\Sigma_f'\p{\alpha}\phi p
+  \end{equation}
+\end{theorem}
+\begin{proof}
+  We have
+  \begin{equation}
+    J\p{\alpha} = \mathcal{L}\p{\alpha,\lambda,\phi,\hat{p}} \quad \forall\hat{p}\in H^1_0\p{\Omega}
+  \end{equation}
+  with $\p{\lambda,\phi}$ the first eigenvalue and eigenfunction of $\mathcal{L}$.
+  We calculate
+  \begin{equation}
+    \begin{aligned}
+      \sprod{J'\p{\alpha}}{\theta} & = k'\p{\lambda}\pdv{\lambda}{\alpha}\p{\theta} + \int_\Omega\dd{x}\pdv{j}{\varphi}\p{\frac{\psi}{\norm{\phi}} - \frac{\phi}{\norm{\phi}}\int_\Omega\dd{x}\frac{\phi\psi}{\norm{\phi}}} \\
+                                   & + \int_\Omega\dd{x} D\grad{\psi}\cdot\grad{\hat{p}} + \Sigma\psi\hat{p} - \lambda\nu\Sigma_f\psi\hat{p}                                                                                \\
+                                   & + \int_\Omega\dd{x} \p{D'\grad{\phi}\cdot\grad{\hat{p}} + \Sigma'\phi\hat{p} - \lambda\nu\Sigma_f'\phi\hat{p}}\theta                                                                   \\
+                                   & - \int_\Omega\dd{x} \pdv{\lambda}{\alpha}\p{\theta}\nu\Sigma_f\phi\hat{p} = 0
+    \end{aligned}
+  \end{equation}
+  where $\psi = \pdv{\phi}{\alpha}\p{\theta}$.
+  Selecting $\hat{p} = p$ causes the second and third terms on the right-hand side to vanish. Furthermore, factoring out $\pdv{\lambda}{\alpha}\p{\theta}$ from the first and last terms makes them cancel out, due to \Cref{eq:gregoire_adjoint_crit_lambda}.
+\end{proof}
+
+% \paragraph{Example: sensitivity of the absorption term}
+% Choosing as a response the total absorption rate, i.e.
+% \begin{equation}
+%   J\p{\alpha} = \int_\Omega\dd{x}\Sigma\p{\alpha}\varphi
+% \end{equation}
+% the adjoint problem reads
+% \begin{equation}
+%   \left\{
+%   \begin{aligned}
+%     -\div{D\p{\alpha}\grad{p}} + \p{\Sigma\p{\alpha} - \lambda\nu\Sigma_f\p{\alpha}} p & = \varphi J\p{\alpha} - \Sigma_a & \text{in } \Omega,         \\
+%     p                                                                                  & = 0                              & \text{on } \partial\Omega.
+%   \end{aligned}
+%   \right.
+% \end{equation}
+% Simplifying the problem by considering for simplicity flat $D = D_0$ and $\Sigma = \Sigma_0$ (independent of $\alpha$) and a $\Sigma_a$ which depends on a flat $\alpha\p{x} = \Sigma_{a,0}$ as
+% \begin{equation}
+%   \Sigma_a\p{\alpha} = \alpha
+% \end{equation}
+% the sensitivity of the absorption term with respect to $\alpha$ is then given by
+% \begin{equation}
+%   J'\p{\alpha} = \phi\p{1 + p}.
+% \end{equation}
+% \Cref{fig:CritAbsSigma_aPhi} shows that the calculated normalised flux has a cosine shape, as expected. \Cref{fig:CritAbsSigma_aSens} shows that an increase of the absorption cross-section at the centre leads to an increased (normalised) absorption rate, while an increase at the boundary leads to a decreased total absorption rate. This behaviour is difficult to interpret, since it is due to the normalisation of the flux.
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\textwidth]{CritAbsSigma_aPhi.pdf}
+%   \caption{Flux and adjoint state for the critical problem (half-slab).}
+%   \label{fig:CritAbsSigma_aPhi}
+% \end{figure}
+% \begin{figure}[htbp]
+%   \centering
+%   \includegraphics[width=\textwidth]{CritAbsSigma_aSens.pdf}
+%   \caption{Sensitivity analysis for the critical problem (half-slab).}
+%   \label{fig:CritAbsSigma_aSens}
+% \end{figure}
+
+\subsection{Multi-group problem}
+
+\subsubsection{Source problem}
+Consider now the source problem in the multi-group case, with $G$ energy groups:
+\begin{equation}\label{eq:gregoire_pb_multigroup}
+  \left\{
+  \begin{aligned}
+    -\div{D_g\grad{\phi_g}} + \Sigma_{r,g}\phi_g & = \sum_{g'\neq g}\Sigma_{s,g'\to g}\phi_{g'} + S_g & \text{in } \Omega,        \\
+    \phi_g                                       & = 0                                                & \text{on } \partial\Omega
+  \end{aligned}
+  \right.
+\end{equation}
+where $D_g\p{x}$ is the diffusion coefficient, $\Sigma_{r,g}\p{x} = \Sigma_{t,g}\p{x} - \Sigma_{s,g\to g}$ is the macroscopic removal cross-section, $\Sigma_{s,g'\to g}\p{x}$ is the macroscopic scattering cross-section from group $g'$ to group $g$, and $S_g\p{x}$ is the neutron source in group $g$. In practice, only down-scattering is considered, i.e. $\Sigma_{s,g'\to g} = 0\ \forall g'>g$.
+After introducing the variational formulation associated to the problem, we may introduce the Lagrangian
+\begin{equation}\label{eq:gregoire_lagrangian_multigroup}
+  \begin{aligned}
+    \mathcal{L}\p{\alpha,\hat{\phi}_g,\hat{p}_g}
+     & = \sum_{g=1}^G\int_\Omega\dd{x}j\p{\alpha,\hat{\phi}_g}                                                                                         \\
+     & + \sum_{g=1}^G\int_\Omega\dd{x}\left(D_g\p{\alpha}\grad{\hat{\phi}_g}\cdot\grad{\hat{p}_g} + \Sigma_{r,g}\p{\alpha}\hat{\phi}_g\hat{p}_g\right) \\
+     & - \sum_{g=1}^G\int_\Omega\dd{x}\left(\sum_{g'<g}\Sigma_{s,g'\to g}\p{\alpha}\hat{\phi}_{g'}\hat{p}_g + S_g\p{\alpha}\hat{p}_g\right)
+  \end{aligned}
+\end{equation}
+which allows us to find the variational formulation for the solution $\phi_g$ to \Cref{eq:gregoire_pb_multigroup} via
+\begin{align}
+  \sprod{\pdv{\mathcal{L}}{p_g}}{\psi_g}                                                & = 0 \quad \forall\psi_g\in H^1_0\p{\Omega}  \\
+  \intertext{and the adjoint state $p_g$ via} \sprod{\pdv{\mathcal{L}}{\phi_g}}{\psi_g} & = 0 \quad \forall\psi_g\in H^1_0\p{\Omega}.
+\end{align}
+The adjoint state $p_g$ is then the solution to the equivalent adjoint problem
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    -\div{D_g\grad{p_g}} + \Sigma_{r,g} p_g & = \sum_{g'>g}\Sigma_{s,g\to g'}p_{g'} -\pdv{j}{\phi_g} & \text{in } \Omega,        \\
+    p_g                                     & = 0                                                    & \text{on } \partial\Omega
+  \end{aligned}
+  \right.
+\end{equation}
+where we see that the sense of the scattering term is reversed. In fact, the operator acting on $p_g$ is the transposed of the operator acting on $\phi_g$. This occurs naturally taking the derivative of the Lagrangian with respect to $\phi_g$.
+
+Following the same procedure as in the mono-energetic case, we find that the sensitivity is given by
+\begin{equation}
+  J'\p{\alpha} = \pdv{j}{\alpha} + \sum_{g=1}^G\p{D_g'\p{\alpha}\grad{\phi_g}\cdot\grad{p_g} + \Sigma_{r,g}'\p{\alpha}\phi_g p_g - \sum_{g'<g}\Sigma_{s,g'\to g}'\p{\alpha}\phi_{g'}p_g - S_g'\p{\alpha}p_g}
+\end{equation}
+
+\subsubsection{Critical problem}
+In a multiplying slab, the criticality problem is given by
+\begin{equation}\label{eq:gregoire_pb_multigroup_crit}
+  \left\{
+  \begin{aligned}
+    -\div{D_g\grad{\phi_g}} + \Sigma_{r,g}\phi_g & = \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'} + \chi_g\sum_{g'}\lambda\nu\Sigma_{f,g'}\phi_{g'} & \text{in } \Omega,        \\
+    \phi_g                                       & = 0                                                                                        & \text{on } \partial\Omega
+  \end{aligned}
+  \right.
+\end{equation}
+where $\p{\lambda, \phi_g}$ is the first (smallest) eigenpair. It is fair to assume that the fission spectrum $\chi_g$ is independent of the energy of the incident neutron $g'$.
+Since the problem is homogeneous, the flux $\phi_g$ is only defined up to a multiplicative constant. We may therefore introduce a normalisation condition for the flux:
+\begin{equation}
+  \sum_g\norm{\phi_g}_{L^2\p{\Omega}} = \sum_g\sqrt{\int_\Omega\dd{x}\phi_g^2} = 1.
+\end{equation}
+This normalisation of the problem introduces a difference in the following with respect to the procedure given for the mono-energetic case.
+A response function is introduced as
+\begin{equation}
+  J\p{\alpha} = k\p{\lambda} + \sum_{g=1}^G\int_\Omega\dd{x}j\p{\alpha,\phi_g}
+\end{equation}
+so that the Lagrangian writes
+\begin{equation}\label{eq:gregoire_lagrangian_multigroup_crit}
+  \begin{aligned}
+    \mathcal{L}\p{\alpha,\hat{\lambda},\hat{\phi}_g,\hat{p}_g,\hat{\mu}}
+     & = k\p{\hat{\lambda}} + \sum_{g=1}^G\int_\Omega\dd{x}j\p{\alpha,\phi_g} + \hat{\mu}\p{\sum_g\norm{\phi_g} - 1}                                                       \\
+     & + \sum_{g=1}^G\int_\Omega\dd{x}\p{D_g\grad{\hat{\phi}_g}\cdot\grad{\hat{p}_g} + \Sigma_{r,g}\hat{\phi}_g\hat{p}_g}                                                  \\
+     & - \sum_{g=1}^G\int_\Omega\dd{x}\p{\sum_{g'<g}\Sigma_{s,g'\to g}\hat{\phi}_{g'}\hat{p}_g + \chi_g\p{\alpha}\sum_{g'}\lambda\nu\Sigma_{f,g'}\hat{\phi}_{g'}\hat{p}_g}
+  \end{aligned}
+\end{equation}
+The equivalent adjoint problem is then given by
+\begin{equation}
+  \left\{
+  \begin{aligned}
+    -\div{D_g\grad{p_g}} + \Sigma_{r,g}p_g & = \sum_{g'>g}\Sigma_{s,g\to g'}p_{g'} + \lambda\nu\Sigma_{f,g}\sum_{g'}\chi_{g'}p_{g'} - \p{\pdv{j}{\phi_g} + \mu\frac{\phi_g}{\norm{\phi_g}}} & \text{in } \Omega,        \\
+    p_g                                    & = 0                                                                                                                                            & \text{on } \partial\Omega
+  \end{aligned}
+  \right.
+\end{equation}
+while the normalisation condition for the adjoint state $p_g$ is given by
+\begin{equation}
+  k'\p{\lambda} - \sum_g\int_\Omega\dd{x}\chi_g\sum_{g'}\nu\Sigma_{f,g'}\phi_g' p_g = 0.
+\end{equation}
+It should be noted that an additional unknown appears in the adjoint problem, i.e. the Lagrange multiplier $\mu$ associated to the flux normalisation condition. However, again it is noted that the operator acting on $p_g$ is the transposed of the operator acting on $\phi_g$. However, since this operator has a kernel, we may require the source term to be orthogonal to the kernel of the operator, i.e.:
+\begin{equation}
+  \begin{aligned}
+    \sum_g\sprod{S_g}{\phi_g} & = \sum_g\int_\Omega\dd{x}\p{-\pdv{j}{\phi_g} - \mu\frac{\phi_g}{\norm{\phi_g}}}\phi_g   \\
+                              & = \sum_g\int_\Omega\dd{x}\p{-\pdv{j}{\phi_g}\phi_g - \mu\frac{\phi_g^2}{\norm{\phi_g}}} \\
+                              & = \sum_g\p{-\mu\norm{\phi_g} - \int_\Omega\dd{x}\pdv{j}{\phi_g}\phi_g}                  \\
+                              & = -\mu\underbrace{\sum_g\norm{\phi_g}}_1 - \sum_g\int_\Omega\dd{x}\pdv{j}{\phi_g}\phi_g \\
+                              & = -\mu - \sum_g\int_\Omega\dd{x}\pdv{j}{\phi_g}\phi_g \equiv 0
+  \end{aligned}
+\end{equation}
+which gives
+\begin{equation}
+  \mu = -\sum_g\int_\Omega\dd{x}\pdv{j}{\phi_g}\phi_g
+\end{equation}
+allowing us to explicitly write the adjoint source term.
+In the particular case of a reaction rate type response, where we have
+\begin{equation}
+  J\p{\alpha} = \sum_{g=1}^G\int_\Omega\dd{x}\Sigma_{r,g}\phi_g
+\end{equation}
+we have simply $\mu = -J\p{\alpha}$.
+
+The sensitivity is then given by
+\begin{equation}
+  \begin{aligned}
+    J'\p{\alpha} & = \pdv{j}{\alpha} + \sum_{g=1}^G\p{D_g'\p{\alpha}\grad{\phi_g}\cdot\grad{p_g} + \Sigma_{r,g}'\p{\alpha}\phi_g p_g}                                                                                     \\
+                 & - \sum_{g=1}^G\p{\sum_{g'<g}\Sigma_{s,g'\to g}'\p{\alpha}\phi_{g'}p_g + \chi_g'\p{\alpha}\sum_{g'}\lambda\nu\Sigma_{f,g'}\phi_{g'}p_g + \chi_g\sum_{g'}\lambda\nu\Sigma_{f,g'}'\p{\alpha}\phi_{g'}p_g}
+  \end{aligned}
+\end{equation}
+

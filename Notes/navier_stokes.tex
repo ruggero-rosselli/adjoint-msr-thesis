@@ -1,0 +1,144 @@
+\section{Optimisation of a Navier-Stokes problem}\label{sec:navier_stokes}
+
+\subsection{Steady-state problem}
+The incompressible Navier-Stokes equations on the velocity $u$ and pressure $p$ for a steady-state problem are given by
+\begin{align}
+    \div\p{p\Id - \mu\p{\symgrad{u}}} + \rho\p{u\cdot\grad}u & = f   & \text{in } & \Omega,   \label{eq:navier_stokes:momentum}  \\
+    -\div{u}                                                 & = 0   & \text{in } & \Omega,   \label{eq:navier_stokes:mass}      \\
+    u                                                        & = u_D & \text{on } & \Gamma_D, \label{eq:navier_stokes:dirichlet} \\
+    \p{p\Id - \mu\p{\grad{u} + \grad^\transp{u}}}\cdot n     & = h   & \text{on } & \Gamma_N, \label{eq:navier_stokes:neumann}
+\end{align}
+where $\mu$ is the viscosity, $\rho$ is the density, $f$ is the body force (e.g. $f = \rho g$), $u_D$ is the imposed velocity (the Dirichlet boundary condition), and $h$ is the external surface traction (the Neumann boundary condition). The domain $\Omega$ is a bounded domain in $\mathbb{R}^d$ ($d = 2, 3$) with boundary $\partial\Omega = \Gamma_D \cup \Gamma_N$ and $\Gamma_D \cap \Gamma_N = \emptyset$, while $n$ is the outward unit normal vector to the boundary $\partial\Omega$.
+If the viscosity $\mu$ was constant, we would further have
+\begin{equation}
+    \div\p{\mu\p{\symgrad{u}}} = \mu\Delta{u}.
+\end{equation}
+If no Neumann boundary condition like \Cref{eq:navier_stokes:neumann} is given (i.e. if $\Gamma_N = \emptyset$), the pressure $p$ is only determined up to a constant: we then impose an additional condition on the pressure, e.g. that its average is zero:
+\begin{equation}
+    \int_{\Omega} p\dd{x} = 0.
+\end{equation}
+
+\subsubsection{Weak formulation}
+Integrating \Cref{eq:navier_stokes:momentum,eq:navier_stokes:mass} by parts and using \Cref{eq:navier_stokes:neumann} we obtain the weak formulation of the steady-state Navier-Stokes problem:\\
+\textit{Find $\p{u, p} \in V_D \times Q$ such that, $\forall \p{u', p'} \in V \times Q$,}
+\begin{equation}\label{eq:navier_stokes:weak}
+    \begin{aligned}
+        - \intvol \p{p\Id - \mu\p{\symgrad{u}}} : \grad{u'} + \intvol \rho\p{u\cdot\grad}u \cdot u' - \intvol f\cdot u' &     \\
+        - \intvol p' \div{u} + \intbndD \p{p\Id - \mu\p{\symgrad{u}}} \cdot n \cdot u' + \intbndN h \cdot u'            & = 0
+    \end{aligned}
+\end{equation}
+where $V \equiv H^1\p{\Omega}^d$ and $Q = L^2\p{\Omega}$, and in particular $V_D \equiv \cb{u \in V \mid u = u_D \text{ on } \Gamma_D}$.
+Note that the Neumann boundary condition appears (or rather, is used here) directly in the variational formulation, while the Dirichlet boundary condition is enforced by the definition of $V_D$: indeed, the Dirichlet boundary contribution in \Cref{eq:navier_stokes:weak} vanishes if we choose specific test functions $u' \in V_0 \equiv \cb{u \in V \mid u = 0 \text{ on } \Gamma_D}$.
+
+\subsubsection{Optimisation problem}
+Let us then define an objective function
+\begin{equation}
+    J\p{\alpha; u, p} \equiv \intvol \jvol\p{\alpha; u, \grad{u}, p} + \intbnd \jbnd\p{\alpha; u, p}
+\end{equation}
+where $\alpha$ is an optimisation variable and $\jvol$ and $\jbnd$ are the volume and boundary contributions to the objective function, respectively.
+Using Lagrange multipliers $v, q$ (which eventually become adjoint variables), we can write a Lagrangian
+\begin{equation}\label{eq:navier_stokes:lagrangian}
+    \begin{aligned}
+        \Lagr\p{\alpha; u, p, v, q} & = \intvol \jvol + \intbnd \jbnd - \intvol \p{p\Id - \mu\p{\symgrad{u}}} : \grad{v}                    \\
+                                    & + \intvol \rho\p{u\cdot\grad}u \cdot v - \intvol f\cdot v - \intvol q \div{u} + \intbndN h \cdot v    \\
+                                    & + \intbndD \p{p\Id - \mu\p{\symgrad{u}}} \cdot n \cdot v - \intbndD \p{u - u_D} \cdot \lambda\p{v, q}
+    \end{aligned}
+\end{equation}
+where $\lambda\p{v, q}$ is an additional Lagrange multiplier enforcing the Dirichlet boundary condition. Its dependance on the ``actual'' adjoint variables $v, q$ will be determined later.
+Taking the partial derivatives, we have
+\begin{equation}\label{eq:navier_stokes:dLdu}
+    \begin{aligned}
+        \pdv{\Lagr}{u}\p{\delta u} & = \intvol \pdv{\jvol}{u} \cdot \delta u + \intvol \pdv{\jvol}{\grad{u}} : \grad{\delta u} + \intbnd \pdv{\jbnd}{u} \cdot \delta u \\
+                                   & + \intvol \mu \p{\symgrad{\delta u}} : \grad{v} - \intvol q\div{\delta u}                                                         \\
+                                   & + \intvol \rho\p{\delta u \cdot \grad}u \cdot v + \intvol \rho\p{u\cdot\grad}\delta u \cdot v                                     \\
+                                   & - \intbndD \mu\p{\symgrad{\delta u}} \cdot n \cdot v - \intbndD \delta u \cdot \lambda\p{v, q}
+    \end{aligned}
+\end{equation}
+and
+\begin{equation}\label{eq:navier_stokes:dLdp}
+    \pdv{\Lagr}{p}\p{\delta p} = \intvol \pdv{\jvol}{p} \delta p + \intbnd \pdv{\jbnd}{p} \delta p - \intvol \delta p \div{v} + \intbndD \delta p\,n \cdot v.
+\end{equation}
+Choosing appropriate function spaces, we obtain a variational formulation of the adjoint problem:\\
+\textit{Find $\p{v, q} \in V_0 \times Q$ such that, $\forall \p{\delta u, \delta p} \in V_0 \times Q$,}
+\begin{equation}\label{eq:navier_stokes:adjoint_v}
+    \begin{aligned}
+        \intvol \pdv{\jvol}{u} \cdot \delta u + \intvol \pdv{\jvol}{\grad{u}} : \grad{\delta u} + \intbndN \pdv{\jbnd}{u} \cdot \delta u &     \\
+        + \intvol \mu \p{\symgrad{\delta u}} : \grad{v} - \intvol q\div{\delta u}                                                        &     \\
+        + \intvol \rho\p{\delta u \cdot \grad}u \cdot v + \intvol \rho\p{u\cdot\grad}\delta u \cdot v                                    & = 0
+    \end{aligned}
+\end{equation}
+\begin{equation}\label{eq:navier_stokes:adjoint_q}
+    \intvol \pdv{\jvol}{p} \cdot \delta p + \intbnd \pdv{\jbnd}{p} \cdot \delta p - \intvol \delta p \div{v} = 0.
+\end{equation}
+This formulation is enough to solve for the adjoint variables $v, q$ (for instance using a code like \texttt{FreeFEM++}). However, it is also noted that $\lambda\p{v,q}$ appearing in \Cref{eq:navier_stokes:lagrangian} is still undetermined at this stage. To determine $\lambda$, we will need to further integrate by parts and find the \textbf{strong form} of the adjoint problem. Incidentally, most numerical codes use strong formulations, so the derivation will be doubly useful.
+
+\paragraph{Towards the strong adjoint}\label{sec:navier_stokes:strong_adjoint}
+The goal is to isolate the test functions $\delta u, \delta p$ in the weak form of the adjoint problem.
+First, we must recover the Dirichlet boundary contributions that were lost in \Cref{eq:navier_stokes:adjoint_v,eq:navier_stokes:adjoint_q} by choosing $\delta u \in V_0$; to do so, we start from \Cref{eq:navier_stokes:dLdu} using more general test functions $\delta u \in V$ (but keeping $v \in V_0$).
+We start by two ``legal'' manipulations. First let us introduce a useful property of the double dot product:
+\begin{equation}\label{eq:double_dot_symmetry}
+    \begin{aligned}
+        \p{\symgrad{\delta u}} : \grad{v} & = \Tr\p{\grad{\delta u}\grad{v}} + \Tr\p{\grad^\transp{\delta u}\grad{v}}                                      \\
+                                          & = \Tr\p{\grad{v}\grad{\delta u}} + \Tr\p{\grad^\transp{v}\grad{\delta u}} = \p{\symgrad{v}} : \grad{\delta u}.
+    \end{aligned}
+\end{equation}
+% \begin{tcolorbox}[title=Double dot product symmetry,after={\noindent}]
+% For any two vectors $u, v \in \mathbb{R}^d$, we have
+% \begin{equation}\label{eq:double_dot_symmetry}
+%     \begin{aligned}
+%         \p{\symgrad{u}} : \grad{v} & = \Tr\p{\grad{u}\grad{v}} + \Tr\p{\grad^\transp{u}\grad{v}}                               \\
+%                                    & = \Tr\p{\grad{v}\grad{u}} + \Tr\p{\grad^\transp{v}\grad{u}} = \p{\symgrad{v}} : \grad{u}.
+%     \end{aligned}
+% \end{equation}
+% \end{tcolorbox}
+% so that
+% \begin{equation}
+Then, for the triple product term, we have
+\begin{equation}\label{eq:triple_product}
+    \begin{aligned}
+        \intvol \rho \p{u \cdot \grad} \delta u \cdot v & = \intvol \rho u_i \p{\partial_i \delta u_j} v_j                                                                                                                                                                                    \\
+                                                        & = \intvol \underbrace{\partial_i\p{\rho u_i \delta u_j v_j}}_{\div\p{\rho u \p{\delta u \cdot v}}} - \intvol \underbrace{\partial_i\p{\rho u_i}}_{= \div\p{\rho u} = 0} \delta u_j v_j - \intvol \rho u_i \delta u_j \partial_i v_j \\
+                                                        & = \intbnd \rho u \p{\delta u \cdot v} \cdot n - \intvol \rho \p{u\cdot\grad}v \cdot \delta u.
+    \end{aligned}
+\end{equation}
+Using \Cref{eq:double_dot_symmetry,eq:triple_product}, we can rewrite \Cref{eq:navier_stokes:dLdu} as
+\begin{equation}\label{eq:navier_stokes:dLdu_rewritten}
+    \begin{aligned}
+        \intvol \pdv{\jvol}{u} \cdot \delta u + \intvol \pdv{\jvol}{\grad{u}} : \grad{\delta u} + \intbnd \pdv{\jbnd}{u} \cdot \delta u &      \\
+        - \intvol \p{q \Id - \mu\p{\symgrad{v}}} : \grad{\delta u} + \intvol \rho \p{v \cdot \grad^\transp} u \cdot \delta u            &      \\
+        + \intbndN \rho u \p{\delta u \cdot v} \cdot n - \intvol \rho \p{u\cdot\grad}v \cdot \delta u - \intbndD \delta u \cdot \lambda & = 0.
+    \end{aligned}
+\end{equation}
+Once again, if we stop here, choosing $\delta u \in V_0$ gives an alternative but equivalent weak form of the adjoint problem.
+Instead, by keeping a more general $\delta u \in V$, we can integrate by parts the two terms involving $\grad{\delta u}$ in \Cref{eq:navier_stokes:dLdu_rewritten}, which after rearranging gives
+\begin{equation}\label{eq:navier_stokes:adjoint_v_strong}
+    \begin{aligned}
+        \intvol \p{\pdv{\jvol}{u} - \div\p{\pdv{\jvol}{\grad{u}}} + \div\p{q \Id - \mu\p{\symgrad{v}}} + \rho \p{v \cdot \grad^\transp} u - \rho \p{u \cdot \grad} v} \cdot \delta u &      \\
+        + \intbndN \p{\pdv{\jvol}{\grad{u}} \cdot n + \pdv{\jbnd}{u} - \p{q \Id - \mu\p{\symgrad{v}}} \cdot n + \p{\rho u \cdot n} v} \cdot \delta u                                 &      \\
+        + \intbndD \p{\pdv{\jvol}{\grad{u}} \cdot n + \pdv{\jbnd}{u} - \p{q \Id - \mu\p{\symgrad{v}}} \cdot n - \lambda} \cdot \delta u                                              & = 0.
+    \end{aligned}
+\end{equation}
+Together with \Cref{eq:navier_stokes:adjoint_q}, \Cref{eq:navier_stokes:adjoint_v_strong} gives the strong form of the adjoint problem:
+\begin{align}
+    \div\p{q \Id - \mu\p{\symgrad{v}}} + \rho \p{v \cdot \grad^\transp} u - \rho \p{u \cdot \grad} v & = -\pdv{\jvol}{u} + \div\p{\pdv{\jvol}{\grad{u}}} & \text{in } & \Omega,   \label{eq:navier_stokes:adjoint_momentum}  \\
+    -\div{v}                                                                                         & = -\pdv{\jvol}{p}                                 & \text{in } & \Omega,   \label{eq:navier_stokes:adjoint_mass}      \\
+    v                                                                                                & = 0                                               & \text{on } & \Gamma_D, \label{eq:navier_stokes:adjoint_dirichlet} \\
+    \p{q \Id - \mu\p{\symgrad{v}}} \cdot n - \p{\rho u \cdot n} v                                    & = \pdv{\jvol}{\grad{u}} \cdot n + \pdv{\jbnd}{u}  & \text{on } & \Gamma_N \label{eq:navier_stokes:adjoint_neumann}
+\end{align}
+and allows us to determine 
+% \begin{tcolorbox}[title=Problem]
+%     Fix $\delta p$ in \Cref{eq:navier_stokes:dLdp,eq:navier_stokes:adjoint_q}, should give $v = -\pdv{\jbnd}{p} n \text{ on } \Gamma_D$ in paper, I see $v \cdot n = -\pdv{\jbnd}{p}$\dots
+%     Check the rest of the derivation!
+% \end{tcolorbox}
+the Lagrange multiplier $\lambda$ in \Cref{eq:navier_stokes:lagrangian} as
+\begin{equation}\label{eq:navier_stokes:lambda}
+    \lambda = \p{\pdv{\jvol}{\grad{u}} \cdot n + \pdv{\jbnd}{u} - \p{q \Id - \mu\p{\symgrad{v}}} \cdot n}
+\end{equation}
+which we can then plug back into \Cref{eq:navier_stokes:lagrangian}.
+
+
+
+% And also, we have
+% \begin{equation}\label{eq:navier_stokes:j_parts}
+%     \intvol \pdv{\jvol}{\grad{u}} : \grad{\delta u} = \intbnd \pdv{\jbnd}{\grad{u}} \cdot n \cdot \delta u - \intvol \div\p{\pdv{\jvol}{\grad{u}}} \cdot \delta u.
+% \end{equation}
