@@ -1,6 +1,8 @@
-\section{Optimisation of a Stokes problem}\label{sec:stokes}
+\section{Sensitivity Analysis of Fluid Mechanics Problems}\label{sec:fluid_mechanics}
 
-\subsection{Lid driven cavity}\label{sec:lid_driven_cavity}
+In this section, we show how to apply the adjoint sensitivity analysis procedure to a steady-state fluid mechanics problem. A simple enough but representative case is that of the lid-driven cavity problem, which is a classical benchmark for numerical methods in fluid mechanics. In it, a fluid is contained in a square cavity and its flow is driven by the motion of the lid. We wish to calculate the sensitivity of a functional to the problem parameters (for instance, the fluid properties) and in particular to the lid velocity, which appears as an inhomogeneous Dirichlet boundary condition. First, we solve a simplified Stokes problem. Then, we treat the full incompressible Navier-Stokes equations, which introduce a non-linear term and will then require linearisation.
+
+\subsection{The Stokes Problem}\label{subsec:stokes}
 The Stokes problem is a simplification of the Navier-Stokes equations for low Reynolds number flows. In a lid-driven square cavity, it is given by the following equations:
 \begin{align}
     -\Delta{u} + \grad{p} & = 0 \quad \text{in } \Omega, \label{eq:stokes1} \\

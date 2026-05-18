@@ -23,10 +23,16 @@
 \usepackage{stmaryrd}
 \usepackage{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
-\usepackage[backend=biber,style=authoryear]{biblatex}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\usepackage{listings}
+\usepackage{mathrsfs}
+\usepackage{pdfpages}
+% \usepackage{etoc}
+\usepackage{minitoc}
+\dominitoc
 
 \geometry{margin=2.5cm}
-\onehalfspacing
+% \onehalfspacing
 \addbibresource{bibliography/references.bib}
 \addbibresource{NSE_MC2025/bibliography.bib}
 \addbibresource{PHYSOR2026/main.bib}
@@ -47,6 +53,9 @@
 \DeclareAcronym{vf}{short=v.f.,long=variational formulation}
 \DeclareAcronym{DPT}{short=DPT,long=Depletion Perturbation Theory}
 \DeclareAcronym{GPT}{short=GPT,long=Generalized Perturbation Theory}
+\DeclareAcronym{SUPG}{short=SUPG,long=Streamline Upwind Petrov--Galerkin}
+\DeclareAcronym{ODE}{short=ODE,long=Ordinary Differential Equation}
+\DeclareAcronym{PDE}{short=PDE,long=Partial Differential Equation}
 
 \DeclarePairedDelimiter{\p}{(}{)}
 \DeclarePairedDelimiter{\br}{[}{]}
@@ -59,7 +68,7 @@
 \newcommand{\sprod}[2]{\a{#1,#2}}
 \newcommand{\transp}{\mathsf{T}}
 \newcommand{\Id}{\mathds{1}}
-\newcommand{\symgrad}[1]{\grad{#1} + \grad^\transp{#1}}
+\newcommand{\symgrad}[1]{\p*{\grad{#1} + \grad^\transp{#1}}}
 \newcommand{\keff}{k_\text{eff}}
 \newcommand{\Lagr}{\mathcal{L}}
 
@@ -76,6 +85,8 @@
 \newtheorem{lemma}{Lemma}
 \newtheorem{corollary}{Corollary}
 \newtheorem*{remark}{Remark}
+\newtheorem{definition}{Definition}
+\newtheorem{problem}{Problem}[chapter]
 
 % Variables
 \newcommand{\intvol}{\int_{\Omega} \dd{x}}
@@ -100,28 +111,30 @@
 
 \frontmatter
 
-\input{frontmatter/titlepage}
-\input{frontmatter/abstract}
-\input{frontmatter/acknowledgements}
+\includepdf{Modele_these_IP_Paris/1ere.pdf}
+
+% \input{frontmatter/titlepage}
+% \input{frontmatter/abstract}
+% \input{frontmatter/acknowledgements}
 
 \tableofcontents
-\listoffigures
-\listoftables
+% \listoffigures
+% \listoftables
 
 \mainmatter
 
-\input{chapters/01_introduction}
-\input{chapters/02_literature_review}
+% \input{chapters/01_introduction}
+% \input{chapters/02_literature_review}
 \input{chapters/03_methodology}
-\input{chapters/04_results}
-\input{chapters/05_discussion}
-\input{chapters/nse_mc2025}
-\input{chapters/physor_cnrs}
-\input{chapters/fully_coupled}
-\input{chapters/06_conclusion}
+% \input{chapters/nse_mc2025}
+% \input{chapters/freefem_model.tex}
+% \input{chapters/physor_cnrs}
+% \input{chapters/fully_coupled}
+% \input{chapters/05_discussion}
+% \input{chapters/06_conclusion}
 
-\appendix
-\input{appendices/appendix_a}
+% \appendix
+% \input{appendices/appendix_a}
 
 \backmatter
 
