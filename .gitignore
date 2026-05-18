@@ -1,18 +1,29 @@
 # LaTeX build artifacts
 *.aux
+*.acn
+*.acr
+*.alg
 *.bbl
+*.bbl-SAVE-ERROR
 *.bcf
 *.blg
+*.dpth
 *.fdb_latexmk
 *.fls
 *.lof
 *.log
 *.lot
+*.maf
+*.mtc
+*.mtc*
+*.nav
 *.out
-# *.pdf
+# *.pdf  # KEEP PDFs
+*.snm
 *.run.xml
 *.synctex.gz
 *.toc
+*.vrb
 *.xdv
 
 # Latexmk
