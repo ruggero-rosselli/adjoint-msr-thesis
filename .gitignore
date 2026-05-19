@@ -3,9 +3,8 @@
 *.acn
 *.acr
 *.alg
-*.bbl
-*.bbl-SAVE-ERROR
-*.bcf
+*.bbl*
+*.bcf*
 *.blg
 *.dpth
 *.fdb_latexmk

@@ -1,0 +1,27 @@
+\chapter{Methods of Optimisation for Sensitivity Analysis}\label{ch:methodology}
+
+This chapter presents the theoretical background for the sensitivity analysis problems addressed in the later chapters of this thesis. While the thesis is not primarily about optimisation, these problems can be formulated within the optimisation framework introduced in \cite{allaire2005analyse}, which provides useful tools for deriving sensitivity expressions.
+First, let us distinguish the different types of optimisation problems.
+
+The simplest case is that of functions defined on a finite-dimensional space, such as $\mathbb{R}^n$, which is the typical setting of many machine learning applications.
+A second broad class of optimisation problems is that of functions defined on infinite-dimensional spaces. Within this class, one can distinguish between problems in which the cost function depends on the solution of an \ac{ODE} -- as in \textit{optimal control} problems -- and problems in which it depends on the solution of a \ac{PDE}, such as in structural optimisation. The work of this thesis falls into the latter category.
+
+A further distinction can be made between \textit{continuous} and \textit{discrete variable} problems, both of which are common in engineering applications. In reactor physics applications, for instance, the optimisation of the shape of a nuclear reactor is a continuous variable problem, e.g. \cite{schmitt_shape_2014}, while the optimisation of the fuel loading pattern is a discrete variable problem, e.g. \cite{Allaire2002}. Continuous variable problems are generally easier to treat than discrete variable problems, mainly due to the existence of derivatives. The problems treated in this thesis belong to this class.
+
+\minitoc
+
+\input{chapters/optimisation/optimisation}
+
+\input{chapters/optimisation/sensitivity}
+
+\input{chapters/optimisation/neutronics}
+
+\input{chapters/optimisation/fluids}
+
+\section{Conclusion}
+
+In this chapter, we have introduced the theoretical background for the sensitivity analysis problems treated in the later chapters of this thesis. We first presented some elements of optimisation theory, which provides a natural framework for formulating constrained sensitivity problems. We then showed how to compute the sensitivity of a cost function with respect to variations of design parameters, using the Lagrangian framework and the associated adjoint equations.
+
+This procedure was applied to representative subproblems of the coupled multiphysics model considered in this thesis: neutron diffusion problems, both in source and critical configurations, and steady-state fluid mechanics problems, first in the Stokes case and then for the incompressible Navier--Stokes equations. These examples provide the building blocks for the sensitivity analysis of the coupled neutronics--thermal hydraulics \ac{MSR} model studied in the following chapters.
+
+In the next chapter, a first simplified version of this coupled model is introduced in a one-dimensional setting.
