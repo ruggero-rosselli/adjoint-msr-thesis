@@ -3,80 +3,112 @@
 \Cref{lem:lagrange_multiplier_sensitivity} shows that Lagrange multipliers can be interpreted as sensitivities with respect to variations of the constraint levels.
 In general, the Lagrangian framework can be used to compute the sensitivity of the optimisation function with respect to variations of the optimisation variables, which indeed is the main focus of this thesis.
 
-We now formulate this problem in finite or infinte dimensional spaces. Let $\mathcal{A}$ be the space of admissible design parameters and let $\alpha \in \mathcal{A}$ be a given optimisation variable. We assume that, for each value of $\alpha$, the state $u_\alpha \in V$ is defined as the solution of the parametrised constraint
+We now formulate this problem in finite or infinte dimensional spaces. Let $\mathcal{A}$ be the Hilbert space of admissible design parameters (e.g. $\mathcal{A} \subset \mathbb{R}^n$ or $\mathcal{A} \subset L^2(\Omega)$ for some domain $\Omega$), its scalar product $\sprod{\cdot}{\cdot}_\mathcal{A}$ (which we will also denote $\sprod{\cdot}{\cdot}$ for simplicity), and let $\alpha \in \mathcal{A}$ be a given optimisation variable. We assume that, for each value of $\alpha$, the state $u_\alpha \in V$ is defined as the solution of the parametrised constraint
 \begin{equation}\label{eq:parametrised_constraint}
-    F\p*{u_\alpha,\alpha} = 0 \quad \text{in } V',
+    F\pqty{\alpha, u_\alpha} = 0,
 \end{equation}
-where $V$ is a Hilbert space, $V'$ is its dual space, and
+where $V$ is a Hilbert space and
 \begin{equation}
-    F: V \times \mathcal{A} \to V'
+    F: \mathcal{A} \times V \to V
 \end{equation}
-is the residual of the state equation. In weak form, \cref{eq:parametrised_constraint} can be written as
-\begin{equation}
-    \sprod{F\p*{u_\alpha,\alpha}}{q} = 0 \quad \forall q \in V.
+is the residual of the state equation.
+Multiplying \cref{eq:parametrised_constraint} by an arbitrary test function $q \in V$ (and typically integrating by parts), we may introduce its weak form as:
+\begin{equation}\label{eq:parametrised_constraint_weak_form}
+    \sprod{F\pqty{\alpha, u_\alpha}}{q} = 0 \quad \forall q \in V.
 \end{equation}
 Let also
 \begin{equation}
-    J: V \times \mathcal{A} \to \mathbb{R}
+    J: \mathcal{A} \times V \to \mathbb{R}
 \end{equation}
-be the cost function. We want to compute the sensitivity of the function:
+be the cost function. The goal is to compute the sensitivity of the function:
 \begin{equation}
-    \alpha \mapsto J\p*{u_\alpha,\alpha}.
+    \alpha \mapsto J\pqty{\alpha, u_\alpha}.
 \end{equation}
+In the following, unless differently specified, $J$ and $F$ and their partial derivatives are evaluated at $\pqty{\alpha, u_\alpha}$, but the parentheses will be dropped to lighten the notation.
 
-Let $\eta \in \mathcal{A}$ be an admissible perturbation of the design parameter. The total derivative of the cost function in the direction $\eta$ is given by the chain rule:
+\subsubsection{Direct sensitivity}
+Let $\eta \in \mathcal{A}$ be an admissible perturbation of the design parameter.
+The total derivative of the cost function in the direction $\eta$ is given by the chain rule, which using scalar product notation can be written as
 \begin{equation}\label{eq:direct_cost_sensitivity_infinite_dim}
-    \dv{\alpha} J\p*{u_\alpha,\alpha}\p*{\eta}
-    = \pdv{J}{u}\p*{u_\alpha,\alpha}\p*{u_\alpha'\p*{\eta}}
-    + \pdv{J}{\alpha}\p*{u_\alpha,\alpha}\p*{\eta},
+    \sprod{\dv{J}{\alpha}}{\eta}
+    = \underbrace{\sprod{\pdv{J}{\alpha}}{\eta}}_{\text{(a)}}
+    + \underbrace{\sprod{\pdv{J}{u}}{u_\alpha'\pqty{\eta}}}_{\text{(b)}},
 \end{equation}
-where the first term on the right-hand side denotes the derivative of $J$ with respect to the state variable, evaluated at $\p*{u_\alpha,\alpha}$, in a direction $u_\alpha'\p*{\eta}$, which in turn denotes the sensitivity of the state in the direction $\eta$, namely
-\begin{equation}
-    u_\alpha'\p*{\eta} = \eval{\dv{t} u_{\alpha + t\eta}}_{t=0}.
+where (a) denotes the partial derivative of $J$ with respect to $\alpha$ in a direction $\eta$, and (b) denotes the partial derivative of $J$ with respect to $u$ in a direction $u_\alpha'\pqty{\eta}$; in turn, $u_\alpha'\pqty{\eta}$ denotes the sensitivity of the state $u_\alpha$ to the optimisation variable $\alpha$ in a direction $\eta$, namely
+\begin{equation}\label{eq:state_sensitivity_infinite_dim_definition}
+    u_\alpha'\pqty{\eta} = \eval{\dv{t} u_{\alpha + t\eta}}_{t=0}.
 \end{equation}
-This state sensitivity is obtained by differentiating the constraint \cref{eq:parametrised_constraint} with respect to $\alpha$ in the direction $\eta$. This gives
+In other words, (a) expresses the direct impact of a perturbation of $\alpha$ on a function $J$ that explicitly depends on it, while (b) expresses its indirect impact through a perturbation of the state $u_\alpha$. Even when (a) is non-zero, it can be calculated easily, whereas calculating (b) is more complex.
+To do so, we can derive an equation for the state sensitivity in \cref{eq:state_sensitivity_infinite_dim_definition} by differentiating the constraint \cref{eq:parametrised_constraint_weak_form} with respect to $\alpha$ in the direction $\eta$. This gives
 \begin{equation}\label{eq:state_sensitivity_infinite_dim}
-    \pdv{F}{u}\p*{u_\alpha,\alpha}\p*{u_\alpha'\p*{\eta}}
-    + \pdv{F}{\alpha}\p*{u_\alpha,\alpha}\p*{\eta}
-    = 0 \quad \text{in } V'.
+    \sprod{\pdv{F}{u} u_\alpha'\pqty{\eta}}{q}
+    + \sprod{\pdv{F}{\alpha} \eta}{q}
+    = 0 \quad \forall q \in V,
 \end{equation}
-Equivalently, in weak form,
-\begin{equation}
-    \sprod{\frac{\partial F}{\partial u}\p*{u_\alpha,\alpha}\p*{u_\alpha'\p*{\eta}}}{q}
-    + \sprod{\frac{\partial F}{\partial \alpha}\p*{u_\alpha,\alpha}\p*{\eta}}{q}
-    = 0 \quad \forall q \in V.
-\end{equation}
+where $\pdv{F}{u}, \pdv{F}{\alpha}: V \times \mathcal{A} \to V$ are linear operators, respectively applied to the state sensitivity $u_\alpha'\pqty{\eta}$ and to the perturbation direction $\eta$. Assuming that $\pdv{F}{u}$ is invertible, then \cref{eq:state_sensitivity_infinite_dim} can be solved for $u_\alpha'\pqty{\eta}$, and the sensitivity of the cost function can be evaluated using \cref{eq:direct_cost_sensitivity_infinite_dim}.
 This is the \textit{direct sensitivity} approach. It requires solving one sensitivity equation of the form \cref{eq:state_sensitivity_infinite_dim} for each perturbation direction $\eta$.
 
+\subsubsection{Adjoint sensitivity}
 The Lagrangian framework provides an alternative expression which avoids the explicit computation of the state sensitivity. We introduce the Lagrangian
 \begin{equation}\label{eq:parametrised_lagrangian_infinite_dim}
-    \Lagr\p*{u,\lambda,\alpha} = J\p*{u,\alpha} + \sprod{F\p*{u,\alpha}}{\lambda},
+    \Lagr\pqty{\alpha, u, \lambda} = J\pqty{\alpha, u} + \sprod{F\pqty{\alpha, u}}{\lambda},
 \end{equation}
-where $\lambda \in V$ is the adjoint variable. We choose $\lambda$ such that the derivative of $\Lagr$ with respect to the state variable vanishes, i.e.
+where, for the moment, the variable $u \in V$ and the Lagrange multiplier $\lambda \in V$ are generic.
+Choosing $u = u_\alpha$ such that \cref{eq:parametrised_constraint_weak_form} is satisfied, we have
+\begin{equation}\label{eq:lagrangian_cost_equality_infinite_dim}
+    J\pqty{\alpha, u_\alpha} = \Lagr\pqty{\alpha, u_\alpha, \lambda} \quad \forall \lambda \in V.
+\end{equation}
+Hence, differentiating \cref{eq:lagrangian_cost_equality_infinite_dim} with respect to $\alpha$ in the direction $\eta$ gives
+\begin{equation}\label{eq:lagrangian_cost_sensitivity_infinite_dim}
+    \sprod{\dv{J}{\alpha}}{\eta}
+    = \underbrace{\sprod{\pdv{\Lagr}{u}\pqty{\alpha, u_\alpha, \lambda}}{u_\alpha'\pqty{\eta}}}_{\text{(a)}}
+    + \underbrace{\sprod{\pdv{\Lagr}{\alpha}\pqty{\alpha, u_\alpha, \lambda}}{\eta}}_{\text{(b)}}.
+\end{equation}
+We note that the term (a) in \cref{eq:lagrangian_cost_sensitivity_infinite_dim} is given by calculating the partial derivative of the Lagrangian with respect to the state variable $u$ in a direction $u_\alpha'\pqty{\eta}$. In a generic direction $h \in V$, this reads
+\begin{equation}\label{eq:lagrangian_state_derivative_infinite_dim}
+    \sprod{\pdv{\Lagr}{u}\pqty{\alpha, u_\alpha, \lambda}}{h} = \sprod{\pdv{J}{u}}{h} + \sprod{\pdv{F}{u} h}{\lambda}.
+\end{equation}
+We may then fix a particular $\lambda_\alpha$ such that \cref{eq:lagrangian_state_derivative_infinite_dim} vanishes $\forall h \in V$ (including $h = u_\alpha'\pqty{\eta}$), namely
 \begin{equation}\label{eq:adjoint_equation_infinite_dim}
-    \pdv{J}{u}\p*{u_\alpha,\alpha}\p*{h}
-    + \sprod{\pdv{F}{u}\p*{u_\alpha,\alpha}\p*{h}}{\lambda}
-    = 0 \quad \forall h \in V.
+      \sprod{\pdv{J}{u}}{h} + \sprod{\pdv{F}{u} h}{\lambda_\alpha} = 0 \quad \forall h \in V.
+\end{equation}
+\Cref{eq:adjoint_equation_infinite_dim} is called the \textbf{adjoint problem} associated with the cost function $J$ and the constraint $F$, while its solution $\lambda_\alpha$ is called the \textbf{adjoint variable} or \textbf{adjoint state}.
+Indeed, fixing $\lambda = \lambda_\alpha$ in \cref{eq:lagrangian_cost_sensitivity_infinite_dim} makes the term (a) vanish, and the sensitivity of the cost function is given by the term (b) only, which does not require the explicit computation of the state sensitivity $u_\alpha'\pqty{\eta}$:
+\begin{equation}
+    \sprod{\dv{J}{\alpha}}{\eta} = \sprod{\pdv{\Lagr}{\alpha}\pqty{\alpha, u_\alpha, \lambda_\alpha}}{\eta} \quad \forall \eta \in \mathcal{A},
+\end{equation}
+or simply
+\begin{equation}\label{eq:adjoint_cost_sensitivity_infinite_dim}
+    \dv{J}{\alpha} = \pdv{\Lagr}{\alpha}\pqty{\alpha, u_\alpha, \lambda_\alpha}.
+\end{equation}
+The interest of \cref{eq:adjoint_cost_sensitivity_infinite_dim} is that, once the adjoint \cref{eq:adjoint_equation_infinite_dim} has been solved, the sensitivity of the cost function can be evaluated for any perturbation direction $\eta$ without explicitly computing the corresponding state sensitivity $u_\alpha'\pqty{\eta}$. This is particularly useful when the number of perturbation directions is large, as it often happens in engineering applications, for complex systems with many design parameters and few output responses of interest.
+
+\paragraph{Adjoint problems and operators}
+Let us note that if we have the tools to solve problems in their weak form, then \cref{eq:adjoint_equation_infinite_dim} is sufficient to determine $\lambda_\alpha$. This is the case for finite element codes such as \texttt{FreeFEM} which are indeed based on variational formulations.
+However, in practice it can often be useful to take a further step and introduce the concept of adjoint operator.
+If we denote by $L^*$ the adjoint operator of $L \coloneqq \pdv{F}{u}\pqty{\alpha, u_\alpha}$, such that
+\begin{equation}
+    \sprod{L h}{\lambda} = \sprod{h}{L^* \lambda} \quad \forall h, \lambda \in V,
+\end{equation}
+then \cref{eq:adjoint_equation_infinite_dim} can be rewritten as
+\begin{equation}
+    \sprod{\pdv{J}{u}}{h} + \sprod{h}{L^* \lambda_\alpha} = 0 \quad \forall h \in V,
+\end{equation}
+which in strong form reads
+\begin{equation}
+    L^* \lambda_\alpha = -\pdv{J}{u}.
 \end{equation}
 This is the adjoint equation associated with the cost function $J$.
 
-Since $F\p*{u_\alpha,\alpha}=0$ in $V'$, one has
-\begin{equation}
-    J\p*{u_\alpha,\alpha} = \Lagr\p*{u_\alpha,\lambda,\alpha} \quad \forall \lambda \in V.
-\end{equation}
-Differentiating the right-hand side with respect to $\alpha$ in the direction $\eta$ gives
-\begin{equation}
-    \dv{\alpha} J\p*{u_\alpha,\alpha}\p*{\eta}
-    = \pdv{\Lagr}{u}\p*{u_\alpha,\lambda,\alpha}\p*{u_\alpha'\p*{\eta}}
-    + \pdv{\Lagr}{\alpha}\p*{u_\alpha,\lambda,\alpha}\p*{\eta}.
-\end{equation}
-By the choice of $\lambda$ in \cref{eq:adjoint_equation_infinite_dim}, the first term vanishes. Therefore, the sensitivity of the cost function in the direction $\eta$ is
-\begin{equation}\label{eq:adjoint_cost_sensitivity_infinite_dim}
-    \dv{\alpha} J\p*{u_\alpha,\alpha}\p*{\eta}
-    = \pdv{J}{\alpha}\p*{u_\alpha,\alpha}\p*{\eta}
-    + \sprod{\pdv{F}{\alpha}\p*{u_\alpha,\alpha}\p*{\eta}}{\lambda}.
-\end{equation}
-
-The interest of \cref{eq:adjoint_cost_sensitivity_infinite_dim} is that, once the adjoint \cref{eq:adjoint_equation_infinite_dim} has been solved, the sensitivity of the cost function can be evaluated for any perturbation direction $\eta$ without explicitly computing the corresponding state sensitivity $u_\alpha'\p*{\eta}$. This is particularly useful when the number of perturbation directions is large, as it often happens in engineering applications, for complex systems with many design parameters and few output responses of interest.
+% Since $F\pqty{\alpha, u_\alpha}=0$, one has
+% \begin{equation}
+%     J\pqty{\alpha, u_\alpha} = \Lagr\pqty{\alpha, u_\alpha, \lambda} \quad \forall \lambda \in V.
+% \end{equation}
+% By the choice of $\lambda$ in \cref{eq:adjoint_equation_infinite_dim}, the first term vanishes. Therefore, the sensitivity of the cost function in the direction $\eta$ is
+% \begin{equation}\label{eq:adjoint_cost_sensitivity_infinite_dim}
+%     \dv{\alpha} J\pqty{\alpha, u_\alpha}\pqty{\eta}
+%     = \pdv{J}{\alpha}\pqty{\alpha, u_\alpha}\pqty{\eta}
+%     + \sprod{\pdv{F}{\alpha}\pqty{\alpha, u_\alpha}\pqty{\eta}}{\lambda}.
+% \end{equation}
 
 In the following sections, we will use this theoretical framework to compute the sensitivity of chosen cost functions with respect to problem parameters, for both neutronics and fluid mechanics problems.
