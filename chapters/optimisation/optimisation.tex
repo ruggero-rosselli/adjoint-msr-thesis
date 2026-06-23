@@ -1,101 +1,187 @@
 \section{Elements of Optimisation Theory}\label{sec:optimisation_theory}
 
-Let $V$ be a Hilbert space where our physical problem is posed, with a scalar product $\sprod{\cdot}{\cdot}$ and the associated norm $\norm{\cdot}$. Furthermore, let $K \subset V$ denote the set of admissible solutions, i.e. the set of \textbf{constraints}, and let $J: V \to \mathbb{R}$ be the \textbf{objective function}\footnote{Also called response, cost or loss function, depending on the domain of application.} to be optimised. The optimisation problem can then be written as
+Albeit this thesis is not about optimisation, in this section we present some of the main results from the theory of optimisation, since some of them then appear as tools in the sensitivity analysis problems treated in the later sections and chapters.
+
+Let $V$ be a Hilbert space where our physical problem is posed, with a scalar product $\sprod{\cdot}{\cdot}$ and the associated norm $\norm{\cdot}$. Furthermore, let $K \subset V$ denote the set of admissible solutions, i.e. the \textbf{constrained} set, and let $J: V \to \mathbb{R}$ be the \textbf{objective function}\footnote{Also called response, cost or loss function, depending on the domain of application.} to be optimised. The optimisation problem can then be written as
 \begin{equation}\label{eq:optimisation_problem}
-    \inf_{v \in K} J\p*{v},
+    \inf_{v \in K} J\pqty{v},
 \end{equation}
-where we use the infimum $\inf$ instead of the minimum $\min$ to allow for the possibility that the minimum is not attained. Here we choose a minimisation problem, but the same theory applies to maximisation problems.
+where we use the infimum $\inf$ instead of the minimum $\min$ to allow for the possibility that the minimum is not attained. Here we choose a minimisation problem, but the same theory applies to maximisation problems. To clarify these concepts, we give the following example.
+\begin{example}[Shape optimisation of a reactor core]
+    Let us consider the shape optimisation of a reactor core. In this case, $V$ is the set of all possible cores, while $K \subset V$ is the subset of \textit{supercritical} cores (or cores with a minimum excess reactivity) satisfying the physics constraints (i.e. the neutron transport equation) and any engineering constraints, such as an imposed total mass of fuel. We can then deform the core to minimise its \textit{void coefficient}, which will be our objective function $J$. This is the process illustrated in \cref{fig:sodium_opti}.
+\end{example}
 
 \subsection{Differentiability}
-To treat continuous variable optimisation problems, we need a notion of first-order variation of the objective function with respect to perturbations of the optimisation variables. This leads naturally to directional derivatives. In infinite-dimensional spaces, these derivatives generalise the usual differential of finite-dimensional calculus and allow one to formulate optimality conditions in terms of variations $h \in V$. The most commonly used notions are the Fréchet and Gâteaux derivatives, which are defined as follows.
+
+To treat continuous variable optimisation problems, we need a notion of first-order variation of the objective function with respect to perturbations of the optimisation variables. This leads naturally to directional derivatives. In infinite-dimensional spaces, these derivatives generalise the usual differential of finite-dimensional calculus and allow us to formulate optimality conditions in terms of variations $h \in V$.
+
+Let $V'$ denote the dual space of $V$, i.e. the space of continuous linear forms on $V$.
+
+\begin{theorem}[Riesz representation theorem]\label{thm:riesz_representation}
+    Let $V$ be a Hilbert space. For every continuous linear form $\ell \in V'$, there exists a unique element $g_\ell \in V$ such that
+    \begin{equation}\label{eq:riesz_identification}
+        \ell\pqty{h} = \sprod{g_\ell}{h}
+        \quad \forall h \in V.
+    \end{equation}
+\end{theorem}
+
+Therefore, since $V$ is a Hilbert space, we identify $V'$ with $V$ through \cref{thm:riesz_representation}. In the following, when the derivative of a functional $J$ at $u$ defines a continuous linear form on $V$, it will be represented by an element $\nabla J\pqty{u} \in V$, and its action on a perturbation $h$ will be written as the scalar product $\sprod{\nabla J\pqty{u}}{h}$.
+
+The most commonly used notions of differentiability are the Fréchet and Gâteaux derivatives, which are defined as follows.
+
 \begin{definition}[Fréchet derivative]
-    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to be Fréchet-differentiable at $u$ if there exists a linear and continuous form $J'\p*{u} \in V'$ such that
+    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to be Fréchet-differentiable at $u$ if there exists an element $\nabla J\pqty{u} \in V$ such that
     \begin{equation}\label{eq:Frechet}
-        J\p*{u + h} = J\p*{u} + J'\p*{u}\p*{h} + o\p*{h} \quad
-        \text{with } \lim_{h \to 0} \frac{\abs{o\p*{h}}}{\norm{h}} = 0.
+        J\pqty{u + h}
+        =
+        J\pqty{u}
+        +
+        \sprod{\nabla J\pqty{u}}{h}
+        +
+        r\pqty{h},
+        \qquad
+        \lim_{\norm{h}\to 0}
+        \frac{\abs{r\pqty{h}}}{\norm{h}}
+        =
+        0.
     \end{equation}
-    We call $J'\p*{u}$ the Fréchet derivative of $J$ at $u$.
+    We call $\nabla J\pqty{u}$ the gradient, or Riesz representative, of the Fréchet derivative of $J$ at $u$.
 \end{definition}
+
 \begin{definition}[Gâteaux derivative]
-    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to be Gâteaux-differentiable at $u$ if, for all $h \in V$, the following limit exists:
+    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to admit a Gâteaux derivative at $u$ in the direction $h\in V$ if the following limit exists:
     \begin{equation}\label{eq:Gateaux}
-        \lim_{t \to 0} \frac{J\p*{u + t h} - J\p*{u}}{t} = J'\p*{u}\p*{h}.
+        J'\pqty{u}\pqty{h}
+        =
+        \lim_{t \to 0}
+        \frac{J\pqty{u + t h} - J\pqty{u}}{t}.
     \end{equation}
-    We call $J'\p*{u}\p*{h}$ the Gâteaux derivative of $J$ at $u$ in the direction $h$.
+    We call $J'\pqty{u}\pqty{h}$ the Gâteaux derivative of $J$ at $u$ in the direction $h$.
 \end{definition}
-Fréchet-differentiability implies Gâteaux-differentiability, but the opposite is not true in general. Indeed, the Gâteaux derivative may fail to be linear or continuous with respect to the direction $h$.
-In the problems treated in this thesis, we assume Fréchet-differentiability. However, in practice, the actual derivatives can often be computed through the directional expression in \cref{eq:Gateaux}, which is more convenient.
+
+If $J$ is Fréchet-differentiable at $u$, then it admits Gâteaux derivatives in every direction $h\in V$, and these derivatives are given by the Fréchet derivative. Indeed, using \cref{eq:Frechet} with $h$ replaced by $t h$ gives
+\begin{equation}
+    J'\pqty{u}\pqty{h}
+    =
+    \sprod{\nabla J\pqty{u}}{h}
+    \quad \forall h\in V.
+\end{equation}
+Thus, whenever the Fréchet derivative exists, the Gâteaux derivative exists and coincides with it.
+
+More generally, if the map $h \mapsto J'\pqty{u}\pqty{h}$ is linear and continuous, then it defines an element of $V'$. In that case, using \cref{thm:riesz_representation}, there exists a unique $\nabla J\pqty{u} \in V$ such that
+\begin{equation}\label{eq:Gateaux_riesz}
+    J'\pqty{u}\pqty{h}
+    =
+    \sprod{\nabla J\pqty{u}}{h}
+    \quad \forall h \in V.
+\end{equation}
+
+The converse is not true in general: Gâteaux directional derivatives may exist without defining a linear or continuous form with respect to the direction $h$, and therefore without yielding a Fréchet derivative.
+
+In the problems treated in this thesis, we always assume Fréchet-differentiability and all the derivative symbols represent Fréchet derivatives, unless explicitly stated otherwise. In practice, however, the actual derivatives can often be computed through the directional expression in \cref{eq:Gateaux}, and then identified with a gradient through \cref{eq:Gateaux_riesz}.
 
 \subsection{Lagrangian theory}
 Suppose now that the admissible solutions set $K$ is defined through \textit{equality} constraints:
 \begin{equation}\label{eq:K}
-    K = \cb{v \in V \mid F\p*{v} = 0},
+    K = \Bqty{v \in V,\, F\pqty{v} = 0},
 \end{equation}
 where
 \begin{equation}
-    F\p*{v} = \p*{F_1\p*{v}, \ldots, F_M\p*{v}} : V \to \mathbb{R}^M,
+    F\pqty{v} = \pqty{F_1\pqty{v}, \dots, F_M\pqty{v}} : V \to \mathbb{R}^M,
 \end{equation}
 and $M \geq 1$ is the number of constraints.
-Let us state the following theorem, without proof, which is introduced as a necessary optimality condition for the constrained optimisation problem \cref{eq:optimisation_problem}.
+Let us state the following theorem, which is introduced as a necessary optimality condition for the constrained optimisation problem \cref{eq:optimisation_problem}.
 \begin{theorem}[Lagrange multipliers]\label{thm:lagrange_multipliers}
-    Let $u \in K$, where $K$ is given by \cref{eq:K}. Suppose that $J$ is differentiable at $u$ and that the functions $\p*{F_i}_{1 \leq i \leq M}$ are continuously differentiable in a neighbourhood of $u$. Suppose also that the family $\p*{F_i'(u)}_{1 \leq i \leq M}$ is linearly independent in $V'$. Then, if $u$ is a local minimum of $J$ on $K$, there exist $\lambda_1, \ldots, \lambda_M \in \mathbb{R}$, called \textbf{Lagrange multipliers}, such that
+    Let $u \in K$, where $K$ is given by \cref{eq:K}. Suppose that $J$ is Fréchet-differentiable at $u$ and that the functions $\pqty{F_i}_{1 \leq i \leq M}$ are continuously differentiable in a neighbourhood of $u$. Suppose also that the family $\pqty{F_i'(u)}_{1 \leq i \leq M}$ is linearly independent in $V$. Then, if $u$ is a local minimum of $J$ on $K$, there exist $\lambda_1, \dots, \lambda_M \in \mathbb{R}$, called \textbf{Lagrange multipliers}, such that
     \begin{equation}\label{eq:lagrangian}
-        J'\p*{u} + \sum_{i=1}^M \lambda_i F_i'\p*{u} = 0 \quad \text{in } V'.
+        J'\pqty{u} + \sum_{i=1}^M \lambda_i F_i'\pqty{u} = 0.
     \end{equation}
 \end{theorem}
-The Lagrange multipliers $\lambda_i$ in \cref{thm:lagrange_multipliers} will then be used as adjoint variables later. Let us now also introduce another key ingredient of the Lagrangian theory.
-\begin{definition}[Lagrangian]
+The proof of \cref{thm:lagrange_multipliers} can be found in many textbooks, e.g. \cite{allaire2005analyse}. We only give here the following intuitive example to visualise the geometric meaning of the optimality condition in \cref{eq:lagrangian}.
+\begin{example}[Geometric interpretation of Lagrange multipliers]\label{ex:lagrange_multipliers}
+    Let us consider $V=\mathbb{R}^2$ with a single equality constraint, i.e. $M=1$. The admissible set is chosen as a cubic curve
+    \begin{equation}
+        K = \Bqty{v=\pqty{v_1,v_2}\in\mathbb{R}^2,\, F\pqty{v}=0},
+        \qquad
+        F\pqty{v_1,v_2} = v_2 - p\pqty{v_1},
+    \end{equation}
+    where $p$ is a polynomial of degree three. The objective function $J$ is chosen as a positive quadratic function, so that its level sets are ellipses. The unconstrained minimum of $J$ is denoted by $\tilde{u}$, while the constrained minimum on $K$ is denoted by $u$.
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=\linewidth]{figures/lagrange_multipliers.pdf}
+        \caption{Geometric interpretation of \cref{thm:lagrange_multipliers} for a single equality constraint.}
+        \label{fig:lagrange_multipliers}
+    \end{figure}
+    The geometric interpretation of \cref{thm:lagrange_multipliers} is shown in \cref{fig:lagrange_multipliers}. At the constrained optimum $u$, the level set of $J$ is tangent to the admissible set $K$. Equivalently, the derivative $J'\pqty{u}$ is normal to the tangent space $T_uK$. Since $F'\pqty{u}$ is also normal to $K$ at $u$, the two linear forms are colinear. Therefore, there exists a scalar $\lambda\in\mathbb{R}$ such that
+    \begin{equation}
+        J'\pqty{u}+\lambda F'\pqty{u}=0,
+    \end{equation}
+    which is precisely the optimality condition in \cref{eq:lagrangian} for the case $M=1$.
+\end{example}
+
+Although \cref{thm:lagrange_multipliers} has been stated for a finite number of scalar constraints, the same idea extends to infinite-dimensional (equality) constraints:
+\begin{equation}
+    F\pqty{v} : V \to V,
+\end{equation}
+The vector of Lagrange multipliers $\lambda \in \mathbb{R}^M$ is then replaced by a multiplier $\lambda \in V$. Consequently, we replace the Euclidean product in \cref{eq:lagrangian} by the scalar product $\sprod{F\pqty{v}}{\lambda}$. This is the form that will naturally appear later when deriving adjoint equations for \ac{PDE}-constrained problems, where indeed the Lagrange multipliers $\lambda$ will become adjoint variables.
+
+Let us now also introduce another key ingredient of the Lagrangian theory.
+\begin{definition}[Lagrangian functional]
     To the optimisation problem \cref{eq:optimisation_problem}, with constraints given by \cref{eq:K}, we associate the function defined on $V \times \mathbb{R}^M$ by
     \begin{equation}\label{eq:lagrangian_function}
-        \Lagr\p*{v, \lambda} = J\p*{v} + \sum_{i=1}^M \lambda_i F_i\p*{v},
+        \Lagr\pqty{v, \mu} = J\pqty{v} + \sum_{i=1}^M \mu_i F_i\pqty{v},
     \end{equation}
-    called the \textbf{Lagrangian} of the problem, where $\lambda = \p*{\lambda_1, \ldots, \lambda_M}$ is the vector of Lagrange multipliers.
+    called the \textbf{Lagrangian} of the problem, where $\mu = \pqty{\mu_1, \dots, \mu_M}$ is the vector of Lagrange multipliers.
 \end{definition}
 In particular, the Lagrangian will be the tool allowing us to compute the derivatives of the cost function $J$ with respect to the design variables, as we will see in the following sections.
 To justify the introduction of the Lagrangian as it was defined in \cref{eq:lagrangian_function}, we state the following property.
 \begin{lemma}
     The constrained optimisation problem \cref{eq:optimisation_problem} can be written as the following saddle point problem:
     \begin{equation}\label{eq:saddle_point}
-        \inf_{v \in K} J\p*{v} = \inf_{v \in V} \sup_{\lambda \in \mathbb{R}^M} \Lagr\p*{v, \lambda}.
+        \inf_{v \in K} J\pqty{v} = \inf_{v \in V} \sup_{\mu \in \mathbb{R}^M} \Lagr\pqty{v, \mu}.
     \end{equation}
 \end{lemma}
 \begin{proof}
-    Indeed, if $F\p*{v} \neq 0$, then the supremum over $\lambda$ is unbounded, while if $F\p*{v} = 0$, the Lagrangian reduces to $J\p*{v}$.
+    Indeed, if $F\pqty{v} \neq 0$, then the supremum over $\mu$ is unbounded, while if $F\pqty{v} = 0$, the Lagrangian reduces to $J\pqty{v}$.
 \end{proof}
-This formulation therefore incorporates the constraints through the additional variables $\lambda_i$.
+This formulation therefore incorporates the constraints through the additional variables $\mu_i$.
 Finally, we obtain the following stationarity condition.
 \begin{corollary}\label{cor:lagrangian_stationarity}
     Under the assumptions of \cref{thm:lagrange_multipliers}, if $u \in K$ is a local minimum of $J$ on $K$, then there exists $\lambda \in \mathbb{R}^M$ such that
     \begin{equation}\label{eq:lagrangian_derivative}
-        \pdv{\Lagr}{v}\p*{u, \lambda} = 0,
+        \pdv{\Lagr}{v}\pqty{u, \lambda} = 0,
         \qquad
-        \pdv{\Lagr}{\lambda}\p*{u, \lambda} = 0.
+        \pdv{\Lagr}{\mu}\pqty{u, \lambda} = 0,
     \end{equation}
+    where $\Lagr$ is the Lagrangian defined in \cref{eq:lagrangian_function}.
 \end{corollary}
-The first condition in \cref{eq:lagrangian_derivative} corresponds to stationarity with respect to the primal variable $v$, while the second one recovers the original constraints $F\p*{u} = 0$.
+To clarify the notation in \cref{eq:lagrangian_derivative}, we note that the first expression is the derivative of $\Lagr$ with respect to its first argument $v$, evaluated at $\pqty{u, \lambda}$, while the second expression is the derivative of $\Lagr$ with respect to its second argument $\mu$, also evaluated at $\pqty{u, \lambda}$. In other words, the first condition corresponds to stationarity with respect to the primal variable $v$, while the second one corresponds to stationarity with respect to the dual variable $\mu$ and allows us to recover the original constraints $F\pqty{u} = 0$.
+We also note that \cref{eq:lagrangian_derivative} is the useful formula that we will use to derive \textit{adjoint problems}.
 \begin{proof}
     First, for any $\mu \in \mathbb{R}^M$, one has
     \begin{equation}
-        \pdv{\Lagr}{\mu}\p*{u,\mu} = F\p*{u},
+        \pdv{\Lagr}{\mu}\pqty{u,\mu} = F\pqty{u},
     \end{equation}
-    which vanishes if $u \in K$, i.e. if $F\p*{u} = 0$. On the other hand,
+    which vanishes if $u \in K$, i.e. if $F\pqty{u} = 0$. On the other hand,
     \begin{equation}
-        \pdv{\Lagr}{v}\p*{v,\mu} = J'\p*{v} + \sum_{i=1}^M \mu_i F_i'\p*{v}.
+        \pdv{\Lagr}{v}\pqty{v,\mu} = J'\pqty{v} + \sum_{i=1}^M \mu_i F_i'\pqty{v}.
     \end{equation}
-    Evaluated at $\p*{v,\mu} = \p*{u,\lambda}$, this expression vanishes by the optimality condition in \cref{eq:lagrangian}. Therefore, the stationarity of the Lagrangian in \cref{eq:lagrangian_derivative} is equivalent to the optimality condition of \cref{thm:lagrange_multipliers}, together with the satisfaction of the constraint $F\p*{u} = 0$.
+    Evaluated at $\pqty{v,\mu} = \pqty{u,\lambda}$, this expression vanishes by the optimality condition in \cref{eq:lagrangian}. Therefore, the stationarity of the Lagrangian in \cref{eq:lagrangian_derivative} is equivalent to the optimality condition of \cref{thm:lagrange_multipliers}, together with the satisfaction of the constraint $F\pqty{u} = 0$.
 \end{proof}
-\Cref{eq:lagrangian_derivative} is also the useful formula that we will use to derive the \textit{adjoint problems}.
+\begin{remark}
+    The optimality condition in \cref{thm:lagrange_multipliers} is only a necessary condition in general. Under additional assumptions, typically involving convexity, constraint qualification, and the treatment of inequality constraints, such conditions can also lead to sufficient optimality criteria, as in the Kuhn--Tucker theorem. They are also closely related to saddle-point formulations of the Lagrangian and to duality theory. These questions are not developed further here, since the purpose of this section is not to solve optimisation problems, but to introduce the Lagrangian and multiplier framework used later to derive adjoint equations and sensitivities.
+\end{remark}
 
 At last, the following result gives a concrete interpretation of the Lagrange multipliers. More precisely, the multipliers $\lambda_i$ in \cref{thm:lagrange_multipliers} give, up to a sign, the sensitivity of the minimum value of $J$ with respect to variations of the constraint levels $F_i$. For $\varepsilon \in \mathbb{R}^M$, we consider the perturbed optimisation problem
 \begin{equation}\label{eq:perturbed_optimisation_problem}
-    \inf_{v \in V, F\p*{v}=\varepsilon} J\p*{v},
+    \mathcal{M}\pqty{\varepsilon} = \inf_{v \in V, F\pqty{v}=\varepsilon} J\pqty{v},
 \end{equation}
-where the level of the constraints is parametrised by $\varepsilon$. We denote by $\mathcal{M}\p*{\varepsilon}$ the minimum value in \cref{eq:perturbed_optimisation_problem}, so that $\mathcal{M}: \mathbb{R}^M \to \mathbb{R}$.
+where $\mathcal{M}: \mathbb{R}^M \to \mathbb{R}$.
 
 \begin{lemma}[Sensitivity interpretation of the Lagrange multipliers]\label{lem:lagrange_multiplier_sensitivity}
     Let $J: V \to \mathbb{R}$ and $F: V \to \mathbb{R}^M$ be functions of class $C^1$. We assume that, for $\varepsilon$ sufficiently small, the problem \cref{eq:perturbed_optimisation_problem} admits a unique solution, denoted by $u_\varepsilon$, and that $u_\varepsilon$ is differentiable with respect to $\varepsilon$ at $\varepsilon=0$.
 
-    For $\varepsilon=0$, we denote this solution by $u$. We also assume that the family $\p*{F_i'(u)}_{1 \leq i \leq M}$ is linearly independent. Let $\lambda \in \mathbb{R}^M$ be the Lagrange multiplier associated with $u$, given by \cref{thm:lagrange_multipliers}. Then, for $1 \leq i \leq M$, one has
+    For $\varepsilon=0$, we denote this solution by $u$. We also assume that the family $\pqty{F_i'(u)}_{1 \leq i \leq M}$ is linearly independent. Let $\lambda \in \mathbb{R}^M$ be the Lagrange multiplier associated with $u$, given by \cref{thm:lagrange_multipliers}. Then, for $1 \leq i \leq M$, one has
     \begin{equation}\label{eq:lagrange_multiplier_sensitivity}
         \lambda_i = - \pdv{\mathcal{M}}{\varepsilon_i}(0).
     \end{equation}
@@ -104,27 +190,27 @@ where the level of the constraints is parametrised by $\varepsilon$. We denote b
 \begin{proof}
     We introduce the Lagrangian associated with \cref{eq:perturbed_optimisation_problem}, where the constraint level is explicitly included through the variable $\varepsilon$. Thus, for $(v,\mu,\varepsilon) \in V \times \mathbb{R}^M \times \mathbb{R}^M$, we define
     \begin{equation}\label{eq:perturbed_lagrangian}
-        \Lagr\p*{v,\mu,\varepsilon} = J\p*{v} + \mu \cdot \p*{F\p*{v} - \varepsilon}.
+        \Lagr\pqty{v,\mu,\varepsilon} = J\pqty{v} + \mu \cdot \pqty{F\pqty{v} - \varepsilon}.
     \end{equation}
-    Since $u_\varepsilon$ satisfies the constraint $F\p*{u_\varepsilon}=\varepsilon$, one has
+    Since $u_\varepsilon$ satisfies the constraint $F\pqty{u_\varepsilon}=\varepsilon$, one has
     \begin{equation}
-        \Lagr\p*{u_\varepsilon,\mu,\varepsilon} = J\p*{u_\varepsilon} = \mathcal{M}\p*{\varepsilon}.
+        \Lagr\pqty{u_\varepsilon,\mu,\varepsilon} = J\pqty{u_\varepsilon} = \mathcal{M}\pqty{\varepsilon}.
     \end{equation}
     Differentiating this relation with respect to $\varepsilon_i$ at $\varepsilon=0$ gives
     \begin{equation}
-        \pdv{\mathcal{M}}{\varepsilon_i}\p*{0}
-        = \sprod{\pdv{\Lagr}{v}\p*{u,\mu,0}}{\pdv{u_\varepsilon}{\varepsilon_i}\p*{0}}
-        + \pdv{\Lagr}{\varepsilon_i}\p*{u,\mu,0}.
+        \pdv{\mathcal{M}}{\varepsilon_i}\pqty{0}
+        = \sprod{\pdv{\Lagr}{v}\pqty{u,\mu,0}}{\pdv{u_\varepsilon}{\varepsilon_i}\pqty{0}}
+        + \pdv{\Lagr}{\varepsilon_i}\pqty{u,\mu,0}.
     \end{equation}
     Using the definition of the Lagrangian in \cref{eq:perturbed_lagrangian}, this becomes
     \begin{equation}
-        \pdv{\mathcal{M}}{\varepsilon_i}\p*{0}
-        = \sprod{J'(u) + \sum_{j=1}^M \mu_j F_j'(u)}{\pdv{u_\varepsilon}{\varepsilon_i}\p*{0}}
+        \pdv{\mathcal{M}}{\varepsilon_i}\pqty{0}
+        = \sprod{J'(u) + \sum_{j=1}^M \mu_j F_j'(u)}{\pdv{u_\varepsilon}{\varepsilon_i}\pqty{0}}
         - \mu_i.
     \end{equation}
     We now choose $\mu=\lambda$. By the optimality condition in \cref{eq:lagrangian}, the first term on the right-hand side vanishes, and we obtain
     \begin{equation}
-        \pdv{\mathcal{M}}{\varepsilon_i}\p*{0} = -\lambda_i,
+        \pdv{\mathcal{M}}{\varepsilon_i}\pqty{0} = -\lambda_i,
     \end{equation}
     which proves \cref{eq:lagrange_multiplier_sensitivity}.
 \end{proof}

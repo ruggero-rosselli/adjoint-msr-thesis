@@ -1,0 +1,355 @@
+\subsection{The Stokes Problem}\label{subsec:stokes}
+
+The Stokes problem is a simplification of the Navier-Stokes equations for low Reynolds number flows ($\Rey \ll 1$). In a lid-driven square cavity, it is given by the following equations:
+\begin{align}
+    -\Delta{u} + \nabla{p} & = 0 \quad \text{in } \Omega, \label{eq:stokes1} \\
+    -\div\pqty{u}          & = 0 \quad \text{in } \Omega, \label{eq:stokes2}
+\end{align}
+where $\Omega = \bqty{0, 1} \times \bqty{0, 1}$ is the unit square and $u = \pqty{u_x, u_y}$ is the velocity field.
+The Dirichlet boundary conditions are
+\begin{equation}\label{eq:stokes_bc1}
+    u =
+    \begin{cases}
+        u_d, & \text{on } \Gamma_{\mathrm{lid}},                                      \\
+        0,   & \text{on } \Gamma_d = \partial \Omega \setminus \Gamma_{\mathrm{lid}},
+    \end{cases}
+\end{equation}
+where $u_d = \pqty{1, 0}$ is the lid velocity.
+% Strictly speaking, the prescribed boundary datum is assumed to belong to the trace space $\pqty{H^{1/2}\pqty{\partial\Omega}}^2$. The ideal discontinuous lid profile should therefore be understood as a regularised lid velocity near the corners.
+The pressure is defined up to an additive constant, which may be fixed, for instance, by imposing a zero-mean condition:
+\begin{equation}\label{eq:stokes_bc2}
+    \int_\Omega p \dd{x} = 0.
+\end{equation}
+
+\begin{remark}
+    The sign preceding $\div\pqty{u}$ in \cref{eq:stokes2} is a matter of convention. However, using a sign opposite to that of $\nabla p$ in \cref{eq:stokes1} makes the Stokes operator self-adjoint, which is a convenient property.
+\end{remark}
+
+We propose here two different ways to treat the inhomogeneous Dirichlet boundary condition on the lid. The first consists in applying a lift to transform the problem into one with homogeneous Dirichlet boundary conditions, while the second consists in treating the inhomogeneous Dirichlet boundary condition as a weak constraint.
+
+\subsubsection{The lifting technique}\label{subsubsec:stokes_lifting}
+
+To simplify the inhomogeneous boundary condition, we introduce a lift function $\tilde{u}_d: \Omega \to \mathbb{R}^2$ that also respects the boundary conditions, i.e. $\tilde{u}_d = u_d$ on $\Gamma_{\mathrm{lid}}$ and $\tilde{u}_d = 0$ on $\Gamma_d$.
+Then, with a change of variable
+\begin{equation}
+    u = \tilde{u}_d + \tilde{u},
+\end{equation}
+we can rewrite \cref{eq:stokes1,eq:stokes2} as
+\begin{align}
+    -\Delta{\tilde{u}} + \nabla{p} & = \Delta{\tilde{u}_d} \quad \text{in } \Omega, \label{eq:stokes3}    \\
+    -\div\pqty{\tilde{u}}          & = \div\pqty{\tilde{u}_d} \quad \text{in } \Omega, \label{eq:stokes4}
+\end{align}
+with a simpler, homogeneous Dirichlet boundary condition on the new, lifted velocity variable
+\begin{equation}
+    \tilde{u} = 0 \quad \text{on } \partial \Omega.
+\end{equation}
+
+Multiplying \cref{eq:stokes3} by a test function $u'$ and integrating by parts, we have
+\begin{equation}
+    \int_{\Omega} \pqty{-\Delta{\tilde{u}} + \nabla{p}} \cdot u' \dd{x}
+    =
+    \underbrace{\int_{\partial\Omega} \pqty{-\pdv{\tilde{u}}{n} + p\,n} \cdot u' \dd{s}}_{=0 \text{ if } u'=0 \text{ on } \partial\Omega}
+    + \int_{\Omega} \nabla{\tilde{u}} : \nabla{u'} \dd{x}
+    - \int_{\Omega} p \div\pqty{u'} \dd{x},
+\end{equation}
+where
+\begin{equation}
+    \nabla{u} : \nabla{v}
+    =
+    \sum_{i,j} \partial_i u_j \partial_i v_j
+\end{equation}
+is the Frobenius inner product of the gradients.
+Similarly,
+\begin{equation}
+    \int_{\Omega} \Delta{\tilde{u}_d}\cdot u' \dd{x}
+    =
+    -\int_{\Omega} \nabla{\tilde{u}_d}:\nabla{u'} \dd{x}
+\end{equation}
+for $u'=0$ on $\partial\Omega$.
+In the same fashion, multiplying \cref{eq:stokes4} by a test function $p'$ and integrating, we may finally write the weak form of the Stokes problem as follows.
+
+\begin{problem}[Lifted Stokes problem]\label{prob:stokes_lifted}
+Find $\pqty{\tilde{u}, p} \in V \times Q$ such that, for all $\pqty{u', p'} \in V \times Q$,
+\begin{align}
+    \int_{\Omega} \nabla{\tilde{u}} : \nabla{u'} \dd{x}
+    - \int_{\Omega} p \div\pqty{u'} \dd{x}
+     & =
+    -\int_{\Omega} \nabla{\tilde{u}_d} : \nabla{u'} \dd{x}, \label{eq:stokes_variational1} \\
+    -\int_{\Omega} \div\pqty{\tilde{u}} p' \dd{x}
+     & =
+    \int_{\Omega} \div\pqty{\tilde{u}_d} p' \dd{x}, \label{eq:stokes_variational2}
+\end{align}
+where
+\begin{equation}
+    V = \pqty{H^1_0\pqty{\Omega}}^2,
+    \qquad
+    Q = L^2_0\pqty{\Omega}
+    =
+    \Bqty{r\in L^2\pqty{\Omega},\, \int_\Omega r\dd{x}=0}.
+\end{equation}
+\end{problem}
+
+Let us now introduce a functional
+\begin{equation}\label{eq:stokes_functional}
+    J\pqty{u, p}
+    =
+    J\pqty{\tilde{u} + \tilde{u}_d, p}
+    =
+    \int_{\Omega} j\pqty{\tilde{u} + \tilde{u}_d, p} \dd{x}.
+\end{equation}
+Considering $u_d$ as an optimisation variable, we write a Lagrangian functional including the constraints \cref{eq:stokes_variational1,eq:stokes_variational2} and the objective function \cref{eq:stokes_functional} as
+\begin{equation}\label{eq:stokes_lagrangian_lifted}
+    \begin{aligned}
+        \Lagr\pqty{u_d, \tilde{u}, p, v, q}
+         & =
+        \int_{\Omega} \nabla{\tilde{u}} : \nabla{v} \dd{x}
+        - \int_{\Omega} p \div\pqty{v} \dd{x}
+        + \int_{\Omega} \nabla{\tilde{u}_d} : \nabla{v} \dd{x} \\
+         & \quad
+        - \int_{\Omega} \div\pqty{\tilde{u}} q \dd{x}
+        - \int_{\Omega} \div\pqty{\tilde{u}_d} q \dd{x}
+        + \int_{\Omega} j\pqty{\tilde{u} + \tilde{u}_d, p} \dd{x}.
+    \end{aligned}
+\end{equation}
+As usual, taking the partial derivatives with respect to the adjoint variables $v,q$ and setting them to zero gives the initial problem. Instead, taking the partial derivatives with respect to the state variables $\tilde{u},p$ yields
+\begin{align}
+    \sprod{\pdv{\Lagr}{\tilde{u}}}{\delta u}
+     & =
+    \int_{\Omega} \nabla{\delta u} : \nabla{v} \dd{x}
+    - \int_{\Omega} \div\pqty{\delta u} q \dd{x}
+    + \int_{\Omega} \pdv{j}{u} \cdot \delta u \dd{x}, \label{eq:stokes_adjoint_derivative_u} \\
+    \sprod{\pdv{\Lagr}{p}}{\delta p}
+     & =
+    - \int_{\Omega} \delta p \div\pqty{v} \dd{x}
+    + \int_{\Omega} \pdv{j}{p} \delta p \dd{x}. \label{eq:stokes_adjoint_derivative_p}
+\end{align}
+Setting these to zero, we find the variational formulation of the adjoint problem.
+
+\begin{problem}[Adjoint Stokes problem]\label{prob:stokes_adjoint_lifted}
+Find $\pqty{v, q} \in V \times Q$ such that, for all $\pqty{\delta u, \delta p} \in V \times Q$,
+\begin{align}
+    \int_{\Omega} \nabla{v} : \nabla{\delta u} \dd{x}
+    - \int_{\Omega} q \div\pqty{\delta u} \dd{x}
+     & =
+    -\int_{\Omega} \pdv{j}{u} \cdot \delta u \dd{x}, \label{eq:stokes_adjoint1} \\
+    -\int_{\Omega} \delta p \div\pqty{v} \dd{x}
+     & =
+    -\int_{\Omega} \pdv{j}{p} \delta p \dd{x}. \label{eq:stokes_adjoint2}
+\end{align}
+\end{problem}
+
+We now wish to retrieve the strong form of \cref{prob:stokes_adjoint_lifted}. First, however, the pressure equation in \cref{eq:stokes_adjoint2} requires a small clarification.
+Intuitively, its strong form should read
+\begin{equation}\label{eq:stokes_adjoint_strong2_wrong}
+    -\div\pqty{v} \maybeq -\pdv{j}{p} \quad \text{in } \Omega.
+\end{equation}
+However, we note that the pressure space is $Q=L^2_0\pqty{\Omega}$, and hence the test function $\delta p$ in \cref{eq:stokes_adjoint2} has zero mean. Therefore, \cref{eq:stokes_adjoint2} does not imply that $\div\pqty{v}$ is equal to $\pdv{j}{p}$ pointwise in $L^2\pqty{\Omega}$ as in \cref{eq:stokes_adjoint_strong2_wrong}, but only that the two functions have the same projection onto $L^2_0\pqty{\Omega}$. Indeed, constants vanish when tested against zero-mean test functions. Since $v\in V=\pqty{H^1_0\pqty{\Omega}}^2$, one has
+\begin{equation}\label{eq:stokes_adjoint_div_zero_mean}
+    \int_\Omega \div\pqty{v}\dd{x} = \int_{\partial\Omega} v\cdot n\dd{s} = 0,
+\end{equation}
+i.e., $\div\pqty{v}$ has zero mean.
+Hence, for a function $g\in L^2\pqty{\Omega}$, we introduce its projection onto the zero-mean subspace $L^2_0\pqty{\Omega}$:
+\begin{equation}
+    \Pi_0 : L^2\pqty{\Omega} \to L^2_0\pqty{\Omega},
+    \qquad
+    \Pi_0 g = g - \frac{1}{\abs{\Omega}} \int_\Omega g\dd{x},
+\end{equation}
+where $\abs{\Omega}=\int_\Omega 1\dd{x}$ denotes the measure of $\Omega$.
+We apply the projection $\Pi_0 \pdv{j}{p}$ to correct \cref{eq:stokes_adjoint_strong2_wrong} and obtain the strong form
+\begin{align}
+    -\Delta{v} + \nabla{q} & = -\pdv{j}{u} \quad \text{in } \Omega, \label{eq:stokes_adjoint_strong1}             \\
+    -\div\pqty{v}          & = -\Pi_0\pqty{\pdv{j}{p}} \quad \text{in } \Omega, \label{eq:stokes_adjoint_strong2} \\
+    v                      & = 0 \quad \text{on } \partial\Omega.
+\end{align}
+Before proceeding, let us make a few remarks on the adjoint problem.
+\begin{remark}
+    The adjoint problem does not depend explicitly on the lift function $\tilde{u}_d$.
+\end{remark}
+\begin{remark}
+    The adjoint operator acting on $v, q$ is the same as the direct Stokes operator, i.e., it is self-adjoint.
+\end{remark}
+\begin{remark}
+    If the functional $j$ does not depend on the pressure $p$, then we recover the incompressibility condition $\div\pqty{v}=0$ for the adjoint velocity.
+\end{remark}
+\begin{remark}
+    The projection appearing in \cref{eq:stokes_adjoint_strong2} can also be obtained by using a different formulation of the pressure constraint. Instead of imposing the zero-mean condition directly through the choice $Q = L^2_0\pqty{\Omega}$, one may take the pressure space to be $L^2\pqty{\Omega}$ and enforce the normalisation condition $\int_\Omega p\dd{x}=0$ by including it in the Lagrangian, multiplied by an additional scalar Lagrange multiplier $\chi\in\mathbb{R}$.
+    In that case, we have
+    \begin{equation}
+        \sprod{\pdv{\Lagr}{p}}{\delta p}
+        =
+        -\int_\Omega \delta p\,\div\pqty{v}\dd{x}
+        + \int_\Omega \pdv{j}{p}\delta p\dd{x}
+        + \chi\int_\Omega \delta p\dd{x}
+        = 0
+        \quad \forall \delta p\in L^2\pqty{\Omega}.
+    \end{equation}
+    Hence, in strong form,
+    \begin{equation}\label{eq:stokes_adjoint_strong2_lagrange}
+        \div\pqty{v} = \pdv{j}{p}+\chi \quad \text{in } \Omega.
+    \end{equation}
+    Integrating over $\Omega$ and using \cref{eq:stokes_adjoint_div_zero_mean}, we obtain
+    \begin{equation}
+        0 = \int_\Omega \pdv{j}{p}\dd{x} + \chi\abs{\Omega}
+        \quad \implies \quad
+        \chi = -\frac{1}{\abs{\Omega}} \int_\Omega \pdv{j}{p}\dd{x},
+    \end{equation}
+    so that finally, substituting back into \cref{eq:stokes_adjoint_strong2_lagrange}, we recover \cref{eq:stokes_adjoint_strong2}.
+\end{remark}
+
+We now wish to optimise $J$ with respect to the imposed velocity $u_d$. We have
+\begin{equation}\label{eq:stokes_gradient_lifted_raw}
+    \sprod{\pdv{\Lagr}{u_d}}{\delta u_d}
+    =
+    \int_{\Omega} \nabla{\delta \tilde{u}_d} : \nabla{v} \dd{x}
+    - \int_{\Omega} q \div\pqty{\delta \tilde{u}_d} \dd{x}
+    + \int_{\Omega} \pdv{j}{u}\cdot \delta \tilde{u}_d \dd{x},
+\end{equation}
+where
+\begin{equation}
+    \delta\tilde{u}_d = \dv{\tilde{u}_d}{u_d}\pqty{\delta u_d}.
+\end{equation}
+The extension $\delta\tilde{u}_d$ is determined by its boundary trace, but is otherwise arbitrary inside $\Omega$. Therefore, in \cref{eq:stokes_gradient_lifted_raw} we expect only boundary contributions to remain. Indeed, assuming additionally that the adjoint variables are regular enough for the following integrations by parts, one obtains
+\begin{align}
+    \int_{\Omega} \nabla{\delta\tilde{u}_d} : \nabla{v} \dd{x}
+     & =
+    \int_{\partial\Omega} \delta\tilde{u}_d \cdot \pdv{v}{n} \dd{s}
+    - \int_{\Omega} \delta\tilde{u}_d \cdot \Delta v \dd{x}, \\
+    -\int_{\Omega} q \div\pqty{\delta\tilde{u}_d} \dd{x}
+     & =
+    -\int_{\partial\Omega} q\,\delta\tilde{u}_d \cdot n \dd{s}
+    + \int_{\Omega} \delta\tilde{u}_d \cdot \nabla q \dd{x}.
+\end{align}
+Substituting back into \cref{eq:stokes_gradient_lifted_raw}, we obtain
+\begin{equation}
+    \sprod{\pdv{\Lagr}{u_d}}{\delta u_d}
+    =
+    \int_{\Omega} \delta\tilde{u}_d \cdot \underbrace{\pqty{-\Delta v + \nabla q + \pdv{j}{u}}}_{=0 \text{ by } \cref{eq:stokes_adjoint_strong1}} \dd{x}
+    +
+    \int_{\partial\Omega} \delta\tilde{u}_d\cdot \pqty{\pdv{v}{n} - q n} \dd{s}.
+\end{equation}
+Since $\delta\tilde{u}_d=\delta u_d$ on the boundary where the imposed velocity is varied, this gives
+\begin{equation}
+    \sprod{\pdv{\Lagr}{u_d}}{\delta u_d}
+    =
+    \int_{\partial\Omega} \delta u_d\cdot \pqty{\pdv{v}{n} - q n} \dd{s}.
+\end{equation}
+Equivalently,
+\begin{equation}\label{eq:stokes_gradient2}
+    \nabla_{u_d} J = \pdv{v}{n} - q n \quad \text{on } \partial\Omega.
+\end{equation}
+
+In particular, the sensitivity of the response to variations of the \textit{scalar} lid velocity modulus $u_{d,x}$ is given by
+\begin{equation}\label{eq:stokes_gradient3}
+    \nabla_{u_{d,x}} J = \int_{\Gamma_{\mathrm{lid}}} \eval{\pdv{v_x}{y}}_{y=1} \dd{x}.
+\end{equation}
+The pressure term $q n$ does not contribute to \cref{eq:stokes_gradient3}, since on the lid $n=\pqty{0,1}$ and therefore the $x$-component of $q n$ is zero.
+
+\subsubsection{Weak Dirichlet boundary conditions}\label{subsubsec:stokes_boundary_lm}
+
+Instead of using a lifting function, one can impose the Dirichlet boundary condition weakly by introducing a boundary Lagrange multiplier, while broadening the velocity space to include functions that do not necessarily vanish on the boundary.
+
+We introduce the appropriate spaces necessary for this formulation:
+\begin{equation}
+    W = \pqty{H^1\pqty{\Omega}}^2,
+    \qquad
+    Q = L^2_0\pqty{\Omega},
+    \qquad
+    \Lambda = \pqty{H^{-1/2}\pqty{\partial\Omega}}^2,
+\end{equation}
+where the space $\Lambda$ is the dual space of the trace space $\pqty{H^{1/2}\pqty{\partial\Omega}}^2$.
+Boundary integrals involving elements of $\Lambda$ are understood in the trace sense.
+
+\begin{problem}[Boundary-multiplier Stokes problem]\label{prob:stokes_boundary_lm}
+Find $\pqty{u,p,\tau}\in W\times Q\times\Lambda$ such that, for all $\pqty{u',p',\mu}\in W\times Q\times\Lambda$,
+\begin{align}
+    \int_{\Omega} \nabla u : \nabla u' \dd{x}
+    - \int_{\Omega} p \div\pqty{u'} \dd{x}
+    + \int_{\partial\Omega} \tau\cdot u' \dd{s}
+     & = 0, \label{eq:stokes_boundary_lm1} \\
+    - \int_{\Omega} \div\pqty{u} p' \dd{x}
+     & = 0, \label{eq:stokes_boundary_lm2} \\
+    - \int_{\partial\Omega} \pqty{u-u_d}\cdot \mu \dd{s}
+     & = 0. \label{eq:stokes_boundary_lm3}
+\end{align}
+where the additional variable $\tau\in\Lambda$ is the boundary stress associated with the imposed Dirichlet condition (i.e., the boundary reaction associated to the boundary traction required to enforce the prescribed velocity). More details on this formulations can be found in \cref{app:stokes_saddle_point}.
+% It can be obtained integrating \cref{eq:stokes1} by parts as $\tau = \eval{-\pdv{u}{n}+pn}_{\partial\Omega}$.
+\end{problem}
+
+The corresponding Lagrangian is
+\begin{equation}\label{eq:stokes_lagrangian_boundary_lm}
+    \begin{aligned}
+        \Lagr\pqty{u_d,u,p,\tau,v,q,\lambda}
+         & =
+        \int_{\Omega} \nabla u : \nabla v \dd{x}
+        - \int_{\Omega} p \div\pqty{v} \dd{x}
+        + \int_{\partial\Omega} \tau\cdot v \dd{s} \\
+         & \quad
+        - \int_{\Omega} \div\pqty{u} q \dd{x}
+        - \int_{\partial\Omega} \pqty{u-u_d}\cdot\lambda \dd{s}
+        + \int_{\Omega} j\pqty{u,p} \dd{x}.
+    \end{aligned}
+\end{equation}
+Taking the derivative with respect to $\tau$ gives
+\begin{equation}
+    v = 0 \quad \text{on } \partial\Omega.
+\end{equation}
+Thus, the adjoint velocity belongs to $\pqty{H^1_0\pqty{\Omega}}^2$.
+
+Taking the derivatives with respect to the state variables $u$ and $p$ gives
+\begin{align}
+    \pdv{\Lagr}{u}\pqty{\delta u}
+     & =
+    \int_{\Omega} \nabla{\delta u} : \nabla v \dd{x}
+    - \int_{\Omega} \div\pqty{\delta u} q \dd{x}
+    - \int_{\partial\Omega} \delta u\cdot\lambda \dd{s}
+    + \int_{\Omega} \pdv{j}{u}\cdot\delta u \dd{x}, \label{eq:stokes_boundary_lm_derivative_u} \\
+    \pdv{\Lagr}{p}\pqty{\delta p}
+     & =
+    -\int_{\Omega} \delta p \div\pqty{v} \dd{x}
+    + \int_{\Omega} \pdv{j}{p}\delta p \dd{x}. \label{eq:stokes_boundary_lm_derivative_p}
+\end{align}
+For variations $\delta u\in\pqty{H^1_0\pqty{\Omega}}^2$, the boundary term in \cref{eq:stokes_boundary_lm_derivative_u} vanishes and we recover the adjoint equation
+\begin{equation}
+    \int_{\Omega} \nabla{\delta u} : \nabla v \dd{x}
+    - \int_{\Omega} \div\pqty{\delta u} q \dd{x}
+    + \int_{\Omega} \pdv{j}{u}\cdot\delta u \dd{x}
+    = 0 \quad \forall \delta u\in\pqty{H^1_0\pqty{\Omega}}^2.
+\end{equation}
+Similarly, from \cref{eq:stokes_boundary_lm_derivative_p},
+\begin{equation}
+    -\int_{\Omega} \delta p \div\pqty{v} \dd{x}
+    + \int_{\Omega} \pdv{j}{p}\delta p \dd{x}
+    = 0 \quad \forall \delta p\in Q.
+\end{equation}
+This is the same weak adjoint problem as in \cref{prob:stokes_adjoint_lifted}.
+
+To identify the boundary multiplier $\lambda$, we now use general variations $\delta u\in W$. Integrating by parts in \cref{eq:stokes_boundary_lm_derivative_u}, we obtain
+\begin{equation}
+    0 = \int_{\Omega} \delta u\cdot \pqty{-\Delta v + \nabla q + \pdv{j}{u}} \dd{x}
+    + \int_{\partial\Omega} \delta u\cdot \pqty{\pdv{v}{n} - qn - \lambda} \dd{s}.
+\end{equation}
+The volume term gives the adjoint momentum equation
+\begin{equation}
+    -\Delta v + \nabla q = -\pdv{j}{u} \quad \text{in } \Omega,
+\end{equation}
+while the boundary term determines the boundary multiplier:
+\begin{equation}\label{eq:stokes_boundary_lm_lambda}
+    \lambda = \pdv{v}{n} - qn \quad \text{on } \partial\Omega.
+\end{equation}
+
+Taking the derivative of the Lagrangian with respect to the imposed velocity $u_d$ gives
+\begin{equation}
+    \sprod{\pdv{\Lagr}{u_d}}{\delta u_d}
+    = \int_{\partial\Omega} \delta u_d\cdot\lambda \dd{s}
+    = \int_{\partial\Omega} \delta u_d\cdot \pqty{\pdv{v}{n} - qn} \dd{s},
+\end{equation}
+which is exactly the same boundary sensitivity obtained with the lifting technique.
+
+\begin{remark}
+    The Lagrange multiplier $\lambda$ is the sensitivity of the objective $J$ with respect to the imposed border velocity $u_d$, exactly as in \cref{lem:lagrange_multiplier_sensitivity}.
+\end{remark}
+
+\begin{remark}
+    Both the lifting and boundary Lagrange multiplier techniques can be used to treat inhomogeneous Dirichlet boundary conditions. The lifting technique avoids introducing boundary multiplier spaces, at the cost of having to deal with additional terms generated by the lift. On the other hand, the boundary multiplier technique makes the boundary sensitivity appear directly as the adjoint boundary multiplier.
+\end{remark}
+In the following, the latter technique is retained.

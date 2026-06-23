@@ -1,0 +1,684 @@
+\section{Sensitivity Analysis of Neutron Diffusion Problems}\label{sec:opti_neutronics}
+
+This section treats the sensitivity analysis of neutron diffusion problems with respect to the coefficients of the problem. In contrast with the previous abstract formulation, we now write explicitly the residuals, adjoint equations, and sensitivity expressions that arise in neutron diffusion theory. We first consider a source problem, and then generalise to the critical case.
+The approach follows the Lagrangian framework introduced in \cref{sec:sensitivity_design_parameters}.
+
+Let $\Omega \subset \mathbb{R}^d$ be a regular bounded open set. We denote by $\nabla$ the spatial gradient operator and by $\div$ the divergence operator with respect to $x\in\Omega$.\footnote{For a scalar field $\phi:\Omega\to\mathbb{R}$, $\nabla\phi=\pqty{\pdv{\phi}{x_1},\ldots,\pdv{\phi}{x_d}}^\top$. For a vector field $w:\Omega\to\mathbb{R}^d$, $\div w=\sum_{i=1}^d \pdv{w_i}{x_i}$.}
+For $G\geq 1$ energy groups, we use the notation
+\begin{equation}
+  \Phi = \pqty{\phi_g}_{g=1}^G,
+  \qquad
+  P = \pqty{p_g}_{g=1}^G,
+  \qquad
+  \mathcal{V} = \pqty{H^1_0\pqty{\Omega}}^G,
+\end{equation}
+where $\Phi$ denotes a generic multi-group flux and $P$ a generic multi-group adjoint variable. For $\Phi,\Psi\in\mathcal{V}$, we use the scalar product
+\begin{equation}
+  \sprod{\Phi}{\Psi}_{\mathcal{V}}
+  =
+  \sum_{g=1}^G \int_\Omega \phi_g\psi_g \dd{x}.
+\end{equation}
+In the following, when the optimisation variable is fixed at $\alpha$, the corresponding solution of the state problem is denoted by $\Phi_\alpha=\pqty{\phi_{\alpha,g}}_{g=1}^G$, while generic variables are written without the subscript $\alpha$.
+
+\subsection{Source problem}
+
+We consider the following multi-group diffusion source problem:
+\begin{equation}\label{eq:neutro_pb_multigroup}
+  \begin{aligned}
+    -\div\pqty{D_g\nabla{\phi_{\alpha,g}}}
+    + \Sigma_{r,g}\phi_{\alpha,g}
+    -
+    \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{\alpha,g'}
+      & = S_g
+      &     & \text{in } \Omega,         \\
+    \phi_{\alpha,g}
+      & = 0
+      &     & \text{on } \partial\Omega,
+  \end{aligned}
+\end{equation}
+for $g\in\bb{1,G}$. Here $D_g\pqty{x}$ is the diffusion coefficient, $\Sigma_{r,g}\pqty{x}$ is the macroscopic removal cross-section, $\Sigma_{s,g'\to g}\pqty{x}$ is the macroscopic scattering cross-section from group $g'$ to group $g$, and $S_g\pqty{x}$ is the neutron source in group $g$.
+With the group ordering adopted here, only down-scattering is considered, so that the scattering source in group $g$ only contains contributions from groups $g'<g$.
+
+The variational formulation is obtained by multiplying each group equation by a test function $\psi_g\in H^1_0\pqty{\Omega}$ and integrating over $\Omega$.
+
+\begin{problem}[Multi-group source diffusion]\label{prob:neutro_var_multigroup}
+Find $\Phi_\alpha=\pqty{\phi_{\alpha,g}}_{g=1}^G \in \mathcal{V}$ such that, for all $\Psi=\pqty{\psi_g}_{g=1}^G\in\mathcal{V}$ and for all $g\in\bb{1,G}$,
+\begin{equation}\label{eq:neutro_var_multigroup}
+  \int_\Omega D_g\nabla{\phi_{\alpha,g}}\cdot\nabla{\psi_g}\dd{x}
+  + \int_\Omega \Sigma_{r,g}\phi_{\alpha,g}\psi_g\dd{x}
+  -
+  \int_\Omega
+  \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{\alpha,g'}\psi_g\dd{x}
+  =
+  \int_\Omega S_g\psi_g\dd{x}.
+\end{equation}
+\end{problem}
+
+Suppose now that the coefficients $D_g$, $\Sigma_{r,g}$, $\Sigma_{s,g'\to g}$, and $S_g$ depend on the optimisation variable $\alpha\in\mathcal{A}$. We assume that the coefficients satisfy the usual positivity and regularity assumptions ensuring that, for each admissible $\alpha$, the source problem admits a unique solution $\Phi_\alpha\in\mathcal{V}$.
+
+We consider the optimisation problem
+\begin{equation}\label{eq:neutro_opt_pb_multigroup}
+  \min_{\alpha\in\mathcal{A}} J\pqty{\alpha}
+  =
+  \min_{\alpha\in\mathcal{A}}
+  \int_\Omega j\pqty{\alpha,\Phi_\alpha}\dd{x},
+\end{equation}
+where $j$ is a regular function which verifies suitable growth conditions. Clearly, since $\Phi_\alpha$ is the solution of \cref{eq:neutro_pb_multigroup}, it indirectly depends on $\alpha$.
+
+Following \cref{eq:parametrised_constraint}, we introduce the residual $F\pqty{\alpha,\Phi}\in\mathcal{V}$ by
+\begin{equation}\label{eq:neutro_residual_multigroup}
+  \begin{aligned}
+    \sprod{F\pqty{\alpha,\Phi}}{\Psi}_{\mathcal{V}}
+     & =
+    \sum_{g=1}^G
+    \int_\Omega
+    D_g\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{\psi_g}\dd{x} \\
+     & \quad
+    +
+    \sum_{g=1}^G
+    \int_\Omega
+    \Sigma_{r,g}\pqty{\alpha}\phi_g\psi_g\dd{x} \\
+     & \quad
+    -
+    \sum_{g=1}^G
+    \int_\Omega
+    \sum_{g'<g}
+    \Sigma_{s,g'\to g}\pqty{\alpha}\phi_{g'}\psi_g\dd{x} \\
+     & \quad
+    -
+    \sum_{g=1}^G
+    \int_\Omega
+    S_g\pqty{\alpha}\psi_g\dd{x}.
+  \end{aligned}
+\end{equation}
+The state equation is therefore
+\begin{equation}\label{eq:neutro_parametrised_constraint_multigroup}
+  \sprod{F\pqty{\alpha,\Phi_\alpha}}{\Psi}_{\mathcal{V}} = 0
+  \quad \forall \Psi\in\mathcal{V}.
+\end{equation}
+
+As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce the Lagrangian
+\begin{equation}\label{eq:neutro_lagrangian_multigroup}
+  \begin{aligned}
+    \mathcal{L}\pqty{\alpha,\Phi,P}
+     & =
+    \int_\Omega j\pqty{\alpha,\Phi}\dd{x}
+    +
+    \sprod{F\pqty{\alpha,\Phi}}{P}_{\mathcal{V}}        \\
+     & =
+    \int_\Omega j\pqty{\alpha,\Phi}\dd{x}                \\
+     & \quad
+    +
+    \sum_{g=1}^G
+    \int_\Omega
+    \pqty{
+      D_g\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
+      + \Sigma_{r,g}\pqty{\alpha}\phi_g p_g
+    }
+    \dd{x}                                               \\
+     & \quad
+    -
+    \sum_{g=1}^G
+    \int_\Omega
+    \pqty{
+      \sum_{g'<g}
+      \Sigma_{s,g'\to g}\pqty{\alpha}\phi_{g'}p_g
+      +
+      S_g\pqty{\alpha}p_g
+    }
+    \dd{x}.
+  \end{aligned}
+\end{equation}
+The stationarity of $\mathcal{L}$ with respect to the adjoint variable $P$ recovers the state problem \cref{eq:neutro_var_multigroup}.
+
+Following \cref{eq:adjoint_equation_infinite_dim}, we find the adjoint state by imposing stationarity of the Lagrangian with respect to the state variable $\Phi$. Thus, for all $\Psi=\pqty{\psi_g}_{g=1}^G\in\mathcal{V}$, we impose
+\begin{equation}\label{eq:neutro_adjoint_multigroup_weak}
+  \pdv{\mathcal{L}}{\Phi}\pqty{\alpha,\Phi_\alpha,P_\alpha}\pqty{\Psi}
+  =
+  0.
+\end{equation}
+Equivalently, group by group, the adjoint state $P_\alpha=\pqty{p_{\alpha,g}}_{g=1}^G\in\mathcal{V}$ satisfies
+\begin{equation}\label{eq:neutro_adjoint_multigroup}
+  \begin{aligned}
+    &
+    \int_\Omega
+    \pdv{j}{\phi_g}\pqty{\alpha,\Phi_\alpha}\psi_g\dd{x}
+    +
+    \int_\Omega
+    D_g\pqty{\alpha}\nabla{\psi_g}\cdot\nabla{p_{\alpha,g}}\dd{x}
+    +
+    \int_\Omega
+    \Sigma_{r,g}\pqty{\alpha}\psi_g p_{\alpha,g}\dd{x}
+    \\
+    & \quad
+    -
+    \sum_{g'>g}
+    \int_\Omega
+    \Sigma_{s,g\to g'}\pqty{\alpha}\psi_g p_{\alpha,g'}\dd{x}
+    =
+    0
+    \quad
+    \forall \psi_g\in H^1_0\pqty{\Omega}.
+  \end{aligned}
+\end{equation}
+In strong form, this gives
+\begin{equation}\label{eq:neutro_adjoint_var_multigroup}
+  \begin{aligned}
+    -\div\pqty{D_g\pqty{\alpha}\nabla{p_{\alpha,g}}}
+    + \Sigma_{r,g}\pqty{\alpha}p_{\alpha,g}
+    -
+    \sum_{g'>g}\Sigma_{s,g\to g'}\pqty{\alpha}p_{\alpha,g'}
+      & =
+    -\pdv{j}{\phi_g}\pqty{\alpha,\Phi_\alpha}
+      &     & \text{in } \Omega,         \\
+    p_{\alpha,g}
+      & = 0
+      &     & \text{on } \partial\Omega.
+  \end{aligned}
+\end{equation}
+We see that the sense of the scattering term is reversed in the adjoint problem. In other words, the operator acting on $P_\alpha$ is the transpose, or adjoint, of the operator acting on $\Phi_\alpha$.
+
+\begin{remark}[Self-adjointness in the one-group case]\label{rem:neutro_self_adjoint_source}
+  If $G=1$, the scattering coupling disappears and the source operator reduces to the usual scalar diffusion operator
+  \begin{equation}
+    \mathcal{H}\pqty{\phi}
+    =
+    -\div\pqty{D\nabla{\phi}}
+    +
+    \Sigma_a\phi.
+  \end{equation}
+  Under homogeneous Dirichlet boundary conditions and for real scalar coefficients, this operator is self-adjoint. Therefore, in the one-group source problem, the direct and adjoint diffusion operators coincide. For $G>1$, the group-to-group scattering terms generally make the multi-group operator non-self-adjoint, unless additional symmetry assumptions are imposed on the scattering matrix.
+\end{remark}
+
+\begin{theorem}\label{thm:neutro_gradient_multigroup}
+  Let $\Phi_\alpha$ be the solution to \cref{eq:neutro_pb_multigroup} and let $P_\alpha$ be the solution to \cref{eq:neutro_adjoint_var_multigroup}. Then, for any admissible perturbation direction $\eta\in\mathcal{A}$, the sensitivity of $J$ at $\alpha$ in the direction $\eta$ is given by
+  \begin{equation}\label{eq:neutro_directional_sensitivity_multigroup}
+    \begin{aligned}
+      J'\pqty{\alpha}\pqty{\eta}
+       & =
+      \int_\Omega
+      \pdv{j}{\alpha}\pqty{\alpha,\Phi_\alpha}\pqty{\eta}
+      \dd{x}                                                   \\
+       & \quad
+      +
+      \sum_{g=1}^G
+      \int_\Omega
+      \pqty{
+        D'_{g,\alpha}\pqty{\eta}\nabla{\phi_{\alpha,g}}\cdot\nabla{p_{\alpha,g}}
+        +
+        \Sigma'_{r,g,\alpha}\pqty{\eta}\phi_{\alpha,g}p_{\alpha,g}
+        -
+        S'_{g,\alpha}\pqty{\eta}p_{\alpha,g}
+      }
+      \dd{x}                                                   \\
+       & \quad
+      -
+      \sum_{g=1}^G
+      \sum_{g'<g}
+      \int_\Omega
+      \Sigma'_{s,g'\to g,\alpha}\pqty{\eta}
+      \phi_{\alpha,g'}p_{\alpha,g}
+      \dd{x}.
+    \end{aligned}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Since $\Phi_\alpha$ satisfies the state equation, one has
+  \begin{equation}
+    J\pqty{\alpha}
+    =
+    \mathcal{L}\pqty{\alpha,\Phi_\alpha,P}
+    \quad
+    \forall P\in\mathcal{V}.
+  \end{equation}
+  Differentiating this identity with respect to $\alpha$ in an admissible direction $\eta$ gives
+  \begin{equation}
+    J'\pqty{\alpha}\pqty{\eta}
+    =
+    \pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\Phi_\alpha,P}\pqty{\eta}
+    +
+    \pdv{\mathcal{L}}{\Phi}\pqty{\alpha,\Phi_\alpha,P}
+    \pqty{\Phi'_\alpha\pqty{\eta}}.
+  \end{equation}
+  We now choose $P=P_\alpha$. By the definition of the adjoint state in \cref{eq:neutro_adjoint_multigroup_weak}, the second term vanishes. Therefore,
+  \begin{equation}
+    J'\pqty{\alpha}\pqty{\eta}
+    =
+    \pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\Phi_\alpha,P_\alpha}\pqty{\eta},
+  \end{equation}
+  which gives \cref{eq:neutro_directional_sensitivity_multigroup} by direct differentiation.
+\end{proof}
+
+If $\alpha$ is a scalar field and the coefficients depend pointwise on $\alpha$, then \cref{eq:neutro_directional_sensitivity_multigroup} may be identified with an $L^2\pqty{\Omega}$-gradient. In that case, the sensitivity density reads
+\begin{equation}\label{eq:neutro_gradient_multigroup}
+  \begin{aligned}
+    J'\pqty{\alpha}
+     & =
+    \pdv{j}{\alpha}
+    +
+    \sum_{g=1}^G
+    \pqty{
+      D'_g\pqty{\alpha}\nabla{\phi_{\alpha,g}}\cdot\nabla{p_{\alpha,g}}
+      +
+      \Sigma'_{r,g}\pqty{\alpha}\phi_{\alpha,g}p_{\alpha,g}
+      -
+      S'_g\pqty{\alpha}p_{\alpha,g}
+    }                                                   \\
+     & \quad
+    -
+    \sum_{g=1}^G
+    \sum_{g'<g}
+    \Sigma'_{s,g'\to g}\pqty{\alpha}
+    \phi_{\alpha,g'}p_{\alpha,g}.
+  \end{aligned}
+\end{equation}
+
+\subsection{Critical problem}
+
+We now consider the multi-group criticality problem
+\begin{equation}\label{eq:neutro_pb_multigroup_crit}
+  \begin{aligned}
+    -\div\pqty{D_g\nabla{\phi_{\alpha,g}}}
+    + \Sigma_{r,g}\phi_{\alpha,g}
+    -
+    \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{\alpha,g'}
+      & =
+    \frac{\chi_g}{k_{\mathrm{eff},\alpha}}
+    \sum_{g'=1}^G
+    \nu\Sigma_{f,g'}\phi_{\alpha,g'}
+      &     & \text{in } \Omega,         \\
+    \phi_{\alpha,g}
+      & = 0
+      &     & \text{on } \partial\Omega,
+  \end{aligned}
+\end{equation}
+for $g\in\bb{1,G}$, where $\pqty{k_{\mathrm{eff},\alpha},\Phi_\alpha}$ is the fundamental eigenpair. As usual, the fission spectrum $\chi_g$ is assumed to be independent of the energy of the incident neutron.
+
+We introduce the operators $\mathcal{H}$ and $\mathcal{F}$ by
+\begin{align}
+  \pqty{\mathcal{H}\Phi}_g
+   & =
+  -\div\pqty{D_g\nabla{\phi_g}}
+  + \Sigma_{r,g}\phi_g
+  -
+  \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'},       \\
+  \pqty{\mathcal{F}\Phi}_g
+   & =
+  \chi_g
+  \sum_{g'=1}^G
+  \nu\Sigma_{f,g'}\phi_{g'}.
+\end{align}
+The criticality problem can then be written as
+\begin{equation}
+  \mathcal{H}\Phi_\alpha
+  =
+  \frac{1}{k_{\mathrm{eff},\alpha}}
+  \mathcal{F}\Phi_\alpha.
+\end{equation}
+Equivalently, assuming that $\mathcal{H}$ is invertible,
+\begin{equation}
+  \mathcal{T}\Phi_\alpha
+  =
+  k_{\mathrm{eff},\alpha}\Phi_\alpha,
+  \qquad
+  \mathcal{T}\coloneq\mathcal{H}^{-1}\mathcal{F}.
+\end{equation}
+
+\begin{lemma}[Krein--Rutman]\label{lem:krein_rutman}
+  Under the usual positivity and compactness assumptions on $\mathcal{T}$, there exists a simple dominant eigenvalue $k_{\mathrm{eff},\alpha}>0$ of $\mathcal{T}$, and the corresponding eigenfunction $\Phi_\alpha$ can be chosen positive in $\Omega$.
+\end{lemma}
+
+As before, we assume that the coefficients $D_g$, $\Sigma_{r,g}$, $\Sigma_{s,g'\to g}$, $\chi_g$, and $\nu\Sigma_{f,g}$ depend on the optimisation variable $\alpha\in\mathcal{A}$.
+
+\subsubsection{Normalisation as an additional constraint}
+
+Since the criticality problem is homogeneous, the eigenfunction $\Phi_\alpha$ is only defined up to a multiplicative constant. We first treat the normalisation by adding it as an explicit constraint. We impose
+\begin{equation}\label{eq:neutro_multigroup_normalisation_constraint}
+  \mathcal{N}\pqty{\Phi_\alpha}
+  =
+  \frac{1}{2}
+  \pqty{
+    \sum_{g=1}^G
+    \int_\Omega \phi_{\alpha,g}^2\dd{x}
+    -
+    1
+  }
+  =
+  0.
+\end{equation}
+We consider the response
+\begin{equation}\label{eq:neutro_cost_multigroup_crit}
+  J\pqty{\alpha}
+  =
+  \kappa\pqty{k_{\mathrm{eff},\alpha}}
+  +
+  \int_\Omega j\pqty{\alpha,\Phi_\alpha}\dd{x}.
+\end{equation}
+
+The corresponding Lagrangian is
+\begin{equation}\label{eq:neutro_lagrangian_multigroup_crit}
+  \begin{aligned}
+    \mathcal{L}\pqty{\alpha,k,\Phi,P,\gamma}
+     & =
+    \kappa\pqty{k}
+    +
+    \int_\Omega j\pqty{\alpha,\Phi}\dd{x}                         \\
+     & \quad
+    +
+    \sum_{g=1}^G
+    \int_\Omega
+    \pqty{
+      D_g\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
+      + \Sigma_{r,g}\pqty{\alpha}\phi_g p_g
+    }
+    \dd{x}                                                        \\
+     & \quad
+    -
+    \sum_{g=1}^G
+    \int_\Omega
+    \sum_{g'<g}
+    \Sigma_{s,g'\to g}\pqty{\alpha}\phi_{g'}p_g
+    \dd{x}                                                        \\
+     & \quad
+    -
+    \frac{1}{k}
+    \sum_{g=1}^G
+    \int_\Omega
+    \chi_g\pqty{\alpha}
+    \pqty{
+      \sum_{g'=1}^G
+      \nu\Sigma_{f,g'}\pqty{\alpha}\phi_{g'}
+    }
+    p_g
+    \dd{x}                                                        \\
+     & \quad
+    +
+    \frac{\gamma}{2}
+    \pqty{
+      \sum_{g=1}^G
+      \int_\Omega \phi_g^2\dd{x}
+      -
+      1
+    }.
+  \end{aligned}
+\end{equation}
+Here $P\in\mathcal{V}$ is the adjoint variable associated with the criticality equation, while $\gamma\in\mathbb{R}$ is the Lagrange multiplier associated with the normalisation constraint \cref{eq:neutro_multigroup_normalisation_constraint}.
+
+Stationarity with respect to $P$ gives the criticality problem \cref{eq:neutro_pb_multigroup_crit}. Stationarity with respect to $\gamma$ gives the normalisation condition \cref{eq:neutro_multigroup_normalisation_constraint}. The adjoint state is obtained by imposing stationarity with respect to $\Phi$. Thus, for each $g\in\bb{1,G}$, the adjoint state $P_\alpha=\pqty{p_{\alpha,g}}_{g=1}^G$ satisfies
+\begin{equation}\label{eq:neutro_adjoint_multigroup_crit}
+  \begin{aligned}
+    &
+    \int_\Omega
+    \pdv{j}{\phi_g}\pqty{\alpha,\Phi_\alpha}\psi_g\dd{x}
+    +
+    \int_\Omega
+    D_g\pqty{\alpha}\nabla{\psi_g}\cdot\nabla{p_{\alpha,g}}\dd{x}
+    +
+    \int_\Omega
+    \Sigma_{r,g}\pqty{\alpha}\psi_g p_{\alpha,g}\dd{x}
+    \\
+    & \quad
+    -
+    \sum_{g'>g}
+    \int_\Omega
+    \Sigma_{s,g\to g'}\pqty{\alpha}\psi_g p_{\alpha,g'}\dd{x}
+    -
+    \frac{1}{k_{\mathrm{eff},\alpha}}
+    \sum_{g'=1}^G
+    \int_\Omega
+    \nu\Sigma_{f,g}\pqty{\alpha}\chi_{g'}\pqty{\alpha}
+    \psi_g p_{\alpha,g'}\dd{x}
+    \\
+    & \quad
+    +
+    \gamma_\alpha
+    \int_\Omega
+    \phi_{\alpha,g}\psi_g\dd{x}
+    =
+    0
+    \quad
+    \forall\psi_g\in H^1_0\pqty{\Omega}.
+  \end{aligned}
+\end{equation}
+Equivalently, in strong form,
+\begin{equation}\label{eq:neutro_adjoint_var_multigroup_crit}
+  \begin{aligned}
+    -\div\pqty{D_g\pqty{\alpha}\nabla{p_{\alpha,g}}}
+    + \Sigma_{r,g}\pqty{\alpha}p_{\alpha,g}
+    -
+    \sum_{g'>g}\Sigma_{s,g\to g'}\pqty{\alpha}p_{\alpha,g'}
+    -
+    \frac{\nu\Sigma_{f,g}\pqty{\alpha}}{k_{\mathrm{eff},\alpha}}
+    \sum_{g'=1}^G
+    \chi_{g'}\pqty{\alpha}p_{\alpha,g'}
+      & =
+    -\pdv{j}{\phi_g}\pqty{\alpha,\Phi_\alpha}
+    -
+    \gamma_\alpha\phi_{\alpha,g}
+      &     & \text{in } \Omega,         \\
+    p_{\alpha,g}
+      & = 0
+      &     & \text{on } \partial\Omega.
+  \end{aligned}
+\end{equation}
+
+The remaining stationarity condition is obtained by differentiating the Lagrangian with respect to $k$:
+\begin{equation}\label{eq:neutro_adjoint_multigroup_crit_keff}
+  \kappa'\pqty{k_{\mathrm{eff},\alpha}}
+  +
+  \frac{1}{k_{\mathrm{eff},\alpha}^2}
+  \sum_{g=1}^G
+  \int_\Omega
+  \chi_g\pqty{\alpha}
+  \pqty{
+    \sum_{g'=1}^G
+    \nu\Sigma_{f,g'}\pqty{\alpha}\phi_{\alpha,g'}
+  }
+  p_{\alpha,g}
+  \dd{x}
+  =
+  0.
+\end{equation}
+
+\paragraph{Solvability and gauge of the adjoint state}
+Let
+\begin{equation}
+  \mathcal{A}_\alpha
+  =
+  \mathcal{H}_\alpha
+  -
+  \frac{1}{k_{\mathrm{eff},\alpha}}\mathcal{F}_\alpha.
+\end{equation}
+The operator $\mathcal{A}_\alpha$ is singular, since $\mathcal{A}_\alpha\Phi_\alpha=0$. Therefore, the adjoint equation involves the singular operator $\mathcal{A}_\alpha^*$. The scalar multiplier $\gamma_\alpha$ is not a physical response: it is the multiplier associated with the chosen normalisation of the direct eigenfunction. Its role is to enforce the solvability condition of the adjoint equation.
+
+Indeed, by the Fredholm alternative, the equation
+\begin{equation}
+  \mathcal{A}_\alpha^*P_\alpha
+  =
+  -\pdv{J}{\Phi}\pqty{\alpha,\Phi_\alpha}
+  -
+  \gamma_\alpha\Phi_\alpha
+\end{equation}
+is solvable only if the right-hand side is orthogonal to $\ker{\mathcal{A}_\alpha}=\spn\Bqty{\Phi_\alpha}$. With the normalisation \cref{eq:neutro_multigroup_normalisation_constraint}, this gives
+\begin{equation}\label{eq:neutro_gamma_multigroup_crit}
+  \gamma_\alpha
+  =
+  -
+  \sum_{g=1}^G
+  \int_\Omega
+  \pdv{j}{\phi_g}\pqty{\alpha,\Phi_\alpha}
+  \phi_{\alpha,g}
+  \dd{x}.
+\end{equation}
+
+The adjoint state itself is not unique before imposing an additional gauge condition. If $P_\alpha$ is one solution of \cref{eq:neutro_adjoint_var_multigroup_crit}, then $P_\alpha+c\Phi_\alpha^*$ is also a solution, where $\Phi_\alpha^*$ spans $\ker{\mathcal{A}_\alpha^*}$. In general, $\Phi_\alpha^*$ is the fundamental adjoint eigenfunction and is not equal to $\Phi_\alpha$. The condition \cref{eq:neutro_adjoint_multigroup_crit_keff} fixes the remaining scalar degree of freedom, and therefore selects a unique representative of the adjoint state.
+
+\begin{remark}[Self-adjointness in the one-group critical problem]\label{rem:neutro_self_adjoint_critical}
+  When $G=1$, the scattering coupling disappears and the fission operator reduces to multiplication by $\nu\Sigma_f$. Under the same assumptions as in \cref{rem:neutro_self_adjoint_source}, both $\mathcal{H}$ and $\mathcal{F}$ are self-adjoint, and therefore so is
+  \begin{equation}
+    \mathcal{A}
+    =
+    \mathcal{H}
+    -
+    \frac{1}{k_{\mathrm{eff}}}\mathcal{F}.
+  \end{equation}
+  In that case, the kernel of the adjoint operator is generated by the direct flux itself. For $G>1$, this is generally no longer true: the scattering operator is transposed in the adjoint equation, and the fission operator has adjoint action
+  \begin{equation}
+    \pqty{\mathcal{F}^*P}_g
+    =
+    \nu\Sigma_{f,g}
+    \sum_{g'=1}^G
+    \chi_{g'}p_{g'}.
+  \end{equation}
+\end{remark}
+
+\begin{theorem}\label{thm:neutro_gradient_multigroup_crit}
+  Let $\pqty{k_{\mathrm{eff},\alpha},\Phi_\alpha}$ be the fundamental eigenpair of \cref{eq:neutro_pb_multigroup_crit}, normalised by \cref{eq:neutro_multigroup_normalisation_constraint}. Let $P_\alpha$ be the solution of the adjoint problem \cref{eq:neutro_adjoint_var_multigroup_crit}, with $\gamma_\alpha$ given by \cref{eq:neutro_gamma_multigroup_crit}, and satisfying the gauge condition \cref{eq:neutro_adjoint_multigroup_crit_keff}. Then, for any admissible perturbation direction $\eta\in\mathcal{A}$,
+  \begin{equation}\label{eq:neutro_directional_sensitivity_multigroup_crit}
+    \begin{aligned}
+      J'\pqty{\alpha}\pqty{\eta}
+       & =
+      \int_\Omega
+      \pdv{j}{\alpha}\pqty{\alpha,\Phi_\alpha}\pqty{\eta}
+      \dd{x}                                                    \\
+       & \quad
+      +
+      \sum_{g=1}^G
+      \int_\Omega
+      \pqty{
+        D'_{g,\alpha}\pqty{\eta}\nabla{\phi_{\alpha,g}}\cdot\nabla{p_{\alpha,g}}
+        +
+        \Sigma'_{r,g,\alpha}\pqty{\eta}\phi_{\alpha,g}p_{\alpha,g}
+      }
+      \dd{x}                                                    \\
+       & \quad
+      -
+      \sum_{g=1}^G
+      \sum_{g'<g}
+      \int_\Omega
+      \Sigma'_{s,g'\to g,\alpha}\pqty{\eta}
+      \phi_{\alpha,g'}p_{\alpha,g}
+      \dd{x}                                                    \\
+       & \quad
+      -
+      \frac{1}{k_{\mathrm{eff},\alpha}}
+      \sum_{g=1}^G
+      \int_\Omega
+      \chi'_{g,\alpha}\pqty{\eta}
+      \pqty{
+        \sum_{g'=1}^G
+        \nu\Sigma_{f,g'}\pqty{\alpha}\phi_{\alpha,g'}
+      }
+      p_{\alpha,g}
+      \dd{x}                                                    \\
+       & \quad
+      -
+      \frac{1}{k_{\mathrm{eff},\alpha}}
+      \sum_{g=1}^G
+      \int_\Omega
+      \chi_g\pqty{\alpha}
+      \pqty{
+        \sum_{g'=1}^G
+        \pqty{\nu\Sigma_{f,g'}}'_{\alpha}\pqty{\eta}
+        \phi_{\alpha,g'}
+      }
+      p_{\alpha,g}
+      \dd{x}.
+    \end{aligned}
+  \end{equation}
+\end{theorem}
+
+\begin{proof}
+  Since $\pqty{k_{\mathrm{eff},\alpha},\Phi_\alpha}$ satisfies the criticality equation and the normalisation constraint, one has
+  \begin{equation}
+    J\pqty{\alpha}
+    =
+    \mathcal{L}\pqty{\alpha,k_{\mathrm{eff},\alpha},\Phi_\alpha,P,\gamma}
+    \quad
+    \forall P\in\mathcal{V},
+    \quad
+    \forall \gamma\in\mathbb{R}.
+  \end{equation}
+  Differentiating this identity with respect to $\alpha$ in a direction $\eta$ gives terms involving $\Phi'_\alpha\pqty{\eta}$, $k'_{\mathrm{eff},\alpha}\pqty{\eta}$, and the explicit derivative with respect to $\alpha$. Choosing $P=P_\alpha$ and $\gamma=\gamma_\alpha$ makes the term involving $\Phi'_\alpha\pqty{\eta}$ vanish by the adjoint equation \cref{eq:neutro_adjoint_multigroup_crit}. The term involving $k'_{\mathrm{eff},\alpha}\pqty{\eta}$ vanishes by \cref{eq:neutro_adjoint_multigroup_crit_keff}. Therefore,
+  \begin{equation}
+    J'\pqty{\alpha}\pqty{\eta}
+    =
+    \pdv{\mathcal{L}}{\alpha}
+    \pqty{\alpha,k_{\mathrm{eff},\alpha},\Phi_\alpha,P_\alpha,\gamma_\alpha}
+    \pqty{\eta},
+  \end{equation}
+  which gives \cref{eq:neutro_directional_sensitivity_multigroup_crit} by direct differentiation.
+\end{proof}
+
+\subsubsection{Alternative treatment: normalised flux in the response}
+
+The previous derivation imposed the flux normalisation as an additional constraint. Equivalently, one may leave the direct eigenfunction unnormalised and define the response in terms of the normalised flux. Let
+\begin{equation}\label{eq:neutro_multigroup_flux_normalisation}
+  \varphi_\alpha
+  =
+  \frac{\Phi_\alpha}{\norm{\Phi_\alpha}_{\mathcal{V}}},
+  \qquad
+  \norm{\Phi_\alpha}_{\mathcal{V}}^2
+  =
+  \sum_{g=1}^G
+  \int_\Omega \phi_{\alpha,g}^2\dd{x}.
+\end{equation}
+We then consider
+\begin{equation}\label{eq:neutro_cost_multigroup_crit_normalised}
+  J\pqty{\alpha}
+  =
+  \kappa\pqty{k_{\mathrm{eff},\alpha}}
+  +
+  \int_\Omega j\pqty{\alpha,\varphi_\alpha}\dd{x}.
+\end{equation}
+For any perturbation $\Psi\in\mathcal{V}$, the derivative of the normalised flux is
+\begin{equation}\label{eq:neutro_multigroup_varphi_derivative}
+  \varphi'\pqty{\Phi}\pqty{\Psi}
+  =
+  \frac{\Psi-\varphi\sprod{\varphi}{\Psi}_{\mathcal{V}}}
+  {\norm{\Phi}_{\mathcal{V}}}.
+\end{equation}
+Equivalently, this can be written as the action of a linear operator:
+\begin{equation}\label{eq:neutro_multigroup_varphi_derivative_projection}
+  \varphi'\pqty{\Phi}
+  =
+  \frac{\Id-\varphi\otimes\varphi}
+  {\norm{\Phi}_{\mathcal{V}}},
+\end{equation}
+where $\Id$ is the identity operator and $\varphi\otimes\varphi$ is the rank-one operator defined by
+\begin{equation}
+  \pqty{\varphi\otimes\varphi}\Psi
+  =
+  \varphi\sprod{\varphi}{\Psi}_{\mathcal{V}}.
+\end{equation}
+The operator $\Id-\varphi\otimes\varphi$ is the orthogonal projection onto the subspace of functions orthogonal to $\varphi$.
+
+Using this formulation, no additional scalar multiplier $\gamma$ is needed. The adjoint equation is obtained by replacing the derivative of $j$ with respect to $\Phi$ by its projected counterpart. More precisely,
+\begin{equation}\label{eq:neutro_adjoint_var_multigroup_crit_normalised}
+  \begin{aligned}
+    -\div\pqty{D_g\pqty{\alpha}\nabla{p_{\alpha,g}}}
+    + \Sigma_{r,g}\pqty{\alpha}p_{\alpha,g}
+    -
+    \sum_{g'>g}\Sigma_{s,g\to g'}\pqty{\alpha}p_{\alpha,g'}
+    -
+    \frac{\nu\Sigma_{f,g}\pqty{\alpha}}{k_{\mathrm{eff},\alpha}}
+    \sum_{g'=1}^G
+    \chi_{g'}\pqty{\alpha}p_{\alpha,g'}
+      & =
+    \frac{1}{\norm{\Phi_\alpha}_{\mathcal{V}}}
+    \pqty{
+      \varphi_{\alpha,g}
+      \sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi_\alpha}}{\varphi_\alpha}_{\mathcal{V}}
+      -
+      \pdv{j}{\varphi_g}\pqty{\alpha,\varphi_\alpha}
+    }
+      &     & \text{in } \Omega,         \\
+    p_{\alpha,g}
+      & = 0
+      &     & \text{on } \partial\Omega.
+  \end{aligned}
+\end{equation}
+This equation is the same adjoint equation as \cref{eq:neutro_adjoint_var_multigroup_crit} written with the normalisation embedded in the response. Indeed, if one imposes $\norm{\Phi_\alpha}_{\mathcal{V}}=1$, then $\varphi_\alpha=\Phi_\alpha$ and the projected source term in \cref{eq:neutro_adjoint_var_multigroup_crit_normalised} corresponds to choosing $\gamma_\alpha$ according to \cref{eq:neutro_gamma_multigroup_crit}.
+
+Both normalisation treatments are equivalent at the continuous level. The first one makes the normalisation constraint and its multiplier explicit; the second one avoids introducing $\gamma_\alpha$, but makes the derivative of the normalised flux appear through the projection operator $\Id-\varphi\otimes\varphi$.

@@ -1,0 +1,88 @@
+\section{Variational formulations and Sobolev spaces}\label{sec:variational_formulations}
+
+The \acp{PDE} considered in the following sections of this chapter are written in variational form. This is the natural framework used for the optimisation (or sensitivity analysis, in our case) of \ac{PDE}-constrained problems, because it allows us to work with weak solutions in Sobolev spaces.
+
+\subsection{Sobolev spaces and traces}
+
+Let $\Omega\subset\mathbb{R}^d$ be a bounded regular domain. We recall the definition of the Lebesgue and Sobolev spaces used in the following sections. The Lebesgue space of square-integrable functions $L^2\pqty{\Omega}$ is defined by
+\begin{equation}
+    L^2\pqty{\Omega} = \Bqty{u:\Omega\to\mathbb{R},\, \int_\Omega \abs{u}^2 \dd{x} < +\infty},
+\end{equation}
+and it is a Hilbert space with the scalar product
+\begin{equation}\label{eq:L2_inner_product}
+    \sprod{u}{v}_{L^2\pqty{\Omega}} = \int_\Omega uv\dd{x}.
+\end{equation}
+The Sobolev space $H^1\pqty{\Omega}$ of functions with square-integrable first-order weak derivatives is defined by
+\begin{equation}
+    H^1\pqty{\Omega} = \Bqty{u\in L^2\pqty{\Omega},\, \pdv{u}{x_i}\in L^2\pqty{\Omega},\, i\in\bb{1,d}}.
+\end{equation}
+It is also a Hilbert space for the scalar product
+\begin{equation}
+    \sprod{u}{v}_{H^1\pqty{\Omega}} = \int_\Omega uv\dd{x} + \int_\Omega \nabla u\cdot\nabla v\dd{x}.
+\end{equation}
+
+Since functions in $H^1\pqty{\Omega}$ are not necessarily continuous, their values on the boundary $\partial\Omega$ are not defined pointwise in the classical sense. Boundary conditions must therefore be understood through the trace operator.
+
+\begin{theorem}[Trace theorem]\label{thm:trace}
+    Let $\Omega\subset\mathbb{R}^d$ be a bounded regular open set of class $C^1$. The trace operator, initially defined for sufficiently regular functions by
+    \begin{equation}
+        \gamma_0 v = v_{\mid\partial\Omega},
+    \end{equation}
+    extends by continuity to a linear continuous operator
+    \begin{equation}
+        \gamma_0 : H^1\pqty{\Omega} \to L^2\pqty{\partial\Omega}.
+    \end{equation}
+    In particular, there exists a constant $C>0$ such that, for all $v\in H^1\pqty{\Omega}$,
+    \begin{equation}
+        \norm{\gamma_0 v}_{L^2\pqty{\partial\Omega}} \leq C\norm{v}_{H^1\pqty{\Omega}}.
+    \end{equation}
+\end{theorem}
+
+We then define the Sobolev space of functions with zero trace on the boundary by
+\begin{equation}\label{eq:H1_0}
+    H^1_0\pqty{\Omega} = \Bqty{u\in H^1\pqty{\Omega},\, \gamma_0 u = 0 \text{ on } \partial\Omega}.
+\end{equation}
+Its dual space is denoted by $H^{-1}\pqty{\Omega}$.
+
+\subsection{Weak formulations and Lax--Milgram}
+
+The weak formulation of an elliptic equation is obtained by multiplying the strong equation by a test function and integrating by parts. For instance, consider the Poisson problem
+\begin{equation}\label{eq:generic_poisson_strong}
+    \begin{aligned}
+        -\Delta u & = f &  & \text{in } \Omega,         \\
+        u         & = 0 &  & \text{on } \partial\Omega.
+    \end{aligned}
+\end{equation}
+Multiplying by $v\in H^1_0\pqty{\Omega}$ and using Green's formula gives
+\begin{equation}
+    \int_\Omega \nabla u\cdot\nabla v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
+\end{equation}
+The boundary term vanishes because the test functions are zero on $\partial\Omega$. Thus, the variational formulation of \cref{eq:generic_poisson_strong} is: find $u\in H^1_0\pqty{\Omega}$ such that
+\begin{equation}\label{eq:generic_variational_form}
+    a\pqty{u,v} = L\pqty{v} \quad \forall v\in H^1_0\pqty{\Omega},
+\end{equation}
+where
+\begin{equation}
+    a\pqty{u,v} = \int_\Omega \nabla u\cdot\nabla v\dd{x},
+    \qquad L\pqty{v} = \int_\Omega fv\dd{x}.
+\end{equation}
+
+More generally, if $V$ is a Hilbert space, a variational problem consists in finding $u\in V$ such that
+\begin{equation}\label{eq:abstract_variational_problem}
+    a\pqty{u,v} = L\pqty{v} \quad \forall v\in V,
+\end{equation}
+where $a$ is a bilinear form on $V\times V$ and $L$ is a linear form on $V$.
+
+\begin{theorem}[Lax--Milgram]\label{thm:lax_milgram}
+    Let $V$ be a Hilbert space. Let $L:V\to\mathbb{R}$ be a continuous linear form, and let $a:V\times V\to\mathbb{R}$ be a continuous bilinear form. Assume furthermore that $a$ is coercive, i.e. there exists $\nu>0$ such that
+    \begin{equation}
+        a\pqty{v,v} \geq \nu\norm{v}_V^2 \quad \forall v\in V.
+    \end{equation}
+    Then, there exists a unique $u\in V$ satisfying
+    \begin{equation}
+        a\pqty{u,v} = L\pqty{v} \quad \forall v\in V.
+    \end{equation}
+\end{theorem}
+
+In practice, \cref{thm:lax_milgram} is used to establish the well-posedness of linear elliptic variational problems, such as we will see in the following \cref{sec:opti_neutronics}.
+% For the Poisson problem above, if $f\in L^2\pqty{\Omega}$, then the linear form $L$ is continuous on $H^1_0\pqty{\Omega}$ by the Cauchy--Schwarz inequality. The bilinear form $a$ is also continuous on $H^1_0\pqty{\Omega}$, and it is coercive on $H^1_0\pqty{\Omega}$ by Poincaré's inequality. Therefore, the Poisson problem admits a unique weak solution.

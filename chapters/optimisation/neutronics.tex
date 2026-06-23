@@ -1,549 +1,518 @@
-\section{Sensitivity Analysis of Neutron Diffusion Problems}\label{sec:gregoire_pb}
+\section{Sensitivity Analysis of Neutron Diffusion Problems}\label{sec:opti_neutronics}
 
-This section treats the sensitivity analysis of a diffusion problem with respect to the coefficients of the problem. We first consider the case of a non-critical problem, and then generalise to the critical case.
-The approach follows the Lagrangian framework introduced in \cref{sec:sensitivity_design_parameters}.
+This section treats the sensitivity analysis of a diffusion problem with respect to the coefficients of the problem. We first consider the case of a source problem, and then that of a critical problem.
+We first write the problems (and the operators) in their strong form for readability, but we then systematically use the variational approach introduced in \cref{sec:variational_formulations} combined with the Lagrangian framework introduced in \cref{sec:sensitivity_design_parameters} to work on the sensitivity problems.
 
 \subsection{Source problem}
 
-Let $\Omega \subset \mathbb{R}^d$ be a regular bounded open set. We consider the following diffusion problem:
-\begin{equation}\label{eq:gregoire_pb}
+Let $\Omega \subset \mathbb{R}^d$ be a regular bounded open set. We denote by $\nabla$ the spatial gradient operator and by $\div$ the divergence operator with respect to $x\in\Omega$.
+% \footnote{For a scalar field $\phi:\Omega\to\mathbb{R}$, $\nabla\phi=\pqty{\pdv{\phi}{x_1},\ldots,\pdv{\phi}{x_d}}^\top$. For a vector field $w:\Omega\to\mathbb{R}^d$, $\div w=\sum_{i=1}^d \pdv{w_i}{x_i}$.}
+We consider the following diffusion problem:
+\begin{equation}\label{eq:neutro_pb}
   \begin{aligned}
-    -\div{D\grad{\phi}} + \Sigma_a\phi & = S & \text{in } \Omega,         \\
-    \phi                               & = 0 & \text{on } \partial\Omega,
+    -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi & = S & \text{in } \Omega,         \\
+    \phi                                     & = 0 & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-where $S$ is the neutron source, $\Sigma_a\geq 0$ is the macroscopic absorption cross-section, and $D\p*{x}\geq D_0>0$ is the diffusion coefficient.
-We may define the operator $\mathcal{H}$ associated to \cref{eq:gregoire_pb} by
+where $S\pqty{x}$ is the neutron source, $\Sigma_a\pqty{x}\geq 0$ is the macroscopic absorption cross-section, and $D\pqty{x}\geq D_0>0$ is the diffusion coefficient.
+We may define the operator $\mathcal{H}$ associated to \cref{eq:neutro_pb} by
 \begin{equation}
-  \mathcal{H}\p*{\phi} = -\div{D\grad{\phi}} + \Sigma_a\phi.
+  \mathcal{H}\pqty{\phi} = -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi.
 \end{equation}
-Multiplying the first equation in \cref{eq:gregoire_pb} by a test function $\psi$ and integrating over $\Omega$ yields the variational formulation of the problem.
+Multiplying the first equation in \cref{eq:neutro_pb} by a test function $\psi$ and integrating over $\Omega$ yields the variational formulation of the problem.\footnote{The operators are introduced in strong form for readability, but their rigorous definition is given in variational form.}
 
-\begin{problem}[Source diffusion]\label{prob:gregoire_var}
-Find $\phi \in H^1_0\p*{\Omega}$ such that
-\begin{equation}\label{eq:gregoire_var}
-  \int_{\Omega} D \grad{\phi}\cdot\grad{\psi} \dd{x}
+\begin{problem}[Source diffusion]\label{prob:neutro_var}
+Find $\phi \in H^1_0\pqty{\Omega}$ such that
+\begin{equation}\label{eq:neutro_var}
+  \int_{\Omega} D \nabla{\phi}\cdot\nabla{\psi} \dd{x}
   + \int_{\Omega} \Sigma_a \phi \psi \dd{x}
   = \int_{\Omega} S\psi \dd{x}
-  \quad \forall \psi \in H^1_0\p*{\Omega}.
+  \quad \forall \psi \in H^1_0\pqty{\Omega},
 \end{equation}
 \end{problem}
+where $H^1_0\pqty{\Omega}$ is given by \cref{eq:H1_0}.
 
-Here,
-\begin{equation}
-  H^1_0\p*{\Omega}
-  =
-  \cb{\psi\in H^1\p*{\Omega} \mid \psi = 0 \text{ on } \partial\Omega}.
-\end{equation}
-Under the assumptions $D\in L^\infty\p*{\Omega}$, $D\p*{x}\geq D_0>0$, $\Sigma_a\in L^\infty\p*{\Omega}$, $\Sigma_a\geq 0$, and $S\in L^2\p*{\Omega}$, there exists a unique solution $\phi\in H^1_0\p*{\Omega}$ to \cref{eq:gregoire_var}.
+% Here,
+% \begin{equation}
+%   H^1_0\pqty{\Omega} = \Bqty{\psi\in H^1\pqty{\Omega} \mid \psi = 0 \text{ on } \partial\Omega}.
+% \end{equation}
+Under the assumptions $D\in L^\infty\pqty{\Omega}$, $D\pqty{x}\geq D_0>0$, $\Sigma_a\in L^\infty\pqty{\Omega}$, $\Sigma_a\geq 0$, and $S\in L^2\pqty{\Omega}$, there exists a unique solution $\phi\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_var} by \cref{thm:lax_milgram}.
 
 Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a function $\alpha\colon\Omega\to\mathbb{R}$.
 We assume that, for all admissible functions $\alpha$,
 \begin{align}
-  D\p*{\alpha}        & \geq D_0 > 0,                                   \\
-  \Sigma_a\p*{\alpha} & \geq 0,                                         \\
-  S\p*{\alpha}        & \geq 0, \qquad S\p*{\alpha} \in L^2\p*{\Omega}.
+  D\pqty{\alpha}        & \geq D_0 > 0,                                       \\
+  \Sigma_a\pqty{\alpha} & \geq 0,                                             \\
+  S\pqty{\alpha}        & \geq 0, \qquad S\pqty{\alpha} \in L^2\pqty{\Omega}.
 \end{align}
-The function $\alpha\p*{x}$ is the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}.
+The function $\alpha\pqty{x}$ is the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}. For instance, $\alpha$ may represent the fuel enrichment distribution in the fissile medium.
 
-We consider the following optimisation problem:
-\begin{equation}\label{eq:gregoire_opt_pb}
-  \min_{\alpha \in \mathcal{A}} J\p*{\alpha} = \min_{\alpha \in \mathcal{A}} \int_\Omega j\p*{\alpha,\phi_\alpha} \dd{x},
+We consider the following problem.
+\begin{problem}[Sensitivity analysis of the source diffusion problem]\label{prob:neutro_source_sensitivity}
+Given an admissible design variable $\alpha\in\mathcal{A}$, let $\phi_\alpha$ be the solution to \cref{eq:neutro_var}, with coefficients $D\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and source $S\pqty{\alpha}$. The objective is to compute the derivative of the map
+\begin{equation}
+  \alpha \mapsto J\pqty{\alpha,\phi_\alpha} = \int_\Omega j\pqty{\alpha,\phi_\alpha}\dd{x}.
 \end{equation}
-with $j\colon\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ a regular function which verifies suitable growth conditions.
-Here $\mathcal{A}$ denotes the set of admissible optimisation variables. In the following, we may take $\mathcal{A}\subset L^2\p*{\Omega}$, which is a Hilbert space.
-Clearly, since $\phi_\alpha$ is the solution to \cref{eq:gregoire_pb}, it indirectly depends on $\alpha$. For readability, we will often simply write $\phi$ instead of $\phi_\alpha$.
+\end{problem}
+% We consider the following optimisation problem:
+% \begin{equation}\label{eq:neutro_opt_pb}
+%   \min_{\alpha \in \mathcal{A}} J\pqty{\alpha} = \min_{\alpha \in \mathcal{A}} \int_\Omega j\pqty{\alpha,\phi_\alpha} \dd{x},
+% \end{equation}
+% with $j\colon\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ a regular function which verifies suitable growth conditions.
+Here $\mathcal{A}$ denotes the set of admissible optimisation variables. In the following, we may take $\mathcal{A}\subset L^2\pqty{\Omega}$, which is a Hilbert space.
+Clearly, since $\phi_\alpha$ is the solution to \cref{eq:neutro_var}, it indirectly depends on $\alpha$. For readability, we will often simply write $\phi$ instead of $\phi_\alpha$.
 
-The goal is to compute the sensitivity of $J$ with respect to $\alpha$, i.e. $J'\p*{\alpha}$.
+% The goal is to compute the sensitivity of $J$ with respect to $\alpha$, i.e. $J'\pqty{\alpha}$.
 \begin{remark}
-  While $J$ is a functional, since for each function $\alpha$, $J\p*{\alpha}$ is a real number, the gradient $J'\p*{\alpha}$ may be identified with a function on $\Omega$ when the derivative is represented in $L^2\p*{\Omega}$.
+  While $J$ is a functional, since for each function $\alpha$, $J\pqty{\alpha}$ is a real number, the gradient $J'\pqty{\alpha}$ may be identified with a function on $\Omega$ when the derivative is represented in $L^2\pqty{\Omega}$.
 \end{remark}
 
-Following \cref{eq:parametrised_constraint}, we introduce the residual $F\p*{\phi,\alpha}\in H^{-1}\p*{\Omega}$ defined by
-\begin{equation}\label{eq:gregoire_residual}
-  \sprod{F\p*{\phi,\alpha}}{\psi}
-  = \int_{\Omega} D\p*{\alpha} \grad{\phi}\cdot\grad{\psi} \dd{x}
-  + \int_{\Omega} \Sigma_a\p*{\alpha} \phi \psi \dd{x}
-  - \int_{\Omega} S\p*{\alpha}\psi \dd{x}
-  \quad \forall \psi\in H^1_0\p*{\Omega}.
+Following \cref{eq:parametrised_constraint}, we introduce the residual $F\pqty{\alpha,\phi}$ defined by
+\begin{equation}\label{eq:neutro_residual}
+  \sprod{F\pqty{\alpha,\phi}}{\psi}
+  = \int_{\Omega} D\pqty{\alpha} \nabla{\phi}\cdot\nabla{\psi} \dd{x}
+  + \int_{\Omega} \Sigma_a\pqty{\alpha} \phi \psi \dd{x}
+  - \int_{\Omega} S\pqty{\alpha}\psi \dd{x}
+  \quad \forall \psi\in H^1_0\pqty{\Omega}.
 \end{equation}
-The state equation is therefore
-\begin{equation}\label{eq:gregoire_parametrised_constraint}
-  F\p*{\phi,\alpha}=0 \quad \text{in } H^{-1}\p*{\Omega}.
+The state equation is therefore given by
+\begin{equation}\label{eq:neutro_parametrised_constraint}
+  \sprod{F\pqty{\alpha,\phi}}{\psi} = 0 \quad \forall \psi\in H^1_0\pqty{\Omega}.
 \end{equation}
 
 As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce a Lagrangian
-\begin{equation}\label{eq:gregoire_lagrangian}
-  \mathcal{L}\p*{\alpha,\hat{\phi},\hat{p}}
-  =
-  \int_\Omega j\p*{\alpha,\hat{\phi}} \dd{x}
-  +
-  \int_\Omega
-  \p*{
-    D\p*{\alpha}\grad{\hat{\phi}}\cdot\grad{\hat{p}}
-    + \Sigma_a\p*{\alpha}\hat{\phi}\hat{p}
-    - S\p*{\alpha}\hat{p}
-  }
-  \dd{x},
+\begin{equation}\label{eq:neutro_lagrangian}
+  \begin{aligned}
+    \mathcal{L}\pqty{\alpha,\hat{\phi},\hat{p}}
+     & = J\pqty{\alpha} + \sprod{F\pqty{\alpha,\hat{\phi}}}{\hat{p}} \\
+     & = \int_\Omega j\pqty{\alpha,\hat{\phi}} \dd{x}
+    + \int_\Omega \pqty{
+      D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
+      + \Sigma_a\pqty{\alpha}\hat{\phi}\hat{p}
+      - S\pqty{\alpha}\hat{p}
+    } \dd{x},
+  \end{aligned}
 \end{equation}
-for $\alpha\in\mathcal{A}$ and for generic functions $\hat{\phi},\,\hat{p}\in H^1_0\p*{\Omega}$.
+for $\alpha\in\mathcal{A}$ and for generic functions $\hat{\phi},\,\hat{p}\in H^1_0\pqty{\Omega}$.
 The Lagrangian is such that
-\begin{equation}\label{eq:gregoire_lagrangian_def}
-  \sprod{\pdv{\mathcal{L}}{\hat{p}}\p*{\alpha,\hat{\phi},\hat{p}}}{\psi} = 0
-  \quad \forall\psi\in H^1_0\p*{\Omega}
+\begin{equation}\label{eq:neutro_lagrangian_def}
+  \sprod{\pdv{\mathcal{L}}{\hat{p}}\pqty{\alpha,\hat{\phi},\hat{p}}}{\psi} = 0
+  \quad \forall\psi\in H^1_0\pqty{\Omega}
   \quad \iff \quad
-  \hat{\phi} \text{ solves \cref{eq:gregoire_var}}.
+  \hat{\phi} \text{ solves \cref{eq:neutro_var}}.
 \end{equation}
 
 Following \cref{eq:adjoint_equation_infinite_dim}, we find the adjoint state by imposing stationarity of the Lagrangian with respect to the state variable.
-\begin{equation}\label{eq:gregoire_adjoint}
+\begin{equation}\label{eq:neutro_adjoint_var}
   \begin{aligned}
-    \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\p*{\alpha,\phi,p}}{\psi}
+    \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\pqty{\alpha,\phi,p}}{\psi}
      & =
-    \int_\Omega \pdv{j}{\phi}\p*{\alpha,\phi}\psi \dd{x}
+    \int_\Omega \pdv{j}{\phi}\pqty{\alpha,\phi}\psi \dd{x}
     + \int_\Omega
-    \p*{
-      D\p*{\alpha}\grad{\psi}\cdot\grad{p}
-      + \Sigma_a\p*{\alpha}\psi p
+    \pqty{
+      D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
+      + \Sigma_a\pqty{\alpha}\psi p
     }
-    \dd{x}                                        \\
-     & = 0 \quad \forall\psi\in H^1_0\p*{\Omega}.
+    \dd{x}                                          \\
+     & = 0 \quad \forall\psi\in H^1_0\pqty{\Omega}.
   \end{aligned}
 \end{equation}
-Thus, the adjoint state $p\in H^1_0\p*{\Omega}$ is the solution to the equivalent problem
-\begin{equation}\label{eq:gregoire_adjoint_var}
-  \begin{aligned}
-    -\div{D\p*{\alpha}\grad{p}} + \Sigma_a\p*{\alpha} p
-      & = -\pdv{j}{\phi}\p*{\alpha,\phi}
-      &                                  & \text{in } \Omega,         \\
-    p & = 0
-      &                                  & \text{on } \partial\Omega.
-  \end{aligned}
-\end{equation}
-We may introduce the adjoint operator $\mathcal{H}^\dagger$ associated to the adjoint problem by
+Note that \cref{eq:neutro_adjoint_var} is a variational formulation of the adjoint problem.
+If we wish to recover a strong formulation, we can integrate the diffusion term by parts, which gives
 \begin{equation}
-  \mathcal{H}^\dagger\p*{p}
-  =
-  -\div{D\p*{\alpha}\grad{p}} + \Sigma_a\p*{\alpha} p.
+  \int_\Omega D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p} \dd{x} = \int_{\partial\Omega} D\pqty{\alpha}\pdv{p}{n} \psi \dd{s} - \int_\Omega \div\pqty{D\pqty{\alpha}\nabla{p}} \psi \dd{x}
+\end{equation}
+where $\pdv{p}{n} = \nabla{p} \cdot n$ is the normal derivative of $p$ on the boundary $\partial\Omega$.
+By construction, $\eval{\psi}_{\partial\Omega} = 0$ since $\psi\in H^1_0\pqty{\Omega}$, hence the boundary term vanishes and we obtain the following strong formulation of the adjoint problem:
+% Thus, integrating by parts, we find that the adjoint state $p\in H^1_0\pqty{\Omega}$ is the solution to the equivalent problem
+\begin{equation}\label{eq:neutro_adjoint_strong}
+  \begin{aligned}
+    -\div\pqty{D\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p
+      & = -\pdv{j}{\phi}\pqty{\alpha,\phi}
+      &                                    & \text{in } \Omega,         \\
+    p & = 0
+      &                                    & \text{on } \partial\Omega.
+  \end{aligned}
+\end{equation}
+While useful to visualise, let us note that \cref{eq:neutro_adjoint_strong} requires more regularity on the coefficients and on the solution than \cref{eq:neutro_adjoint_var}.
+
+\begin{remark}
+  The homogeneous Dirichlet boundary condition on the adjoint $p$ arises due to its original definition as a Lagrange multiplier associated to the state equation, which is defined on $H^1_0\pqty{\Omega}$.
+\end{remark}
+
+We may introduce the adjoint operator $\mathcal{H}^\dagger$ associated to the adjoint problem \cref{eq:neutro_adjoint_strong} by
+\begin{equation}
+  \mathcal{H}^\dagger\pqty{p} = -\div\pqty{D\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p.
 \end{equation}
 
 \begin{remark}
-  Since \cref{eq:gregoire_pb} is a linear problem, the adjoint operator $\mathcal{H}^\dagger$ is independent of the solution of the direct problem $\phi$, which disappears entirely when calculating \cref{eq:gregoire_adjoint}. Furthermore, in this simple case, the operator $\mathcal{H}$ is self-adjoint, so that $\mathcal{H}^\dagger = \mathcal{H}$.
+  Since \cref{eq:neutro_pb} is a linear problem, the adjoint operator $\mathcal{H}^\dagger$ is independent of the solution of the direct problem $\phi$, which disappears entirely when calculating \cref{eq:neutro_adjoint_var}. Furthermore, in this simple case, the operator $\mathcal{H}$ is self-adjoint, so that $\mathcal{H}^\dagger = \mathcal{H}$.
 \end{remark}
 
-\begin{theorem}\label{thm:gregoire_gradient}
-  Let $\phi$ be the solution to \cref{eq:gregoire_pb} and let $p$ be the solution to \cref{eq:gregoire_adjoint_var}. Then, as in \cref{eq:adjoint_cost_sensitivity_infinite_dim}, for any admissible perturbation direction $\eta$, the sensitivity of $J$ at $\alpha$ in the direction $\eta$ is given by
-  \begin{equation}\label{eq:gregoire_directional_sensitivity}
-    J'\p*{\alpha}\p*{\eta}
-    =
-    \int_\Omega
-    \p*{
-      \pdv{j}{\alpha}
-      + D'\p*{\alpha}\grad{\phi}\cdot\grad{p}
-      + \Sigma_a'\p*{\alpha}\phi p
-      - S'\p*{\alpha}p
-    }
-    \eta
-    \dd{x}.
-  \end{equation}
-  In particular, identifying the derivative with its $L^2\p*{\Omega}$-gradient gives
-  \begin{equation}\label{eq:gregoire_gradient}
-    J'\p*{\alpha}
+\begin{theorem}\label{thm:neutro_gradient}
+  Let $\phi$ be the solution to \cref{eq:neutro_pb} and let $p$ be the solution to \cref{eq:neutro_adjoint_var}. Then, as in \cref{eq:adjoint_cost_sensitivity_infinite_dim}, the sensitivity of $J$ to $\alpha$ is given by
+  \begin{equation}\label{eq:neutro_gradient}
+    J'\pqty{\alpha}
     =
     \pdv{j}{\alpha}
-    + D'\p*{\alpha}\grad{\phi}\cdot\grad{p}
-    + \Sigma_a'\p*{\alpha}\phi p
-    - S'\p*{\alpha}p.
+    + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
+    + \Sigma_a'\pqty{\alpha}\phi p
+    - S'\pqty{\alpha}p.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  Choosing $\hat{\phi} = \phi$ in \cref{eq:gregoire_lagrangian_def} yields
+  Choosing $\hat{\phi} = \phi$ in \cref{eq:neutro_lagrangian_def} yields
   \begin{equation}
-    J\p*{\alpha}
+    J\pqty{\alpha}
     =
-    \int_\Omega j\p*{\alpha,\phi} \dd{x}
+    \int_\Omega j\pqty{\alpha,\phi} \dd{x}
     =
-    \mathcal{L}\p*{\alpha,\phi,\hat{p}}
-    \quad \forall\hat{p}\in H^1_0\p*{\Omega}.
+    \mathcal{L}\pqty{\alpha,\phi,\hat{p}}
+    \quad \forall\hat{p}\in H^1_0\pqty{\Omega}.
   \end{equation}
   Differentiating this identity with respect to $\alpha$ in an admissible direction $\eta$, as in \cref{eq:direct_cost_sensitivity_infinite_dim}, gives
   \begin{equation}
-    J'\p*{\alpha}\p*{\eta}
-    =
-    \pdv{\mathcal{L}}{\alpha}\p*{\alpha,\phi,\hat{p}}\p*{\eta}
-    +
-    \pdv{\mathcal{L}}{\phi}\p*{\alpha,\phi,\hat{p}}
-    \p*{\phi'_\alpha\p*{\eta}},
+    \sprod{J'\pqty{\alpha}}{\eta}
+    = \sprod{\pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\phi,\hat{p}}}{\eta}
+    + \sprod{\pdv{\mathcal{L}}{\phi}\pqty{\alpha,\phi,\hat{p}}}{\phi'_\alpha\pqty{\eta}},
   \end{equation}
-  where $\phi'_\alpha\p*{\eta}$ is the derivative of $\phi$ with respect to $\alpha$ in the direction $\eta$.
-  We choose $\hat{p} = p$. By the definition of the adjoint state in \cref{eq:gregoire_adjoint}, which is the present instance of \cref{eq:adjoint_equation_infinite_dim}, one has
+  where $\phi'_\alpha\pqty{\eta}$ is the derivative of $\phi$ with respect to $\alpha$ in the direction $\eta$.
+  We choose $\hat{p} = p$. By the definition of the adjoint state in \cref{eq:neutro_adjoint_var}, one has
   \begin{equation}
-    \pdv{\mathcal{L}}{\phi}\p*{\alpha,\phi,p}
-    \p*{\phi'_\alpha\p*{\eta}}
-    = 0.
+    \sprod{\pdv{\mathcal{L}}{\phi}\pqty{\alpha,\phi,p}}{\phi'_\alpha\pqty{\eta}} = 0.
   \end{equation}
   Therefore,
   \begin{equation}
-    J'\p*{\alpha}\p*{\eta}
-    =
-    \pdv{\mathcal{L}}{\alpha}\p*{\alpha,\phi,p}\p*{\eta},
+    \begin{aligned}
+      J'\pqty{\alpha} & = \pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\phi,p} \\
+                      & = \pdv{j}{\alpha}
+      + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
+      + \Sigma_a'\pqty{\alpha}\phi p
+      - S'\pqty{\alpha}p.
+    \end{aligned}
   \end{equation}
-  which corresponds to applying \cref{eq:adjoint_cost_sensitivity_infinite_dim} to the residual defined in \cref{eq:gregoire_residual}.
-  A direct calculation gives
-  \begin{equation}
-    \pdv{\mathcal{L}}{\alpha}\p*{\alpha,\phi,p}\p*{\eta}
-    =
-    \int_\Omega
-    \p*{
-      \pdv{j}{\alpha}
-      + D'\p*{\alpha}\grad{\phi}\cdot\grad{p}
-      + \Sigma_a'\p*{\alpha}\phi p
-      - S'\p*{\alpha}p
-    }
-    \eta
-    \dd{x},
-  \end{equation}
-  which proves \cref{eq:gregoire_directional_sensitivity}.
 \end{proof}
 
 \subsection{Critical problem}
 
 Let us introduce the criticality problem
-\begin{equation}\label{eq:gregoire_pb_crit}
+\begin{equation}\label{eq:neutro_pb_crit}
   \begin{aligned}
-    -\div{D\grad{\phi}} + \Sigma\phi
-      & = \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\phi
-      &                                  & \text{in } \Omega,         \\
+    -\div\pqty{D\nabla{\phi}} + \Sigma\phi
+         & = \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\phi
+         &                                             & \text{in } \Omega,         \\
     \phi & = 0
-      &                                  & \text{on } \partial\Omega,
+         &                                             & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-where $\p*{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair, with $\phi \neq 0$. We introduce the operators
+where $\pqty{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair, with $\phi \neq 0$. We introduce the operators
 \begin{align}
-  \mathcal{H}\p*{\phi} & = -\div{D\grad{\phi}} + \Sigma\phi, \\
-  \mathcal{F}\p*{\phi} & = \nu\Sigma_f\phi.
+  \mathcal{H}\pqty{\phi} & = -\div\pqty{D\nabla{\phi}} + \Sigma\phi, \\
+  \mathcal{F}\pqty{\phi} & = \nu\Sigma_f\phi.
 \end{align}
 The criticality problem can then be written as
 \begin{equation}
-  \mathcal{H}\phi = \frac{1}{k_{\mathrm{eff}}}\mathcal{F}\phi.
+  \mathcal{H}\phi = \frac{1}{k_{\mathrm{eff}}}\mathcal{F}\phi,
 \end{equation}
-Equivalently, assuming that $\mathcal{H}$ is invertible,
+or equivalently, assuming that $\mathcal{H}$ is invertible,
 \begin{equation}
   \mathcal{T}\phi = k_{\mathrm{eff}}\phi,
   \qquad
   \mathcal{T}\coloneq\mathcal{H}^{-1}\mathcal{F}.
 \end{equation}
 
-\begin{lemma}[Krein--Rutman]\label{lem:krein_rutman}
+A result from functional analysis commonly used in neutron transport is the following.
+\begin{theorem}[Krein--Rutman]\label{lem:krein_rutman}
   Under the usual positivity and compactness assumptions on $\mathcal{T}$, there exists a simple dominant eigenvalue $k_{\mathrm{eff}}>0$ of $\mathcal{T}$, and the corresponding eigenfunction $\phi$ can be chosen positive in $\Omega$.
-\end{lemma}
+\end{theorem}
 
-As in the source problem, we assume that the coefficients $D$, $\Sigma$, and $\Sigma_f$ depend on the optimisation variable $\alpha\in\mathcal{A}$.
-We consider the following optimisation problem:
-\begin{equation}\label{eq:gregoire_opt_pb_crit}
-  \min_{\alpha \in \mathcal{A}} J\p*{\alpha}
-  =
-  \min_{\alpha \in \mathcal{A}}
-  \p*{
-    \kappa\p*{k_{\mathrm{eff}}}
-    + \int_\Omega j\p*{\alpha,\varphi} \dd{x}
-  },
+% As in the source problem, we assume that the coefficients $D$, $\Sigma$, and $\Sigma_f$ depend on the optimisation variable $\alpha\in\mathcal{A}$.
+% We consider the following optimisation problem:
+% \begin{equation}\label{eq:neutro_opt_pb_crit}
+%   \min_{\alpha \in \mathcal{A}} J\pqty{\alpha}
+%   =
+%   \min_{\alpha \in \mathcal{A}}
+%   \pqty{
+%     \kappa\pqty{k_{\mathrm{eff}}}
+%     + \int_\Omega j\pqty{\alpha,\varphi} \dd{x}
+%   },
+% \end{equation}
+% where $\kappa$ is a regular function of the multiplication factor, and where the neutron flux $\varphi$ is normalised as follows:
+% \begin{equation}\label{eq:neutro_flux_normalisation}
+%   \varphi = \frac{\phi}{\norm{\phi}}
+% \end{equation}
+% and $\norm{\cdot}$ is the $L^2\pqty{\Omega}$-norm defined by
+% \begin{equation}\label{eq:neutro_flux_norm}
+%   \norm{\phi}_{L^2\pqty{\Omega}}
+%   =
+%   \pqty{\int_\Omega \phi^2 \dd{x}}^{1/2}.
+% \end{equation}
+% This normalisation is necessary because the eigenfunction $\phi$ is only defined up to a multiplicative constant.
+
+% As in the source problem, we assume that the coefficients $D$, $\Sigma$, and $\Sigma_f$ depend on the design variable $\alpha\in\mathcal{A}$.
+
+We may also rewrite \cref{eq:neutro_pb_crit} in variational form as follows.
+
+\begin{problem}[Critical diffusion]\label{prob:neutro_crit_var}
+Find $\pqty{k_{\mathrm{eff}},\phi}\in\mathbb{R}\times H^1_0\pqty{\Omega}$ such that
+\begin{equation}\label{eq:neutro_crit_var}
+  \int_\Omega D\nabla{\phi}\cdot\nabla{\psi} \dd{x} + \int_\Omega \Sigma\phi\psi \dd{x}
+  = \frac{1}{k_{\mathrm{eff}}} \int_\Omega \nu\Sigma_f\phi\psi \dd{x}
+  \quad \forall \psi\in H^1_0\pqty{\Omega}.
 \end{equation}
-where $\kappa$ is a regular function of the multiplication factor, and where the neutron flux $\varphi$ is normalised as follows:
-\begin{equation}\label{eq:gregoire_flux_normalisation}
-  \varphi = \frac{\phi}{\norm{\phi}_{L^2\p*{\Omega}}}.
+\end{problem}
+
+Since the eigenfunction $\phi$ is only defined up to a multiplicative constant, we introduce the normalised flux
+\begin{equation}\label{eq:neutro_flux_normalisation}
+  \varphi\pqty{\phi} = \frac{\phi}{\norm{\phi}}
+  \quad \forall \phi\in H^1_0\pqty{\Omega}\setminus\Bqty{0},
 \end{equation}
-This normalisation is necessary because the eigenfunction $\phi$ is only defined up to a multiplicative constant.
+where $\norm{\cdot}$ is the $L^2\pqty{\Omega}$-norm induced by the inner product \cref{eq:L2_inner_product}, namely
+\begin{equation}\label{eq:neutro_flux_norm}
+  \norm{\phi} = \pqty{\int_\Omega \phi^2 \dd{x}}^{1/2}.
+\end{equation}
+
+We now formulate the sensitivity problem, using two different techniques to treat the normalisation of the flux \cref{eq:neutro_flux_norm}. The first technique consists in implicitly embedding the normalisation into the definition of the cost functional, while the second consists in explicitly introducing it as a weak constraint.
+
+\subsubsection{Implicit normalisation}\label{sec:neutro_implicit_normalisation}
+
+\begin{problem}[Sensitivity analysis of the critical diffusion problem]\label{prob:neutro_crit_sensitivity}
+Given an admissible design variable $\alpha\in\mathcal{A}$, let $\pqty{k_{\mathrm{eff},\alpha},\phi_\alpha}$ be the solution to \cref{eq:neutro_crit_var}, with coefficients $D\pqty{\alpha}$, $\Sigma\pqty{\alpha}$, and $\Sigma_f\pqty{\alpha}$. The objective is to compute the derivative of the map
+\begin{equation}
+  \alpha \mapsto J\pqty{\alpha,k_{\mathrm{eff},\alpha},\varphi\pqty{\phi_\alpha}}
+  = \kappa\pqty{k_{\mathrm{eff},\alpha}} + \int_\Omega j\pqty{\alpha,\varphi\pqty{\phi_\alpha}}\dd{x},
+\end{equation}
+where $\kappa:\mathbb{R}\to\mathbb{R}$ is differentiable at $k_{\mathrm{eff},\alpha}$.
+\end{problem}
 
 As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce a Lagrangian
-\begin{equation}\label{eq:gregoire_lagrangian_crit}
+\begin{equation}\label{eq:neutro_lagrangian_crit}
   \begin{aligned}
-    \mathcal{L}\p*{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi},\hat{p}}
+    \mathcal{L}\pqty{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi},\hat{p}}
      & =
-    \kappa\p*{\hat{k}_{\mathrm{eff}}}
-    + \int_\Omega j\p*{\alpha,\hat{\varphi}} \dd{x} \\
+    \kappa\pqty{\hat{k}_{\mathrm{eff}}}
+    + \int_\Omega j\pqty{\alpha,\hat{\varphi}} \dd{x} \\
      & \quad
     + \int_\Omega
-    \p*{
-      D\p*{\alpha}\grad{\hat{\phi}}\cdot\grad{\hat{p}}
-      + \Sigma\p*{\alpha}\hat{\phi}\hat{p}
-      - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}\hat{\phi}\hat{p}
+    \pqty{
+      D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
+      + \Sigma\pqty{\alpha}\hat{\phi}\hat{p}
+      - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\hat{\phi}\hat{p}
     }
     \dd{x},
   \end{aligned}
 \end{equation}
-where
-\begin{equation}
-  \hat{\varphi} = \frac{\hat{\phi}}{\norm{\hat{\phi}}_{L^2\p*{\Omega}}}.
-\end{equation}
-The Lagrangian is such that the criticality problem \cref{eq:gregoire_pb_crit} is recovered from stationarity with respect to the adjoint variable:
-\begin{equation}\label{eq:gregoire_lagrangian_crit_state}
-  \sprod{\pdv{\mathcal{L}}{\hat{p}}\p*{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi},\hat{p}}}{\psi} = 0
-  \quad \forall \psi\in H^1_0\p*{\Omega}
+where again $\hat{\varphi} = \frac{\hat{\phi}}{\norm{\hat{\phi}}}$.
+The Lagrangian is such that the criticality problem \cref{eq:neutro_pb_crit} is recovered from stationarity with respect to the adjoint variable:
+\begin{equation}\label{eq:neutro_lagrangian_crit_state}
+  \sprod{\pdv{\mathcal{L}}{\hat{p}}\pqty{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi},\hat{p}}}{\psi} = 0
+  \quad \forall \psi\in H^1_0\pqty{\Omega}
   \quad \iff \quad
-  \p*{\hat{k}_{\mathrm{eff}},\hat{\phi}} \text{ solves \cref{eq:gregoire_pb_crit}}.
+  \pqty{\hat{k}_{\mathrm{eff}},\hat{\phi}} \text{ solves \cref{eq:neutro_pb_crit}}.
 \end{equation}
 
-Following \cref{eq:adjoint_equation_infinite_dim}, we find the adjoint state by imposing stationarity of the Lagrangian with respect to the state variable. To compute this derivative, we first note that, for any perturbation $\psi\in H^1_0\p*{\Omega}$,
-\begin{equation}\label{eq:gregoire_varphi_derivative}
-  \varphi'\p*{\phi}\p*{\psi}
-  =
-  \frac{1}{\norm{\phi}_{L^2\p*{\Omega}}}
-  \p*{
-    \psi - \varphi\sprod{\varphi}{\psi}
-  }.
+Following \cref{eq:adjoint_equation_infinite_dim}, we find the adjoint state by imposing stationarity of the Lagrangian with respect to the state variable. To compute this derivative, we first note that, for any perturbation $\psi\in H^1_0\pqty{\Omega}$, the derivative of $\varphi$ with respect to $\phi$ in a direction $\psi$ is
+\begin{equation}\label{eq:neutro_varphi_derivative}
+  \varphi'\pqty{\phi}\pqty{\psi} = \frac{\psi - \varphi\sprod{\varphi}{\psi}}{\norm{\phi}},
 \end{equation}
-This follows directly from the definition
+which follows from \cref{eq:neutro_flux_normalisation} and \cref{eq:neutro_flux_norm}.
+
+The directional derivative notation used in \cref{eq:neutro_varphi_derivative} can be somewhat cumbersome.
+To better visualise this, we can rewrite the expression as the action of a linear operator $\varphi'\pqty{\phi}$ on the perturbation direction $\psi$:
+\begin{equation}\label{eq:neutro_varphi_derivative_operator}
+  \varphi'\pqty{\phi} = \frac{\Id - \varphi\otimes\varphi}{\norm{\phi}},
+\end{equation}
+where $\Id$ is the identity operator and $\varphi\otimes\varphi$ is the rank-one operator defined by
 \begin{equation}
-  \norm{\phi}_{L^2\p*{\Omega}}
-  =
-  \p*{\int_\Omega \phi^2 \dd{x}}^{1/2}.
+  \pqty{\varphi\otimes\varphi}\psi = \varphi\sprod{\varphi}{\psi}.
 \end{equation}
-Hence,
-\begin{equation}\label{eq:gregoire_adjoint_crit}
-  \begin{aligned}
-    \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\p*{\alpha,k_{\mathrm{eff}},\phi,p}}{\psi}
-     & =
-    \int_\Omega
-    \pdv{j}{\varphi}\p*{\alpha,\varphi}
-    \frac{1}{\norm{\phi}_{L^2\p*{\Omega}}}
-    \p*{
-      \psi - \varphi\sprod{\varphi}{\psi}
-    }
-    \dd{x}                                      \\
-     & \quad
-    + \int_\Omega
-    \p*{
-      D\p*{\alpha}\grad{\psi}\cdot\grad{p}
-      + \Sigma\p*{\alpha}\psi p
-      - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}\psi p
-    }
-    \dd{x}                                      \\
-     & = 0
-    \quad \forall \psi\in H^1_0\p*{\Omega}.
-  \end{aligned}
-\end{equation}
-Rearranging \cref{eq:gregoire_adjoint_crit}, we obtain the following equivalent problem for the adjoint state $p$:
-\begin{equation}\label{eq:gregoire_adjoint_var_crit}
-  \begin{aligned}
-    -\div{D\p*{\alpha}\grad{p}}
-    + \p*{\Sigma\p*{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}} p
-      & =
-    \underbrace{
-      \frac{1}{\norm{\phi}_{L^2\p*{\Omega}}}
-      \p*{
-        \varphi\sprod{\pdv{j}{\varphi}\p*{\alpha,\varphi}}{\varphi}
-        -
-        \pdv{j}{\varphi}\p*{\alpha,\varphi}
-      }
-    }_{\coloneq g\p*{\phi}}
-      &                                  & \text{in } \Omega,         \\
-    p & = 0
-      &                                  & \text{on } \partial\Omega.
-  \end{aligned}
-\end{equation}
-
+Thus, for any $\psi\in H^1_0\pqty{\Omega}$, one recovers \cref{eq:neutro_varphi_derivative}.
 \begin{remark}
-  The kernel of the operator associated to the adjoint problem is generated by $\phi$, i.e. $\ker{\mathcal{A}} = \spn\cb{\phi}$.
+  \Cref{eq:neutro_varphi_derivative_operator} is the orthonormal projection onto the subspace of functions orthogonal to $\varphi$.
+\end{remark}
+This is not surprising, and it will become clear in \cref{lem:neutro_critical_adjoint_existence} that this projection is necessary to ensure the solvability of the adjoint problem.
+
+Using \cref{eq:neutro_varphi_derivative}, we can now calculate
+\begin{equation}\label{eq:neutro_adjoint_crit}
+  \begin{aligned}
+    \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\pqty{\alpha,k_{\mathrm{eff}},\phi,p}}{\psi}
+     & = \int_\Omega \pdv{j}{\varphi}\pqty{\alpha,\varphi} \frac{\pqty{\psi - \varphi\sprod{\varphi}{\psi}}}{\norm{\phi}} \dd{x} \\
+     & \quad + \int_\Omega \pqty{
+      D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
+      + \Sigma\pqty{\alpha}\psi p
+      - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\psi p
+    } \dd{x}                                                                                                                     \\
+     & = 0 \quad \forall \psi\in H^1_0\pqty{\Omega}.
+  \end{aligned}
+\end{equation}
+Integrating by parts \cref{eq:neutro_adjoint_crit}, we obtain the following equivalent problem for the adjoint state $p$:
+\begin{equation}\label{eq:neutro_adjoint_var_crit}
+  \begin{aligned}
+    \mathcal{M}\,p
+      & = g\pqty{\phi}
+      &                & \text{in } \Omega,         \\
+    p & = 0
+      &                & \text{on } \partial\Omega,
+  \end{aligned}
+\end{equation}
+where
+\begin{align}
+  \mathcal{M}\,p
+               & = -\div\pqty{D\pqty{\alpha}\nabla{p}}
+  + \Sigma\pqty{\alpha}p
+  - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}p, \\
+  g\pqty{\phi} & = \frac{1}{\norm{\phi}}\pqty{
+    \varphi\sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi}}{\varphi}
+    - \pdv{j}{\varphi}\pqty{\alpha,\varphi}
+  }
+\end{align}
+In this monogroup case, the operator $\mathcal{M}$ is self-adjoint.
+
+\begin{remark}\label{rem:neutro_adjoint_crit_kernel}
+  The primal eigenvalue $\keff$ is fixed in \cref{eq:neutro_adjoint_var_crit}. Hence, the operator $\mathcal{M}$ is non inversible, and its kernel is generated by $\phi$, i.e. $\ker{\mathcal{M}^\dagger} = \spn\Bqty{\phi}$.
 \end{remark}
 
-The normalisation condition for $p$ is obtained by differentiating the Lagrangian with respect to $\hat{k}_{\mathrm{eff}}$:
-\begin{equation}\label{eq:gregoire_adjoint_crit_keff}
-  \pdv{\mathcal{L}}{\hat{k}_{\mathrm{eff}}}\p*{\alpha,k_{\mathrm{eff}},\phi,p}
-  =
-  \kappa'\p*{k_{\mathrm{eff}}}
-  +
-  \frac{1}{k_{\mathrm{eff}}^2}
-  \int_\Omega \nu\Sigma_f\p*{\alpha}\phi p \dd{x}
-  =
-  0.
+Due to \cref{rem:neutro_adjoint_crit_kernel}, the adjoint problem \cref{eq:neutro_adjoint_var_crit} as is does not have a unique solution. Fortunately, however, a normalisation condition for $p$ arises naturally when differentiating the Lagrangian with respect to the other primal variable, i.e. $\hat{k}_{\mathrm{eff}}$:
+\begin{equation}\label{eq:neutro_adjoint_crit_keff}
+  \pdv{\mathcal{L}}{\hat{k}_{\mathrm{eff}}}\pqty{\alpha,k_{\mathrm{eff}},\phi,p}
+  = \kappa'\pqty{k_{\mathrm{eff}}} + \frac{1}{k_{\mathrm{eff}}^2} \int_\Omega \nu\Sigma_f\pqty{\alpha}\phi p \dd{x}
+  = 0.
 \end{equation}
 This condition fixes the component of $p$ in the direction of $\phi$.
 
-\begin{lemma}\label{lem:gregoire_critical_adjoint_existence}
-  There exists a unique solution $p\in H^1_0\p*{\Omega}$ to \cref{eq:gregoire_adjoint_var_crit} that verifies \cref{eq:gregoire_adjoint_crit_keff}.
+\begin{lemma}\label{lem:neutro_critical_adjoint_existence}
+  There exists a unique solution $p\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_adjoint_var_crit} that verifies \cref{eq:neutro_adjoint_crit_keff}.
 \end{lemma}
 
 \begin{proof}
-  Intuitively, the Fredholm alternative in finite dimensions states that, for a matrix $A\in\mathbb{R}^{n\times n}$ with $\ker{A}\neq\cb{0}$, the equation $Ax = b$ has a solution if and only if $b\in\Ima{A}=\p*{\ker{A^\top}}^\perp$.
-
-  Let $\mathcal{A}$ be the operator associated to \cref{eq:gregoire_adjoint_var_crit}:
-  \begin{equation}
-    \mathcal{A}\p*{p}
-    =
-    -\div{D\p*{\alpha}\grad{p}}
-    + \p*{\Sigma\p*{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}} p.
-  \end{equation}
-  We have $\mathcal{A} = \mathcal{A}^\top$ and $\ker{\mathcal{A}} = \spn\cb{\phi}$.
+  Intuitively, the Fredholm alternative in finite dimensions states that, for a matrix $M\in\mathbb{R}^{n\times n}$ with $\ker{M}\neq\Bqty{0}$, the equation $Mx = b$ has a solution if and only if $b\in\Ima{M}=\pqty{\ker{M^\top}}^\perp$.
   Consequently,
   \begin{equation}
-    \exists\,p \text{ solution to \cref{eq:gregoire_adjoint_var_crit}}
+    \exists\,p \text{ solution to \cref{eq:neutro_adjoint_var_crit}}
     \quad \iff \quad
-    \sprod{g\p*{\phi}}{\phi} = 0.
+    \sprod{g\pqty{\phi}}{\phi} = 0.
   \end{equation}
   We calculate
   \begin{equation}
     \begin{aligned}
-      \sprod{g\p*{\phi}}{\phi}
+      \sprod{g\pqty{\phi}}{\phi}
        & =
       \sprod{
-        \frac{1}{\norm{\phi}_{L^2\p*{\Omega}}}
-        \p*{
-          \varphi\sprod{\pdv{j}{\varphi}\p*{\alpha,\varphi}}{\varphi}
+        \frac{1}{\norm{\phi}}
+        \pqty{
+          \varphi\sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi}}{\varphi}
           -
-          \pdv{j}{\varphi}\p*{\alpha,\varphi}
+          \pdv{j}{\varphi}\pqty{\alpha,\varphi}
         }
-      }{\phi}                                                                      \\
+      }{\phi}                                                \\
        & =
       \underbrace{\sprod{\varphi}{\varphi}}_{1}
-      \sprod{\pdv{j}{\varphi}\p*{\alpha,\varphi}}{\varphi}
+      \sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi}}{\varphi}
       -
-      \sprod{\pdv{j}{\varphi}\p*{\alpha,\varphi}}{\varphi}                         \\
+      \sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi}}{\varphi} \\
        & = 0.
     \end{aligned}
   \end{equation}
-  Therefore, there exists a solution $p_0$ to \cref{eq:gregoire_adjoint_var_crit}. Since $\ker{\mathcal{A}} = \spn\cb{\phi}$, all solutions are of the form
+  Therefore, there exists a solution $p_0$ to \cref{eq:neutro_adjoint_var_crit}. Since $\ker{\mathcal{A}} = \spn\Bqty{\phi}$, all solutions are of the form
   \begin{equation}
     p = p_0 + c\phi,
   \end{equation}
-  where the constant $c$ is fixed by the normalisation condition \cref{eq:gregoire_adjoint_crit_keff}. This proves uniqueness under the imposed normalisation.
+  where the constant $c$ is fixed by the normalisation condition \cref{eq:neutro_adjoint_crit_keff}. This proves uniqueness under the imposed normalisation.
 \end{proof}
 
-\begin{theorem}\label{thm:gregoire_gradient_crit}
-  Let $\p*{k_{\mathrm{eff}},\phi}$ be the fundamental eigenpair of \cref{eq:gregoire_pb_crit}, with $\varphi$ defined by \cref{eq:gregoire_flux_normalisation}, and let $p$ be the solution to \cref{eq:gregoire_adjoint_var_crit} satisfying \cref{eq:gregoire_adjoint_crit_keff}. Then, for any admissible perturbation direction $\eta$, the sensitivity of $J$ at $\alpha$ in the direction $\eta$ is given by
-  \begin{equation}\label{eq:gregoire_directional_sensitivity_crit}
-    J'\p*{\alpha}\p*{\eta}
-    =
-    \int_\Omega
-    \p*{
-      \pdv{j}{\alpha}
-      + D'\p*{\alpha}\grad{\phi}\cdot\grad{p}
-      + \Sigma'\p*{\alpha}\phi p
-      - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f'\p*{\alpha}\phi p
-    }
-    \eta
-    \dd{x}.
-  \end{equation}
-  In particular, identifying the derivative with its $L^2\p*{\Omega}$-gradient gives
-  \begin{equation}\label{eq:gregoire_gradient_crit}
-    J'\p*{\alpha}
-    =
-    \pdv{j}{\alpha}
-    + D'\p*{\alpha}\grad{\phi}\cdot\grad{p}
-    + \Sigma'\p*{\alpha}\phi p
-    - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f'\p*{\alpha}\phi p.
+\begin{theorem}\label{thm:neutro_gradient_crit}
+  Let $\pqty{k_{\mathrm{eff}},\phi}$ be the fundamental eigenpair of \cref{eq:neutro_pb_crit}, with $\varphi$ defined by \cref{eq:neutro_flux_normalisation}, and let $p$ be the solution to \cref{eq:neutro_adjoint_var_crit} satisfying \cref{eq:neutro_adjoint_crit_keff}. Then the sensitivity of $J$ at $\alpha$ is given by
+  \begin{equation}\label{eq:neutro_gradient_crit}
+    J'\pqty{\alpha} = \pdv{j}{\alpha}
+    + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
+    + \Sigma'\pqty{\alpha}\phi p
+    - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f'\pqty{\alpha}\phi p.
   \end{equation}
 \end{theorem}
 
 \begin{proof}
-  Since $\p*{k_{\mathrm{eff}},\phi}$ solves the critical problem, the constraint term in the Lagrangian vanishes. Therefore,
+  Since $\pqty{k_{\mathrm{eff}},\phi}$ solves the critical problem, the constraint term in the Lagrangian vanishes. Therefore,
   \begin{equation}
-    J\p*{\alpha}
-    =
-    \mathcal{L}\p*{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}
-    \quad \forall \hat{p}\in H^1_0\p*{\Omega}.
+    J\pqty{\alpha} = \mathcal{L}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}} \quad \forall \hat{p}\in H^1_0\pqty{\Omega}.
   \end{equation}
   Differentiating this identity with respect to $\alpha$ in an admissible direction $\eta$, as in \cref{eq:direct_cost_sensitivity_infinite_dim}, gives
   \begin{equation}
     \begin{aligned}
-      J'\p*{\alpha}\p*{\eta}
-       & =
-      \pdv{\mathcal{L}}{\alpha}\p*{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}\p*{\eta}
-      +
-      \pdv{\mathcal{L}}{\hat{k}_{\mathrm{eff}}}\p*{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}
-      \p*{k'_{\mathrm{eff},\alpha}\p*{\eta}}                                      \\
-       & \quad
-      +
-      \pdv{\mathcal{L}}{\hat{\phi}}\p*{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}
-      \p*{\phi'_\alpha\p*{\eta}}.
+      \sprod{J'\pqty{\alpha}}{\eta}
+       & = \sprod{\pdv{\mathcal{L}}{\alpha}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}}{\eta}
+      + \sprod{\pdv{\mathcal{L}}{\hat{k}_{\mathrm{eff}}}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}}{k'_{\mathrm{eff},\alpha}\pqty{\eta}} \\
+       & \quad + \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}}{\phi'_\alpha\pqty{\eta}}.
     \end{aligned}
   \end{equation}
-  We now choose $\hat{p}=p$. By the definition of the adjoint state in \cref{eq:gregoire_adjoint_crit}, the term involving $\phi'_\alpha\p*{\eta}$ vanishes. By the normalisation condition \cref{eq:gregoire_adjoint_crit_keff}, the term involving $k'_{\mathrm{eff},\alpha}\p*{\eta}$ also vanishes. Therefore,
+  We now choose $\hat{p}=p$. By the definition of the adjoint state in \cref{eq:neutro_adjoint_crit}, the term involving $\phi'_\alpha\pqty{\eta}$ vanishes. By the normalisation condition \cref{eq:neutro_adjoint_crit_keff}, the term involving $k'_{\mathrm{eff},\alpha}\pqty{\eta}$ also vanishes. Therefore,
   \begin{equation}
-    J'\p*{\alpha}\p*{\eta}
-    =
-    \pdv{\mathcal{L}}{\alpha}\p*{\alpha,k_{\mathrm{eff}},\phi,p}\p*{\eta},
+    \sprod{J'\pqty{\alpha}}{\eta} = \sprod{\pdv{\mathcal{L}}{\alpha}\pqty{\alpha,k_{\mathrm{eff}},\phi,p}}{\eta},
   \end{equation}
   which is the critical-eigenvalue counterpart of the abstract adjoint sensitivity formula \cref{eq:adjoint_cost_sensitivity_infinite_dim}.
-
-  A direct calculation gives
-  \begin{equation}
-    \pdv{\mathcal{L}}{\alpha}\p*{\alpha,k_{\mathrm{eff}},\phi,p}\p*{\eta}
-    =
-    \int_\Omega
-    \p*{
-      \pdv{j}{\alpha}
-      + D'\p*{\alpha}\grad{\phi}\cdot\grad{p}
-      + \Sigma'\p*{\alpha}\phi p
-      - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f'\p*{\alpha}\phi p
-    }
-    \eta
-    \dd{x},
-  \end{equation}
-  which proves \cref{eq:gregoire_directional_sensitivity_crit}.
+  An explicit calculation gives \cref{eq:neutro_gradient_crit}.
 \end{proof}
 
-\subsubsection{Alternative treatment of the flux normalisation}
+\subsubsection{Weak normalisation}\label{sec:neutro_weak_normalisation}
 
-In the previous derivation, the response was written directly in terms of the normalised flux $\varphi = \frac{\phi}{\norm{\phi}_{L^2\p*{\Omega}}}$. Equivalently, one may impose the normalisation as an additional constraint outside of the response definition. Let us consider again \cref{eq:gregoire_pb_crit} with the following normalisation condition
-\begin{equation}\label{eq:gregoire_normalisation_constraint_alt}
-  \frac{1}{2}\p*{\norm{\phi}_{L^2\p*{\Omega}}^2 - 1} = 0.
+In the previous derivation, the response was written directly in terms of the normalised flux $\varphi = \frac{\phi}{\norm{\phi}}$. Equivalently, one may impose the normalisation as an additional constraint outside of the response definition. Let us consider again \cref{eq:neutro_pb_crit} with the following normalisation condition
+\begin{equation}\label{eq:neutro_normalisation_constraint_alt}
+  \frac{1}{2}\pqty{\norm{\phi}^2 - 1} = 0.
 \end{equation}
 and a response
-\begin{equation}\label{eq:gregoire_cost_crit_alt}
-  J\p*{\alpha}
+\begin{equation}\label{eq:neutro_cost_crit_alt}
+  J\pqty{\alpha}
   =
-  \kappa\p*{k_{\mathrm{eff}}}
+  \kappa\pqty{k_{\mathrm{eff}}}
   +
-  \int_\Omega j\p*{\alpha,\phi}\dd{x},
+  \int_\Omega j\pqty{\alpha,\phi}\dd{x},
 \end{equation}
-where $\phi$ is constrained by \cref{eq:gregoire_normalisation_constraint_alt}. We introduce the Lagrangian
-\begin{equation}\label{eq:gregoire_lagrangian_crit_alt}
+where $\phi$ is constrained by \cref{eq:neutro_normalisation_constraint_alt}. We introduce the Lagrangian
+\begin{equation}\label{eq:neutro_lagrangian_crit_alt}
   \begin{aligned}
-    \mathcal{L}\p*{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi},\hat{p},\hat{\gamma}}
+    \mathcal{L}\pqty{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi},\hat{p},\hat{\gamma}}
      & =
-    \kappa\p*{\hat{k}_{\mathrm{eff}}}
+    \kappa\pqty{\hat{k}_{\mathrm{eff}}}
     +
-    \int_\Omega j\p*{\alpha,\hat{\phi}}\dd{x} \\
+    \int_\Omega j\pqty{\alpha,\hat{\phi}}\dd{x} \\
      & \quad
     +
     \int_\Omega
-    \p*{
-      D\p*{\alpha}\grad{\hat{\phi}}\cdot\grad{\hat{p}}
-      + \Sigma\p*{\alpha}\hat{\phi}\hat{p}
-      - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}\hat{\phi}\hat{p}
+    \pqty{
+      D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
+      + \Sigma\pqty{\alpha}\hat{\phi}\hat{p}
+      - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\hat{\phi}\hat{p}
     }
-    \dd{x} \\
+    \dd{x}                                      \\
      & \quad
     +
     \frac{\hat{\gamma}}{2}
-    \p*{
+    \pqty{
       \int_\Omega \hat{\phi}^2\dd{x} - 1
     },
   \end{aligned}
 \end{equation}
-where $\hat{p}\in H^1_0\p*{\Omega}$ is the adjoint variable associated with the criticality equation and $\hat{\gamma}\in\mathbb{R}$ is the Lagrange multiplier associated with the normalisation constraint.
+where $\hat{p}\in H^1_0\pqty{\Omega}$ is the adjoint variable associated with the criticality equation and $\hat{\gamma}\in\mathbb{R}$ is the Lagrange multiplier associated with the normalisation constraint.
 
-Stationarity with respect to $\hat{p}$ gives back \cref{eq:gregoire_pb_crit}, while stationarity with respect to $\hat{\gamma}$ gives
+Stationarity with respect to $\hat{p}$ gives back \cref{eq:neutro_pb_crit}, while stationarity with respect to $\hat{\gamma}$ gives
 \begin{equation}
-  \norm{\phi}_{L^2\p*{\Omega}} = 1.
+  \norm{\phi} = 1.
 \end{equation}
-Stationarity with respect to $\hat{\phi}$ gives, for all $\psi\in H^1_0\p*{\Omega}$,
-\begin{equation}\label{eq:gregoire_adjoint_crit_alt_weak}
+Stationarity with respect to $\hat{\phi}$ gives, for all $\psi\in H^1_0\pqty{\Omega}$,
+\begin{equation}\label{eq:neutro_adjoint_crit_alt_weak}
   \begin{aligned}
-    \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\p*{\alpha,k_{\mathrm{eff}},\phi,p,\gamma}}{\psi}
+    \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\pqty{\alpha,k_{\mathrm{eff}},\phi,p,\gamma}}{\psi}
      & =
-    \int_\Omega \pdv{j}{\phi}\p*{\alpha,\phi}\psi\dd{x} \\
+    \int_\Omega \pdv{j}{\phi}\pqty{\alpha,\phi}\psi\dd{x} \\
      & \quad
     +
     \int_\Omega
-    \p*{
-      D\p*{\alpha}\grad{\psi}\cdot\grad{p}
-      + \Sigma\p*{\alpha}\psi p
-      - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}\psi p
+    \pqty{
+      D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
+      + \Sigma\pqty{\alpha}\psi p
+      - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\psi p
     }
-    \dd{x} \\
+    \dd{x}                                                \\
      & \quad
     +
     \gamma\int_\Omega \phi\psi\dd{x}
@@ -552,263 +521,233 @@ Stationarity with respect to $\hat{\phi}$ gives, for all $\psi\in H^1_0\p*{\Omeg
   \end{aligned}
 \end{equation}
 Hence, the adjoint state satisfies
-\begin{equation}\label{eq:gregoire_adjoint_crit_alt}
+\begin{equation}\label{eq:neutro_adjoint_crit_alt}
   \begin{aligned}
-    -\div{D\p*{\alpha}\grad{p}}
-    + \p*{\Sigma\p*{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}} p
+    -\div\pqty{D\pqty{\alpha}\nabla{p}}
+    + \pqty{\Sigma\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
       & =
-      -\pdv{j}{\phi}\p*{\alpha,\phi} - \gamma\phi
-      &                                  & \text{in } \Omega,         \\
+    -\pdv{j}{\phi}\pqty{\alpha,\phi} - \gamma\phi
+      &     & \text{in } \Omega,         \\
     p & = 0
-      &                                  & \text{on } \partial\Omega.
+      &     & \text{on } \partial\Omega.
   \end{aligned}
 \end{equation}
 
-The scalar multiplier $\gamma$ is determined by the solvability condition for \cref{eq:gregoire_adjoint_crit_alt}. Let
+The scalar multiplier $\gamma$ is determined by the solvability condition for \cref{eq:neutro_adjoint_crit_alt}. Let
 \begin{equation}
-  \mathcal{A}\p*{p}
+  \mathcal{A}\pqty{p}
   =
-  -\div{D\p*{\alpha}\grad{p}}
-  + \p*{\Sigma\p*{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}}p.
+  -\div\pqty{D\pqty{\alpha}\nabla{p}}
+  + \pqty{\Sigma\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}}p.
 \end{equation}
-As before, $\ker{\mathcal{A}}=\spn\cb{\phi}$. Since $\mathcal{A}$ is self-adjoint, the Fredholm alternative requires the right-hand side of \cref{eq:gregoire_adjoint_crit_alt} to be orthogonal to $\phi$. Therefore,
+As before, $\ker{\mathcal{A}}=\spn\Bqty{\phi}$. Since $\mathcal{A}$ is self-adjoint, the Fredholm alternative requires the right-hand side of \cref{eq:neutro_adjoint_crit_alt} to be orthogonal to $\phi$. Therefore,
 \begin{equation}
   \sprod{
-    -\pdv{j}{\phi}\p*{\alpha,\phi} - \gamma\phi
+    -\pdv{j}{\phi}\pqty{\alpha,\phi} - \gamma\phi
   }{\phi}
   =
   0.
 \end{equation}
-Using $\norm{\phi}_{L^2\p*{\Omega}}=1$, this gives
-\begin{equation}\label{eq:gregoire_gamma_alt}
+Using $\norm{\phi}=1$, this gives
+\begin{equation}\label{eq:neutro_gamma_alt}
   \gamma
   =
-  -\sprod{\pdv{j}{\phi}\p*{\alpha,\phi}}{\phi}.
+  -\sprod{\pdv{j}{\phi}\pqty{\alpha,\phi}}{\phi}.
 \end{equation}
-Substituting \cref{eq:gregoire_gamma_alt} into \cref{eq:gregoire_adjoint_crit_alt} yields
-\begin{equation}\label{eq:gregoire_adjoint_crit_alt_equiv}
+Substituting \cref{eq:neutro_gamma_alt} into \cref{eq:neutro_adjoint_crit_alt} yields
+\begin{equation}\label{eq:neutro_adjoint_crit_alt_equiv}
   \begin{aligned}
-    -\div{D\p*{\alpha}\grad{p}}
-    + \p*{\Sigma\p*{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\p*{\alpha}} p
+    -\div\pqty{D\pqty{\alpha}\nabla{p}}
+    + \pqty{\Sigma\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
       & =
-      \phi\sprod{\pdv{j}{\phi}\p*{\alpha,\phi}}{\phi}
-      -
-      \pdv{j}{\phi}\p*{\alpha,\phi}
-      &                                  & \text{in } \Omega,         \\
+    \phi\sprod{\pdv{j}{\phi}\pqty{\alpha,\phi}}{\phi}
+    -
+    \pdv{j}{\phi}\pqty{\alpha,\phi}
+      &     & \text{in } \Omega,         \\
     p & = 0
-      &                                  & \text{on } \partial\Omega.
+      &     & \text{on } \partial\Omega.
   \end{aligned}
 \end{equation}
-This is the same adjoint equation as \cref{eq:gregoire_adjoint_var_crit}, written under the convention $\norm{\phi}_{L^2\p*{\Omega}}=1$. Indeed, in this case the normalised flux $\varphi$ used in \cref{eq:gregoire_flux_normalisation} coincides with $\phi$.
+This is the same adjoint equation as \cref{eq:neutro_adjoint_var_crit}, written under the convention $\norm{\phi}=1$. Indeed, in this case the normalised flux $\varphi$ used in \cref{eq:neutro_flux_normalisation} coincides with $\phi$.
 
-Both treatments of the flux normalisation are equivalent. In the following chapters, however, this latter approach will be preferred.
+Both treatments of the flux normalisation are equivalent, and they give the same results. In the following chapters, however, this latter approach will be preferred.
 
 \subsection{Multi-group problem}
 
+In this section, we extend the previous results to the multi-group case.
+
 \subsubsection{Source problem}
 
-Consider now the source problem in the multi-group case, with $G$ energy groups:
-\begin{equation}\label{eq:gregoire_pb_multigroup}
+Let us consider the source problem with $G$ energy groups:
+\begin{equation}\label{eq:neutro_pb_multigroup}
   \begin{aligned}
-    -\div{D_g\grad{\phi_g}} + \Sigma_{r,g}\phi_g
-      & = \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'} + S_g
-      &                                  & \text{in } \Omega,         \\
+    -\div\pqty{D_g\nabla{\phi_g}} + \Sigma_{r,g}\phi_g
+           & = \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'} + S_g
+           &                                                & \text{in } \Omega,         \\
     \phi_g & = 0
-      &                                  & \text{on } \partial\Omega,
+           &                                                & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-for $g=1,\ldots,G$. Here $D_g\p*{x}$ is the diffusion coefficient, $\Sigma_{r,g}\p*{x} = \Sigma_{t,g}\p*{x} - \Sigma_{s,g\to g}\p*{x}$ is the macroscopic removal cross-section, $\Sigma_{s,g'\to g}\p*{x}$ is the macroscopic scattering cross-section from group $g'$ to group $g$, and $S_g\p*{x}$ is the neutron source in group $g$.
+for $g \in \bb{1, G}$. Here $D_g\pqty{x}$ is the diffusion coefficient, $\Sigma_{r,g}\pqty{x} = \Sigma_{t,g}\pqty{x} - \Sigma_{s,g\to g}\pqty{x}$ is the macroscopic removal cross-section, $\Sigma_{s,g'\to g}\pqty{x}$ is the macroscopic scattering cross-section from group $g'$ to group $g$, and $S_g\pqty{x}$ is the neutron source in group $g$.
 With the group ordering adopted here, only down-scattering is considered, so that the scattering source in group $g$ only contains contributions from groups $g'<g$.
 
-The variational formulation is obtained by multiplying the equation of each group by a test function $\psi_g\in H^1_0\p*{\Omega}$ and integrating over $\Omega$.
+The variational formulation is obtained by multiplying the equation of each group by a test function $\psi_g\in H^1_0\pqty{\Omega}$ and integrating over $\Omega$.
 
-\begin{problem}[Multi-group source diffusion]\label{prob:gregoire_var_multigroup}
-Find $\p*{\phi_g}_{g=1}^G \in \p*{H^1_0\p*{\Omega}}^G$ such that, for all $g=1,\ldots,G$,
-\begin{equation}\label{eq:gregoire_var_multigroup}
-  \int_\Omega D_g\grad{\phi_g}\cdot\grad{\psi_g}\dd{x}
+\begin{problem}[Multi-group source diffusion]\label{prob:neutro_var_multigroup}
+Find $\pqty{\phi_g}_{g=1}^G \in \pqty{H^1_0\pqty{\Omega}}^G$ such that, $\forall g \in \bb{1, G}$,
+\begin{equation}\label{eq:neutro_var_multigroup}
+  \int_\Omega D_g\nabla{\phi_g}\cdot\nabla{\psi_g}\dd{x}
   + \int_\Omega \Sigma_{r,g}\phi_g\psi_g\dd{x}
   -
   \int_\Omega
   \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'}\psi_g\dd{x}
   =
   \int_\Omega S_g\psi_g\dd{x}
-  \quad \forall \psi_g\in H^1_0\p*{\Omega}.
+  \quad \forall \psi_g\in H^1_0\pqty{\Omega}.
 \end{equation}
 \end{problem}
 
 As in the mono-energetic case, we assume that the coefficients depend on an optimisation variable $\alpha\in\mathcal{A}$.
 Following \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce the Lagrangian
-\begin{equation}\label{eq:gregoire_lagrangian_multigroup}
+\begin{equation}\label{eq:neutro_lagrangian_multigroup}
   \begin{aligned}
-    \mathcal{L}\p*{\alpha,\hat{\phi}_g,\hat{p}_g}
-     & =
-    \sum_{g=1}^G \int_\Omega j\p*{\alpha,\hat{\phi}_g}\dd{x} \\
-     & \quad
-    + \sum_{g=1}^G \int_\Omega
-    \p*{
-      D_g\p*{\alpha}\grad{\hat{\phi}_g}\cdot\grad{\hat{p}_g}
-      + \Sigma_{r,g}\p*{\alpha}\hat{\phi}_g\hat{p}_g
-    }
-    \dd{x} \\
-     & \quad
-    - \sum_{g=1}^G \int_\Omega
-    \p*{
-      \sum_{g'<g}\Sigma_{s,g'\to g}\p*{\alpha}\hat{\phi}_{g'}\hat{p}_g
-      + S_g\p*{\alpha}\hat{p}_g
-    }
-    \dd{x}.
+    \mathcal{L}\pqty{\alpha,\hat{\phi}_g,\hat{p}_g}
+     & = \sum_{g=1}^G \int_\Omega j\pqty{\alpha,\hat{\phi}_g}\dd{x} \\
+     & \quad + \sum_{g=1}^G \int_\Omega \pqty{
+      D_g\pqty{\alpha}\nabla{\hat{\phi}_g}\cdot\nabla{\hat{p}_g}
+      + \Sigma_{r,g}\pqty{\alpha}\hat{\phi}_g\hat{p}_g
+    } \dd{x}                                                        \\
+     & \quad - \sum_{g=1}^G \int_\Omega \pqty{
+      \sum_{g'<g}\Sigma_{s,g'\to g}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
+      + S_g\pqty{\alpha}\hat{p}_g
+    } \dd{x}.
   \end{aligned}
 \end{equation}
-The stationarity condition with respect to $\hat{p}_g$ gives the variational formulation \cref{eq:gregoire_var_multigroup}:
+The stationarity condition with respect to $\hat{p}_g$ gives the variational formulation \cref{eq:neutro_var_multigroup}:
 \begin{equation}
-  \sprod{\pdv{\mathcal{L}}{\hat{p}_g}\p*{\alpha,\hat{\phi}_g,\hat{p}_g}}{\psi_g}
-  =
-  0
-  \quad \forall\psi_g\in H^1_0\p*{\Omega}.
+  \sprod{\pdv{\mathcal{L}}{\hat{p}_g}\pqty{\alpha,\hat{\phi}_g,\hat{p}_g}}{\psi_g}
+  = 0 \quad \forall\psi_g\in H^1_0\pqty{\Omega}.
 \end{equation}
 
 Following \cref{eq:adjoint_equation_infinite_dim}, the adjoint state is obtained by imposing stationarity of the Lagrangian with respect to $\hat{\phi}_g$:
 \begin{equation}
-  \sprod{\pdv{\mathcal{L}}{\hat{\phi}_g}\p*{\alpha,\phi_g,p_g}}{\psi_g}
-  =
-  0
-  \quad \forall\psi_g\in H^1_0\p*{\Omega}.
+  \sprod{\pdv{\mathcal{L}}{\hat{\phi}_g}\pqty{\alpha,\phi_g,p_g}}{\psi_g}
+  = 0 \quad \forall\psi_g\in H^1_0\pqty{\Omega}.
 \end{equation}
-The adjoint state $\p*{p_g}_{g=1}^G$ is then the solution to the equivalent adjoint problem
-\begin{equation}\label{eq:gregoire_adjoint_multigroup}
+The adjoint state $\pqty{p_g}_{g=1}^G$ is then the solution to the equivalent adjoint problem
+\begin{equation}\label{eq:neutro_adjoint_multigroup}
   \begin{aligned}
-    -\div{D_g\p*{\alpha}\grad{p_g}} + \Sigma_{r,g}\p*{\alpha} p_g
-      & =
-      \sum_{g'>g}\Sigma_{s,g\to g'}\p*{\alpha}p_{g'}
-      - \pdv{j}{\phi_g}\p*{\alpha,\phi_g}
-      &                                  & \text{in } \Omega,         \\
+    -\div\pqty{D_g\pqty{\alpha}\nabla{p_g}} + \Sigma_{r,g}\pqty{\alpha} p_g
+        & =
+    \sum_{g'>g}\Sigma_{s,g\to g'}\pqty{\alpha}p_{g'}
+    - \pdv{j}{\phi_g}\pqty{\alpha,\phi_g}
+        &     & \text{in } \Omega,         \\
     p_g & = 0
-      &                                  & \text{on } \partial\Omega,
+        &     & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-for $g=1,\ldots,G$.
+for $g \in \bb{1, G}$.
 We see that the sense of the scattering term is reversed. In fact, the operator acting on $p_g$ is the transposed operator of the one acting on $\phi_g$. This occurs naturally when taking the derivative of the Lagrangian with respect to $\phi_g$.
 
 Following the same procedure as in the mono-energetic case, and consistently with \cref{eq:adjoint_cost_sensitivity_infinite_dim}, we obtain the sensitivity formula
-\begin{equation}\label{eq:gregoire_gradient_multigroup}
+\begin{equation}\label{eq:neutro_gradient_multigroup}
   \begin{aligned}
-    J'\p*{\alpha}
+    J'\pqty{\alpha}
      & =
-    \sum_{g=1}^G \pdv{j}{\alpha}\p*{\alpha,\phi_g}
+    \sum_{g=1}^G \pdv{j}{\alpha}\pqty{\alpha,\phi_g}
     +
     \sum_{g=1}^G
-    \p*{
-      D_g'\p*{\alpha}\grad{\phi_g}\cdot\grad{p_g}
-      + \Sigma_{r,g}'\p*{\alpha}\phi_g p_g
-      - S_g'\p*{\alpha}p_g
-    } \\
+    \pqty{
+      D_g'\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
+      + \Sigma_{r,g}'\pqty{\alpha}\phi_g p_g
+      - S_g'\pqty{\alpha}p_g
+    }        \\
      & \quad
     -
     \sum_{g=1}^G
     \sum_{g'<g}
-    \Sigma_{s,g'\to g}'\p*{\alpha}\phi_{g'}p_g.
+    \Sigma_{s,g'\to g}'\pqty{\alpha}\phi_{g'}p_g.
   \end{aligned}
 \end{equation}
-Here \cref{eq:gregoire_gradient_multigroup} is written as the $L^2\p*{\Omega}$-representative of the derivative. Equivalently, the directional derivative in a direction $\eta$ is obtained by multiplying the right-hand side by $\eta$ and integrating over $\Omega$.
+% Here \cref{eq:neutro_gradient_multigroup} is written as the $L^2\pqty{\Omega}$-representative of the derivative. Equivalently, the directional derivative in a direction $\eta$ is obtained by multiplying the right-hand side by $\eta$ and integrating over $\Omega$.
 
 \subsubsection{Critical problem}
 
 In a multiplying medium, the multi-group criticality problem is given by
-\begin{equation}\label{eq:gregoire_pb_multigroup_crit}
+\begin{equation}\label{eq:neutro_pb_multigroup_crit}
   \begin{aligned}
-    -\div{D_g\grad{\phi_g}} + \Sigma_{r,g}\phi_g
-      & =
-      \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'}
-      +
-      \frac{\chi_g}{k_{\mathrm{eff}}}
-      \sum_{g'=1}^G \nu\Sigma_{f,g'}\phi_{g'}
-      &                                  & \text{in } \Omega,         \\
+    -\div\pqty{D_g\nabla{\phi_g}} + \Sigma_{r,g}\phi_g
+           & = \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'}
+    + \frac{\chi_g}{k_{\mathrm{eff}}} \sum_{g'=1}^G \nu\Sigma_{f,g'}\phi_{g'}
+           &                                          & \text{in } \Omega,         \\
     \phi_g & = 0
-      &                                  & \text{on } \partial\Omega,
+           &                                          & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-for $g=1,\ldots,G$, where $\p*{k_{\mathrm{eff}},\p*{\phi_g}_{g=1}^G}$ is the fundamental eigenpair. It is fair to assume that the fission spectrum $\chi_g$ is independent of the energy of the incident neutron $g'$.
+for $g \in \bb{1, G}$, where $\pqty{k_{\mathrm{eff}},\pqty{\phi_g}_{g=1}^G}$ is the fundamental eigenpair and furthermore $\nu^g$ is the number of neutrons emitted per fission in group $g$, $\Sigma_{f,g}\pqty{x}$ is the macroscopic fission cross-section in group $g$ and $\chi_g\pqty{x}$ is the fission spectrum in group $g$ (assumed independent of the energy of the incident neutron $g'$).
 
-Since the problem is homogeneous, the flux is only defined up to a multiplicative constant. We therefore introduce the normalisation condition
-\begin{equation}\label{eq:gregoire_multigroup_flux_normalisation}
-  \sum_{g=1}^G \norm{\phi_g}_{L^2\p*{\Omega}} = 1.
+Since the problem is homogeneous, the flux is once again only defined up to a multiplicative constant. We therefore introduce the normalisation condition
+\begin{equation}\label{eq:neutro_multigroup_flux_normalisation}
+  \sum_{g=1}^G \norm{\phi_g} = 1.
 \end{equation}
-This normalisation introduces a difference in the following with respect to the procedure given for the mono-energetic source problem.
 
 A response function is introduced as
-\begin{equation}\label{eq:gregoire_multigroup_crit_response}
-  J\p*{\alpha}
-  =
-  \kappa\p*{k_{\mathrm{eff}}}
-  +
-  \sum_{g=1}^G \int_\Omega j\p*{\alpha,\phi_g}\dd{x},
+\begin{equation}\label{eq:neutro_multigroup_crit_response}
+  J\pqty{\alpha} = \kappa\pqty{k_{\mathrm{eff}}} + \sum_{g=1}^G \int_\Omega j\pqty{\alpha,\phi_g}\dd{x},
 \end{equation}
-where $\kappa$ is a regular function of the multiplication factor. We then introduce the Lagrangian
-\begin{equation}\label{eq:gregoire_lagrangian_multigroup_crit}
+and the Lagrangian
+\begin{equation}\label{eq:neutro_lagrangian_multigroup_crit}
   \begin{aligned}
-    \mathcal{L}\p*{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi}_g,\hat{p}_g,\hat{\mu}}
-     & =
-    \kappa\p*{\hat{k}_{\mathrm{eff}}}
-    +
-    \sum_{g=1}^G\int_\Omega j\p*{\alpha,\hat{\phi}_g}\dd{x}
-    +
-    \hat{\mu}
-    \p*{
-      \sum_{g=1}^G\norm{\hat{\phi}_g}_{L^2\p*{\Omega}} - 1
-    } \\
-     & \quad
-    +
-    \sum_{g=1}^G\int_\Omega
-    \p*{
-      D_g\p*{\alpha}\grad{\hat{\phi}_g}\cdot\grad{\hat{p}_g}
-      + \Sigma_{r,g}\p*{\alpha}\hat{\phi}_g\hat{p}_g
-    }
-    \dd{x} \\
-     & \quad
-    -
-    \sum_{g=1}^G\int_\Omega
-    \p*{
-      \sum_{g'<g}\Sigma_{s,g'\to g}\p*{\alpha}\hat{\phi}_{g'}\hat{p}_g
-      +
-      \frac{\chi_g\p*{\alpha}}{\hat{k}_{\mathrm{eff}}}
-      \sum_{g'=1}^G \nu\Sigma_{f,g'}\p*{\alpha}\hat{\phi}_{g'}\hat{p}_g
-    }
-    \dd{x}.
+    \mathcal{L}\pqty{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi}_g,\hat{p}_g,\hat{\mu}}
+     & = \kappa\pqty{\hat{k}_{\mathrm{eff}}}
+    + \sum_{g=1}^G\int_\Omega j\pqty{\alpha,\hat{\phi}_g}\dd{x}
+    + \hat{\mu} \pqty{
+      \sum_{g=1}^G\norm{\hat{\phi}_g} - 1
+    }                                         \\
+     & \quad + \sum_{g=1}^G\int_\Omega \pqty{
+      D_g\pqty{\alpha}\nabla{\hat{\phi}_g}\cdot\nabla{\hat{p}_g}
+      + \Sigma_{r,g}\pqty{\alpha}\hat{\phi}_g\hat{p}_g
+    } \dd{x}                                  \\
+     & \quad - \sum_{g=1}^G\int_\Omega \pqty{
+      \sum_{g'<g}\Sigma_{s,g'\to g}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
+      + \frac{\chi_g\pqty{\alpha}}{\hat{k}_{\mathrm{eff}}} \sum_{g'=1}^G \nu\Sigma_{f,g'}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
+    } \dd{x},
   \end{aligned}
 \end{equation}
-Stationarity with respect to $\hat{p}_g$ gives the criticality problem \cref{eq:gregoire_pb_multigroup_crit}, while stationarity with respect to $\hat{\mu}$ gives the normalisation condition \cref{eq:gregoire_multigroup_flux_normalisation}.
+where, as in \cref{sec:neutro_weak_normalisation}, we used a dedicated Lagrange multiplier $\hat{\mu}\in\mathbb{R}$ to enforce the flux normalisation condition.
+Stationarity with respect to $\hat{p}_g$ gives the criticality problem \cref{eq:neutro_pb_multigroup_crit}, while stationarity with respect to $\hat{\mu}$ gives the normalisation condition \cref{eq:neutro_multigroup_flux_normalisation}.
 
 The equivalent adjoint problem is obtained by imposing stationarity with respect to $\hat{\phi}_g$. It is given by
-\begin{equation}\label{eq:gregoire_adjoint_multigroup_crit}
+\begin{equation}\label{eq:neutro_adjoint_multigroup_crit}
   \begin{aligned}
-    -\div{D_g\p*{\alpha}\grad{p_g}} + \Sigma_{r,g}\p*{\alpha}p_g
-      & =
-      \sum_{g'>g}\Sigma_{s,g\to g'}\p*{\alpha}p_{g'}
+    -\div\pqty{D_g\pqty{\alpha}\nabla{p_g}} + \Sigma_{r,g}\pqty{\alpha}p_g
+        & =
+    \sum_{g'>g}\Sigma_{s,g\to g'}\pqty{\alpha}p_{g'}
+    +
+    \frac{\nu\Sigma_{f,g}\pqty{\alpha}}{k_{\mathrm{eff}}}
+    \sum_{g'=1}^G\chi_{g'}\pqty{\alpha}p_{g'} \\
+        & \quad
+    -
+    \pqty{
+      \pdv{j}{\phi_g}\pqty{\alpha,\phi_g}
       +
-      \frac{\nu\Sigma_{f,g}\p*{\alpha}}{k_{\mathrm{eff}}}
-      \sum_{g'=1}^G\chi_{g'}\p*{\alpha}p_{g'} \\
-      & \quad
-      -
-      \p*{
-        \pdv{j}{\phi_g}\p*{\alpha,\phi_g}
-        +
-        \mu\frac{\phi_g}{\norm{\phi_g}_{L^2\p*{\Omega}}}
-      }
-      &                                  & \text{in } \Omega,         \\
+      \mu\frac{\phi_g}{\norm{\phi_g}}
+    }
+        &       & \text{in } \Omega,          \\
     p_g & = 0
-      &                                  & \text{on } \partial\Omega,
+        &       & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-for $g=1,\ldots,G$.
+for $g \in \bb{1, G}$.
 The normalisation condition for the adjoint state is obtained by differentiating the Lagrangian with respect to $\hat{k}_{\mathrm{eff}}$:
-\begin{equation}\label{eq:gregoire_adjoint_multigroup_crit_keff}
-  \kappa'\p*{k_{\mathrm{eff}}}
+\begin{equation}\label{eq:neutro_adjoint_multigroup_crit_keff}
+  \kappa'\pqty{k_{\mathrm{eff}}}
   +
   \frac{1}{k_{\mathrm{eff}}^2}
   \sum_{g=1}^G
   \int_\Omega
-  \chi_g\p*{\alpha}
-  \sum_{g'=1}^G \nu\Sigma_{f,g'}\p*{\alpha}\phi_{g'} p_g
+  \chi_g\pqty{\alpha}
+  \sum_{g'=1}^G \nu\Sigma_{f,g'}\pqty{\alpha}\phi_{g'} p_g
   \dd{x}
   =
   0.
@@ -816,84 +755,84 @@ The normalisation condition for the adjoint state is obtained by differentiating
 
 It should be noted that an additional unknown appears in the adjoint problem, namely the Lagrange multiplier $\mu$ associated with the flux normalisation condition. However, the operator acting on $p_g$ is still the transposed operator of the one acting on $\phi_g$.
 
-Since this operator has a non-trivial kernel, the Fredholm alternative requires the source term in \cref{eq:gregoire_adjoint_multigroup_crit} to be orthogonal to the kernel of the forward critical operator. The latter is generated by the fundamental flux $\p*{\phi_g}_{g=1}^G$. Therefore,
+Since this operator has a non-trivial kernel, the Fredholm alternative requires the source term in \cref{eq:neutro_adjoint_multigroup_crit} to be orthogonal to the kernel of the forward critical operator. The latter is generated by the fundamental flux $\pqty{\phi_g}_{g=1}^G$. Therefore,
 \begin{equation}
   \begin{aligned}
     0
      & =
     \sum_{g=1}^G
     \sprod{
-      -\pdv{j}{\phi_g}\p*{\alpha,\phi_g}
+      -\pdv{j}{\phi_g}\pqty{\alpha,\phi_g}
       -
-      \mu\frac{\phi_g}{\norm{\phi_g}_{L^2\p*{\Omega}}}
+      \mu\frac{\phi_g}{\norm{\phi_g}}
     }{\phi_g} \\
      & =
     -\sum_{g=1}^G
     \int_\Omega
-    \pdv{j}{\phi_g}\p*{\alpha,\phi_g}\phi_g
+    \pdv{j}{\phi_g}\pqty{\alpha,\phi_g}\phi_g
     \dd{x}
     -
     \mu
     \sum_{g=1}^G
-    \norm{\phi_g}_{L^2\p*{\Omega}}.
+    \norm{\phi_g}.
   \end{aligned}
 \end{equation}
-Using \cref{eq:gregoire_multigroup_flux_normalisation}, we obtain
-\begin{equation}\label{eq:gregoire_multigroup_mu}
+Using \cref{eq:neutro_multigroup_flux_normalisation}, we obtain
+\begin{equation}\label{eq:neutro_multigroup_mu}
   \mu
   =
   -
   \sum_{g=1}^G
   \int_\Omega
-  \pdv{j}{\phi_g}\p*{\alpha,\phi_g}\phi_g
+  \pdv{j}{\phi_g}\pqty{\alpha,\phi_g}\phi_g
   \dd{x}.
 \end{equation}
 This allows us to explicitly write the adjoint source term.
 
 In the particular case of a reaction-rate type response, for instance
 \begin{equation}
-  J\p*{\alpha}
+  J\pqty{\alpha}
   =
   \sum_{g=1}^G
-  \int_\Omega \Sigma_{r,g}\p*{\alpha}\phi_g\dd{x},
+  \int_\Omega \Sigma_{r,g}\pqty{\alpha}\phi_g\dd{x},
 \end{equation}
 one has
 \begin{equation}
   \mu
   =
-  -J\p*{\alpha}
+  -J\pqty{\alpha}
 \end{equation}
-provided that the flux normalisation \cref{eq:gregoire_multigroup_flux_normalisation} is used.
+provided that the flux normalisation \cref{eq:neutro_multigroup_flux_normalisation} is used.
 
 The sensitivity is then given by
-\begin{equation}\label{eq:gregoire_gradient_multigroup_crit}
+\begin{equation}\label{eq:neutro_gradient_multigroup_crit}
   \begin{aligned}
-    J'\p*{\alpha}
+    J'\pqty{\alpha}
      & =
-    \sum_{g=1}^G \pdv{j}{\alpha}\p*{\alpha,\phi_g}
+    \sum_{g=1}^G \pdv{j}{\alpha}\pqty{\alpha,\phi_g}
     +
     \sum_{g=1}^G
-    \p*{
-      D_g'\p*{\alpha}\grad{\phi_g}\cdot\grad{p_g}
+    \pqty{
+      D_g'\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
       +
-      \Sigma_{r,g}'\p*{\alpha}\phi_g p_g
-    } \\
+      \Sigma_{r,g}'\pqty{\alpha}\phi_g p_g
+    }                                            \\
      & \quad
     -
     \sum_{g=1}^G
     \sum_{g'<g}
-    \Sigma_{s,g'\to g}'\p*{\alpha}\phi_{g'}p_g \\
+    \Sigma_{s,g'\to g}'\pqty{\alpha}\phi_{g'}p_g \\
      & \quad
     -
     \frac{1}{k_{\mathrm{eff}}}
     \sum_{g=1}^G
-    \p*{
-      \chi_g'\p*{\alpha}
-      \sum_{g'=1}^G\nu\Sigma_{f,g'}\p*{\alpha}\phi_{g'}p_g
+    \pqty{
+      \chi_g'\pqty{\alpha}
+      \sum_{g'=1}^G\nu\Sigma_{f,g'}\pqty{\alpha}\phi_{g'}p_g
       +
-      \chi_g\p*{\alpha}
-      \sum_{g'=1}^G\nu\Sigma_{f,g'}'\p*{\alpha}\phi_{g'}p_g
+      \chi_g\pqty{\alpha}
+      \sum_{g'=1}^G\nu\Sigma_{f,g'}'\pqty{\alpha}\phi_{g'}p_g
     }.
   \end{aligned}
 \end{equation}
-As before, \cref{eq:gregoire_gradient_multigroup_crit} is written as the $L^2\p*{\Omega}$-representative of the derivative. The corresponding directional derivative in a direction $\eta$ is obtained by multiplying the right-hand side by $\eta$ and integrating over $\Omega$.
+% As before, \cref{eq:neutro_gradient_multigroup_crit} is written as the $L^2\pqty{\Omega}$-representative of the derivative. The corresponding directional derivative in a direction $\eta$ is obtained by multiplying the right-hand side by $\eta$ and integrating over $\Omega$.
