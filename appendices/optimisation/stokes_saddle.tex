@@ -1,0 +1,79 @@
+\chapter{Saddle-point formulation of the Stokes problem}
+\label{app:stokes_saddle_point}
+
+In this appendix, we briefly show how the Stokes problem can be interpreted as a constrained minimisation problem, and how the pressure and the boundary reaction appear naturally as Lagrange multipliers.
+
+We consider the usual Stokes system with inhomogeneous Dirichlet boundary conditions:
+\begin{align}
+    -\Delta u + \nabla p & = 0 \quad \text{in } \Omega, \label{eq:app_stokes_strong1}           \\
+    -\div\pqty{u}        & = 0 \quad \text{in } \Omega, \label{eq:app_stokes_strong2}           \\
+    u                    & = u_D \quad \text{on } \partial\Omega. \label{eq:app_stokes_strong3}
+\end{align}
+The viscous part of \cref{eq:app_stokes_strong1} is associated with the \textit{Dirichlet energy} (viscous energy dissipation), which is defined for $w\in H^1\pqty{\Omega}^2$. as
+\begin{equation}\label{eq:app_stokes_energy}
+    E\pqty{w} = \frac{1}{2} \int_\Omega \abs{\nabla w}^2 \dd{x},
+\end{equation}
+We then introduce an admissible set
+\begin{equation}\label{eq:app_stokes_admissible_set}
+    K = \Bqty{
+        w \in H^1\pqty{\Omega}^2,\,
+        -\div\pqty{w}=0 \text{ in } \Omega,
+        \quad
+        w=u_D \text{ on } \partial\Omega
+    }.
+\end{equation}
+The Stokes problem can then be rewritten as the following constrained minimisation problem:
+\begin{equation}\label{eq:app_stokes_minimisation}
+    \inf_{w \in K} E\pqty{w}.
+\end{equation}
+
+To remove the constraints in \cref{eq:app_stokes_minimisation}, we introduce Lagrange multipliers. The incompressibility constraint is associated with a scalar multiplier, namely the pressure, while the Dirichlet boundary condition is associated with a (vector) boundary multiplier, namely the boundary reaction.
+
+We define the function spaces for the primal variable (velocity) and the Lagrange multipliers (pressure and boundary reaction) as, respectively,
+\begin{equation}
+    W = H^1\pqty{\Omega}^2,
+    \qquad
+    Q = L^2_0\pqty{\Omega},
+    \qquad
+    \Lambda = H^{-1/2}\pqty{\partial\Omega}^2,
+\end{equation}
+and the Lagrangian
+\begin{equation}\label{eq:app_stokes_lagrangian}
+    \mathcal{L}\pqty{w,r,\theta}
+    =
+    \frac{1}{2}\int_\Omega \abs{\nabla w}^2 \dd{x}
+    - \int_\Omega r\,\div\pqty{w} \dd{x}
+    + \int_{\partial\Omega} \theta\cdot\pqty{w-u_D} \dd{s}.
+\end{equation}
+
+The minimisation problem \cref{eq:app_stokes_minimisation} is then formally equivalent to the \textbf{saddle-point problem}
+\begin{equation}\label{eq:app_stokes_inf_sup}
+    \inf_{w\in W}\sup_{\pqty{r,\theta}\in Q\times\Lambda}
+    \mathcal{L}\pqty{w,r,\theta}.
+\end{equation}
+
+At a saddle point $\pqty{u,p,\tau}$, the Lagrangian is stationary with respect to all three variables. To find this point, we then take the partial derivatives of the Lagrangian \cref{eq:app_stokes_lagrangian} with respect to its arguments $w$, $r$, and $\theta$, respectively in directions $u'$, $p'$, and $\mu$, evaluate the resulting expressions at the point $\pqty{u,p,\tau}$, and require that they vanish. This gives:
+\begin{align}
+    \int_\Omega \nabla u : \nabla u' \dd{x} - \int_\Omega p\,\div\pqty{u'} \dd{x} + \int_{\partial\Omega} \tau\cdot u' \dd{s}
+     & = 0 & \forall u'\in W, \label{eq:app_stokes_stationarity_u}         \\
+    -\int_\Omega \div\pqty{u}\,p' \dd{x}
+     & = 0 & \forall p'\in Q, \label{eq:app_stokes_stationarity_p}         \\
+    \int_{\partial\Omega} \pqty{u-u_D}\cdot\mu \dd{s}
+     & = 0 & \forall \mu\in\Lambda. \label{eq:app_stokes_stationarity_tau}
+\end{align}
+Indeed, \cref{eq:app_stokes_stationarity_u,eq:app_stokes_stationarity_p,eq:app_stokes_stationarity_tau} give the weak formulation of the Stokes problem, where the constraints are enforced weakly by means of the Lagrange multipliers $p$ and $\tau$.
+
+\begin{remark}
+    For sufficiently regular solutions, one recovers the usual boundary traction by integrating \cref{eq:app_stokes_strong1} by parts:
+    \begin{equation}
+        \tau = -\pdv{u}{n} + pn
+        \quad \text{on } \partial\Omega.
+    \end{equation}
+    Hence, $\tau$ can be interpreted as the boundary reaction needed to enforce the prescribed velocity.
+\end{remark}
+
+\begin{remark}
+    For the most part, in this thesis the Lagrangian is used as a tool to derive the adjoint equations and calculate the gradient of a physical response function $J$ to some input or design parameters.
+    In this example, however, we have shown that even a generic problem like the Stokes problem can be reformulated as a constrained minimisation or saddle point problem, and hence the Lagrangian can be used to derive the Stokes equations themselves.
+    Indeed, the theory of optimisation has applications well beyond the scope of this thesis.
+\end{remark}

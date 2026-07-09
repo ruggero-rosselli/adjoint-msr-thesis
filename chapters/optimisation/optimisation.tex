@@ -8,7 +8,9 @@ Let $V$ be a Hilbert space where our physical problem is posed, with a scalar pr
 \end{equation}
 where we use the infimum $\inf$ instead of the minimum $\min$ to allow for the possibility that the minimum is not attained. Here we choose a minimisation problem, but the same theory applies to maximisation problems. To clarify these concepts, we give the following example.
 \begin{example}[Shape optimisation of a reactor core]
-    Let us consider the shape optimisation of a reactor core. In this case, $V$ is the set of all possible cores, while $K \subset V$ is the subset of \textit{supercritical} cores (or cores with a minimum excess reactivity) satisfying the physics constraints (i.e. the neutron transport equation) and any engineering constraints, such as an imposed total mass of fuel. We can then deform the core to minimise its \textit{void coefficient}, which will be our objective function $J$. This is the process illustrated in \cref{fig:sodium_opti}.
+    Let us consider the shape optimisation of a reactor core. In this case, $V$ is the set of all imaginable cores and effective multiplication factors $\keff$ and fluxes $\phi$, i.e. including very ``unphysical'' ones.
+    However, we know that not all cores and $\keff$'s and $\phi$'s are physically admissible. For instance, we want a core to be supercritical, i.e. $\keff > 1$, and we may want to impose a maximum total mass of fuel. Furthermore, the pair $\keff, \phi$ is not arbitrary, but must satisfy the neutron transport equation. Therefore, taking into account these engineering and physics constraints, we define a set of admissible cores $K \subset V$.
+    Then, starting from one out of all possible cores in $K$, we may want to deform its geometry to minimise its \textit{void coefficient}, which will be our objective function $J$, all while respecting the constraints (i.e. moving within $K$). This is the process illustrated in \cref{fig:sodium_opti}.
 \end{example}
 
 \subsection{Differentiability}
@@ -25,18 +27,18 @@ Let $V'$ denote the dual space of $V$, i.e. the space of continuous linear forms
     \end{equation}
 \end{theorem}
 
-Therefore, since $V$ is a Hilbert space, we identify $V'$ with $V$ through \cref{thm:riesz_representation}. In the following, when the derivative of a functional $J$ at $u$ defines a continuous linear form on $V$, it will be represented by an element $\nabla J\pqty{u} \in V$, and its action on a perturbation $h$ will be written as the scalar product $\sprod{\nabla J\pqty{u}}{h}$.
+Therefore, since $V$ is a Hilbert space, we identify $V'$ with $V$ through \cref{thm:riesz_representation}. In the following, when the derivative of a functional $J$ at $u$ defines a continuous linear form on $V$, it will be represented by an element $J'\pqty{u} \in V$, and its action on a perturbation $h$ will be written as the scalar product $\sprod{J'\pqty{u}}{h}$.
 
 The most commonly used notions of differentiability are the Fréchet and Gâteaux derivatives, which are defined as follows.
 
 \begin{definition}[Fréchet derivative]
-    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to be Fréchet-differentiable at $u$ if there exists an element $\nabla J\pqty{u} \in V$ such that
+    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to be Fréchet-differentiable at $u$ if there exists an element $J'\pqty{u} \in V$ such that, $\forall h \in V$,
     \begin{equation}\label{eq:Frechet}
         J\pqty{u + h}
         =
         J\pqty{u}
         +
-        \sprod{\nabla J\pqty{u}}{h}
+        \sprod{J'\pqty{u}}{h}
         +
         r\pqty{h},
         \qquad
@@ -45,40 +47,39 @@ The most commonly used notions of differentiability are the Fréchet and Gâteau
         =
         0.
     \end{equation}
-    We call $\nabla J\pqty{u}$ the gradient, or Riesz representative, of the Fréchet derivative of $J$ at $u$.
+    We call $J'\pqty{u}$ the gradient, or Riesz representative of the Fréchet derivative of $J$ at $u$.
 \end{definition}
 
 \begin{definition}[Gâteaux derivative]
-    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to admit a Gâteaux derivative at $u$ in the direction $h\in V$ if the following limit exists:
+    Let $J$ be defined in a neighbourhood of $u \in V$, with values in $\mathbb{R}$. The function $J$ is said to be Gâteaux-differentiable at $u$ if there exists a continuous linear form $L\in V'$ such that, for every direction $h\in V$,
     \begin{equation}\label{eq:Gateaux}
-        J'\pqty{u}\pqty{h}
-        =
         \lim_{t \to 0}
-        \frac{J\pqty{u + t h} - J\pqty{u}}{t}.
+        \frac{J\pqty{u + t h} - J\pqty{u}}{t}
+        =
+        L\pqty{h}.
     \end{equation}
-    We call $J'\pqty{u}\pqty{h}$ the Gâteaux derivative of $J$ at $u$ in the direction $h$.
+    Since $V$ is a Hilbert space, $L$ is represented by a unique element $J'\pqty{u}\in V$, so that
+    \begin{equation}
+        L\pqty{h}
+        =
+        \sprod{J'\pqty{u}}{h}
+        \quad \forall h\in V.
+    \end{equation}
+    We call $J'\pqty{u}$ the gradient, or Riesz representative of the Gâteaux derivative of $J$ at $u$.
 \end{definition}
 
-If $J$ is Fréchet-differentiable at $u$, then it admits Gâteaux derivatives in every direction $h\in V$, and these derivatives are given by the Fréchet derivative. Indeed, using \cref{eq:Frechet} with $h$ replaced by $t h$ gives
+If $J$ is Fréchet-differentiable at $u$, then it is Gâteaux-differentiable at $u$, and the derivatives coincide. Indeed, using \cref{eq:Frechet} with $h$ replaced by $t h$ gives
 \begin{equation}
-    J'\pqty{u}\pqty{h}
+    \lim_{t\to0}
+    \frac{J\pqty{u + t h} - J\pqty{u}}{t}
     =
-    \sprod{\nabla J\pqty{u}}{h}
+    \sprod{J'\pqty{u}}{h}
     \quad \forall h\in V.
 \end{equation}
-Thus, whenever the Fréchet derivative exists, the Gâteaux derivative exists and coincides with it.
 
-More generally, if the map $h \mapsto J'\pqty{u}\pqty{h}$ is linear and continuous, then it defines an element of $V'$. In that case, using \cref{thm:riesz_representation}, there exists a unique $\nabla J\pqty{u} \in V$ such that
-\begin{equation}\label{eq:Gateaux_riesz}
-    J'\pqty{u}\pqty{h}
-    =
-    \sprod{\nabla J\pqty{u}}{h}
-    \quad \forall h \in V.
-\end{equation}
+The converse is not true in general. The Gâteaux derivative tests variations along fixed straight lines $u+t h$, whereas the Fréchet derivative requires the first-order expansion to hold uniformly for arbitrary perturbations $h\to0$. Hence, a functional may admit a continuous linear Gâteaux derivative without being Fréchet-differentiable.
 
-The converse is not true in general: Gâteaux directional derivatives may exist without defining a linear or continuous form with respect to the direction $h$, and therefore without yielding a Fréchet derivative.
-
-In the problems treated in this thesis, we always assume Fréchet-differentiability and all the derivative symbols represent Fréchet derivatives, unless explicitly stated otherwise. In practice, however, the actual derivatives can often be computed through the directional expression in \cref{eq:Gateaux}, and then identified with a gradient through \cref{eq:Gateaux_riesz}.
+In the problems treated in this thesis, we always assume Fréchet-differentiability, and all derivative symbols represent Fréchet derivatives unless explicitly stated otherwise. In practice, however, the derivative can often be computed through the directional expression in \cref{eq:Gateaux}, and then identified with a gradient through \cref{thm:riesz_representation}.
 
 \subsection{Lagrangian theory}
 Suppose now that the admissible solutions set $K$ is defined through \textit{equality} constraints:
@@ -112,7 +113,8 @@ The proof of \cref{thm:lagrange_multipliers} can be found in many textbooks, e.g
         \caption{Geometric interpretation of \cref{thm:lagrange_multipliers} for a single equality constraint.}
         \label{fig:lagrange_multipliers}
     \end{figure}
-    The geometric interpretation of \cref{thm:lagrange_multipliers} is shown in \cref{fig:lagrange_multipliers}. At the constrained optimum $u$, the level set of $J$ is tangent to the admissible set $K$. Equivalently, the derivative $J'\pqty{u}$ is normal to the tangent space $T_uK$. Since $F'\pqty{u}$ is also normal to $K$ at $u$, the two linear forms are colinear. Therefore, there exists a scalar $\lambda\in\mathbb{R}$ such that
+    The geometric interpretation of \cref{thm:lagrange_multipliers} is shown in \cref{fig:lagrange_multipliers}. At the constrained optimum $u$, the level set of $J$ is tangent to the admissible set $K$. Equivalently, the derivative $J'\pqty{u}$ is normal to the tangent space $T_uK$.
+    However, recalling the definition of $K$ in \cref{eq:K}, it can be interpreted as the zero level set of $F$. Therefore, the derivative $F'\pqty{u}$ is also normal to $K$ at $u$, and the linear forms $J'\pqty{u}$ and $F'\pqty{u}$ are colinear. This is precisely the optimality condition in \cref{eq:lagrangian} for the case $M=1$. Therefore, there exists a scalar $\lambda\in\mathbb{R}$ such that
     \begin{equation}
         J'\pqty{u}+\lambda F'\pqty{u}=0,
     \end{equation}
@@ -121,9 +123,10 @@ The proof of \cref{thm:lagrange_multipliers} can be found in many textbooks, e.g
 
 Although \cref{thm:lagrange_multipliers} has been stated for a finite number of scalar constraints, the same idea extends to infinite-dimensional (equality) constraints:
 \begin{equation}
-    F\pqty{v} : V \to V,
+    F : V \to Y,
 \end{equation}
-The vector of Lagrange multipliers $\lambda \in \mathbb{R}^M$ is then replaced by a multiplier $\lambda \in V$. Consequently, we replace the Euclidean product in \cref{eq:lagrangian} by the scalar product $\sprod{F\pqty{v}}{\lambda}$. This is the form that will naturally appear later when deriving adjoint equations for \ac{PDE}-constrained problems, where indeed the Lagrange multipliers $\lambda$ will become adjoint variables.
+where $Y$ is the Hilbert space in which the constraint residual is written (i.e., the space of source terms).
+The vector of Lagrange multipliers $\lambda \in \mathbb{R}^M$ is then replaced by a multiplier $\lambda \in Y$. Consequently, we replace the Euclidean product in \cref{eq:lagrangian} by the scalar product $\sprod{F\pqty{v}}{\lambda}$. This is the form that will naturally appear later when deriving adjoint equations for \ac{PDE}-constrained problems, where indeed the Lagrange multipliers $\lambda$ will become adjoint variables.
 
 Let us now also introduce another key ingredient of the Lagrangian theory.
 \begin{definition}[Lagrangian functional]

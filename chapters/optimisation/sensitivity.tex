@@ -1,19 +1,18 @@
 \section{Sensitivity with respect to design parameters}\label{sec:sensitivity_design_parameters}
 
-In \cref{sec:optimisation_theory} we introduced some elements behind the theory of optimisation, including the Lagrangian framework. In this section, we apply this framework to show how to compute the sensitivity of a objective function with respect to variations of design parameters.
+In \cref{sec:optimisation_theory} we introduced some elements behind the theory of optimisation, including the Lagrangian framework. In this section, we apply this framework to show how to compute the sensitivity of an objective function with respect to variations of design parameters.
 
 Let us formulate the sensitivity problem in finite or infinite dimensional spaces. Let $\mathcal{A}$ be the Hilbert space of admissible design parameters (e.g. $\mathcal{A} \subset \mathbb{R}^n$ or $\mathcal{A} \subset L^2(\Omega)$ for some domain $\Omega$), its scalar product $\sprod{\cdot}{\cdot}_\mathcal{A}$ (which we will also denote $\sprod{\cdot}{\cdot}$ for simplicity), and let $\alpha \in \mathcal{A}$ be a given optimisation variable.
 
-We assume that, for each value of $\alpha$, the state $u_\alpha \in V$ is defined as the solution of the parametrised constraint. To lighten the notation, we write this solution simply as $u$ in what follows. Thus, for fixed $\alpha$, the direct problem reads
+For each admissible parameter $\alpha\in\mathcal{A}$, the corresponding state is denoted by $u_\alpha\in V$ and is defined as the solution of a parametrised state equation
 \begin{equation}\label{eq:parametrised_constraint}
-    F\pqty{\alpha, u} = 0,
+    F\pqty{\alpha, u_\alpha} = 0,
 \end{equation}
 where $V$ is a Hilbert space and
 \begin{equation}
     F: \mathcal{A} \times V \to V
 \end{equation}
-is the residual of the state equation\footnote{More precisely, the weak residual belongs to $V'$. As in \cref{sec:optimisation_theory}, we identify it with its Riesz representative in $V$ when writing scalar products.}.
-
+is the residual of the state equation\footnote{More precisely, the weak residual belongs to $V'$. As in \cref{sec:optimisation_theory}, we identify it with its Riesz representative in $V$ when writing scalar products.}. In the following, we fix $\alpha$ and write $u \coloneqq u_\alpha$ to lighten the notation.
 Multiplying \cref{eq:parametrised_constraint} by an arbitrary test function $\delta u \in V$ (and typically integrating by parts), we may introduce its weak form as:
 \begin{equation}\label{eq:parametrised_constraint_weak_form}
     \sprod{F\pqty{\alpha, u}}{\delta u} = 0 \quad \forall \delta u \in V.
@@ -22,39 +21,95 @@ Let also
 \begin{equation}
     J: \mathcal{A} \times V \to \mathbb{R}
 \end{equation}
-be the objective function. The goal is to compute the sensitivity of the function:
-\begin{equation}
-    \alpha \mapsto J\pqty{\alpha, u_\alpha}.
+be the objective function. Since the state depends on the design parameter through \cref{eq:parametrised_constraint}, we introduce the reduced objective
+\begin{equation}\label{eq:reduced_objective}
+    \mathcal{J}:\mathcal{A}\to\mathbb{R},
+    \qquad
+    \mathcal{J}\pqty{\alpha} = J\pqty{\alpha,u_\alpha}.
 \end{equation}
-In the following, unless differently specified, $J$ and $F$ and their partial derivatives are evaluated at $\pqty{\alpha, u}$, but the parentheses will be dropped to lighten the notation.
+The goal is to compute the sensitivity of $\mathcal{J}$ with respect to perturbations of the design parameter. More precisely, for a perturbation direction $\eta\in\mathcal{A}$, we consider the directional derivative
+\begin{equation}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
+    =
+    \eval{\dv{t}\mathcal{J}\pqty{\alpha+t\eta}}_{t=0}.
+\end{equation}
+In the finite-dimensional case $\mathcal{A}=\mathbb{R}^n$ (i.e., when $\alpha$ is a vector of scalar parameters), choosing $\eta=e_i$, the $i$-th vector of the canonical basis, gives the usual partial derivative with respect to the $i$-th design parameter:
+\begin{equation}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{e_i}
+    =
+    \pdv{\mathcal{J}}{\alpha_i}\pqty{\alpha}
+    \quad \forall i \in \bb{1,n}.
+\end{equation}
+In infinite-dimensional settings (e.g., when $\alpha$ is a function of the spatial variable) the same notation represents the variation of $\mathcal{J}$ in the direction of a perturbation field $\eta$.
+
+In the following, unless differently specified, $J$ and $F$ and their partial derivatives are evaluated at $\pqty{\alpha, u}$, but the parentheses will be omitted.
+
+\subsection{Finite-difference sensitivity}
+
+A first, direct way of estimating the sensitivity of the reduced objective is to use \acfp{FD}. Let $\eta\in\mathcal{A}$ be a perturbation direction and let $\varepsilon>0$ be small enough so that $\alpha+\varepsilon\eta$ remains admissible. The directional derivative of $\mathcal{J}$ in the direction $\eta$ may then be approximated by the ``forward'' finite difference
+\begin{equation}\label{eq:finite_difference_forward}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
+    \simeq
+    \frac{
+        \mathcal{J}\pqty{\alpha+\varepsilon\eta}
+        -
+        \mathcal{J}\pqty{\alpha}
+    }{\varepsilon},
+\end{equation}
+which, using \cref{eq:reduced_objective}, becomes
+\begin{equation}\label{eq:finite_difference_forward_state}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
+    \simeq
+    \frac{
+        J\pqty{\alpha+\varepsilon\eta,u_{\alpha+\varepsilon\eta}}
+        -
+        J\pqty{\alpha,u_\alpha}
+    }{\varepsilon},
+\end{equation}
+where $u_{\alpha+\varepsilon\eta}$ is obtained by solving the state equation with the perturbed parameter $\alpha+\varepsilon\eta$.
+
+A more accurate approximation is given by the ``centred'' finite difference
+\begin{equation}\label{eq:finite_difference_centered}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
+    \simeq
+    \frac{
+        \mathcal{J}\pqty{\alpha+\varepsilon\eta}
+        -
+        \mathcal{J}\pqty{\alpha-\varepsilon\eta}
+    }{2\varepsilon},
+\end{equation}
+provided that both perturbed parameters remain admissible.
+
+\aclp{FD} are simple to implement and are useful for checking sensitivity formulae. However, for each perturbation direction $\eta$, they require one or two additional state solves, for the forward or centred formula, respectively. They are therefore expensive when the number of design parameters is large. Moreover, the size of $\varepsilon$ has an impact on the accuracy of the approximation: if it is too large, the truncation error becomes significant; on the other hand, if it is too small, round-off errors and solver tolerances may dominate. Preliminary studies are therefore usually needed to find a suitable value of $\varepsilon$ for each problem.
+In this thesis, \acp{FD} are used as a reference method to verify the implementations of the more sophisticated adjoint methods described below.
 
 \subsection{Direct sensitivity}
 
 Let $\eta \in \mathcal{A}$ be an admissible perturbation of the design parameter.
 The total derivative of the objective function in the direction $\eta$ is given by the chain rule, which using scalar product notation can be written as
 \begin{equation}\label{eq:direct_cost_sensitivity_infinite_dim}
-    \sprod{\dv{J}{\alpha}}{\eta}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
     = \underbrace{\sprod{\pdv{J}{\alpha}}{\eta}}_{\text{(a)}}
-    + \underbrace{\sprod{\pdv{J}{u}}{u*\alpha'\pqty{\eta}}}_{\text{(b)}},
+    + \underbrace{\sprod{\pdv{J}{u}}{u_\alpha'\pqty{\eta}}}_{\text{(b)}},
 \end{equation}
-where (a) denotes the partial derivative of $J$ with respect to $\alpha$ in a direction $\eta$, and (b) denotes the partial derivative of $J$ with respect to the state variable in a direction $u*\alpha'\pqty{\eta}$; in turn, $u_\alpha'\pqty{\eta}$ denotes the sensitivity of the state $u_\alpha$ to the optimisation variable $\alpha$ in a direction $\eta$, namely
+where (a) denotes the partial derivative of $J$ with respect to $\alpha$ in a direction $\eta$, and (b) denotes the partial derivative of $J$ with respect to the state variable in a direction $u_\alpha'\pqty{\eta}$; in turn, $u_\alpha'\pqty{\eta}$ denotes the sensitivity of the state $u_\alpha$ to the optimisation variable $\alpha$ in a direction $\eta$, namely
 \begin{equation}\label{eq:state_sensitivity_infinite_dim_definition}
     u_\alpha'\pqty{\eta} = \eval{\dv{t} u_{\alpha + t\eta}}_{t=0}.
 \end{equation}
-In other words, (a) expresses the direct impact of a perturbation of $\alpha$ on a function $J$ that explicitly depends on it, while (b) expresses its indirect impact through a perturbation of the state $u*\alpha$. Even when (a) is non-zero, it can be calculated easily, whereas calculating (b) is more complex.
+In other words, (a) expresses the direct impact of a perturbation of $\alpha$ on a function $J$ that explicitly depends on it, while (b) expresses its indirect impact through a perturbation of the state $u_\alpha$. Even when (a) is non-zero, it can be calculated easily, whereas calculating (b) is more complex.
 
-To do so, we can derive an equation for the state sensitivity in \cref{eq:state_sensitivity_infinite_dim_definition} by differentiating the constraint \cref{eq:parametrised_constraint_weak_form} with respect to $\alpha$ in the direction $\eta$. This gives
+To do so, we can derive an equation for the state sensitivity $u_\alpha'\pqty{\eta}$ in \cref{eq:state_sensitivity_infinite_dim_definition} by differentiating the constraint \cref{eq:parametrised_constraint_weak_form} with respect to $\alpha$ in the direction $\eta$. This gives
 \begin{equation}\label{eq:state_sensitivity_infinite_dim}
-    \sprod{\pdv{F}{u} u_\alpha'\pqty{\eta}}{\delta u}
-    + \sprod{\pdv{F}{\alpha} \eta}{\delta u}
+    \sprod{\pdv{F}{\alpha} \eta}{\delta u}
+    + \sprod{\pdv{F}{u} u_\alpha'\pqty{\eta}}{\delta u}
     = 0 \quad \forall \delta u \in V,
 \end{equation}
-where $\pdv{F}{u}, \pdv{F}{\alpha}: V \times \mathcal{A} \to V$ are linear operators, respectively applied to the state sensitivity $u_\alpha'\pqty{\eta}$ and to the perturbation direction $\eta$. Assuming that $\pdv{F}{u}$ is invertible, then \cref{eq:state_sensitivity_infinite_dim} can be solved for $u_\alpha'\pqty{\eta}$, and the sensitivity of the objective function can be evaluated using \cref{eq:direct_cost_sensitivity_infinite_dim}.
+where $\pdv{F}{\alpha}, \pdv{F}{u}: V \times \mathcal{A} \to V$ are linear operators, respectively applied to the perturbation direction $\eta$ and to the state sensitivity $u_\alpha'\pqty{\eta}$. Assuming that $\pdv{F}{u}$ is invertible, then \cref{eq:state_sensitivity_infinite_dim} can be solved for $u_\alpha'\pqty{\eta}$, and the sensitivity of the objective function can be evaluated using \cref{eq:direct_cost_sensitivity_infinite_dim}.
 The \textit{direct sensitivity} approach consists in solving one sensitivity equation of the form \cref{eq:state_sensitivity_infinite_dim} for each perturbation direction $\eta$.
 
 \subsection{Adjoint sensitivity via the Lagrangian framework}
 
-The Lagrangian framework provides an alternative expression which avoids the explicit computation of the state sensitivity.
+The Lagrangian framework provides an alternative expression which avoids the explicit computation of the state sensitivity $u_\alpha'\pqty{\eta}$.
 
 \begin{definition}[Lagrangian functional]\label{def:parametrised_lagrangian}
     To the objective function $J$ and the constraint $F$, we associate the Lagrangian
@@ -77,13 +132,12 @@ Choosing $\hat{u} = u$ such that \cref{eq:parametrised_constraint_weak_form} is 
 \end{equation}
 Hence, differentiating \cref{eq:lagrangian_cost_equality_infinite_dim} with respect to $\alpha$ in the direction $\eta$ gives
 \begin{equation}\label{eq:lagrangian_cost_sensitivity_infinite_dim}
-    \sprod{\dv{J}{\alpha}}{\eta}
-    =
-    \underbrace{\sprod{\pdv{\Lagr}{\hat{u}}\pqty{\alpha, u, \hat{v}}}{u_\alpha'\pqty{\eta}}}_{\text{(a)}}
-    +
-    \underbrace{\sprod{\pdv{\Lagr}{\alpha}\pqty{\alpha, u, \hat{v}}}{\eta}}_{\text{(b)}}.
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
+    = \underbrace{\sprod{\pdv{\Lagr}{\alpha}\pqty{\alpha, u, \hat{v}}}{\eta}}_{\text{(a)}}
+    + \underbrace{\sprod{\pdv{\Lagr}{\hat{u}}\pqty{\alpha, u, \hat{v}}}{u_\alpha'\pqty{\eta}}}_{\text{(b)}}
+    \quad \forall \hat{v} \in V.
 \end{equation}
-We note that the term (a) in \cref{eq:lagrangian_cost_sensitivity_infinite_dim} is given by calculating the partial derivative of the Lagrangian with respect to the state variable in a direction $u_\alpha'\pqty{\eta}$. In a generic perturbation direction $\delta u \in V$, this reads
+We note that the term (b) in \cref{eq:lagrangian_cost_sensitivity_infinite_dim} is given by calculating the partial derivative of the Lagrangian with respect to the state variable in a direction $u_\alpha'\pqty{\eta}$. In a generic perturbation direction $\delta u \in V$, this reads
 \begin{equation}\label{eq:lagrangian_state_derivative_infinite_dim}
     \sprod{\pdv{\Lagr}{\hat{u}}\pqty{\alpha, u, \hat{v}}}{\delta u}
     =
@@ -91,37 +145,37 @@ We note that the term (a) in \cref{eq:lagrangian_cost_sensitivity_infinite_dim} 
     +
     \sprod{\pdv{F}{u}\delta u}{\hat{v}}.
 \end{equation}
-We may then choose the Lagrange multiplier so that \cref{eq:lagrangian_state_derivative_infinite_dim} vanishes for all $\delta u\in V$.
+We may then choose the Lagrange multiplier $\hat{v}$ so that \cref{eq:lagrangian_state_derivative_infinite_dim} vanishes for all $\delta u\in V$.
 
-\begin{problem}[Adjoint problem]\label{def:adjoint_problem}
-The adjoint problem associated with the objective function $J$ and the constraint $F$ consists in finding $v \in V$ such that
-\begin{equation}\label{eq:adjoint_equation_infinite_dim}
-    \sprod{\pdv{J}{u}}{\delta u}
-    +
-    \sprod{\pdv{F}{u}\delta u}{v}
-    =
-    0
-    \quad \forall \delta u \in V.
-\end{equation}
-Its solution $v$ is called the \textbf{adjoint variable} or \textbf{adjoint state}.
-\end{problem}
+\begin{definition}[Adjoint problem]\label{def:adjoint_problem}
+    The adjoint problem associated with the objective function $J$ and the constraint $F$ consists in finding $v \in V$ such that
+    \begin{equation}\label{eq:adjoint_equation_infinite_dim}
+        \sprod{\pdv{J}{u}}{\delta u}
+        +
+        \sprod{\pdv{F}{u}\delta u}{v}
+        =
+        0
+        \quad \forall \delta u \in V.
+    \end{equation}
+    Its solution $v$ is called the \textbf{adjoint variable} or \textbf{adjoint state} (see \cref{sec:adjoint_operators} for more details).
+\end{definition}
 
 Indeed, fixing $\hat{v} = v$, where $v$ is the solution of \cref{def:adjoint_problem}, in \cref{eq:lagrangian_cost_sensitivity_infinite_dim} makes the term (a) vanish, and the sensitivity of the objective function is given by the term (b) only, which does not require the explicit computation of the state sensitivity $u_\alpha'\pqty{\eta}$:
 \begin{equation}
-    \sprod{\dv{J}{\alpha}}{\eta}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
     =
     \sprod{\pdv{\Lagr}{\alpha}\pqty{\alpha, u, v}}{\eta}
     \quad \forall \eta \in \mathcal{A},
 \end{equation}
 or simply
 \begin{equation}\label{eq:adjoint_cost_sensitivity_infinite_dim}
-    \dv{J}{\alpha}
+    \mathcal{J}'\pqty{\alpha}
     =
     \pdv{\Lagr}{\alpha}\pqty{\alpha, u, v}.
 \end{equation}
 The interest of \cref{eq:adjoint_cost_sensitivity_infinite_dim} is that, once the adjoint problem \cref{eq:adjoint_equation_infinite_dim} has been solved, the sensitivity of the objective function can be evaluated for any perturbation direction $\eta$ without explicitly computing the corresponding state sensitivity $u_\alpha'\pqty{\eta}$. This is particularly useful when the number of perturbation directions is large, as it often happens in engineering applications, for complex systems with many design parameters and few output responses of interest.
 
-\subsection{Adjoint problems and operators}
+\subsection{Adjoint problems and operators}\label{sec:adjoint_operators}
 
 If we have the tools to solve problems in their weak form, then \cref{eq:adjoint_equation_infinite_dim} is sufficient to determine $v$. This is the case for finite element codes such as \texttt{FreeFEM}, which are indeed based on variational formulations.
 However, in practice it can often be useful to take a further step and introduce the concept of adjoint operator.
@@ -139,18 +193,12 @@ such that
 \end{equation}
 then \cref{eq:adjoint_equation_infinite_dim} can be rewritten as
 \begin{equation}
-    \sprod{\pdv{J}{u}}{\delta u}
-    +
-    \sprod{\delta u}{L^* v}
-    =
-    0
-    \quad \forall \delta u \in V,
+    \sprod{\pdv{J}{u}}{\delta u} + \sprod{\delta u}{L^* v}
+    = 0 \quad \forall \delta u \in V,
 \end{equation}
 which in strong form reads
 \begin{equation}
-    L^* v
-    =
-    -\pdv{J}{u}.
+    L^* v = -\pdv{J}{u}.
 \end{equation}
 This is the adjoint equation associated with the objective function $J$.
 

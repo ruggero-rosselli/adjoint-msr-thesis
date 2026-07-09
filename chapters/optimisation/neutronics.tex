@@ -15,11 +15,11 @@ We consider the following diffusion problem:
   \end{aligned}
 \end{equation}
 where $S\pqty{x}$ is the neutron source, $\Sigma_a\pqty{x}\geq 0$ is the macroscopic absorption cross-section, and $D\pqty{x}\geq D_0>0$ is the diffusion coefficient.
-We may define the operator $\mathcal{H}$ associated to \cref{eq:neutro_pb} by
+We may formally define the differential operator associated with \cref{eq:neutro_pb} by
 \begin{equation}
   \mathcal{H}\pqty{\phi} = -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi.
 \end{equation}
-Multiplying the first equation in \cref{eq:neutro_pb} by a test function $\psi$ and integrating over $\Omega$ yields the variational formulation of the problem.\footnote{The operators are introduced in strong form for readability, but their rigorous definition is given in variational form.}
+For functions $\phi\in H^1_0\pqty{\Omega}$, this expression is understood in the weak sense, through the variational form below, which is obtained by multiplying the first equation in \cref{eq:neutro_pb} by a test function $\psi$ and integrating over $\Omega$.
 
 \begin{problem}[Source diffusion]\label{prob:neutro_var}
 Find $\phi \in H^1_0\pqty{\Omega}$ such that
@@ -38,33 +38,39 @@ where $H^1_0\pqty{\Omega}$ is given by \cref{eq:H1_0}.
 % \end{equation}
 Under the assumptions $D\in L^\infty\pqty{\Omega}$, $D\pqty{x}\geq D_0>0$, $\Sigma_a\in L^\infty\pqty{\Omega}$, $\Sigma_a\geq 0$, and $S\in L^2\pqty{\Omega}$, there exists a unique solution $\phi\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_var} by \cref{thm:lax_milgram}.
 
-Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a function $\alpha\colon\Omega\to\mathbb{R}$.
+Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a generic function $\alpha\colon\Omega\to\mathbb{R}$.
 We assume that, for all admissible functions $\alpha$,
 \begin{align}
   D\pqty{\alpha}        & \geq D_0 > 0,                                       \\
   \Sigma_a\pqty{\alpha} & \geq 0,                                             \\
   S\pqty{\alpha}        & \geq 0, \qquad S\pqty{\alpha} \in L^2\pqty{\Omega}.
 \end{align}
-The function $\alpha\pqty{x}$ is the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}. For instance, $\alpha$ may represent the fuel enrichment distribution in the fissile medium.
+The function $\alpha\pqty{x}$ is the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}. For instance, $\alpha$ may represent the fuel enrichment distribution in the fissile medium, which is indeed a function of space. We can however play with different types of design variables. If we desire, for instance, $\alpha$ may also identify the vector of problem parameters themselves $\alpha\pqty{x} = \pqty{D\pqty{x},\Sigma_a\pqty{x},S\pqty{x}}$, if they are given functions. Furthermore, considering $\alpha$, or its components, uniform in space, leads to scalar parameters. All these different variables are admissible under this same framework, and the sensitivity analysis problem that follows covers all these cases.
 
-We consider the following problem.
 \begin{problem}[Sensitivity analysis of the source diffusion problem]\label{prob:neutro_source_sensitivity}
 Given an admissible design variable $\alpha\in\mathcal{A}$, let $\phi_\alpha$ be the solution to \cref{eq:neutro_var}, with coefficients $D\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and source $S\pqty{\alpha}$. The objective is to compute the derivative of the map
-\begin{equation}
-  \alpha \mapsto J\pqty{\alpha,\phi_\alpha} = \int_\Omega j\pqty{\alpha,\phi_\alpha}\dd{x}.
+\begin{equation}\label{eq:neutro_source_reduced_objective}
+  \mathcal{J} : \mathcal{A} \to \mathbb{R},
+  \qquad
+  \mathcal{J}\pqty{\alpha} = J\pqty{\alpha,\phi_\alpha} = \int_\Omega j\pqty{\alpha,\phi_\alpha}\dd{x}.
 \end{equation}
 \end{problem}
-% We consider the following optimisation problem:
-% \begin{equation}\label{eq:neutro_opt_pb}
-%   \min_{\alpha \in \mathcal{A}} J\pqty{\alpha} = \min_{\alpha \in \mathcal{A}} \int_\Omega j\pqty{\alpha,\phi_\alpha} \dd{x},
-% \end{equation}
-% with $j\colon\mathbb{R}\times\mathbb{R}\to\mathbb{R}$ a regular function which verifies suitable growth conditions.
-Here $\mathcal{A}$ denotes the set of admissible optimisation variables. In the following, we may take $\mathcal{A}\subset L^2\pqty{\Omega}$, which is a Hilbert space.
+
+Here $\mathcal{A}$ denotes the set of admissible optimisation variables. For example, the design variable may represent a spatially distributed material parameter constrained by lower and upper admissible bounds:
+\begin{equation}
+  \mathcal{A}
+  =
+  \Bqty{
+    \alpha\in L^2\pqty{\Omega}
+    \mid
+    \alpha_{\min}\leq \alpha\pqty{x}\leq \alpha_{\max}
+    \text{ for a.e. } x\in\Omega
+  }.
+\end{equation}
 Clearly, since $\phi_\alpha$ is the solution to \cref{eq:neutro_var}, it indirectly depends on $\alpha$. For readability, we will often simply write $\phi$ instead of $\phi_\alpha$.
 
-% The goal is to compute the sensitivity of $J$ with respect to $\alpha$, i.e. $J'\pqty{\alpha}$.
 \begin{remark}
-  While $J$ is a functional, since for each function $\alpha$, $J\pqty{\alpha}$ is a real number, the gradient $J'\pqty{\alpha}$ may be identified with a function on $\Omega$ when the derivative is represented in $L^2\pqty{\Omega}$.
+  In finite dimensions, i.e. when $\alpha \in \mathcal{A} \subset \mathbb{R}^n$, the gradient $\mathcal{J}'\pqty{\alpha}$ can be identified with a $n$-dimensional vector. Similarly, when $\alpha$ is a function of the domain ($\alpha:\Omega\to\mathbb{R}$), the gradient $\mathcal{J}'\pqty{\alpha}$ can be identified with a function on $\Omega$, when the derivative is represented in $L^2\pqty{\Omega}$.
 \end{remark}
 
 Following \cref{eq:parametrised_constraint}, we introduce the residual $F\pqty{\alpha,\phi}$ defined by
@@ -140,19 +146,19 @@ While useful to visualise, let us note that \cref{eq:neutro_adjoint_strong} requ
   The homogeneous Dirichlet boundary condition on the adjoint $p$ arises due to its original definition as a Lagrange multiplier associated to the state equation, which is defined on $H^1_0\pqty{\Omega}$.
 \end{remark}
 
-We may introduce the adjoint operator $\mathcal{H}^\dagger$ associated to the adjoint problem \cref{eq:neutro_adjoint_strong} by
+We may introduce the adjoint operator $\mathcal{H}^*$ associated to the adjoint problem \cref{eq:neutro_adjoint_strong} by
 \begin{equation}
-  \mathcal{H}^\dagger\pqty{p} = -\div\pqty{D\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p.
+  \mathcal{H}^*\pqty{p} = -\div\pqty{D\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p.
 \end{equation}
 
 \begin{remark}
-  Since \cref{eq:neutro_pb} is a linear problem, the adjoint operator $\mathcal{H}^\dagger$ is independent of the solution of the direct problem $\phi$, which disappears entirely when calculating \cref{eq:neutro_adjoint_var}. Furthermore, in this simple case, the operator $\mathcal{H}$ is self-adjoint, so that $\mathcal{H}^\dagger = \mathcal{H}$.
+  Since \cref{eq:neutro_pb} is a linear problem, the adjoint operator $\mathcal{H}^*$ is independent of the solution of the direct problem $\phi$, which disappears entirely when calculating \cref{eq:neutro_adjoint_var}. Furthermore, in this simple case, $D\pqty{\alpha}$ is a scalar (or more generally a symmetric positive definite matrix), hence the operator $\mathcal{H}$ is self-adjoint, i.e. $\mathcal{H}^* = \mathcal{H}$.
 \end{remark}
 
 \begin{theorem}\label{thm:neutro_gradient}
-  Let $\phi$ be the solution to \cref{eq:neutro_pb} and let $p$ be the solution to \cref{eq:neutro_adjoint_var}. Then, as in \cref{eq:adjoint_cost_sensitivity_infinite_dim}, the sensitivity of $J$ to $\alpha$ is given by
+  Let $\phi$ be the solution to \cref{eq:neutro_pb} and let $p$ be the solution to \cref{eq:neutro_adjoint_var}. Then, as in \cref{eq:adjoint_cost_sensitivity_infinite_dim}, the sensitivity of $\mathcal{J}$ to $\alpha$ is given by
   \begin{equation}\label{eq:neutro_gradient}
-    J'\pqty{\alpha}
+    \mathcal{J}'\pqty{\alpha}
     =
     \pdv{j}{\alpha}
     + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
@@ -164,7 +170,7 @@ We may introduce the adjoint operator $\mathcal{H}^\dagger$ associated to the ad
 \begin{proof}
   Choosing $\hat{\phi} = \phi$ in \cref{eq:neutro_lagrangian_def} yields
   \begin{equation}
-    J\pqty{\alpha}
+    \mathcal{J}\pqty{\alpha}
     =
     \int_\Omega j\pqty{\alpha,\phi} \dd{x}
     =
@@ -173,7 +179,7 @@ We may introduce the adjoint operator $\mathcal{H}^\dagger$ associated to the ad
   \end{equation}
   Differentiating this identity with respect to $\alpha$ in an admissible direction $\eta$, as in \cref{eq:direct_cost_sensitivity_infinite_dim}, gives
   \begin{equation}
-    \sprod{J'\pqty{\alpha}}{\eta}
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
     = \sprod{\pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\phi,\hat{p}}}{\eta}
     + \sprod{\pdv{\mathcal{L}}{\phi}\pqty{\alpha,\phi,\hat{p}}}{\phi'_\alpha\pqty{\eta}},
   \end{equation}
@@ -184,13 +190,12 @@ We may introduce the adjoint operator $\mathcal{H}^\dagger$ associated to the ad
   \end{equation}
   Therefore,
   \begin{equation}
-    \begin{aligned}
-      J'\pqty{\alpha} & = \pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\phi,p} \\
-                      & = \pdv{j}{\alpha}
-      + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
-      + \Sigma_a'\pqty{\alpha}\phi p
-      - S'\pqty{\alpha}p.
-    \end{aligned}
+    \mathcal{J}'\pqty{\alpha}
+    = \pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\phi,p}
+    = \pdv{j}{\alpha}
+    + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
+    + \Sigma_a'\pqty{\alpha}\phi p
+    - S'\pqty{\alpha}p.
   \end{equation}
 \end{proof}
 
@@ -206,7 +211,7 @@ Let us introduce the criticality problem
          &                                             & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-where $\pqty{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair, with $\phi \neq 0$. We introduce the operators
+where $\pqty{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair (or equivalently first eigenpair or dominant eigenpair), with $\phi \neq 0$. We introduce the operators
 \begin{align}
   \mathcal{H}\pqty{\phi} & = -\div\pqty{D\nabla{\phi}} + \Sigma\phi, \\
   \mathcal{F}\pqty{\phi} & = \nu\Sigma_f\phi.
@@ -222,7 +227,7 @@ or equivalently, assuming that $\mathcal{H}$ is invertible,
   \mathcal{T}\coloneq\mathcal{H}^{-1}\mathcal{F}.
 \end{equation}
 
-A result from functional analysis commonly used in neutron transport is the following.
+A result from functional analysis commonly used in neutron transport is the following \cite{allaire2018transport,fauvel2026these}.
 \begin{theorem}[Krein--Rutman]\label{lem:krein_rutman}
   Under the usual positivity and compactness assumptions on $\mathcal{T}$, there exists a simple dominant eigenvalue $k_{\mathrm{eff}}>0$ of $\mathcal{T}$, and the corresponding eigenfunction $\phi$ can be chosen positive in $\Omega$.
 \end{theorem}
@@ -255,7 +260,7 @@ A result from functional analysis commonly used in neutron transport is the foll
 We may also rewrite \cref{eq:neutro_pb_crit} in variational form as follows.
 
 \begin{problem}[Critical diffusion]\label{prob:neutro_crit_var}
-Find $\pqty{k_{\mathrm{eff}},\phi}\in\mathbb{R}\times H^1_0\pqty{\Omega}$ such that
+Find $\pqty{k_{\mathrm{eff}},\phi}\in\mathbb{R}\times \pqty{H^1_0\pqty{\Omega} \setminus \Bqty{0}}$ such that
 \begin{equation}\label{eq:neutro_crit_var}
   \int_\Omega D\nabla{\phi}\cdot\nabla{\psi} \dd{x} + \int_\Omega \Sigma\phi\psi \dd{x}
   = \frac{1}{k_{\mathrm{eff}}} \int_\Omega \nu\Sigma_f\phi\psi \dd{x}
@@ -278,13 +283,23 @@ We now formulate the sensitivity problem, using two different techniques to trea
 \subsubsection{Implicit normalisation}\label{sec:neutro_implicit_normalisation}
 
 \begin{problem}[Sensitivity analysis of the critical diffusion problem]\label{prob:neutro_crit_sensitivity}
-Given an admissible design variable $\alpha\in\mathcal{A}$, let $\pqty{k_{\mathrm{eff},\alpha},\phi_\alpha}$ be the solution to \cref{eq:neutro_crit_var}, with coefficients $D\pqty{\alpha}$, $\Sigma\pqty{\alpha}$, and $\Sigma_f\pqty{\alpha}$. The objective is to compute the derivative of the map
-\begin{equation}
-  \alpha \mapsto J\pqty{\alpha,k_{\mathrm{eff},\alpha},\varphi\pqty{\phi_\alpha}}
-  = \kappa\pqty{k_{\mathrm{eff},\alpha}} + \int_\Omega j\pqty{\alpha,\varphi\pqty{\phi_\alpha}}\dd{x},
+Given an admissible design variable $\alpha\in\mathcal{A}$, let $\pqty{k_{\mathrm{eff},\alpha},\phi_\alpha}$ be the solution to \cref{eq:neutro_crit_var}, with coefficients $D\pqty{\alpha}$, $\Sigma\pqty{\alpha}$, and $\Sigma_f\pqty{\alpha}$. The objective is to compute the derivative of the reduced objective
+\begin{equation}\label{eq:neutro_crit_reduced_objective}
+  \mathcal{J} : \mathcal{A} \to \mathbb{R},
+  \qquad
+  \mathcal{J}\pqty{\alpha}
+  =
+  J\pqty{\alpha,k_{\mathrm{eff},\alpha},\varphi\pqty{\phi_\alpha}}
+  =
+  \kappa\pqty{k_{\mathrm{eff},\alpha}}
+  + \int_\Omega j\pqty{\alpha,\varphi\pqty{\phi_\alpha}}\dd{x},
 \end{equation}
 where $\kappa:\mathbb{R}\to\mathbb{R}$ is differentiable at $k_{\mathrm{eff},\alpha}$.
 \end{problem}
+
+\begin{remark}
+  In the following, we assume that the mappings $\alpha \mapsto k_{\mathrm{eff},\alpha}, \ \alpha \mapsto \phi_\alpha$ are differentiable at the considered value of $\alpha$ (see, for instance, \cite{allaire2018transport}).
+\end{remark}
 
 As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce a Lagrangian
 \begin{equation}\label{eq:neutro_lagrangian_crit}
@@ -346,7 +361,7 @@ Using \cref{eq:neutro_varphi_derivative}, we can now calculate
      & = 0 \quad \forall \psi\in H^1_0\pqty{\Omega}.
   \end{aligned}
 \end{equation}
-Integrating by parts \cref{eq:neutro_adjoint_crit}, we obtain the following equivalent problem for the adjoint state $p$:
+Integrating by parts \cref{eq:neutro_adjoint_crit}, we obtain the following equivalent strong form for the adjoint state $p$:
 \begin{equation}\label{eq:neutro_adjoint_var_crit}
   \begin{aligned}
     \mathcal{M}\,p
@@ -370,10 +385,10 @@ where
 In this monogroup case, the operator $\mathcal{M}$ is self-adjoint.
 
 \begin{remark}\label{rem:neutro_adjoint_crit_kernel}
-  The primal eigenvalue $\keff$ is fixed in \cref{eq:neutro_adjoint_var_crit}. Hence, the operator $\mathcal{M}$ is non inversible, and its kernel is generated by $\phi$, i.e. $\ker{\mathcal{M}^\dagger} = \spn\Bqty{\phi}$.
+  The primal eigenvalue $\keff$ is fixed in \cref{eq:neutro_adjoint_var_crit}. Hence, the operator $\mathcal{M}$ is non inversible, and its kernel is generated by $\phi$, i.e. $\ker{\mathcal{M}} = \spn\Bqty{\phi}$.
 \end{remark}
 
-Due to \cref{rem:neutro_adjoint_crit_kernel}, the adjoint problem \cref{eq:neutro_adjoint_var_crit} as is does not have a unique solution. Fortunately, however, a normalisation condition for $p$ arises naturally when differentiating the Lagrangian with respect to the other primal variable, i.e. $\hat{k}_{\mathrm{eff}}$:
+Due to \cref{rem:neutro_adjoint_crit_kernel}, the adjoint problem as written in \cref{eq:neutro_adjoint_var_crit} does not have a unique solution. Fortunately, however, a normalisation condition for $p$ arises naturally when differentiating the Lagrangian with respect to the other primal variable, i.e. $\hat{k}_{\mathrm{eff}}$:
 \begin{equation}\label{eq:neutro_adjoint_crit_keff}
   \pdv{\mathcal{L}}{\hat{k}_{\mathrm{eff}}}\pqty{\alpha,k_{\mathrm{eff}},\phi,p}
   = \kappa'\pqty{k_{\mathrm{eff}}} + \frac{1}{k_{\mathrm{eff}}^2} \int_\Omega \nu\Sigma_f\pqty{\alpha}\phi p \dd{x}
@@ -386,7 +401,7 @@ This condition fixes the component of $p$ in the direction of $\phi$.
 \end{lemma}
 
 \begin{proof}
-  Intuitively, the Fredholm alternative in finite dimensions states that, for a matrix $M\in\mathbb{R}^{n\times n}$ with $\ker{M}\neq\Bqty{0}$, the equation $Mx = b$ has a solution if and only if $b\in\Ima{M}=\pqty{\ker{M^\top}}^\perp$.
+  Intuitively, the Fredholm alternative in finite dimensions states that, for a matrix $M\in\mathbb{R}^{n\times n}$ with $\ker{M}\neq\Bqty{0}$, the equation $Mx = b$ has a solution if and only if $b\in\Ima{M}=\pqty{\ker{M^\top}}^\perp$\footnote{The transposition $^\top$ is the equivalent of $^*$ for real matrices.}.
   Consequently,
   \begin{equation}
     \exists\,p \text{ solution to \cref{eq:neutro_adjoint_var_crit}}
@@ -407,7 +422,7 @@ This condition fixes the component of $p$ in the direction of $\phi$.
         }
       }{\phi}                                                \\
        & =
-      \underbrace{\sprod{\varphi}{\varphi}}_{1}
+      \underbrace{\sprod{\varphi}{\varphi}}_{=1}
       \sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi}}{\varphi}
       -
       \sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi}}{\varphi} \\
@@ -535,12 +550,12 @@ Hence, the adjoint state satisfies
 
 The scalar multiplier $\gamma$ is determined by the solvability condition for \cref{eq:neutro_adjoint_crit_alt}. Let
 \begin{equation}
-  \mathcal{A}\pqty{p}
+  \mathcal{M}\pqty{p}
   =
   -\div\pqty{D\pqty{\alpha}\nabla{p}}
   + \pqty{\Sigma\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}}p.
 \end{equation}
-As before, $\ker{\mathcal{A}}=\spn\Bqty{\phi}$. Since $\mathcal{A}$ is self-adjoint, the Fredholm alternative requires the right-hand side of \cref{eq:neutro_adjoint_crit_alt} to be orthogonal to $\phi$. Therefore,
+As before, $\ker{\mathcal{M}}=\spn\Bqty{\phi}$. Since $\mathcal{M}$ is self-adjoint, the Fredholm alternative requires the right-hand side of \cref{eq:neutro_adjoint_crit_alt} to be orthogonal to $\phi$. Therefore,
 \begin{equation}
   \sprod{
     -\pdv{j}{\phi}\pqty{\alpha,\phi} - \gamma\phi
@@ -589,12 +604,13 @@ Let us consider the source problem with $G$ energy groups:
   \end{aligned}
 \end{equation}
 for $g \in \bb{1, G}$. Here $D_g\pqty{x}$ is the diffusion coefficient, $\Sigma_{r,g}\pqty{x} = \Sigma_{t,g}\pqty{x} - \Sigma_{s,g\to g}\pqty{x}$ is the macroscopic removal cross-section, $\Sigma_{s,g'\to g}\pqty{x}$ is the macroscopic scattering cross-section from group $g'$ to group $g$, and $S_g\pqty{x}$ is the neutron source in group $g$.
-With the group ordering adopted here, only down-scattering is considered, so that the scattering source in group $g$ only contains contributions from groups $g'<g$.
+Usually, neutrons ``slow-down'' as they scatter against the medium, losing their kinetic energy. Hence, especially when few energy groups are used, it is common to only consider \textit{down-scattering} in the multi-group formulation, so that the scattering source in group $g$ only contains contributions from groups $g'<g$.
+This is simply a modelling assumption, and the derivation that follows does not depend on it.
 
 The variational formulation is obtained by multiplying the equation of each group by a test function $\psi_g\in H^1_0\pqty{\Omega}$ and integrating over $\Omega$.
 
 \begin{problem}[Multi-group source diffusion]\label{prob:neutro_var_multigroup}
-Find $\pqty{\phi_g}_{g=1}^G \in \pqty{H^1_0\pqty{\Omega}}^G$ such that, $\forall g \in \bb{1, G}$,
+Find $\phi = \pqty{\phi_g}_{g=1}^G \in H^1_0\pqty{\Omega}^G$ such that, $\forall \psi = \pqty{\psi_g}_{g=1}^G\in H^1_0\pqty{\Omega}^G$,
 \begin{equation}\label{eq:neutro_var_multigroup}
   \int_\Omega D_g\nabla{\phi_g}\cdot\nabla{\psi_g}\dd{x}
   + \int_\Omega \Sigma_{r,g}\phi_g\psi_g\dd{x}
@@ -603,11 +619,16 @@ Find $\pqty{\phi_g}_{g=1}^G \in \pqty{H^1_0\pqty{\Omega}}^G$ such that, $\forall
   \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'}\psi_g\dd{x}
   =
   \int_\Omega S_g\psi_g\dd{x}
-  \quad \forall \psi_g\in H^1_0\pqty{\Omega}.
+  \quad \forall g \in \bb{1, G}.
 \end{equation}
 \end{problem}
 
-As in the mono-energetic case, we assume that the coefficients depend on an optimisation variable $\alpha\in\mathcal{A}$.
+As in the mono-energetic case, we assume that the coefficients depend on an optimisation variable $\alpha\in\mathcal{A}$, and that the mapping $\alpha \mapsto \phi_\alpha$ is differentiable at the considered value of $\alpha$.
+We choose the particular objective function
+\begin{equation}
+  \mathcal{J}\pqty{\alpha} = J\pqty{\alpha,\phi} = \sum_{g=1}^G \int_\Omega j\pqty{\alpha,\phi_g}\dd{x},
+\end{equation}
+with the goal to compute the sensitivity $\mathcal{J}'\pqty{\alpha}$.
 Following \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce the Lagrangian
 \begin{equation}\label{eq:neutro_lagrangian_multigroup}
   \begin{aligned}
@@ -647,12 +668,13 @@ The adjoint state $\pqty{p_g}_{g=1}^G$ is then the solution to the equivalent ad
   \end{aligned}
 \end{equation}
 for $g \in \bb{1, G}$.
-We see that the sense of the scattering term is reversed. In fact, the operator acting on $p_g$ is the transposed operator of the one acting on $\phi_g$. This occurs naturally when taking the derivative of the Lagrangian with respect to $\phi_g$.
+We see that the order of the scattering term is reversed, i.e. that, if neutrons downscatter, then ``adjoint neutrons'' upscatter instead.
+Indeed, the adjoint operator acting on $p_g$ is exactly the energy group transposed operator of the one acting on $\phi_g$, which we obtain naturally when taking the derivative of the Lagrangian with respect to $\phi_g$.
 
 Following the same procedure as in the mono-energetic case, and consistently with \cref{eq:adjoint_cost_sensitivity_infinite_dim}, we obtain the sensitivity formula
 \begin{equation}\label{eq:neutro_gradient_multigroup}
   \begin{aligned}
-    J'\pqty{\alpha}
+    \mathcal{J}'\pqty{\alpha}
      & =
     \sum_{g=1}^G \pdv{j}{\alpha}\pqty{\alpha,\phi_g}
     +

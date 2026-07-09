@@ -1,5 +1,5 @@
-\documentclass[12pt,a4paper,oneside]{book}
-
+\documentclass[12pt,a4paper,twoside,openright]{book}
+\usepackage{emptypage}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
@@ -12,6 +12,7 @@
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{thmtools}
 \usepackage{siunitx}
 \usepackage{physics}
 \usepackage{mathtools}
@@ -31,6 +32,10 @@
 \usepackage{minitoc}
 \dominitoc
 
+% Number subsubsections and include them in the TOC
+\setcounter{secnumdepth}{3} % subsubsection numbering
+\setcounter{tocdepth}{3}    % show subsubsections in table of contents
+
 \geometry{margin=2.5cm}
 % \onehalfspacing
 \addbibresource{bibliography/references.bib}
@@ -49,7 +54,7 @@
 \DeclareAcronym{FEM}{short=FEM,long=Finite Element Method}
 \DeclareAcronym{DNP}{short=DNP,long=Delayed Neutron Precursor}
 \DeclareAcronym{DHP}{short=DHP,long=Decay Heat Precursor}
-\DeclareAcronym{FD}{short=FD,long=Finite Differences}
+\DeclareAcronym{FD}{short=FD,long=Finite Difference}
 \DeclareAcronym{vf}{short=v.f.,long=variational formulation}
 \DeclareAcronym{DPT}{short=DPT,long=Depletion Perturbation Theory}
 \DeclareAcronym{GPT}{short=GPT,long=Generalized Perturbation Theory}
@@ -57,18 +62,18 @@
 \DeclareAcronym{ODE}{short=ODE,long=Ordinary Differential Equation}
 \DeclareAcronym{PDE}{short=PDE,long=Partial Differential Equation}
 
-\DeclarePairedDelimiter{\p}{(}{)}
-\DeclarePairedDelimiter{\br}{[}{]}
-\DeclarePairedDelimiter{\cubra}{\{}{\}}
+% \DeclarePairedDelimiter{\p}{(}{)}
+% \DeclarePairedDelimiter{\br}{[}{]}
+% \DeclarePairedDelimiter{\cubra}{\{}{\}}
 \DeclarePairedDelimiter{\an}{\langle}{\rangle}
 \renewcommand{\a}[1]{\an*{#1}}
-\renewcommand{\b}[1]{\br*{#1}}
-\newcommand{\cb}[1]{\cubra*{#1}}
+% \renewcommand{\b}[1]{\br*{#1}}
+% \newcommand{\cb}[1]{\cubra*{#1}}
 \newcommand{\bb}[1]{\left\llbracket #1 \right\rrbracket}
 \newcommand{\sprod}[2]{\a{#1,#2}}
 \newcommand{\transp}{\mathsf{T}}
 \newcommand{\Id}{\mathds{1}}
-\newcommand{\symgrad}[1]{\p*{\grad{#1} + \grad^\transp{#1}}}
+\newcommand{\symgrad}[1]{\pqty{\nabla{#1} + \nabla^\transp{#1}}}
 \newcommand{\keff}{k_\text{eff}}
 \newcommand{\Lagr}{\mathcal{L}}
 
@@ -76,26 +81,52 @@
 \DeclareMathOperator{\Ima}{Im}
 \DeclareMathOperator{\spn}{span}
 
+% Reynolds number
+\DeclareMathOperator{\Rey}{Re}
 
+
+% Undefine \div and \grad
+\makeatletter
+\let\div\@undefined
+\let\grad\@undefined
+\makeatother
+
+% Redefine \div as div and \grad as \nabla
+\DeclareMathOperator{\div}{div}
+\DeclareMathOperator{\grad}{\nabla}
+
+% Maybe equal sign
+\newcommand{\maybeq}{\stackrel{?}{=}}
+
+% Units
 \DeclareSIUnit\pcm{pcm}
 
-% Theorem environments
+% Main mathematical results: italic body
 \theoremstyle{plain}
-\newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
-\newtheorem{corollary}{Corollary}
-\newtheorem*{remark}{Remark}
-\newtheorem{definition}{Definition}
-\newtheorem{problem}{Problem}[chapter]
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+
+% Definitions, problems, examples: upright body
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{assumption}[theorem]{Assumption}
+
+% Remarks: upright body
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 
 % Variables
-\newcommand{\intvol}{\int_{\Omega} \dd{x}}
-\newcommand{\intbnd}{\int_{\partial\Omega} \dd{s}}
-\newcommand{\intbndD}{\int_{\Gamma_D} \dd{s}}
-\newcommand{\intbndN}{\int_{\Gamma_N} \dd{s}}
 \newcommand{\jvol}{j_{\Omega}}
 \newcommand{\jbnd}{j_{\partial\Omega}}
 
+\crefname{equation}{eq.}{eqs.}
+\Crefname{equation}{Equation}{Equations}
+
+% Table column types
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 \newcolumntype{Z}{>{\centering\arraybackslash}X}
 \newcolumntype{R}{S[round-mode=places, round-precision=1, table-format=4.1, drop-zero-decimal=false]}
@@ -103,9 +134,9 @@
 \newcolumntype{F}{S[round-mode=places, round-precision=3]}
 \newcolumntype{P}{S[round-mode=figures, round-precision=2]}
 
-\title{PhD Thesis Title}
-\author{Your Name}
-\date{\today}
+% \title{PhD Thesis Title}
+% \author{Your Name}
+% \date{\today}
 
 \begin{document}
 
@@ -119,21 +150,26 @@
 \tableofcontents
 % \listoffigures
 % \listoftables
+\input{frontmatter/notation}
 
 \mainmatter
 
 % \input{chapters/01_introduction}
 % \input{chapters/02_literature_review}
+\setcounter{chapter}{2}
 \input{chapters/optimisation/main}
-% \input{chapters/nse_mc2025}
+\setcounter{chapter}{3}
+\input{chapters/msr1D/main}
 % \input{chapters/freefem_model.tex}
 % \input{chapters/physor_cnrs}
 % \input{chapters/fully_coupled}
 % \input{chapters/05_discussion}
 % \input{chapters/06_conclusion}
 
-% \appendix
-% \input{appendices/appendix_a}
+\appendix
+\input{appendices/optimisation/stokes_saddle}
+\input{appendices/msr1D/data}
+\input{appendices/msr1D/sens_formulae}
 
 \backmatter
 

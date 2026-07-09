@@ -1,7 +1,7 @@
 \section{Variational formulations and Sobolev spaces}\label{sec:variational_formulations}
 
 The \acp{PDE} considered in the following sections of this chapter are written in variational form. This is the natural framework used for the optimisation (or sensitivity analysis, in our case) of \ac{PDE}-constrained problems, because it allows us to work with weak solutions in Sobolev spaces.
-
+In this section, we first introduce the Lebesgue and Sobolev spaces needed to define weak solutions, together with the trace operator used to give a rigorous meaning to boundary terms. We then illustrate the passage from a strong formulation to a weak formulation on the simple Poisson problem. Finally, we recall the Lax--Milgram theorem, which provides a standard well-posedness result for linear elliptic variational problems.
 \subsection{Sobolev spaces and traces}
 
 Let $\Omega\subset\mathbb{R}^d$ be a bounded regular domain. We recall the definition of the Lebesgue and Sobolev spaces used in the following sections. The Lebesgue space of square-integrable functions $L^2\pqty{\Omega}$ is defined by
@@ -21,51 +21,77 @@ It is also a Hilbert space for the scalar product
     \sprod{u}{v}_{H^1\pqty{\Omega}} = \int_\Omega uv\dd{x} + \int_\Omega \nabla u\cdot\nabla v\dd{x}.
 \end{equation}
 
-Since functions in $H^1\pqty{\Omega}$ are not necessarily continuous, their values on the boundary $\partial\Omega$ are not defined pointwise in the classical sense. Boundary conditions must therefore be understood through the trace operator.
+Since functions in $H^1\pqty{\Omega}$ are not necessarily continuous, their values on the boundary $\partial\Omega$ are not defined pointwise in the classical sense. Nevertheless, for sufficiently regular functions, the boundary value is simply the restriction $v_{\mid\partial\Omega}$. The following theorem states that this restriction can be extended continuously to all functions in $H^1\pqty{\Omega}$.
 
 \begin{theorem}[Trace theorem]\label{thm:trace}
-    Let $\Omega\subset\mathbb{R}^d$ be a bounded regular open set of class $C^1$. The trace operator, initially defined for sufficiently regular functions by
+    Let $\Omega\subset\mathbb{R}^d$ be a bounded Lipschitz domain\footnote{Put simply, a bounded domain whose boundary is regular enough to exclude cusps, but for instance allows corners.}. There exists a linear continuous operator
     \begin{equation}
-        \gamma_0 v = v_{\mid\partial\Omega},
+        \gamma_0 : H^1\pqty{\Omega} \to L^2\pqty{\partial\Omega},
     \end{equation}
-    extends by continuity to a linear continuous operator
+    called the trace operator, such that, for every sufficiently regular function $v$,
     \begin{equation}
-        \gamma_0 : H^1\pqty{\Omega} \to L^2\pqty{\partial\Omega}.
+        \gamma_0 v = v_{\mid\partial\Omega}.
     \end{equation}
     In particular, there exists a constant $C>0$ such that, for all $v\in H^1\pqty{\Omega}$,
     \begin{equation}
-        \norm{\gamma_0 v}_{L^2\pqty{\partial\Omega}} \leq C\norm{v}_{H^1\pqty{\Omega}}.
+        \norm{\gamma_0 v}_{L^2\pqty{\partial\Omega}}
+        \leq
+        C\norm{v}_{H^1\pqty{\Omega}}.
     \end{equation}
 \end{theorem}
 
+The notation $\gamma_0$ denotes the trace of order zero, that is, the boundary value of the function itself. For simplicity, we will write $v_{\mid\partial\Omega}$ instead of $\gamma_0 v$.
+
 We then define the Sobolev space of functions with zero trace on the boundary by
 \begin{equation}\label{eq:H1_0}
-    H^1_0\pqty{\Omega} = \Bqty{u\in H^1\pqty{\Omega},\, \gamma_0 u = 0 \text{ on } \partial\Omega}.
+    H^1_0\pqty{\Omega}
+    =
+    \Bqty{
+        u\in H^1\pqty{\Omega}
+        \mid
+        \gamma_0 u = 0 \text{ on } \partial\Omega
+    }.
 \end{equation}
-Its dual space is denoted by $H^{-1}\pqty{\Omega}$.
+The subscript $0$ in $H^1_0\pqty{\Omega}$ therefore means that the boundary trace is zero. This space is the natural space for weak formulations with homogeneous Dirichlet boundary conditions.
+
+Finally, the dual space of $H^1_0\pqty{\Omega}$ is denoted by
+\begin{equation}
+    H^{-1}\pqty{\Omega}
+    =
+    \pqty{H^1_0\pqty{\Omega}}',
+\end{equation}
+where the negative exponent $^{-1}$ indicates that this is a dual Sobolev space.
+% the zero boundary condition is already encoded in the fact that the dual is taken with respect to $H^1_0\pqty{\Omega}$
 
 \subsection{Weak formulations and Lax--Milgram}
 
-The weak formulation of an elliptic equation is obtained by multiplying the strong equation by a test function and integrating by parts. For instance, consider the Poisson problem
+Let us consider the Poisson problem as an example, which is a classical elliptic problem. The \textit{strong} formulation of the Poisson problem consists in finding $u:\Omega\to\mathbb{R}$ such that
 \begin{equation}\label{eq:generic_poisson_strong}
     \begin{aligned}
         -\Delta u & = f &  & \text{in } \Omega,         \\
         u         & = 0 &  & \text{on } \partial\Omega.
     \end{aligned}
 \end{equation}
+On the other hand, its \textit{weak} formulation is obtained by multiplying the strong equation by a test function and integrating by parts.
 Multiplying by $v\in H^1_0\pqty{\Omega}$ and using Green's formula gives
+\begin{equation}
+    \int_\Omega -\Delta u v\dd{x} = -\int_{\partial\Omega} \pdv{u}{n} v\dd{s} + \int_\Omega \nabla u\cdot\nabla v\dd{x},
+\end{equation}
+where $\pdv{u}{n}$ is the normal derivative of $u$ on the boundary. However, since $v=0$ on $\partial\Omega$, the boundary term vanishes, and doing the same for the right-hand side of \cref{eq:generic_poisson_strong} gives
 \begin{equation}
     \int_\Omega \nabla u\cdot\nabla v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
 \end{equation}
-The boundary term vanishes because the test functions are zero on $\partial\Omega$. Thus, the variational formulation of \cref{eq:generic_poisson_strong} is: find $u\in H^1_0\pqty{\Omega}$ such that
-\begin{equation}\label{eq:generic_variational_form}
-    a\pqty{u,v} = L\pqty{v} \quad \forall v\in H^1_0\pqty{\Omega},
+Thus, this gives us the variational formulation of \cref{eq:generic_poisson_strong}:
+\begin{problem}[Variational formulation of the Poisson problem]
+Find $u\in H^1_0\pqty{\Omega}$ such that
+\begin{equation}
+    \int_\Omega \nabla u\cdot\nabla v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
 \end{equation}
-where
 \begin{equation}
     a\pqty{u,v} = \int_\Omega \nabla u\cdot\nabla v\dd{x},
     \qquad L\pqty{v} = \int_\Omega fv\dd{x}.
 \end{equation}
+\end{problem}
 
 More generally, if $V$ is a Hilbert space, a variational problem consists in finding $u\in V$ such that
 \begin{equation}\label{eq:abstract_variational_problem}
@@ -84,5 +110,9 @@ where $a$ is a bilinear form on $V\times V$ and $L$ is a linear form on $V$.
     \end{equation}
 \end{theorem}
 
-In practice, \cref{thm:lax_milgram} is used to establish the well-posedness of linear elliptic variational problems, such as we will see in the following \cref{sec:opti_neutronics}.
+In practice, \cref{thm:lax_milgram} is used to establish the well-posedness of linear elliptic variational problems. Indeed, we can show coercivity in the case of source neutron diffusion problems, under usual assumptions, as will be shown in \cref{sec:opti_neutronics}. The same argument also applies to stationary enthalpy balance equations.
+
+However, not all the problems considered in this thesis fall directly under \cref{thm:lax_milgram}. Critical neutron diffusion problems are eigenvalue problems, while Stokes and Navier--Stokes problems have a saddle-point structure (due to the incompressibility constraint and the pressure variable). Some additional arguments are therefore needed to prove well-posedness in these cases.
+% For these fluid problems, well-posedness relies not only on coercivity of the viscous term, but also on an inf--sup condition for the velocity-pressure coupling.
+
 % For the Poisson problem above, if $f\in L^2\pqty{\Omega}$, then the linear form $L$ is continuous on $H^1_0\pqty{\Omega}$ by the Cauchy--Schwarz inequality. The bilinear form $a$ is also continuous on $H^1_0\pqty{\Omega}$, and it is coercive on $H^1_0\pqty{\Omega}$ by Poincaré's inequality. Therefore, the Poisson problem admits a unique weak solution.
