@@ -61,7 +61,6 @@ Finally, the dual space of $H^1_0\pqty{\Omega}$ is denoted by
     \pqty{H^1_0\pqty{\Omega}}',
 \end{equation}
 where the negative exponent $^{-1}$ indicates that this is a dual Sobolev space.
-% the zero boundary condition is already encoded in the fact that the dual is taken with respect to $H^1_0\pqty{\Omega}$
 
 \subsection{Weak formulations and Lax--Milgram}
 
@@ -113,6 +112,3 @@ where $a$ is a bilinear form on $V\times V$ and $L$ is a linear form on $V$.
 In practice, \cref{thm:lax_milgram} is used to establish the well-posedness of linear elliptic variational problems. Indeed, we can show coercivity in the case of source neutron diffusion problems, under usual assumptions, as will be shown in \cref{sec:opti_neutronics}. The same argument also applies to stationary enthalpy balance equations.
 
 However, not all the problems considered in this thesis fall directly under \cref{thm:lax_milgram}. Critical neutron diffusion problems are eigenvalue problems, while Stokes and Navier--Stokes problems have a saddle-point structure (due to the incompressibility constraint and the pressure variable). Some additional arguments are therefore needed to prove well-posedness in these cases.
-% For these fluid problems, well-posedness relies not only on coercivity of the viscous term, but also on an inf--sup condition for the velocity-pressure coupling.
-
-% For the Poisson problem above, if $f\in L^2\pqty{\Omega}$, then the linear form $L$ is continuous on $H^1_0\pqty{\Omega}$ by the Cauchy--Schwarz inequality. The bilinear form $a$ is also continuous on $H^1_0\pqty{\Omega}$, and it is coercive on $H^1_0\pqty{\Omega}$ by Poincaré's inequality. Therefore, the Poisson problem admits a unique weak solution.

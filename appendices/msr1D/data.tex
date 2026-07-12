@@ -1,43 +1,41 @@
 \chapter{1D MSFR Model Data}\label{appendix:data}
 \Cref{tab:geometry_and_flow_data,tab:various_reactor_parameters,tab:fuel_salt_thermal_properties,tab:scattering,tab:capture_and_fission,tab:other_neutronic_parameters,tab:dnp_parameters,tab:dhp_parameters} list all the numerical values used in the 1D MSFR model presented in \Cref{subsubsec:MSFR_data}.
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \begin{minipage}[t]{0.44\textwidth}
-        \centering
-        \caption{Geometry and flow data.}\label{tab:geometry_and_flow_data}
-        \begin{tabular}{@{}l l c@{}}
-            \toprule
-            Symbol             & Description         & Value                       \\
-            \midrule
-            $\ell_\text{tot}$  & Circuit length      & \SI{6}{\meter}              \\
-            $S$                & Cross-section       & \SI{3}{\meter\squared}      \\
-            $\ell_\text{core}$ & Core length         & \SI{3}{\meter}              \\
-            $\ell_\text{HX}$   & Heat exch. length   & \SI{2}{\meter}              \\
-            $\ell_\text{leg}$  & Hot/cold leg length & \SI{0.5}{\meter}            \\
-            % $V$                & Circuit volume        & \SI{18}{\meter\cubed}       \\
-            $u$                & Salt velocity       & \SI{1.5}{\meter\per\second} \\
-            \bottomrule
-        \end{tabular}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.56\textwidth}
-        \centering
-        \caption{Various reactor parameters.}\label{tab:various_reactor_parameters}
-        \begin{tabular}{@{}l l c@{}}
-            \toprule
-            Symbol           & Description           & Value                                      \\
-            \midrule
-            $P_{\text{fis}}$ & Fission power         & \SI{3}{\giga\watt}                         \\
-            $T_{\text{ref}}$ & Reference temp.       & \SI{700}{\celsius}                         \\
-            $\alpha_T$       & Temp. feedback coeff. & \SI{2e-4}{\per\kelvin}                     \\
-            $T_{\text{HX}}$  & Heat exch. temp.      & \SI{600}{\celsius}                         \\
-            $H$              & Heat transfer coeff.  & \SI{5e6}{\watt\per\meter\cubed\per\kelvin} \\
-            \bottomrule
-        \end{tabular}
-    \end{minipage}
+    \caption{Geometry and flow data.}\label{tab:geometry_and_flow_data}
+    \begin{tabular}{@{}l l c@{}}
+        \toprule
+        Symbol             & Description         & Value                       \\
+        \midrule
+        $\ell_\text{tot}$  & Circuit length      & \SI{6}{\meter}              \\
+        $S$                & Cross-section       & \SI{3}{\meter\squared}      \\
+        $\ell_\text{core}$ & Core length         & \SI{3}{\meter}              \\
+        $\ell_\text{HX}$   & Heat exch. length   & \SI{2}{\meter}              \\
+        $\ell_\text{leg}$  & Hot/cold leg length & \SI{0.5}{\meter}            \\
+        $u$                & Salt velocity       & \SI{1.5}{\meter\per\second} \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
-\begin{table}[h!]
+
+\begin{table}[htbp]
+    \centering
+    \caption{Various reactor parameters.}\label{tab:various_reactor_parameters}
+    \begin{tabular}{@{}l l c@{}}
+        \toprule
+        Symbol           & Description           & Value                                      \\
+        \midrule
+        $P_{\text{fis}}$ & Fission power         & \SI{3}{\giga\watt}                         \\
+        $T_{\text{ref}}$ & Reference temp.       & \SI{700}{\celsius}                         \\
+        $\alpha_T$       & Temp. feedback coeff. & \SI{2e-4}{\per\kelvin}                     \\
+        $T_{\text{HX}}$  & Heat exch. temp.      & \SI{600}{\celsius}                         \\
+        $H$              & Heat transfer coeff.  & \SI{5e6}{\watt\per\meter\cubed\per\kelvin} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
     \centering
     \caption{Thermal properties of the fuel salt, calculated at \SI{700}{\celsius}.}\label{tab:fuel_salt_thermal_properties}
     \begin{tabular}{l l c}
@@ -51,117 +49,134 @@
     \end{tabular}
 \end{table}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
     \caption{Scattering cross sections $\Sigma_{s,0}^{g' \to g} \pqty{\si{\per\meter}}$.}\label{tab:scattering}
+
     \begin{tabular}{
             @{}
             l
-            S[table-format = 1.6, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]
-            S[table-format = 1.6e1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]
-                *{4}{S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]}
+                *{3}{S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]}
             @{}
         }
         \toprule
-             & \multicolumn{6}{c}{$g$}                                                                                                                    \\
-        \cmidrule(r){2-7}
-        $g'$ & 1                       & 2                  & 3                  & 4                    & 5                      & 6                      \\
+             & \multicolumn{3}{c}{$g$}                                           \\
+        \cmidrule(r){2-4}
+        $g'$ & 1                       & 2                  & 3                  \\
         \midrule
-        1    & 6.812863171617578       & 5.823223504968354  & 0.5771298500064773 & 0.002722147608612604 & 0.00024975272346763037 & 3.7698524297000845e-05 \\
-        2    & 0.0                     & 17.005337625675292 & 3.6315682407872787 & 0.004352940531528284 & 0.000317344919339286   & 1.5241935781074058e-05 \\
-        3    & 0.0                     & 0.0                & 31.751626384325505 & 1.401623000752088    & 0.0028962868062272     & 0.00013489991338325224 \\
-        4    & 0.0                     & 0.0                & 0.0                & 25.873451520755857   & 1.2888463870849893     & 0.0                    \\
-        5    & 0.0                     & 0.0                & 0.0                & 0.0                  & 27.01076231729041      & 0.6729017712253416     \\
-        6    & 0.0                     & 0.0                & 0.0                & 0.0                  & 0.0                    & 27.869986558229066     \\
+        1    & 6.812863171617578       & 5.823223504968354  & 0.5771298500064773 \\
+        2    & 0.0                     & 17.005337625675292 & 3.6315682407872787 \\
+        3    & 0.0                     & 0.0                & 31.751626384325505 \\
+        4    & 0.0                     & 0.0                & 0.0                \\
+        5    & 0.0                     & 0.0                & 0.0                \\
+        6    & 0.0                     & 0.0                & 0.0                \\
+        \bottomrule
+    \end{tabular}
+
+    \vspace{0.75em}
+
+    \begin{tabular}{
+            @{}
+            l
+                *{3}{S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]}
+            @{}
+        }
+        \toprule
+             & \multicolumn{3}{c}{$g$}                                                   \\
+        \cmidrule(r){2-4}
+        $g'$ & 4                       & 5                      & 6                      \\
+        \midrule
+        1    & 0.002722147608612604    & 0.00024975272346763037 & 3.7698524297000845e-05 \\
+        2    & 0.004352940531528284    & 0.000317344919339286   & 1.5241935781074058e-05 \\
+        3    & 1.401623000752088       & 0.0028962868062272     & 0.00013489991338325224 \\
+        4    & 25.873451520755857      & 1.2888463870849893     & 0.0                    \\
+        5    & 0.0                     & 27.01076231729041      & 0.6729017712253416     \\
+        6    & 0.0                     & 0.0                    & 27.869986558229066     \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \begin{minipage}[t]{0.44\textwidth}
-        \centering
-        \caption{Capture and fission cross sections $\pqty{\si{\per\meter}}$.}\label{tab:capture_and_fission}
-        \begin{tabular}{
-                @{}
-                l
-                    *{2}{S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]}
-                @{}
-            }
-            \toprule
-            $g$ & {$\Sigma_c^g$}      & {$\Sigma_f^g$}      \\
-            \midrule
-            1   & 0.19700616750659744 & 0.21143040189806692 \\
-            2   & 0.08256087031492473 & 0.1520323666882811  \\
-            3   & 0.19814169431084405 & 0.16861498030948652 \\
-            4   & 0.4378621608777378  & 0.25911335086445736 \\
-            5   & 0.7204418792215337  & 0.5382293203017857  \\
-            6   & 1.3527295187560926  & 1.338587615760731   \\
-            \bottomrule
-        \end{tabular}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.56\textwidth}
-        \centering
-        \caption{Other neutronic parameters.}\label{tab:other_neutronic_parameters}
-        \begin{tabular}{
-                @{}
-                l
-                S[table-format = 1.6, round-mode = figures, round-precision = 7]
+    \caption{Capture and fission cross sections $\pqty{\si{\per\meter}}$.}\label{tab:capture_and_fission}
+    \begin{tabular}{
+            @{}
+            l
                 *{2}{S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]}
-                S[table-format = 3.4, round-mode = figures, round-precision = 7]
-                @{}
-            }
-            \toprule
-            $g$ & {$\nu^g$}          & {$\chi_p^g$}           & {$\chi_d^g$}          & {$\kappa^g \pqty{\si{\mega\eV}}$} \\
-            \midrule
-            1   & 2.7409462029315304 & 0.3624257198387412     & 0.003295672591149719  & 190.19370654193554                \\
-            2   & 2.542697812077505  & 0.516118474829622      & 0.3860165166333391    & 190.98569799410114                \\
-            3   & 2.5041961210314776 & 0.11995905477405565    & 0.5844814107846622    & 191.24099044812553                \\
-            4   & 2.4894538363266006 & 0.0013373358704882247  & 0.0235217768870951    & 191.24098683714914                \\
-            5   & 2.48561328506163   & 0.00015130509972998823 & 0.002498521783472807  & 191.24099763978154                \\
-            6   & 2.4836553975366558 & 8.109587355360713e-06  & 0.0001861013202818036 & 191.24100000000004                \\
-            \bottomrule
-        \end{tabular}
-    \end{minipage}
+            @{}
+        }
+        \toprule
+        $g$ & {$\Sigma_c^g$}      & {$\Sigma_f^g$}      \\
+        \midrule
+        1   & 0.19700616750659744 & 0.21143040189806692 \\
+        2   & 0.08256087031492473 & 0.1520323666882811  \\
+        3   & 0.19814169431084405 & 0.16861498030948652 \\
+        4   & 0.4378621608777378  & 0.25911335086445736 \\
+        5   & 0.7204418792215337  & 0.5382293203017857  \\
+        6   & 1.3527295187560926  & 1.338587615760731   \\
+        \bottomrule
+    \end{tabular}
 \end{table}
 
-\begin{table}[h!]
+\begin{table}[htbp]
     \centering
-    \begin{minipage}[t]{0.5\textwidth}
-        \centering
-        \caption{\ac{DNP} decay constants $\lambda_i$ and fractions $\beta_i$.}\label{tab:dnp_parameters}
-        \begin{tabular}{
-                l
-                S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]
-                S[table-format = 3.5, round-mode = places, round-precision = 5]
-            }
-            \toprule
-            $i$ & {$\lambda_i \pqty{\si{\per\second}}$} & {$\beta_i \pqty{\si{\pcm}}$} \\
-            \midrule
-            1   & 0.012875464687405067                  & 25.096985047482928           \\
-            2   & 0.03461854522451718                   & 67.91906712624264            \\
-            3   & 0.11945815698154486                   & 54.548840363922814           \\
-            4   & 0.2908068097958877                    & 112.53177225768614           \\
-            5   & 0.8512677841194777                    & 37.35152859941092            \\
-            6   & 2.606173139792058                     & 14.088547475548438           \\
-            \bottomrule
-        \end{tabular}
-    \end{minipage}\hfill
-    \begin{minipage}[t]{0.5\textwidth}
-        \centering
-        \caption{\ac{DHP} decay constants $\lambda^h_i$ and fractions $\beta^h_i$.}\label{tab:dhp_parameters}
-        \begin{tabular}{
-                l
-                S[table-format = 1.3e+1, drop-zero-decimal = true, scientific-notation = true]
-                c
-            }
-            \toprule
-            $i$ & {$\lambda^h_i \pqty{\si{\per\second}}$} & {$\beta^h_i \pqty{\si{\percent}}$} \\
-            \midrule
-            1   & 0.1974                                  & 1.17                               \\
-            2   & 0.0168                                  & 1.29                               \\
-            3   & 0.000358                                & 1.86                               \\
-            \bottomrule
-        \end{tabular}
-    \end{minipage}
+    \caption{Other neutronic parameters.}\label{tab:other_neutronic_parameters}
+    \begin{tabular}{
+            @{}
+            l
+            S[table-format = 1.6, round-mode = figures, round-precision = 7]
+            *{2}{S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]}
+            S[table-format = 3.4, round-mode = figures, round-precision = 7]
+            @{}
+        }
+        \toprule
+        $g$ & {$\nu^g$}          & {$\chi_p^g$}           & {$\chi_d^g$}          & {$\kappa^g \pqty{\si{\mega\eV}}$} \\
+        \midrule
+        1   & 2.7409462029315304 & 0.3624257198387412     & 0.003295672591149719  & 190.19370654193554                \\
+        2   & 2.542697812077505  & 0.516118474829622      & 0.3860165166333391    & 190.98569799410114                \\
+        3   & 2.5041961210314776 & 0.11995905477405565    & 0.5844814107846622    & 191.24099044812553                \\
+        4   & 2.4894538363266006 & 0.0013373358704882247  & 0.0235217768870951    & 191.24098683714914                \\
+        5   & 2.48561328506163   & 0.00015130509972998823 & 0.002498521783472807  & 191.24099763978154                \\
+        6   & 2.4836553975366558 & 8.109587355360713e-06  & 0.0001861013202818036 & 191.24100000000004                \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\ac{DNP} decay constants $\lambda_i$ and fractions $\beta_i$.}\label{tab:dnp_parameters}
+    \begin{tabular}{
+            l
+            S[table-format = 1.6e+1, round-mode = figures, round-precision = 7, drop-zero-decimal = true, scientific-notation = true, retain-zero-exponent = false]
+            S[table-format = 3.5, round-mode = places, round-precision = 5]
+        }
+        \toprule
+        $i$ & {$\lambda_i \pqty{\si{\per\second}}$} & {$\beta_i \pqty{\si{\pcm}}$} \\
+        \midrule
+        1   & 0.012875464687405067                  & 25.096985047482928           \\
+        2   & 0.03461854522451718                   & 67.91906712624264            \\
+        3   & 0.11945815698154486                   & 54.548840363922814           \\
+        4   & 0.2908068097958877                    & 112.53177225768614           \\
+        5   & 0.8512677841194777                    & 37.35152859941092            \\
+        6   & 2.606173139792058                     & 14.088547475548438           \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{\ac{DHP} decay constants $\lambda^h_i$ and fractions $\beta^h_i$.}\label{tab:dhp_parameters}
+    \begin{tabular}{
+            l
+            S[table-format = 1.3e+1, drop-zero-decimal = true, scientific-notation = true]
+            c
+        }
+        \toprule
+        $i$ & {$\lambda^h_i \pqty{\si{\per\second}}$} & {$\beta^h_i \pqty{\si{\percent}}$} \\
+        \midrule
+        1   & 0.1974                                  & 1.17                               \\
+        2   & 0.0168                                  & 1.29                               \\
+        3   & 0.000358                                & 1.86                               \\
+        \bottomrule
+    \end{tabular}
 \end{table}

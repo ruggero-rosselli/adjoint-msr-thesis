@@ -22,7 +22,6 @@ A schematic of the problem geometry is shown in \cref{fig:cavity}.
     \caption{Lid-driven cavity problem.}
     \label{fig:cavity}
 \end{figure}
-% Strictly speaking, the prescribed boundary datum is assumed to belong to the trace space $H^{1/2}\pqty{\partial\Omega}^2$. The ideal discontinuous lid profile should therefore be understood as a regularised lid velocity near the corners.
 The pressure is defined up to an additive constant, which may be fixed, for instance, by imposing a zero-mean condition:
 \begin{equation}\label{eq:stokes_bc2}
     \int_\Omega p \dd{x} = 0.
@@ -246,12 +245,6 @@ Equivalently,
     \mathcal{J}'\pqty{u_D} = \pdv{v}{n} - q n \quad \text{on } \partial\Omega.
 \end{equation}
 
-% In particular, the sensitivity of the response to variations of the \textit{scalar} lid velocity modulus $u_{d,x}$ is given by
-% \begin{equation}\label{eq:stokes_gradient3}
-%     \nabla_{u_{d,x}} J = \int_{\mathrm{lid}} \eval{\pdv{v_x}{y}}_{y=1} \dd{x}.
-% \end{equation}
-% The pressure term $q n$ does not contribute to \cref{eq:stokes_gradient3}, since on the lid $n=\pqty{0,1}$ and therefore the $x$-component of $q n$ is zero.
-
 \subsubsection{Weak Dirichlet boundary conditions}\label{subsubsec:stokes_boundary_lm}
 
 Instead of using a lifting function, one can impose the Dirichlet boundary condition weakly by introducing a boundary Lagrange multiplier, while broadening the velocity space to include functions that do not necessarily vanish on the boundary.
@@ -281,7 +274,6 @@ Find $\pqty{u,p,\tau}\in W\times Q\times\Lambda$ such that, for all $\pqty{u',p'
      & = 0. \label{eq:stokes_boundary_lm3}
 \end{align}
 where the additional variable $\tau\in\Lambda$ is the boundary stress associated with the imposed Dirichlet condition (i.e., the boundary reaction associated to the boundary traction required to enforce the prescribed velocity). More details on this formulations can be found in \cref{app:stokes_saddle_point}.
-% It can be obtained integrating \cref{eq:stokes1} by parts as $\tau = \eval{-\pdv{u}{n}+pn}_{\partial\Omega}$.
 \end{problem}
 
 The corresponding Lagrangian is

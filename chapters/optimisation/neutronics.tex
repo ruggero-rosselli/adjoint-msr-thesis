@@ -6,7 +6,6 @@ We first write the problems (and the operators) in their strong form for readabi
 \subsection{Source problem}
 
 Let $\Omega \subset \mathbb{R}^d$ be a regular bounded open set. We denote by $\nabla$ the spatial gradient operator and by $\div$ the divergence operator with respect to $x\in\Omega$.
-% \footnote{For a scalar field $\phi:\Omega\to\mathbb{R}$, $\nabla\phi=\pqty{\pdv{\phi}{x_1},\ldots,\pdv{\phi}{x_d}}^\top$. For a vector field $w:\Omega\to\mathbb{R}^d$, $\div w=\sum_{i=1}^d \pdv{w_i}{x_i}$.}
 We consider the following diffusion problem:
 \begin{equation}\label{eq:neutro_pb}
   \begin{aligned}
@@ -32,10 +31,6 @@ Find $\phi \in H^1_0\pqty{\Omega}$ such that
 \end{problem}
 where $H^1_0\pqty{\Omega}$ is given by \cref{eq:H1_0}.
 
-% Here,
-% \begin{equation}
-%   H^1_0\pqty{\Omega} = \Bqty{\psi\in H^1\pqty{\Omega} \mid \psi = 0 \text{ on } \partial\Omega}.
-% \end{equation}
 Under the assumptions $D\in L^\infty\pqty{\Omega}$, $D\pqty{x}\geq D_0>0$, $\Sigma_a\in L^\infty\pqty{\Omega}$, $\Sigma_a\geq 0$, and $S\in L^2\pqty{\Omega}$, there exists a unique solution $\phi\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_var} by \cref{thm:lax_milgram}.
 
 Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a generic function $\alpha\colon\Omega\to\mathbb{R}$.
@@ -130,7 +125,6 @@ If we wish to recover a strong formulation, we can integrate the diffusion term 
 \end{equation}
 where $\pdv{p}{n} = \nabla{p} \cdot n$ is the normal derivative of $p$ on the boundary $\partial\Omega$.
 By construction, $\eval{\psi}_{\partial\Omega} = 0$ since $\psi\in H^1_0\pqty{\Omega}$, hence the boundary term vanishes and we obtain the following strong formulation of the adjoint problem:
-% Thus, integrating by parts, we find that the adjoint state $p\in H^1_0\pqty{\Omega}$ is the solution to the equivalent problem
 \begin{equation}\label{eq:neutro_adjoint_strong}
   \begin{aligned}
     -\div\pqty{D\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p
@@ -231,31 +225,6 @@ A result from functional analysis commonly used in neutron transport is the foll
 \begin{theorem}[Krein--Rutman]\label{lem:krein_rutman}
   Under the usual positivity and compactness assumptions on $\mathcal{T}$, there exists a simple dominant eigenvalue $k_{\mathrm{eff}}>0$ of $\mathcal{T}$, and the corresponding eigenfunction $\phi$ can be chosen positive in $\Omega$.
 \end{theorem}
-
-% As in the source problem, we assume that the coefficients $D$, $\Sigma$, and $\Sigma_f$ depend on the optimisation variable $\alpha\in\mathcal{A}$.
-% We consider the following optimisation problem:
-% \begin{equation}\label{eq:neutro_opt_pb_crit}
-%   \min_{\alpha \in \mathcal{A}} J\pqty{\alpha}
-%   =
-%   \min_{\alpha \in \mathcal{A}}
-%   \pqty{
-%     \kappa\pqty{k_{\mathrm{eff}}}
-%     + \int_\Omega j\pqty{\alpha,\varphi} \dd{x}
-%   },
-% \end{equation}
-% where $\kappa$ is a regular function of the multiplication factor, and where the neutron flux $\varphi$ is normalised as follows:
-% \begin{equation}\label{eq:neutro_flux_normalisation}
-%   \varphi = \frac{\phi}{\norm{\phi}}
-% \end{equation}
-% and $\norm{\cdot}$ is the $L^2\pqty{\Omega}$-norm defined by
-% \begin{equation}\label{eq:neutro_flux_norm}
-%   \norm{\phi}_{L^2\pqty{\Omega}}
-%   =
-%   \pqty{\int_\Omega \phi^2 \dd{x}}^{1/2}.
-% \end{equation}
-% This normalisation is necessary because the eigenfunction $\phi$ is only defined up to a multiplicative constant.
-
-% As in the source problem, we assume that the coefficients $D$, $\Sigma$, and $\Sigma_f$ depend on the design variable $\alpha\in\mathcal{A}$.
 
 We may also rewrite \cref{eq:neutro_pb_crit} in variational form as follows.
 
@@ -691,7 +660,6 @@ Following the same procedure as in the mono-energetic case, and consistently wit
     \Sigma_{s,g'\to g}'\pqty{\alpha}\phi_{g'}p_g.
   \end{aligned}
 \end{equation}
-% Here \cref{eq:neutro_gradient_multigroup} is written as the $L^2\pqty{\Omega}$-representative of the derivative. Equivalently, the directional derivative in a direction $\eta$ is obtained by multiplying the right-hand side by $\eta$ and integrating over $\Omega$.
 
 \subsubsection{Critical problem}
 
@@ -857,4 +825,3 @@ The sensitivity is then given by
     }.
   \end{aligned}
 \end{equation}
-% As before, \cref{eq:neutro_gradient_multigroup_crit} is written as the $L^2\pqty{\Omega}$-representative of the derivative. The corresponding directional derivative in a direction $\eta$ is obtained by multiplying the right-hand side by $\eta$ and integrating over $\Omega$.
