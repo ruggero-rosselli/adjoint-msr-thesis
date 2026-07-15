@@ -104,8 +104,7 @@ Effectively, $P^*$ allows us to project the source term of \cref{eq:1D_MSR_adjoi
 
 \subsubsection{Normalization of the adjoint state}
 Usually, for a generic response which is a function of the direct variables $\varphi, d, T$, the adjoint problem would also include an inhomogeneous source term stemming from the partial derivatives of the response term in the Lagrangian with respect to the direct variables.
-In this specific case, however, the response function $j\pqty{\keff}$ is only a function of the eigenvalue $\keff$. Hence, no inhomogeneous source terms appear in \Cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal}.
-Now that the adjoint problem is fully defined, we note that \Cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} are homogeneous in the adjoint variables $\varphi^*, d^*, T^*$. This means that the adjoint problem is defined up to a multiplicative constant. To fix this, we use \Cref{eq:1D_MSR_adjoint_keff} as a normalization condition on the adjoint variables $\varphi^*, d^*, T^*$.
+In this specific case, however, the response function $j\pqty{\keff}$ is only a function of the eigenvalue $\keff$. Hence, no inhomogeneous source terms appear in \Cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal}. This means that the adjoint problem is defined up to a multiplicative constant. To fix this, we use \Cref{eq:1D_MSR_adjoint_keff} as a normalization condition on the adjoint variables $\varphi^*, d^*, T^*$.
 
 \subsection{Adjoint sensitivity}
 Finally, let us calculate the sensitivity of the response function $j\pqty{\keff}$ to a generic optimization variable $\alpha$, which we denote $\dv{j}{\alpha}$. As it was shown in \cref{ch:methodology}, the following result holds.

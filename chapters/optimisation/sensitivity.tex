@@ -46,7 +46,7 @@ In the following, unless differently specified, $J$ and $F$ and their partial de
 
 \subsection{Finite-difference sensitivity}
 
-A first, direct way of estimating the sensitivity of the reduced objective is to use \acfp{FD}. Let $\eta\in\mathcal{A}$ be a perturbation direction and let $\varepsilon>0$ be small enough so that $\alpha+\varepsilon\eta$ remains admissible. The directional derivative of $\mathcal{J}$ in the direction $\eta$ may then be approximated by the ``forward'' finite difference
+A first, direct way of estimating the sensitivity of the reduced objective is to use \acfp{FD}. Let $\eta\in\mathcal{A}$ be a perturbation direction and let $\varepsilon>0$ be small enough so that $\alpha+\varepsilon\eta$ remains admissible. The directional derivative of $\mathcal{J}$ in the direction $\eta$ may then be approximated by the ``forward'' \ac{FD}
 \begin{equation}\label{eq:finite_difference_forward}
     \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
     \simeq
@@ -68,7 +68,7 @@ which, using \cref{eq:reduced_objective}, becomes
 \end{equation}
 where $u_{\alpha+\varepsilon\eta}$ is obtained by solving the state equation with the perturbed parameter $\alpha+\varepsilon\eta$.
 
-A more accurate approximation is given by the ``centred'' finite difference
+A more accurate approximation is given by the ``centred'' \ac{FD}
 \begin{equation}\label{eq:finite_difference_centered}
     \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
     \simeq

@@ -22,7 +22,7 @@ We then introduce an admissible set
         w=u_D \text{ on } \partial\Omega
     }.
 \end{equation}
-The Stokes problem can then be rewritten as the following constrained minimisation problem:
+Due to \cref{lem:saddle_point}, the Stokes problem can then be rewritten as the following constrained minimisation problem:
 \begin{equation}\label{eq:app_stokes_minimisation}
     \inf_{w \in K} E\pqty{w}.
 \end{equation}
@@ -52,14 +52,14 @@ The minimisation problem \cref{eq:app_stokes_minimisation} is then formally equi
     \mathcal{L}\pqty{w,r,\theta}.
 \end{equation}
 
-At a saddle point $\pqty{u,p,\tau}$, the Lagrangian is stationary with respect to all three variables. To find this point, we then take the partial derivatives of the Lagrangian \cref{eq:app_stokes_lagrangian} with respect to its arguments $w$, $r$, and $\theta$, respectively in directions $u'$, $p'$, and $\mu$, evaluate the resulting expressions at the point $\pqty{u,p,\tau}$, and require that they vanish. This gives:
+At a saddle point $\pqty{u,p,\tau}$, the Lagrangian is stationary with respect to all three variables. To find this point, we then take the partial derivatives of the Lagrangian \cref{eq:app_stokes_lagrangian} with respect to its arguments $w$, $r$, and $\theta$, respectively in directions $u'$, $p'$, and $\gamma$, evaluate the resulting expressions at the point $\pqty{u,p,\tau}$, and require that they vanish. This gives:
 \begin{align}
     \int_\Omega \nabla u : \nabla u' \dd{x} - \int_\Omega p\,\div\pqty{u'} \dd{x} + \int_{\partial\Omega} \tau\cdot u' \dd{s}
      & = 0 & \forall u'\in W, \label{eq:app_stokes_stationarity_u}         \\
     -\int_\Omega \div\pqty{u}\,p' \dd{x}
      & = 0 & \forall p'\in Q, \label{eq:app_stokes_stationarity_p}         \\
-    \int_{\partial\Omega} \pqty{u-u_D}\cdot\mu \dd{s}
-     & = 0 & \forall \mu\in\Lambda. \label{eq:app_stokes_stationarity_tau}
+    \int_{\partial\Omega} \pqty{u-u_D}\cdot\gamma \dd{s}
+     & = 0 & \forall \gamma\in\Lambda. \label{eq:app_stokes_stationarity_tau}
 \end{align}
 Indeed, \cref{eq:app_stokes_stationarity_u,eq:app_stokes_stationarity_p,eq:app_stokes_stationarity_tau} give the weak formulation of the Stokes problem, where the constraints are enforced weakly by means of the Lagrange multipliers $p$ and $\tau$.
 

@@ -138,7 +138,7 @@ Let us now also introduce another key ingredient of the Lagrangian theory.
 \end{definition}
 In particular, the Lagrangian will be the tool allowing us to compute the derivatives of the cost function $J$ with respect to the design variables, as we will see in the following sections.
 To justify the introduction of the Lagrangian as it was defined in \cref{eq:lagrangian_function}, we state the following property.
-\begin{lemma}
+\begin{lemma}\label{lem:saddle_point}
     The constrained optimisation problem \cref{eq:optimisation_problem} can be written as the following saddle point problem:
     \begin{equation}\label{eq:saddle_point}
         \inf_{v \in K} J\pqty{v} = \inf_{v \in V} \sup_{\mu \in \mathbb{R}^M} \Lagr\pqty{v, \mu}.

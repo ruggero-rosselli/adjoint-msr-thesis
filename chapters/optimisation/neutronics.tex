@@ -33,14 +33,15 @@ where $H^1_0\pqty{\Omega}$ is given by \cref{eq:H1_0}.
 
 Under the assumptions $D\in L^\infty\pqty{\Omega}$, $D\pqty{x}\geq D_0>0$, $\Sigma_a\in L^\infty\pqty{\Omega}$, $\Sigma_a\geq 0$, and $S\in L^2\pqty{\Omega}$, there exists a unique solution $\phi\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_var} by \cref{thm:lax_milgram}.
 
-Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a generic function $\alpha\colon\Omega\to\mathbb{R}$.
-We assume that, for all admissible functions $\alpha$,
-\begin{align}
-  D\pqty{\alpha}        & \geq D_0 > 0,                                       \\
-  \Sigma_a\pqty{\alpha} & \geq 0,                                             \\
-  S\pqty{\alpha}        & \geq 0, \qquad S\pqty{\alpha} \in L^2\pqty{\Omega}.
-\end{align}
-The function $\alpha\pqty{x}$ is the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}. For instance, $\alpha$ may represent the fuel enrichment distribution in the fissile medium, which is indeed a function of space. We can however play with different types of design variables. If we desire, for instance, $\alpha$ may also identify the vector of problem parameters themselves $\alpha\pqty{x} = \pqty{D\pqty{x},\Sigma_a\pqty{x},S\pqty{x}}$, if they are given functions. Furthermore, considering $\alpha$, or its components, uniform in space, leads to scalar parameters. All these different variables are admissible under this same framework, and the sensitivity analysis problem that follows covers all these cases.
+Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a generic function $\alpha\colon\Omega\to\mathbb{R}$,
+% We assume that, for all admissible functions $\alpha$,
+% \begin{align}
+%   D\pqty{\alpha}        & \geq D_0 > 0,                                       \\
+%   \Sigma_a\pqty{\alpha} & \geq 0,                                             \\
+%   S\pqty{\alpha}        & \geq 0, \qquad S\pqty{\alpha} \in L^2\pqty{\Omega}.
+% \end{align}
+% The function $\alpha\pqty{x}$ is
+which we call the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}. For instance, $\alpha$ may represent the fuel enrichment distribution in the fissile medium, which is indeed a function of space. We can however play with different types of design variables. If we desire, for instance, $\alpha$ may also identify the vector of problem parameters themselves $\alpha\pqty{x} = \pqty{D\pqty{x},\Sigma_a\pqty{x},S\pqty{x}}$, if they are given functions. Furthermore, considering $\alpha$, or its components, uniform in space, leads to scalar parameters. All these different variables are admissible under this same framework, and the sensitivity analysis problem that follows covers all these cases.
 
 \begin{problem}[Sensitivity analysis of the source diffusion problem]\label{prob:neutro_source_sensitivity}
 Given an admissible design variable $\alpha\in\mathcal{A}$, let $\phi_\alpha$ be the solution to \cref{eq:neutro_var}, with coefficients $D\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and source $S\pqty{\alpha}$. The objective is to compute the derivative of the map
@@ -221,7 +222,7 @@ or equivalently, assuming that $\mathcal{H}$ is invertible,
   \mathcal{T}\coloneq\mathcal{H}^{-1}\mathcal{F}.
 \end{equation}
 
-A result from functional analysis commonly used in neutron transport is the following \cite{allaire2018transport,fauvel2026these}.
+A result from functional analysis commonly used in neutron transport is the following (see for instance \cite{allaire2018transport,fauvel2026these}).
 \begin{theorem}[Krein--Rutman]\label{lem:krein_rutman}
   Under the usual positivity and compactness assumptions on $\mathcal{T}$, there exists a simple dominant eigenvalue $k_{\mathrm{eff}}>0$ of $\mathcal{T}$, and the corresponding eigenfunction $\phi$ can be chosen positive in $\Omega$.
 \end{theorem}
@@ -685,7 +686,7 @@ A response function is introduced as
 \begin{equation}\label{eq:neutro_multigroup_crit_response}
   J\pqty{\alpha} = \kappa\pqty{k_{\mathrm{eff}}} + \sum_{g=1}^G \int_\Omega j\pqty{\alpha,\phi_g}\dd{x},
 \end{equation}
-and the Lagrangian
+so that its corresponding Lagrangian reads
 \begin{equation}\label{eq:neutro_lagrangian_multigroup_crit}
   \begin{aligned}
     \mathcal{L}\pqty{\alpha,\hat{k}_{\mathrm{eff}},\hat{\phi}_g,\hat{p}_g,\hat{\mu}}
@@ -707,7 +708,7 @@ and the Lagrangian
 where, as in \cref{sec:neutro_weak_normalisation}, we used a dedicated Lagrange multiplier $\hat{\mu}\in\mathbb{R}$ to enforce the flux normalisation condition.
 Stationarity with respect to $\hat{p}_g$ gives the criticality problem \cref{eq:neutro_pb_multigroup_crit}, while stationarity with respect to $\hat{\mu}$ gives the normalisation condition \cref{eq:neutro_multigroup_flux_normalisation}.
 
-The equivalent adjoint problem is obtained by imposing stationarity with respect to $\hat{\phi}_g$. It is given by
+The adjoint problem is obtained by imposing stationarity with respect to $\hat{\phi}_g$. In strong form, it reads
 \begin{equation}\label{eq:neutro_adjoint_multigroup_crit}
   \begin{aligned}
     -\div\pqty{D_g\pqty{\alpha}\nabla{p_g}} + \Sigma_{r,g}\pqty{\alpha}p_g
@@ -742,10 +743,8 @@ The normalisation condition for the adjoint state is obtained by differentiating
   =
   0.
 \end{equation}
-
-It should be noted that an additional unknown appears in the adjoint problem, namely the Lagrange multiplier $\mu$ associated with the flux normalisation condition. However, the operator acting on $p_g$ is still the transposed operator of the one acting on $\phi_g$.
-
-Since this operator has a non-trivial kernel, the Fredholm alternative requires the source term in \cref{eq:neutro_adjoint_multigroup_crit} to be orthogonal to the kernel of the forward critical operator. The latter is generated by the fundamental flux $\pqty{\phi_g}_{g=1}^G$. Therefore,
+% With respect to the multigroup source problem, an additional unknown appears in the adjoint problem, namely the Lagrange multiplier $\mu$ associated with the flux normalisation condition. However, the operator acting on $p_g$ is still the transposed operator of the one acting on $\phi_g$.
+Since the adjoint operator in \cref{eq:neutro_adjoint_multigroup_crit} has a non-trivial kernel, the Fredholm alternative requires the source term to be orthogonal to the kernel of the forward critical operator, and the latter kernel is generated by the fundamental flux $\pqty{\phi_g}_{g=1}^G$. Therefore,
 \begin{equation}
   \begin{aligned}
     0
