@@ -1,0 +1,150 @@
+\chapter{MSR Model in FreeFEM}
+\label{chap:freefem-model}
+
+At last, we wish to extend the previous work on adjoint methods to 2D and 3D settings, retaining as much generality as possible. For this purpose, as in \cref{chap:msr1D}, we need to choose a representative model of \ac{MSR} and then a numerical platform to perform the calculations. In this first instance of development of the multiphysics adjoint method, we also wish to use a flexible enough platform to allow for rapid prototyping and testing.
+In this chapter, then, we present a traditional coupled neutronics-thermal hydraulics model of \ac{MSR} core and propose a simple numerical implementation in the finite element code FreeFEM. The CNRS \ac{MSR} benchmark is used to verify the model and its implementation.
+
+% , partial differential equations using weak formulations and arbitrary finite element spaces on arbitrary unstructured and adapted meshes \cite{FreeFEM}.
+% One such platform is the finite element code FreeFEM, which can solve partial differential equations using weak formulations and arbitrary finite element spaces on arbitrary unstructured and adapted meshes \cite{FreeFEM}. In this chapter, a traditional coupled neutronics-thermal hydraulics model of \ac{MSR} core is implemented in FreeFEM using the native Lagrange elements provided. The model developed is verified on the CNRS MSR benchmark.
+% This platform should also be flexible enough to allow for the implementation of the adjoint method,
+% For the development of adjoint , it is often convenient to use flexible platforms to rapidly prototype and test numerical reactor physics models and methods. One such platform is the finite element code FreeFEM, which can solve partial differential equations using weak formulations and arbitrary finite element spaces on arbitrary unstructured and adapted meshes \cite{FreeFEM}.
+% In this chapter, a coupled neutronics-thermal hydraulics model of \ac{MSR} core is implemented in FreeFEM using the native Lagrange elements provided.
+% The model developed is verified on the CNRS MSR benchmark.
+
+\section{Model Description}
+Let us first introduce a ``template'' model of \ac{MSR} core coupling stationary neutronics and thermal hydraulics equations, that can then be adapted to different scenarios.
+
+\subsection{Neutronics model}
+Usually, the stationary neutronics problem takes the form of a generalised eigenvalue problem, where the eigenvalue is the effective multiplication factor $\keff$ and the eigenvector is the neutron flux distribution.
+To solve this problem, we use for simplicity the multigroup diffusion approximation. This approximation is limited to diffusive media and is known to be inaccurate at interfaces. In \acp{MSR}, however, the neutronics problem's domain is the homogeneous fuel salt itself, which is typically fairly diffusive and only has a hard interface at the core boundary. Hence, the diffusion approximation is retained as it strikes a good balance between accuracy, on one hand, and computational cost and ease of implementation, on the other hand, which are important features for the goal of this work.
+
+Another peculiarity of \acp{MSR} is the behaviour of \acp{DNP}. In fact, before they decay emitting a delayed neutron, \acp{DNP} diffuse in and are displaced by the molten salt. Hence, delayed neutrons are in general emitted at a different location relative to where the \acp{DNP} were initially produced. To correctly calculate the delayed neutron source distribution, and hence the reactivity, we need to solve for the \ac{DNP} concentrations, too.
+Overall, then, the neutronics problem is a single generalised eigenvalue problem that includes both the neutron and \ac{DNP} balance equations, which are coupled through the \ac{DNP} source term $\mathcal{F}_d \phi$ and delayed neutron source term $\mathcal{S}_d c$. The \ac{DNP} balance equations, in turn, depend on the salt flow.
+% This allows us to simultaneously solve for the $G$ neutron fluxes and $N$ \ac{DNP} groups concentrations. This obviously comes with an increased computational cost, since the linear system to be solved is of size $G + N$.
+% We first write the variational formulations corresponding to
+% To couple this neutronics model to the thermal hydraulics,
+Furthermore, we also wish to introduce an explicit dependency of the cross-sections and diffusion coefficients on the density and temperature of the molten salt. Since in \acp{MSR} the density effect is much more significant than the temperature effect, we only retain the former. The salt density is in turn calculated from its temperature using a simple linear expansion law:
+\begin{equation}\label{eq:density-temperature}
+    \rho = \rho_\text{ref} \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}},
+\end{equation}
+which in turn induces a linear dependency of the cross-sections on the temperature:
+\begin{equation}\label{eq:xs-temperature}
+    \Sigma_r^g = \Sigma_{r,\text{ref}}^g \frac{\rho\pqty{T}}{\rho_\text{ref}} = \Sigma_{r,\text{ref}}^g \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}} \quad \forall r \in \Bqty{t, s, f}, \forall g \in \bb{1, G}.
+\end{equation}
+where $\alpha_V$ is the thermal expansion coefficient of the molten salt, and $\rho_\text{ref}$ and $\Sigma_\text{ref}$ are the density and cross-sections at a reference temperature $T_\text{ref}$.
+The diffusion coefficients, on the other hand, depend on the temperature as
+\begin{equation}\label{eq:diff-temperature}
+    D^g = D_\text{ref}^g \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}}^{-1} \quad \forall g \in \bb{1, G}.
+\end{equation}
+The problem equations are formally the same as \cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors} from \cref{chap:msr1D}, however we rewrite them here for convenience:
+\begin{equation*}
+    \begin{aligned}
+        \underbrace{- \div\pqty{D^g\grad{\phi_g}} + \Sigma_t^g \phi_g}_{\coloneqq L\phi} =
+        \underbrace{\sum_{g'=1}^{G} \Sigma_{s,0}^{g'\to g} \phi_{g'}}_{\coloneqq H\phi}
+        + \underbrace{\pqty{1-\sum_i\beta_i} \chi_p^g \sum_{g'=1}^{G} \frac{\pqty{\nu\Sigma_f}^{g'}}{\keff} \phi_{g'}}_{\coloneqq \frac{1}{\keff}F_p\phi}
+         & + \underbrace{\chi_d^g\sum_{i=1}^{N} \lambda_i c_i}_{\coloneqq S_dc} \\
+         & \forall g \in \bb{1, G}
+    \end{aligned}
+\end{equation*}
+\begin{equation*}
+    \underbrace{-\div\pqty{D\grad{c_i}} + u\cdot\grad{c_i} + \lambda_i c_i}_{\coloneqq Bc} = \underbrace{\beta_i \sum_{g=1}^{G} \frac{\pqty{\nu\Sigma_f}^g}{\keff} \phi_g}_{\coloneqq \frac{1}{\keff}F_d\phi}
+    \quad \forall i \in \bb{1, N}.
+\end{equation*}
+This problem is normalised imposing the a power level
+\begin{equation}\label{eq:power-normalisation}
+    P_\text{fis} = \int_\Omega p_\text{fis} \dd{x},
+\end{equation}
+where
+\begin{equation}
+    p_\text{fis} = \sum_{g=1}^{G} \Sigma_f^g \phi_g.
+\end{equation}
+Several boundary conditions are possible for this relatively complex, compound problem, depending on the system simulated. For the moment, we omit them for brevity.
+The combined problem can be written compactly as
+\begin{equation}\label{eq:freefem-eig}
+    A \pqty{\phi, c} = \frac{1}{\keff} F \pqty{\phi, c}.
+\end{equation}
+
+The neutronics problem as introduced here then depends on the salt temperature and velocity (through the \ac{DNP} convection term). In turn, these two are the solutions of the thermal hydraulics problem.
+
+\subsection{Thermal hydraulics model}
+To model the fluid flow, we use the incompressible Navier-Stokes equations already given by \cref{eq:navier_stokes:dirichlet,eq:navier_stokes:neumann,eq:cauchy_stress} for the velocity $u$ and pressure $p$, with mixed boundary conditions.
+We rewrite them here for convenience:
+\begin{align*}
+    -\div\pqty{\sigma} + \rho\pqty{u\cdot\nabla}u & = f, \\
+    -\div\pqty{u}                                 & = 0,
+\end{align*}
+where
+\begin{equation*}
+    \sigma\pqty{\mu; u,p} = \mu\symgrad{u} - p\Id
+\end{equation*}
+is the Cauchy stress tensor, $\mu$ is the dynamic viscosity, $\rho$ is the density and $f$ is the body force.
+To model the buoyancy effect, we use the Boussinesq approximation, which, simply put, adds a momentum source to the momentum equation proportional to the fluid temperature difference from a reference temperature:
+\begin{equation}
+    f \mapsto f - \rho g \alpha_V \pqty{T - T_\text{ref}},
+\end{equation}
+where $g$ is the oriented, vector-valued gravitational acceleration. Note that we assume for simplicity that the fluid reference temperature $T_\text{ref}$ is the same as in \cref{eq:density-temperature}.
+In general, mixed boundary conditions are imposed.
+
+These equations are paired with an enthalpy balance equation, which in the incompressible case reduces to a diffusion-convection equation for the temperature $T$:
+\begin{equation}
+    -\div\pqty{\kappa\grad{T}} + \rho c_p \pqty{u\cdot\nabla}T = p_\text{fis} - s \quad \text{in } \Omega,
+\end{equation}
+where $\kappa$ is the thermal conductivity and $c_p$ is the specific heat capacity.
+The power transfer to the heat exchanger can be modelled via a volumetric heat sink:
+\begin{equation}
+    s = p_\text{fis} - \gamma\pqty{T - T_\text{HX}},
+\end{equation}
+where $\gamma$ is the volumetric heat transfer coefficient and $T_\text{HX}$ is the heat exchanger temperature.
+
+
+\section{Numerical Solution Strategy}
+Something?
+
+\subsection{The FreeFEM platform}
+FreeFEM is a finite element code that can solve partial differential equations using weak formulations and arbitrary finite element spaces on arbitrary unstructured and adapted meshes \cite{FreeFEM}.
+% The following are the key components of the FreeFEM platform that were used for the implementation of the \ac{MSR} model:
+% \begin{itemize}
+%     \item the \texttt{mesh} type, which allows to define triangular meshes;
+%     \item the \texttt{fespace} type, which allows to define finite element spaces on a given mesh;
+%     \item the \texttt{varf} type, which allows to define symbolical variational formulations;
+%     \item the \texttt{matrix} type, which allows to build matrices assigning two \texttt{fespace}s to the variational formulation;
+%     \item the \texttt{problem} type, which allows to define a 
+%     \item the \texttt{EigenValue} function, which allows to solve generalised eigenvalue problems.
+
+\subsection{Neutronics solver}
+The goal is to solve \cref{eq:freefem-eig}.
+First of all, we must choose a finite element space for the neutron fluxes and \acp{DNP} concentrations. In this implementation, we arbitrarily choose to use \texttt{P1} elements for both quantities. We create the corresponding composite FreeFEM finite element space as
+% \begin{minted}{freefem}
+%     fespace fefluxesprecs(Th, [P1, ..., P1, P1, ..., P1]);
+% \end{minted}
+where the first $G$ \texttt{P1} elements are for the neutron fluxes and the last $N$ \texttt{P1} elements are for the \acp{DNP} concentrations.
+Then, we want to define the variational formulations for \cref{eq:freefem-eig}. To do so, we need to impose appropriate boundary conditions for the specific problem at hand.
+Indeed, multiplying the strong equations \cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors} by test functions, integrating by parts and applying the boundary conditions, we can derive the weak formulations of the problem. For a 2D problem, we have:
+% \begin{minted}{freefem}
+%     varf a([phi, c], [vphi, vc]) = int2d(Th)( ... ) + int1d(Th)( ... ) + on(...);
+%     varf f([phi, c], [vphi, vc]) = int2d(Th)( ... );
+% \end{minted}
+where the first argument of the \texttt{varf} is the trial function and the second argument is the test function.
+Here, the \texttt{int2d} operator performs a 2D integration over the domain $\Omega$, while the \texttt{int1d} operator performs a 1D integration over the boundary $\partial\Omega$, accounting for Neumann (or Robin) boundary conditions. The \texttt{on} operator imposes Dirichlet boundary conditions on the specified boundaries.
+Then, we can plug the finite element space created earlier into the variational formulations to assemble the matrices $A$ and $F$:
+% \begin{minted}{freefem}
+%     matrix A = a(fefluxesprecs, fefluxesprecs);
+%     matrix F = f(fefluxesprecs, fefluxesprecs);
+% \end{minted}
+For this implementation, we use the parallel sparse direct solver \texttt{MUMPS} to solve the linear systems, as it is straightforward to use and proves to be the fastest on simple cases.
+Finally, we can solve the generalised eigenvalue problem \cref{eq:freefem-eig}. Here, again for simplicity of the implementation, we choose to use the ARPACK library:
+% \begin{minted}{freefem}
+% int k = EigenValue(
+%     F,
+%     A,
+%     tol=1.0E-12,   // tolerance for convergence
+%     sym=false,     // non-symmetric problem
+%     value=ev,      // eigenvalues
+%     vector=eV1,    // eigenvectors
+%     nev=1,         // number of eigenvalues to compute
+%     which="LM",    // largest magnitude mode
+%     sigma=sigma    // shift-invert mode with shift sigma
+% );
+% \end{minted}
+where \texttt{k} is the number of converged eigenvalues.
+Only the largest eigenvalue is requested, and the corresponding eigenvector is normalised such that the total fission power is equal to a given value $P_\text{fis}$.
