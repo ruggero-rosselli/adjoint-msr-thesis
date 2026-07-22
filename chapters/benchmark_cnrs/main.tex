@@ -114,9 +114,9 @@ FreeFEM is a finite element code that can solve partial differential equations u
 \subsection{Neutronics solver}
 The goal is to solve \cref{eq:freefem-eig}.
 First of all, we must choose a finite element space for the neutron fluxes and \acp{DNP} concentrations. In this implementation, we arbitrarily choose to use \texttt{P1} elements for both quantities. We create the corresponding composite FreeFEM finite element space as
-% \begin{minted}{freefem}
-%     fespace fefluxesprecs(Th, [P1, ..., P1, P1, ..., P1]);
-% \end{minted}
+\begin{minted}{freefem}
+    fespace fefluxesprecs(Th, [P1, ..., P1, P1, ..., P1]);
+\end{minted}
 where the first $G$ \texttt{P1} elements are for the neutron fluxes and the last $N$ \texttt{P1} elements are for the \acp{DNP} concentrations.
 Then, we want to define the variational formulations for \cref{eq:freefem-eig}. To do so, we need to impose appropriate boundary conditions for the specific problem at hand.
 Indeed, multiplying the strong equations \cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors} by test functions, integrating by parts and applying the boundary conditions, we can derive the weak formulations of the problem. For a 2D problem, we have:
