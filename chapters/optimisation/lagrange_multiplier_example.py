@@ -37,7 +37,7 @@ from scipy.optimize import minimize_scalar
 # ---------------------------------------------------------------------
 # Figure and rendering parameters
 # ---------------------------------------------------------------------
-OUTPUT_PATH = "figures/lagrange_multipliers.pdf"
+OUTPUT_PATH = "figures/optimisation/lagrange_multipliers.pdf"
 
 FIGURE_SIZE = (6.6, 4.2)
 GRID_POINTS = 600

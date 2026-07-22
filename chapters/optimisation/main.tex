@@ -1,4 +1,7 @@
 \chapter{Sensitivity Analysis by Optimisation Methods}\label{ch:methodology}
+\graphicspath{{figures/optimisation/}}
+
+\minitoc
 
 This chapter presents the theoretical background for the sensitivity analysis problems addressed in the later chapters of this thesis. While the thesis is not actually about optimisation, the \textit{sensitivity} or \textit{gradient} calculation problems can be formulated within the optimisation framework presented in \cite{allaire2005analyse}, which provides useful tools for deriving sensitivity expressions.
 
@@ -8,9 +11,9 @@ A second broad class of optimisation problems is that of functions defined on in
 
 A second distinction is on the \textit{optimisation variables}. In \textit{continuous} optimisation problems, the design variables can be varied continuously, which allows us to use the notion of \textit{derivatives}. In reactor physics applications, for instance, the optimisation of the shape of a nuclear reactor is a continuous variable problem, e.g. \cite{schmitt_shape_2014}. On the other hand, in \textit{combinatorial} optimisation problems, the admissible configurations are selected from a discrete set of possibilities. The optimisation of a fuel loading pattern is an example, e.g. \cite{Allaire2002}. The problems treated in this thesis belong to the continuous class, which is why below we introduce a derivative-based optimisation framework.
 
-\begin{figure}[htb]
+\begin{figure}[h!]
     \centering
-    \includegraphics[width=\textwidth]{figures/sodium_opti}
+    \includegraphics[width=\textwidth]{sodium_opti}
     \caption{Optimisation process for a sodium-cooled fast reactor core \cite{schmitt_shape_2014}.}
     \label{fig:sodium_opti}
 \end{figure}
@@ -19,8 +22,6 @@ In \cref{sec:optimisation_theory}, we present some elements of optimisation theo
 In \cref{sec:variational_formulations}, we recall the variational formulation of elliptic problems and the Sobolev spaces used to write weak residuals.
 These ingredients are then combined in \cref{sec:sensitivity_design_parameters}, where we show how to compute the sensitivity of a cost function with respect to generic design parameters by means of an adjoint problem.
 Finally, in \cref{sec:opti_neutronics,sec:opti_fluids}, we apply this procedure to the particular cases of neutronics and fluid mechanics problems, which are the building blocks of the coupled multiphysics model considered in this thesis.
-
-\minitoc
 
 \input{chapters/optimisation/optimisation}
 
@@ -39,7 +40,7 @@ Finally, in \cref{sec:opti_neutronics,sec:opti_fluids}, we apply this procedure 
 
 In this chapter, we have introduced the theoretical background for the sensitivity analysis problems treated in the later chapters of this thesis. We first presented some elements of optimisation theory, which provides a natural framework for formulating constrained sensitivity problems. We then showed how to compute the sensitivity of a cost function with respect to variations of design parameters, using the Lagrangian framework and the associated adjoint equations.
 
-This procedure was applied to representative subproblems of the coupled multiphysics model considered in this thesis: neutron diffusion problems, both in source and critical configurations, and steady-state fluid mechanics problems, first in the Stokes case and then for the incompressible Navier--Stokes equations. These examples provide the building blocks for the sensitivity analysis of the coupled neutronics--thermal hydraulics \ac{MSR} model studied in the following chapters.
+This procedure was applied to representative subproblems of the coupled multiphysics model considered in this thesis: neutron diffusion problems, both in source and critical configurations, and steady-state fluid mechanics problems, first in the Stokes case and then for the incompressible Navier-Stokes equations. These examples provide the building blocks for the sensitivity analysis of the coupled neutronics--thermal hydraulics \ac{MSR} model studied in the following chapters.
 
 In particular, we explored two different ways of imposing constraints such as  normalisation and boundary constraints: \textit{strong} techniques (i.e., by restricting the space of admissible solutions) and \textit{weak} techniques (i.e., by introducing dedicated Lagrange multipliers). The approaches are equivalent in the sense that they lead to the same sensitivity expressions, but they differ formally (and in their eventual numerical implementations, although we did not discuss them here).
 The latter approach seems simpler and more explicit, and is hence retained for the cases studied in the next chapters of this thesis.

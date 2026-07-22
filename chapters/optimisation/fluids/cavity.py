@@ -182,7 +182,7 @@ ax.add_patch(
 fig.subplots_adjust(left=0.20, bottom=0.18, right=0.88, top=0.88)
 
 plt.savefig(
-    "figures/lid_driven_cavity.pdf",
+    "figures/optimisation/lid_driven_cavity.pdf",
     bbox_inches="tight",
     # pad_inches=0.04,
 )

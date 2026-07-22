@@ -796,31 +796,17 @@ provided that the flux normalisation \cref{eq:neutro_multigroup_flux_normalisati
 The sensitivity is then given by
 \begin{equation}\label{eq:neutro_gradient_multigroup_crit}
   \begin{aligned}
-    J'\pqty{\alpha}
-     & =
+    J'\pqty{\alpha} & =
     \sum_{g=1}^G \pdv{j}{\alpha}\pqty{\alpha,\phi_g}
-    +
-    \sum_{g=1}^G
-    \pqty{
+    + \sum_{g=1}^G \pqty{
       D_g'\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
-      +
-      \Sigma_{r,g}'\pqty{\alpha}\phi_g p_g
-    }                                            \\
-     & \quad
-    -
-    \sum_{g=1}^G
-    \sum_{g'<g}
-    \Sigma_{s,g'\to g}'\pqty{\alpha}\phi_{g'}p_g \\
-     & \quad
-    -
-    \frac{1}{k_{\mathrm{eff}}}
-    \sum_{g=1}^G
-    \pqty{
-      \chi_g'\pqty{\alpha}
-      \sum_{g'=1}^G\nu\Sigma_{f,g'}\pqty{\alpha}\phi_{g'}p_g
-      +
-      \chi_g\pqty{\alpha}
-      \sum_{g'=1}^G\nu\Sigma_{f,g'}'\pqty{\alpha}\phi_{g'}p_g
+      + \Sigma_{r,g}'\pqty{\alpha}\phi_g p_g
+    }
+    - \sum_{g=1}^G \sum_{g'<g} \Sigma_{s,g'\to g}'\pqty{\alpha}\phi_{g'}p_g \\
+                    &
+    - \frac{1}{k_{\mathrm{eff}}} \sum_{g=1}^G \pqty{
+      \chi_g'\pqty{\alpha} \sum_{g'=1}^G\nu\Sigma_{f,g'}\pqty{\alpha}\phi_{g'}p_g
+      + \chi_g\pqty{\alpha} \sum_{g'=1}^G\nu\Sigma_{f,g'}'\pqty{\alpha}\phi_{g'}p_g
     }.
   \end{aligned}
 \end{equation}

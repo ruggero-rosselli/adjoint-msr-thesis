@@ -8,7 +8,7 @@ import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch
 
-OUTPUT_PATH = REPO_ROOT / "figures" / "blob.pdf"
+OUTPUT_PATH = REPO_ROOT / "figures" / "optimisation" / "blob.pdf"
 
 mpl.rcParams.update(
     {

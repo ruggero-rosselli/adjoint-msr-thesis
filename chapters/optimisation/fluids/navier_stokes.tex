@@ -13,15 +13,15 @@ The incompressible Navier-Stokes equations on the velocity $u$ and pressure $p$ 
     \sigma \cdot n                                & = h   & \text{on } & \Gamma_N, \label{eq:navier_stokes:neumann}
 \end{align}
 where
-\begin{equation}
+\begin{equation}\label{eq:cauchy_stress}
     \sigma\pqty{\mu; u,p} = \mu\symgrad{u} - p\Id
 \end{equation}
-is the Cauchy stress tensor, $\mu$ is the viscosity, $\rho$ is the density, $f$ is the body force, $u_D$ is again the imposed velocity, and $h$ is the external surface traction.
+is the Cauchy stress tensor, $\mu$ is the dynamic viscosity, $\rho$ is the density, $f$ is the body force, $u_D$ is again the imposed velocity, and $h$ is the external surface traction.
 The domain $\Omega$ is a bounded domain in $\mathbb{R}^d$, with $d = 2,3$, and its boundary is decomposed as $\partial\Omega = \Gamma_D \cup \Gamma_N$, with $\Gamma_D \cap \Gamma_N = \emptyset$. The vector $n$ denotes the outward unit normal vector to the boundary $\partial\Omega$. A schematic representation of the domain and its boundary conditions is shown in \cref{fig:navier_stokes_domain}.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.5\linewidth]{figures/blob}
+    \includegraphics[width=0.5\linewidth]{blob}
     \caption{Schematic representation of the domain $\Omega$ and its boundary conditions.}
     \label{fig:navier_stokes_domain}
 \end{figure}
@@ -55,9 +55,9 @@ The space $\Lambda$ is the dual space of the trace space $H^{1/2}\pqty{\Gamma_D}
 \end{equation}
 where the zero-mean condition is imposed only when the pressure is otherwise defined up to an additive constant.
 
-We impose the Dirichlet boundary condition weakly by introducing a boundary Lagrange multiplier $\gamma$. The weak formulation of the steady-state Navier--Stokes problem is then written as follows.
+We impose the Dirichlet boundary condition weakly by introducing a boundary Lagrange multiplier $\gamma$. The weak formulation of the steady-state Navier-Stokes problem is then written as follows.
 
-\begin{problem}[Steady-state Navier--Stokes]\label{prob:navier_stokes_weak}
+\begin{problem}[Steady-state Navier-Stokes]\label{prob:navier_stokes_weak}
 Find $\pqty{u,p,\tau}\in W\times Q\times\Lambda$ such that, for all
 $\pqty{u',p',\gamma}\in W\times Q\times\Lambda$,
 \begin{align}
@@ -142,7 +142,7 @@ Similarly, differentiating with respect to $p$ gives
 
 If we first take variations $\delta u\in V$, the boundary term on $\Gamma_D$ in \cref{eq:navier_stokes:dLdu} vanishes. We therefore obtain the variational formulation of the adjoint problem.
 
-\begin{definition}[Weak adjoint Navier--Stokes]\label{prob:navier_stokes_adjoint_weak}
+\begin{definition}[Weak adjoint Navier-Stokes]\label{prob:navier_stokes_adjoint_weak}
     Find $\pqty{v,q}\in V\times Q$ such that, for all $\pqty{\delta u,\delta p}\in V\times Q$,
     \begin{equation}\label{eq:navier_stokes:adjoint_v}
         \begin{aligned}
