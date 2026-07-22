@@ -34,6 +34,13 @@ The total cross sections $\pqty{\Sigma_t^g}_{g=1,\dots,G}$ are calculated as the
   D^g\pqty{x} = \frac{1}{\Sigma_t^g\pqty{x}},
 \end{equation}
 so that they are also discontinuous.
+An updated version of \cref{fig:simple_loop} taking into account these modelling choices is shown in \cref{fig:loop}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{loop.pdf}
+  \caption{Schematic of the 1D fuel salt loop.}
+  \label{fig:loop}
+\end{figure}
 A mesh convergence study is performed, and in the following a uniform meshing of \num{60000} cells is used, yielding a $\keff = \num{1.06321}$. The calculated neutron fluxes and \ac{DNP} groups activities are shown in \Cref{fig:MSFR_fluxes,fig:MSFR_DNP_activities}.
 The produced and exchanged power profiles and the salt temperature profile obtained are shown in \Cref{fig:MSFR_profiles}. The fixed point scheme convergence is shown in \Cref{fig:MSFR_convergence}, where the residual for $\keff$ is defined as $\frac{\abs{\keff^{n+1} - \keff^n}}{\keff^n}$ and the residuals for any other spatial variable $\xi$ are defined as $\frac{\norm{\xi^{n+1} - \xi^n}_{L^2}}{\norm{\xi^n}_{L^2}}$.
 The problem converges rapidly, with the residuals decreasing by several orders of magnitude in only a few iterations.
@@ -41,27 +48,27 @@ The problem converges rapidly, with the residuals decreasing by several orders o
   \centering
   \begin{minipage}[b]{0.45\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/all_flux_groups}
+    \includegraphics[width=\textwidth]{msr1d_all_flux_groups}
     \caption{Calculated neutron fluxes.}
     \label{fig:MSFR_fluxes}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.53\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/all_dnp_groups}
+    \includegraphics[width=\textwidth]{msr1d_all_dnp_groups}
     \caption{Calculated \ac{DNP} activities.}
     \label{fig:MSFR_DNP_activities}
   \end{minipage}
   \begin{minipage}[b]{0.52\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/coupled_power_temperature}
+    \includegraphics[width=\textwidth]{msr1d_coupled_power_temperature}
     \caption{Calculated power densities and temperature profiles.}
     \label{fig:MSFR_profiles}
   \end{minipage}
   \hfill
   \begin{minipage}[b]{0.47\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/coupled_residuals}
+    \includegraphics[width=\textwidth]{msr1d_coupled_residuals}
     \caption{Convergence of the direct problem solution.}
     \label{fig:MSFR_convergence}
   \end{minipage}
@@ -92,27 +99,27 @@ The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown i
   \centering
   \begin{minipage}{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/adjoint_results}
+    \includegraphics[width=\textwidth]{msr1d_adjoint_results}
     \caption{Convergence of the adjoint problem solution.}
     \label{fig:MSFR_adjoint_convergence}
   \end{minipage}
   \hfill
   \begin{minipage}{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/all_adjoint_flux_groups}
+    \includegraphics[width=\textwidth]{msr1d_all_adjoint_flux_groups}
     \caption{Calculated adjoint neutron fluxes.}
     \label{fig:MSFR_adjoint_fluxes}
   \end{minipage}
   \begin{minipage}{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/all_adjoint_dnp_groups}
+    \includegraphics[width=\textwidth]{msr1d_all_adjoint_dnp_groups}
     \caption{Calculated adjoint \ac{DNP} concentrations.}
     \label{fig:MSFR_adjoint_DNP_activities}
   \end{minipage}
   \hfill
   \begin{minipage}{0.49\textwidth}
     \centering
-    \includegraphics[width=\textwidth]{Figures/adjoint_temp_dhps}
+    \includegraphics[width=\textwidth]{msr1d_adjoint_temp_dhps}
     \caption{Calculated adjoint temperature and \ac{DHP} concentrations profiles.}
     \label{fig:MSFR_adjoint_temperature}
   \end{minipage}
@@ -176,13 +183,13 @@ The relative errors between the two calculation methods are all below \SI{0.1}{\
 In fact, these parameters only appear a very limited number of times in the model equations, so that their sensitivities are also the result of the sum of only a few contributions, as is shown in \Cref{appendix:sensitivity_formulae}, \Cref{eq:sensitivity_P_fis,eq:sensitivity_T_HX,eq:sensitivity_H,eq:sensitivity_u}.
 On the other hand, the more ``complex'' parameters $\ell_\text{core}$, $\alpha_T$ exhibit higher relative errors, of the order of \SI{1}{\percent}. Indeed, these two parameters appear repeatedly in several model equations, so that their sensitivities are the result of the sum of multiple contributions, as shown in \Cref{eq:sensitivity_core_length_full,eq:sensitivity_alpha_T}. Furthermore, both of those formulae contain terms with positive and negative effects, which partially compensate each other. Hence, the relative error on these sensitivities will be amplified.
 The signs of all the calculated sensitivities are also consistent with physical intuition.
-\input{NSE_MC2025/sens_various}
+\input{chapters/msr1D/sensitivities/sens_various}
 
 \Cref{tab:sens_beta} shows the sensitivities of $j\pqty{\keff}$ to the six delayed neutron fractions $\beta_i$. The sensitivities are all negative, as expected, since increasing these fractions increases the number of \acp{DNP} transported by the moving fuel and in turn the number of delayed neutrons decaying outside the core region, hence decreasing the reactivity.
 These sensitivities, albeit relatively small in magnitude (if compared to the sensitivities in \Cref{tab:sens_various}), are calculated with very good precision, with relative errors mainly of the order of \SI{e-2}{\percent}. The sensitivity to $\beta_6$ (i.e. the shortest-lived \ac{DNP} group) is the lowest in magnitude, therefore it has the highest relative error.
-\input{NSE_MC2025/sens_dnps}
+\input{chapters/msr1D/sensitivities/sens_dnps}
 
 \Cref{tab:sens_beta_dhp} shows the sensitivities of $j\pqty{\keff}$ to the three \ac{DHP} fractions $\beta_i^h$. These sensitivities are all positive, as expected, since increasing these fractions increases the proportion of decay heat transported outside the core, hence reducing the temperature in the core and increasing the reactivity due to an overall negative temperature feedback. However, their magnitude is relatively small, hence even tiny discrepancies in their calculation lead to high relative errors, of the order of a few percent.
-\input{NSE_MC2025/sens_dhps}
+\input{chapters/msr1D/sensitivities/sens_dhps}
 
 In this case, since we have $6 + 6 + 3 = 15$ parameters to perturb, computing these sensitivities using the \ac{FD} method requires $15$ additional direct problem calculations. On the other hand, using the adjoint method requires only one additional adjoint problem calculation, which in terms of computational time is comparable to a call to the direct problem solver. Hence, in this case with only one response and several parameters to perturb, we once again show the efficiency of the adjoint method.

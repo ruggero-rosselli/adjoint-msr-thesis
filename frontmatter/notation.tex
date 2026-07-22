@@ -1,39 +1,56 @@
 \chapter*{Notation}
 \addcontentsline{toc}{chapter}{Notation}
+\markboth{\MakeUppercase{Notation}}{\MakeUppercase{Notation}}
 
 % \section*{Notation and function spaces}
 
 
-\begin{table}[htbp]
-    \centering
-    \footnotesize
+\begin{longtable}{@{}
+        >{\raggedright\arraybackslash}p{0.12\textwidth}
+        >{\raggedright\arraybackslash}p{0.44\textwidth}
+        >{\raggedright\arraybackslash}p{0.44\textwidth}
+        @{}}
     \caption{Main symbols used for spaces and operators in this thesis.}
-    \label{tab:function_spaces}
-    \begin{tabularx}{\textwidth}{lXX}
-        \toprule
-        Symbol                            & Definition                                                                                                                                               & Typical use                                                                   \\
-        \midrule
-        $\Omega\subset\mathbb{R}^d$       & Spatial domain                                                                                                                                           & Neutronics and fluid mechanics                                                \\
-        $\div$                            & $\div u = \sum_{i=1}^d \frac{\partial u_i}{\partial x_i}$ \newline for $u:\Omega\to\mathbb{R}^d$ sufficiently smooth                                     &                                                                               \\
-        $\nabla$                          & $\nabla u = \pqty{\frac{\partial u}{\partial x_1},\ldots,\frac{\partial u}{\partial x_d}}^\top$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth &                                                                               \\
-        $\Delta$                          & $\Delta u = \div\pqty{\nabla u} = \sum_{i=1}^d \frac{\partial^2 u}{\partial x_i^2}$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth             &                                                                               \\
-        $L^2\pqty{\Omega}$                & $\Bqty{v:\Omega\to\mathbb{R},\, \int_\Omega \abs{v}^2 \dd{x}<\infty}$ \newline (square-integrable scalar functions),                                     & Source terms, coefficients, scalar design variables                           \\
-        $L^2_0\pqty{\Omega}$              & $\Bqty{v\in L^2\pqty{\Omega},\, \int_\Omega v\dd{x}=0}$ \newline (square-integrable scalar functions with zero mean)                                     & Pressure in a Dirichlet problem                                               \\
-        $L^2\pqty{\Omega}^d$              & $\Bqty{v:\Omega\to\mathbb{R}^d,\, v_i\in L^2\pqty{\Omega},\, i\in\bb{1,d}}$ \newline (square-integrable vector fields),                                  & Body forces, momentum source terms                                            \\
-        $H^1\pqty{\Omega}$                & $\Bqty{v\in L^2\pqty{\Omega},\, \partial_i v\in L^2\pqty{\Omega},\, i\in\bb{1,d}}$ \newline ($L^2$ functions with $L^2$ first derivatives)               & Scalar fields with finite energy, neutron fluxes                              \\
-        $H^1_0\pqty{\Omega}$              & $\Bqty{v\in H^1\pqty{\Omega},\, v=0\text{ on }\partial\Omega}$ \newline (functions in $H^1$ with zero trace on $\partial\Omega$)                         & Neutron fluxes or scalar test functions with homogeneous Dirichlet conditions \\
-        $H^1\pqty{\Omega}^d$              & $\Bqty{v:\Omega\to\mathbb{R}^d,\, v_i\in H^1\pqty{\Omega},\, i\in\bb{1,d}}$ \newline (vector-valued $H^1$ functions)                                     & Velocity fields in fluid mechanics                                            \\
-        $H^1_0\pqty{\Omega}^d$            & $\Bqty{v\in H^1\pqty{\Omega}^d,\, v=0\text{ on }\partial\Omega}$ \newline (vector-valued $H^1$ functions with zero trace)                                & Velocity test functions or homogeneous velocity unknowns                      \\
-        $H^{-1}\pqty{\Omega}$             & Dual space of $H^1_0\pqty{\Omega}$                                                                                                                       & Weak residuals of diffusion-type equations                                    \\
-        $H^{1/2}\pqty{\partial\Omega}$    & Trace space of $H^1\pqty{\Omega}$ for boundary values of $H^1$ functions                                                                                 & Dirichlet boundary data for scalar fields                                     \\
-        $H^{1/2}\pqty{\partial\Omega}^d$  & Vector-valued trace space of $H^1\pqty{\Omega}^d$                                                                                                        & Prescribed velocity traces, Dirichlet velocity perturbations                  \\
-        $H^{-1/2}\pqty{\partial\Omega}$   & Dual space of $H^{1/2}\pqty{\partial\Omega}$                                                                                                             & Weak Neumann data, scalar boundary fluxes                                     \\
-        $H^{-1/2}\pqty{\partial\Omega}^d$ & Dual space of $H^{1/2}\pqty{\partial\Omega}^d$                                                                                                           & Boundary tractions, weak boundary reactions, boundary multipliers             \\
-        % $Q$                               & Pressure space, typically $Q=L^2_0\pqty{\Omega}=\Bqty{q\in L^2\pqty{\Omega},\, \int_\Omega q\dd{x}=0}$ for fully Dirichlet incompressible flow & Pressure in incompressible flow                                               \\
-        $V$                               & Abstract Hilbert space                                                                                                                                   & Generic optimisation and sensitivity theory                                   \\
-        $V'$                              & Dual space of $V$, i.e. the space of continuous linear forms on $V$                                                                                      & Linear forms, identified with $V$ through Riesz when appropriate              \\
-        $\mathcal{A}$                     & Space of admissible design parameters                                                                                                                    & Finite- or infinite-dimensional parameter spaces                              \\
-        $K\subset V$                      & Set of admissible elements                                                                                                                               & Constrained optimisation problems                                             \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
+    \label{tab:function_spaces}                                                                                                                                                                                                                                                  \\
+    \toprule
+    Symbol                            & Definition                                                                                                                                               & Typical use                                                                   \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{3}{c}{\tablename~\thetable\ (continued)}                                                                                                                                                                                                                        \\
+    \toprule
+    Symbol                            & Definition                                                                                                                                               & Typical use                                                                   \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{3}{r}{Continued on next page}                                                                                                                                                                                                                                   \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+
+    $\Omega\subset\mathbb{R}^d$       & Spatial domain                                                                                                                                           & Neutronics and fluid mechanics                                                \\
+    $\div$                            & $\div u = \sum_{i=1}^d \frac{\partial u_i}{\partial x_i}$ \newline for $u:\Omega\to\mathbb{R}^d$ sufficiently smooth                                     &                                                                               \\
+    $\nabla$                          & $\nabla u = \pqty{\frac{\partial u}{\partial x_1},\ldots,\frac{\partial u}{\partial x_d}}^\top$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth &                                                                               \\
+    $\Delta$                          & $\Delta u = \div\pqty{\nabla u} = \sum_{i=1}^d \frac{\partial^2 u}{\partial x_i^2}$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth             &                                                                               \\
+    $L^2\pqty{\Omega}$                & $\Bqty{v:\Omega\to\mathbb{R},\, \int_\Omega \abs{v}^2 \dd{x}<\infty}$ \newline (square-integrable scalar functions),                                     & Source terms, coefficients, scalar design variables                           \\
+    $L^2_0\pqty{\Omega}$              & $\Bqty{v\in L^2\pqty{\Omega},\, \int_\Omega v\dd{x}=0}$ \newline (square-integrable scalar functions with zero mean)                                     & Pressure in a Dirichlet problem                                               \\
+    $L^2\pqty{\Omega}^d$              & $\Bqty{v:\Omega\to\mathbb{R}^d,\, v_i\in L^2\pqty{\Omega},\, i\in\bb{1,d}}$ \newline (square-integrable vector fields),                                  & Body forces, momentum source terms                                            \\
+    $H^1\pqty{\Omega}$                & $\Bqty{v\in L^2\pqty{\Omega},\, \partial_i v\in L^2\pqty{\Omega},\, i\in\bb{1,d}}$ \newline ($L^2$ functions with $L^2$ first derivatives)               & Scalar fields with finite energy, neutron fluxes                              \\
+    $H^1_0\pqty{\Omega}$              & $\Bqty{v\in H^1\pqty{\Omega},\, v=0\text{ on }\partial\Omega}$ \newline (functions in $H^1$ with zero trace on $\partial\Omega$)                         & Neutron fluxes or scalar test functions with homogeneous Dirichlet conditions \\
+    $H^1_\text{per}\pqty{\Omega}$     & $\Bqty{v\in H^1\pqty{\Omega},\, v\pqty{0}=v\pqty{\ell_\text{tot}}}$ for $\Omega=\bqty{0,\ell_\text{tot}}$ \newline (periodic $H^1$ functions)            & Scalar fields on the closed 1D fuel-salt circuit                              \\
+    $H^1\pqty{\Omega}^d$              & $\Bqty{v:\Omega\to\mathbb{R}^d,\, v_i\in H^1\pqty{\Omega},\, i\in\bb{1,d}}$ \newline (vector-valued $H^1$ functions)                                     & Velocity fields in fluid mechanics                                            \\
+    $H^1_0\pqty{\Omega}^d$            & $\Bqty{v\in H^1\pqty{\Omega}^d,\, v=0\text{ on }\partial\Omega}$ \newline (vector-valued $H^1$ functions with zero trace)                                & Velocity test functions or homogeneous velocity unknowns                      \\
+    $H^1_\text{per}\pqty{\Omega}^m$   & $\Bqty{v=\pqty{v_i}_{i=1}^m,\, v_i\in H^1_\text{per}\pqty{\Omega},\, i\in\bb{1,m}}$ \newline (componentwise-periodic $H^1$ fields)                       & Multigroup fluxes and precursor concentrations                                \\
+    $H^{-1}\pqty{\Omega}$             & Dual space of $H^1_0\pqty{\Omega}$                                                                                                                       & Weak residuals of diffusion-type equations                                    \\
+    $H^{1/2}\pqty{\partial\Omega}$    & Trace space of $H^1\pqty{\Omega}$ for boundary values of $H^1$ functions                                                                                 & Dirichlet boundary data for scalar fields                                     \\
+    $H^{1/2}\pqty{\partial\Omega}^d$  & Vector-valued trace space of $H^1\pqty{\Omega}^d$                                                                                                        & Prescribed velocity traces, Dirichlet velocity perturbations                  \\
+    $H^{-1/2}\pqty{\partial\Omega}$   & Dual space of $H^{1/2}\pqty{\partial\Omega}$                                                                                                             & Weak Neumann data, scalar boundary fluxes                                     \\
+    $H^{-1/2}\pqty{\partial\Omega}^d$ & Dual space of $H^{1/2}\pqty{\partial\Omega}^d$                                                                                                           & Boundary tractions, weak boundary reactions, boundary multipliers             \\
+    % $Q$                               & Pressure space, typically $Q=L^2_0\pqty{\Omega}=\Bqty{q\in L^2\pqty{\Omega},\, \int_\Omega q\dd{x}=0}$ for fully Dirichlet incompressible flow & Pressure in incompressible flow                                               \\
+    $V$                               & Abstract Hilbert space                                                                                                                                   & Generic optimisation and sensitivity theory                                   \\
+    $V'$                              & Dual space of $V$, i.e. the space of continuous linear forms on $V$                                                                                      & Linear forms, identified with $V$ through Riesz when appropriate              \\
+    $\mathcal{A}$                     & Space of admissible design parameters                                                                                                                    & Finite- or infinite-dimensional parameter spaces                              \\
+    $K\subset V$                      & Set of admissible elements                                                                                                                               & Constrained optimisation problems                                             \\
+\end{longtable}

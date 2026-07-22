@@ -1,7 +1,14 @@
 \section{1D MSR Model}\label{sec:nse-1D_MSR_model}
 
 A simplified 1D model for the neutronics--thermal hydraulics coupled \ac{MSR} is proposed in this section.
-We introduce a 1D domain $\Omega = \bqty{0,\ell_\text{tot}} \subset \mathbb{R}$, representing the closed fuel salt circuit of length $\ell_\text{tot}$.
+We introduce a periodic 1D domain $\Omega = \bqty{0,\ell_\text{tot}} \subset \mathbb{R}$, representing the closed fuel salt circuit of length $\ell_\text{tot}$. A schematic of the loop is shown in \cref{fig:simple_loop}.
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.8\linewidth]{simple_loop.pdf}
+  \caption{Schematic of the 1D fuel salt loop.}
+  \label{fig:simple_loop}
+\end{figure}
+
 \subsection{Neutronics model}
 Using multigroup neutron diffusion theory, we introduce a set of $G$ equations for the neutron fluxes $\phi = \pqty{\phi_g}_{g=1,\dots,G}$ in $\Omega$, where $G$ is the number of energy groups:
 \begin{equation}\label{eq:1D_MSR_neutron_diffusion}
@@ -27,22 +34,22 @@ The cross sections and diffusion coefficients above are taken as functions of th
 Together, \Cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors} with their periodic boundary conditions constitute the stationary (critical) neutronics problem, which is solved as a generalized eigenvalue problem for the fundamental eigenvalue $\keff$ and composed eigenvector $\varphi$:
 \begin{align}\label{eq:1D_MSR_matrix_form}
   \underbrace{\begin{bmatrix}
-                  L - H & -S_d \\
-                  0     & B
-                \end{bmatrix}}_{\coloneqq A}
+      L - H & -S_d \\
+      0     & B
+    \end{bmatrix}}_{\coloneqq A}
   \underbrace{\begin{bmatrix}
-                  \phi \\
-                  c
-                \end{bmatrix}}_{\coloneqq \varphi}
+      \phi \\
+      c
+    \end{bmatrix}}_{\coloneqq \varphi}
   = \frac{1}{\keff}
   \underbrace{\begin{bmatrix}
-                  F_p & 0 \\
-                  F_d & 0
-                \end{bmatrix}}_{\coloneqq F}
+      F_p & 0 \\
+      F_d & 0
+    \end{bmatrix}}_{\coloneqq F}
   \underbrace{\begin{bmatrix}
-                  \phi \\
-                  c
-                \end{bmatrix}}_{\varphi}
+      \phi \\
+      c
+    \end{bmatrix}}_{\varphi}
   .
 \end{align}
 We suppose that \Cref{eq:1D_MSR_matrix_form} admits a unique fundamental eigenvalue $\keff$ and associated eigenvector $\varphi$, defined up to a multiplicative constant and also periodic in $\Omega$.
@@ -84,3 +91,15 @@ The coupling between the neutronics and the thermal hydraulics is two-way:
   \item $\mathcal{N}\to\mathcal{TH}$: The local power density $p\pqty{x}$ given by \Cref{eq:local_power_density} and calculated via \Cref{eq:1D_MSR_matrix_form,eq:1D_MSR_power_constraint,eq:decay_heat_balance} is imposed as a source term in \Cref{eq:energy_conservation}.
   \item $\mathcal{TH}\to\mathcal{N}$: The temperature $T$ calculated in \Cref{eq:energy_conservation} is used to modify the nuclear data (diffusion coefficients and cross sections) in \Cref{eq:1D_MSR_matrix_form,eq:1D_MSR_power_constraint,eq:decay_heat_balance,eq:local_power_density} via dedicated feedback laws.
 \end{itemize}
+
+% To model the ``active'' and inactive regions of the circuit, the fission cross sections $\pqty{\Sigma_f^g}_{g=1,\dots,G}$ are set to zero outside the core region $\bqty{x_\text{in}, x_\text{out}}$.
+% Similarly, to model the heat exchanger, the coefficient $H$ in \Cref{eq:energy_conservation} is set to zero outside the heat exchanger region $\bqty{x^\text{HX}_\text{in}, x^\text{HX}_\text{out}}$.
+% The total cross sections $\pqty{\Sigma_t^g}_{g=1,\dots,G}$ are calculated as the sum of the fission, capture and scattering cross sections:
+% \begin{equation}\label{eq:sigma_t}
+%   \Sigma_t^g\pqty{x} = \Sigma_f^g\pqty{x} + \Sigma_{s,0}^{g\to g}\pqty{x} + \Sigma_c^g\pqty{x}.
+% \end{equation}
+% \Cref{eq:sigma_t} holds almost everywhere in $\Omega$, and $\Sigma_t^g\pqty{x}$ are hence discontinuous at the extremities of the core region due to the discontinuity of the fission cross sections. Likewise, the diffusion coefficients are calculated using the rod approximation as
+% \begin{equation}
+%   D^g\pqty{x} = \frac{1}{\Sigma_t^g\pqty{x}},
+% \end{equation}
+% so that they are also discontinuous.

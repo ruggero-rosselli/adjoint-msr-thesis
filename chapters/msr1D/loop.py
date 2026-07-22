@@ -1,15 +1,28 @@
 #!/usr/bin/env python3
 """Draw the closed one-dimensional fuel-salt circuit used in the MSR model."""
 
+import argparse
 from pathlib import Path
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
 
-
 REPO_ROOT = Path(__file__).resolve().parents[2]
-OUTPUT_PATH = REPO_ROOT / "figures" / "msr_1d_loop.pdf"
+OUTPUT_DIR = REPO_ROOT / "figures" / "msr1D"
+
+# Font sizes in points. Keeping them here makes the figure typography
+# adjustable without searching through the drawing code.
+DEFAULT_FONTSIZE = 11
+FLOW_LABEL_FONTSIZE = 11
+COMPONENT_LABEL_FONTSIZE = 11
+COMPONENT_PROPERTY_FONTSIZE = 11
+CORE_BOUNDARY_LABEL_FONTSIZE = 11
+LEG_LABEL_FONTSIZE = 11
+DOMAIN_LABEL_FONTSIZE = 14
+FIELD_LABEL_FONTSIZE = 11
+CUT_LABEL_FONTSIZE = 11
+COORDINATE_LABEL_FONTSIZE = 11
 
 
 mpl.rcParams.update(
@@ -17,7 +30,8 @@ mpl.rcParams.update(
         "text.usetex": True,
         "font.family": "serif",
         "font.serif": ["Computer Modern Roman"],
-        "text.latex.preamble": r"\usepackage{amsmath}",
+        "font.size": DEFAULT_FONTSIZE,
+        "text.latex.preamble": r"\usepackage{amsmath}" + r"\usepackage{physics}",
         "hatch.linewidth": 0.5,
     }
 )
@@ -38,32 +52,22 @@ def add_flow_arrow(ax, start, end):
     )
 
 
-def add_length_arrow(ax, x_start, x_end, y, label):
-    """Dimension one segment of the unwrapped one-dimensional domain."""
-    ax.add_patch(
-        FancyArrowPatch(
-            (x_start, y),
-            (x_end, y),
-            arrowstyle="<->",
-            mutation_scale=8,
-            linewidth=0.75,
-            color="black",
-        )
+def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Draw the closed one-dimensional fuel-salt circuit."
     )
-    ax.text(
-        0.5 * (x_start + x_end),
-        y - 0.10,
-        label,
-        ha="center",
-        va="top",
-        fontsize=10,
+    parser.add_argument(
+        "--simple",
+        action="store_true",
+        help="omit core-boundary and material-property annotations",
     )
+    return parser.parse_args()
 
 
-def main():
-    fig, ax = plt.subplots(figsize=(6.6, 5.4))
+def main(simple=False):
+    fig, ax = plt.subplots(figsize=(4.8, 3.6))
     ax.set_xlim(0.0, 6.5)
-    ax.set_ylim(0.25, 5.75)
+    ax.set_ylim(1.90, 5.75)
     ax.set_aspect("equal", adjustable="box")
     ax.set_axis_off()
 
@@ -124,167 +128,158 @@ def main():
     add_flow_arrow(ax, (3.95, y_bottom), (3.05, y_bottom))
 
     ax.text(
-        3.48,
-        y_top + 0.11,
-        r"$u>0$",
-        ha="left",
-        va="bottom",
-        fontsize=11,
+        3.25,
+        y_top - 0.11,
+        r"$u > 0$",
+        ha="center",
+        va="top",
+        fontsize=FLOW_LABEL_FONTSIZE,
     )
 
     # Component and domain annotations.
     ax.text(
         x_left - 0.28,
         3.82,
-        "core",
+        "Core",
         ha="right",
         va="center",
-        fontsize=12,
+        fontsize=COMPONENT_LABEL_FONTSIZE,
     )
-    ax.text(
-        x_left - 0.28,
-        3.53,
-        r"$\Sigma_f^g\ne 0$",
-        ha="right",
-        va="center",
-        fontsize=11,
-    )
+    if not simple:
+        ax.text(
+            x_left - 0.28,
+            3.53,
+            r"$\Sigma_f^g > 0$",
+            ha="right",
+            va="center",
+            fontsize=COMPONENT_PROPERTY_FONTSIZE,
+        )
+
+        # Core boundaries, ordered along the increasing x direction.
+        core_inlet = (x_left, y_bottom + corner_radius)
+        core_outlet = (x_left, y_top - corner_radius)
+        ax.plot(
+            [core_inlet[0], core_outlet[0]],
+            [core_inlet[1], core_outlet[1]],
+            linestyle="None",
+            marker="o",
+            color="black",
+            markersize=4,
+            zorder=6,
+        )
+        ax.text(
+            core_inlet[0] + 0.16,
+            core_inlet[1] - 0.03,
+            r"$x_{\mathrm{in}}$",
+            ha="left",
+            va="top",
+            fontsize=CORE_BOUNDARY_LABEL_FONTSIZE,
+        )
+        ax.text(
+            core_outlet[0] + 0.16,
+            core_outlet[1] + 0.03,
+            r"$x_{\mathrm{out}}$",
+            ha="left",
+            va="bottom",
+            fontsize=CORE_BOUNDARY_LABEL_FONTSIZE,
+        )
+
     ax.text(
         x_right + 0.28,
         3.82,
-        "heat exchanger",
+        r"Heat\\Exchanger" if simple else "HX",
         ha="left",
         va="center",
-        fontsize=12,
+        fontsize=COMPONENT_LABEL_FONTSIZE,
     )
-    ax.text(
-        x_right + 0.28,
-        3.53,
-        r"$H\ne 0$",
-        ha="left",
-        va="center",
-        fontsize=11,
-    )
+    if not simple:
+        ax.text(
+            x_right + 0.28,
+            3.53,
+            r"$H > 0$",
+            ha="left",
+            va="center",
+            fontsize=COMPONENT_PROPERTY_FONTSIZE,
+        )
     ax.text(
         3.25,
-        y_top + 0.36,
-        "hot leg",
+        y_top + 0.24,
+        "Hot leg",
         ha="center",
         va="bottom",
-        fontsize=11,
+        fontsize=LEG_LABEL_FONTSIZE,
     )
     ax.text(
         3.25,
         y_bottom - 0.24,
-        "cold leg",
+        "Cold leg",
         ha="center",
         va="top",
-        fontsize=11,
+        fontsize=LEG_LABEL_FONTSIZE,
     )
     ax.text(
         3.25,
         3.88,
-        r"$\Omega=[0,\ell_{\mathrm{tot}}]$",
+        r"$\Omega=\bqty{0,\ell_{\mathrm{tot}}}$",
         ha="center",
         va="center",
-        fontsize=14,
+        fontsize=DOMAIN_LABEL_FONTSIZE,
     )
-    ax.text(
-        3.25,
-        3.49,
-        r"$\phi_g,\ c_i,\ d_i,\ T$ periodic",
-        ha="center",
-        va="center",
-        fontsize=11,
-    )
+    # ax.text(
+    #     3.25,
+    #     3.49,
+    #     r"$\phi_g,\ c_i,\ d_i,\ T \in H^1_\text{per}\pqty{\Omega}$",
+    #     ha="center",
+    #     va="center",
+    #     fontsize=FIELD_LABEL_FONTSIZE,
+    # )
+
+    # Direction of the one-dimensional periodic coordinate.  At the cut,
+    # increasing x follows the lower branch to the left and then enters the core.
+    x_arrow_y = y_bottom - 0.17
+    x_arrow_tail = (2.52, x_arrow_y)
+    x_arrow_head = (1.91, x_arrow_y)
 
     # Mark the cut at which the periodic loop is represented as an interval.
-    cut = (x_left + corner_radius, y_bottom)
+    # Its point is vertically aligned with the tail of the x-direction arrow.
+    cut = (x_arrow_tail[0], y_bottom)
     ax.plot(*cut, "ko", markersize=3.5, zorder=6)
     ax.annotate(
         r"$x=0\equiv\ell_{\mathrm{tot}}$",
         xy=cut,
-        xytext=(x_left + 0.05, y_bottom - 0.44),
-        ha="right",
-        va="top",
-        fontsize=10.5,
-        arrowprops={"arrowstyle": "-", "linewidth": 0.7, "color": "black"},
+        xytext=(cut[0] + 0.10, y_bottom + 0.20),
+        ha="left",
+        va="bottom",
+        fontsize=CUT_LABEL_FONTSIZE,
     )
 
-    # ------------------------------------------------------------------
-    # Equivalent unwrapped interval, drawn to scale using the model data:
-    # l_core = 3 m, l_HX = 2 m, and two l_leg = 0.5 m sections.
-    # ------------------------------------------------------------------
-    x0 = 0.25
-    bar_y = 1.22
-    bar_height = 0.30
-
-    segments = [
-        (0.0, 3.0, "0.88", None, "core"),
-        (3.0, 3.5, "white", None, ""),
-        (3.5, 5.5, "white", "////", "HX"),
-        (5.5, 6.0, "white", None, ""),
-    ]
-
-    for start, stop, facecolor, hatch, label in segments:
-        ax.add_patch(
-            Rectangle(
-                (x0 + start, bar_y),
-                stop - start,
-                bar_height,
-                facecolor=facecolor,
-                edgecolor="black",
-                hatch=hatch,
-                linewidth=0.8,
-            )
+    ax.add_patch(
+        FancyArrowPatch(
+            x_arrow_tail,
+            x_arrow_head,
+            arrowstyle="->",
+            mutation_scale=11,
+            linewidth=0.9,
+            color="black",
+            zorder=5,
         )
-        if label:
-            ax.text(
-                x0 + 0.5 * (start + stop),
-                bar_y + 0.5 * bar_height,
-                label,
-                ha="center",
-                va="center",
-                fontsize=10,
-            )
-
-    ax.text(
-        x0 - 0.05,
-        bar_y + 0.5 * bar_height,
-        r"$x=0$",
-        ha="right",
-        va="center",
-        fontsize=10.5,
     )
     ax.text(
-        x0 + 6.05,
-        bar_y + 0.5 * bar_height,
-        r"$x=\ell_{\mathrm{tot}}\equiv 0$",
+        2.57,
+        x_arrow_y,
+        r"$x$",
         ha="left",
         va="center",
-        fontsize=10.5,
-    )
-
-    dimension_y = 0.80
-    add_length_arrow(ax, x0 + 0.0, x0 + 3.0, dimension_y, r"$\ell_{\mathrm{core}}$")
-    add_length_arrow(ax, x0 + 3.0, x0 + 3.5, dimension_y, r"$\ell_{\mathrm{leg}}$")
-    add_length_arrow(ax, x0 + 3.5, x0 + 5.5, dimension_y, r"$\ell_{\mathrm{HX}}$")
-    add_length_arrow(ax, x0 + 5.5, x0 + 6.0, dimension_y, r"$\ell_{\mathrm{leg}}$")
-
-    ax.text(
-        3.25,
-        0.30,
-        r"$\ell_{\mathrm{tot}}"
-        r"=\ell_{\mathrm{core}}+2\ell_{\mathrm{leg}}+\ell_{\mathrm{HX}}$",
-        ha="center",
-        va="bottom",
-        fontsize=11,
+        fontsize=COORDINATE_LABEL_FONTSIZE,
     )
 
     fig.subplots_adjust(left=0.03, bottom=0.03, right=0.97, top=0.97)
-    OUTPUT_PATH.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(OUTPUT_PATH, bbox_inches="tight")
+    output_path = OUTPUT_DIR / ("simple_loop.pdf" if simple else "loop.pdf")
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    fig.savefig(output_path, bbox_inches="tight")
+    plt.close(fig)
 
 
 if __name__ == "__main__":
-    main()
+    args = parse_args()
+    main(simple=args.simple)

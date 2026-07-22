@@ -3,7 +3,6 @@
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
-\usepackage{csquotes}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{geometry}
@@ -12,20 +11,35 @@
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{thmtools}
 \usepackage{siunitx}
 \usepackage{physics}
 \usepackage{mathtools}
 \usepackage{dsfont}
 \usepackage{tabularx}
 \usepackage{multirow}
+\usepackage{longtable}
 \usepackage{acro}
 \usepackage{xcolor}
 \usepackage{stmaryrd}
 \usepackage{hyperref}
 \usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{minted}
+\usepackage{csquotes}
 \usepackage[backend=biber,style=alphabetic]{biblatex}
-\usepackage{listings}
+% \definecolor{codebackground}{RGB}{248,248,248}
+% \definecolor{codeframe}{RGB}{210,210,210}
+% \setminted[freefem]{
+%     style=friendly,
+%     fontsize=\footnotesize,
+%     bgcolor=codebackground,
+%     frame=single,
+%     rulecolor=\color{codeframe},
+%     framesep=2mm,
+%     breaklines,
+%     breakanywhere,
+%     tabsize=4,
+%     autogobble
+% }
 \usepackage{mathrsfs}
 \usepackage{pdfpages}
 % \usepackage{etoc}
@@ -39,7 +53,8 @@
 \geometry{margin=2.5cm}
 % \onehalfspacing
 \addbibresource{bibliography/references.bib}
-\addbibresource{NSE_MC2025/bibliography.bib}
+% \addbibresource{bibliography/msr_models.bib}
+\addbibresource{bibliography/msr1D.bib}
 \addbibresource{PHYSOR2026/main.bib}
 
 \DeclareAcronym{MSR}{short=MSR,long=Molten Salt Reactor}
@@ -126,6 +141,10 @@
 
 \crefname{equation}{eq.}{eqs.}
 \Crefname{equation}{Equation}{Equations}
+\crefname{problem}{problem}{problems}
+\Crefname{problem}{Problem}{Problems}
+\crefname{appendix}{appendix}{appendices}
+\Crefname{appendix}{Appendix}{Appendices}
 
 % Table column types
 \newcolumntype{Y}{>{\raggedright\arraybackslash}X}
@@ -152,22 +171,28 @@
 % \listoffigures
 % \listoftables
 \input{frontmatter/notation}
+% Keep minitoc's internal chapter counter aligned after the starred chapter.
+\adjustmtc
 
 \mainmatter
 
 % \input{chapters/01_introduction}
 % \input{chapters/02_literature_review}
+% \setcounter{chapter}{1}
+% \input{chapters/msr_models}
 \setcounter{chapter}{2}
 \input{chapters/optimisation/main}
 \setcounter{chapter}{3}
 \input{chapters/msr1D/main}
-% \input{chapters/freefem_model.tex}
+\setcounter{chapter}{4}
+\input{chapters/freefem_model.tex}
 % \input{chapters/physor_cnrs}
 % \input{chapters/fully_coupled}
 % \input{chapters/05_discussion}
 % \input{chapters/06_conclusion}
 
 \appendix
+\crefalias{chapter}{appendix}
 \input{appendices/optimisation/stokes_saddle}
 \input{appendices/msr1D/data}
 \input{appendices/msr1D/sens_formulae}
