@@ -1,0 +1,173 @@
+\section{Adjoint derivation details}\label{appendix:1D_MSR_adjoint_details}
+
+\subsection{Explicit adjoint operators}\label{sec:appendix_1D_MSR_adjoint_operators}
+
+\begin{equation}\label{eq:appendix_1D_MSR_adjoint_AF}
+    A^*
+    =
+    \begin{bmatrix}
+        L^*-H^* & 0   \\
+        -S_d^*  & B^*
+    \end{bmatrix},
+    \qquad
+    F^*
+    =
+    \begin{bmatrix}
+        F_p^* & F_d^* \\
+        0     & 0
+    \end{bmatrix}.
+\end{equation}
+
+\begin{align}
+    \pqty{L^*\phi^*}_g
+     & = -\div\pqty{D^g\grad{\phi_g^*}} + \Sigma_t^g\phi_g^*,
+        && \forall g\in\bb{1,G}, \\
+    \pqty{H^*\phi^*}_g
+     & = \sum_{g'=1}^{G}\Sigma_{s,0}^{g\to g'}\phi_{g'}^*,
+        && \forall g\in\bb{1,G}, \\
+    \pqty{S_d^*\phi^*}_i
+     & = \lambda_i\sum_{g=1}^{G}\chi_d^g\phi_g^*,
+        && \forall i\in\bb{1,N}, \\
+    \pqty{B^*c^*}_i
+     & = -\div\pqty{D\grad{c_i^*}}-u\cdot\grad{c_i^*}+\lambda_i c_i^*,
+        && \forall i\in\bb{1,N}, \\
+    \pqty{F_p^*\phi^*}_g
+     & = \pqty{\nu\Sigma_f}^{g}
+        \pqty{1-\sum_{i=1}^{N}\beta_i}
+        \sum_{g'=1}^{G}\chi_p^{g'}\phi_{g'}^*,
+        && \forall g\in\bb{1,G}, \\
+    \pqty{F_d^*c^*}_g
+     & = \pqty{\nu\Sigma_f}^{g}\sum_{i=1}^{N}\beta_i c_i^*,
+        && \forall g\in\bb{1,G}.
+\end{align}
+
+\begin{align}
+    \pqty{B_h^*d^*}_i
+     & = -\div\pqty{D\grad{d_i^*}}-u\cdot\grad{d_i^*}+\lambda_i^h d_i^*,
+        && \forall i\in\bb{1,N_h}, \label{eq:appendix_1D_MSR_Bhstar} \\
+    \pqty{F_h^*d^*}_g
+     & = \pqty{\kappa\Sigma_f}^{g}\sum_{i=1}^{N_h}\beta_i^h d_i^*,
+        && \forall g\in\bb{1,G}. \label{eq:appendix_1D_MSR_Fhstar}
+\end{align}
+
+\begin{equation}\label{eq:appendix_1D_MSR_Thetastar}
+    \Theta^*T^*
+    = -\div\pqty{k\grad{T^*}}
+      -\rho c_p u\cdot\grad{T^*}+H T^*.
+\end{equation}
+
+\subsection{Proof of the adjoint sensitivity identity}\label{sec:appendix_1D_MSR_sensitivity_proof}
+
+\begin{proof}[Proof of \cref{thm:1D_MSR_sensitivity}]
+    For any fixed set of test functions
+    $\pqty{\hat{\varphi},\hat{d},\hat{T},\hat{P}}$, feasibility of the direct
+    solution and the definition of the Lagrangian in
+    \cref{eq:1D_MSR_Lagrangian} give
+    \begin{equation}\label{eq:appendix_1D_MSR_sensitivity_feasibility}
+        j\pqty{\keff}
+        = \Lagr\pqty{\alpha;
+            \pqty{\keff,\varphi,d,T},
+            \pqty{\hat{\varphi},\hat{d},\hat{T},\hat{P}}}.
+    \end{equation}
+    Taking the total derivative of
+    \cref{eq:appendix_1D_MSR_sensitivity_feasibility} with respect to $\alpha$
+    in a direction $\alpha'$ yields
+    \begin{equation}\label{eq:appendix_1D_MSR_sensitivity_chain_rule}
+        \sprod{\dv{j}{\alpha}}{\alpha'}
+        = \underbrace{\sprod{\pdv{\Lagr}{\alpha}}{\alpha'}}_{\text{direct term}}
+        + \underbrace{
+            \sprod{
+                \pdv{\Lagr}{\pqty{\keff,\varphi,d,T}}
+            }{
+                \dv{\pqty{\keff,\varphi,d,T}}{\alpha}\pqty{\alpha'}
+            }
+        }_{\text{indirect term}}.
+    \end{equation}
+    Here, $\Lagr$ is evaluated at the direct solution and at the fixed test
+    functions. The indirect term can be expanded as
+    \begin{equation}\label{eq:appendix_1D_MSR_sensitivity_indirect_terms}
+        \begin{aligned}
+            &\sprod{
+                \pdv{\Lagr}{\pqty{\keff,\varphi,d,T}}
+            }{
+                \dv{\pqty{\keff,\varphi,d,T}}{\alpha}\pqty{\alpha'}
+            } \\
+            &\quad = \sprod{\pdv{\Lagr}{\keff}}{
+                \dv{\keff}{\alpha}\pqty{\alpha'}}
+            + \sprod{\pdv{\Lagr}{\varphi}}{
+                \dv{\varphi}{\alpha}\pqty{\alpha'}}
+            + \sprod{\pdv{\Lagr}{d}}{
+                \dv{d}{\alpha}\pqty{\alpha'}}
+            + \sprod{\pdv{\Lagr}{T}}{
+                \dv{T}{\alpha}\pqty{\alpha'}}.
+        \end{aligned}
+    \end{equation}
+    For the 1D MSR Lagrangian, these four contributions are
+    \begin{align}
+        \sprod{\pdv{\Lagr}{\keff}}{
+            \dv{\keff}{\alpha}\pqty{\alpha'}}
+         & = \frac{1}{\keff^2}\dv{\keff}{\alpha}\pqty{\alpha'}
+            f\pqty{\varphi,\hat{\varphi}}
+            + j'\pqty{\keff}\dv{\keff}{\alpha}\pqty{\alpha'},
+            \label{eq:appendix_1D_MSR_sensitivity_keff_indirect} \\
+        \sprod{\pdv{\Lagr}{\varphi}}{
+            \dv{\varphi}{\alpha}\pqty{\alpha'}}
+         & = a\pqty{\dv{\varphi}{\alpha}\pqty{\alpha'},\hat{\varphi}}
+            - \frac{1}{\keff}
+            f\pqty{\dv{\varphi}{\alpha}\pqty{\alpha'},\hat{\varphi}}
+            - f_h\pqty{\dv{\phi}{\alpha}\pqty{\alpha'},\hat{d}}
+            \notag \\
+         &\quad - \int_\Omega \pdv{p}{\phi}\cdot
+            \dv{\phi}{\alpha}\pqty{\alpha'}\hat{T}\dd{x}
+            + \hat{P}\int_\Omega \pdv{p_\text{fis}}{\phi}\cdot
+            \dv{\phi}{\alpha}\pqty{\alpha'}\dd{x},
+            \label{eq:appendix_1D_MSR_sensitivity_varphi_indirect} \\
+        \sprod{\pdv{\Lagr}{d}}{
+            \dv{d}{\alpha}\pqty{\alpha'}}
+         & = b_h\pqty{\dv{d}{\alpha}\pqty{\alpha'},\hat{d}}
+            - \int_\Omega \pdv{p}{d}\cdot
+            \dv{d}{\alpha}\pqty{\alpha'}\hat{T}\dd{x},
+            \label{eq:appendix_1D_MSR_sensitivity_d_indirect} \\
+        \sprod{\pdv{\Lagr}{T}}{
+            \dv{T}{\alpha}\pqty{\alpha'}}
+         & = \theta\pqty{\dv{T}{\alpha}\pqty{\alpha'},\hat{T}}
+            + \sprod{
+                \pdv{a}{T}\pqty{\varphi,\hat{\varphi}}
+            }{
+                \dv{T}{\alpha}\pqty{\alpha'}
+            }
+            \notag \\
+         &\quad - \frac{1}{\keff}
+            \sprod{
+                \pdv{f}{T}\pqty{\varphi,\hat{\varphi}}
+            }{
+                \dv{T}{\alpha}\pqty{\alpha'}
+            }
+            - \sprod{
+                \pdv{f_h}{T}\pqty{\phi,\hat{d}}
+            }{
+                \dv{T}{\alpha}\pqty{\alpha'}
+            }
+            \notag \\
+         &\quad - \int_\Omega \pdv{p}{T}
+            \dv{T}{\alpha}\pqty{\alpha'}\hat{T}\dd{x}
+            + \hat{P}\int_\Omega \pdv{p_\text{fis}}{T}
+            \dv{T}{\alpha}\pqty{\alpha'}\dd{x}.
+            \label{eq:appendix_1D_MSR_sensitivity_T_indirect}
+    \end{align}
+    At the parameter value under consideration, choose the fixed test functions
+    to be the adjoint solution,
+    $\pqty{\hat{\varphi},\hat{d},\hat{T},\hat{P}}
+      =\pqty{\varphi^*,d^*,T^*,P^*}$. Applying the adjoint stationarity
+    condition \cref{eq:1D_MSR_Lagrangian_adjoint} in the direction
+    \begin{equation*}
+        \pqty{
+            \dv{\keff}{\alpha}\pqty{\alpha'},
+            \dv{\varphi}{\alpha}\pqty{\alpha'},
+            \dv{d}{\alpha}\pqty{\alpha'},
+            \dv{T}{\alpha}\pqty{\alpha'}}
+    \end{equation*}
+    makes the indirect term in
+    \cref{eq:appendix_1D_MSR_sensitivity_chain_rule} vanish. The remaining
+    direct term is precisely \cref{eq:1D_MSR_sensitivity}.
+\end{proof}

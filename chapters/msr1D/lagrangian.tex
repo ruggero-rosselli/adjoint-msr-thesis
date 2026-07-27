@@ -1,5 +1,5 @@
 \section{Lagrangian Formulation}\label{sec:nse-lagrangian_formulation}
-In the following, the Lagrangian formalism introduced in \cref{ch:methodology} is used to treat the sensitivity problem \cite{Allaire2007}.
+In the following, the Lagrangian formalism introduced in \cref{sec:sensitivity_design_parameters} is used to treat the sensitivity problem \cite{Allaire2007}.
 
 \subsection{Weak form of the direct problem}
 Multiplying by test functions and integrating over the domain $\Omega$, \cref{eq:1D_MSR_matrix_form,eq:decay_heat_balance,eq:energy_conservation,eq:1D_MSR_power_constraint} can be rewritten as a \ac{vf} stating:
@@ -38,18 +38,28 @@ Now we introduce the \textit{Lagrangian} functional $\Lagr$ which includes both 
 \end{equation}
 where $\alpha$ is an optimization variable and $\varphi^*, d^*, T^*, P^*$ are the Lagrange multipliers associated to the constraints.
 In practice, $\alpha$ can represent any input parameter of the problem appearing in \cref{eq:1D_MSR_Lagrangian}, such as nuclear data, fluid and thermal hydraulic properties, boundary conditions and geometric parameters.
-By construction, taking the partial derivatives of the Lagrangian with respect to these Lagrange multipliers and setting them to zero gives back the original constraints:
+By construction, taking the partial derivatives of the Lagrangian with respect to these Lagrange multipliers and setting them to zero gives back the original constraints, i.e. \cref{eq:1D_MSR_variational}:
 \begin{equation}
-    \sprod{\pdv{\Lagr}{\pqty{\varphi^*, d^*, T^*, P^*}}}{\pqty{\varphi', d', T', P'}} = 0 \quad\iff\quad \text{v.f. of \cref{eq:1D_MSR_variational}},
+    \begin{gathered}
+        \sprod{\pdv{\Lagr}{\pqty{\varphi^*, d^*, T^*, P^*}}}{\pqty{\varphi', d', T', P'}} = 0 \\
+        % \quad\iff\quad \text{v.f. of \cref{eq:1D_MSR_variational}}, \\
+        \forall \pqty{\varphi',d',T',P'} \in H^1_\text{per}\pqty{\Omega}^{G+N} \times H^1_\text{per}\pqty{\Omega}^{N_h} \times H^1_\text{per}\pqty{\Omega} \times \mathbb{R},
+    \end{gathered}
 \end{equation}
-where $\pqty{\varphi', d', T', P'}$ the direction of derivation.
+where $\pqty{\varphi', d', T', P'}$ is an arbitrary direction of derivation.
 
 \subsection{Derivation of the adjoint problem}
-Conversely, to write the adjoint problem, we take the partial derivatives of the Lagrangian $\Lagr$ with respect to the direct variables $\keff, \varphi, d, T$ and set them to zero:
+Following the generic adjoint definition and stationarity equation in \cref{def:adjoint_problem,eq:adjoint_equation_infinite_dim}, we obtain the variational formulation of the adjoint problem by taking the partial derivatives of the Lagrangian $\Lagr$ with respect to the direct variables $\keff, \varphi, d, T$ and setting them to zero:
 \begin{equation}\label{eq:1D_MSR_Lagrangian_adjoint}
-    \sprod{\pdv{\Lagr}{\pqty{\keff, \varphi, d, T}}}{\pqty{\keff', \varphi', d', T'}} = 0 \quad\iff\quad \text{v.f. of the adjoint problem}
+    \begin{gathered}
+        \sprod{\pdv{\Lagr}{\pqty{\keff, \varphi, d, T}}}{\pqty{\keff', \varphi', d', T'}} = 0 \\
+        % \quad\iff\quad \text{v.f. of the adjoint problem}, \\
+        \forall \pqty{\keff',\varphi',d',T'} \in
+        \mathbb{R} \times H^1_\text{per}\pqty{\Omega}^{G+N}
+        \times H^1_\text{per}\pqty{\Omega}^{N_h} \times H^1_\text{per}\pqty{\Omega}.
+    \end{gathered}
 \end{equation}
-where once again $\pqty{\keff', \varphi', d', T'}$ is the direction of derivation. Detailing the partial derivatives, we have
+Here, $\pqty{\keff', \varphi', d', T'}$ is an arbitrary direction in the indicated product space. Detailing the partial derivatives, we have
 \begin{equation}
     \sprod{\pdv{\Lagr}{\pqty{\keff, \varphi, d, T}}}{\pqty{\keff', \varphi', d', T'}} = \sprod{\pdv{\Lagr}{\keff}}{\keff'} + \sprod{\pdv{\Lagr}{\varphi}}{\varphi'} + \sprod{\pdv{\Lagr}{d}}{d'} + \sprod{\pdv{\Lagr}{T}}{T'},
 \end{equation}
@@ -62,34 +72,32 @@ with
                                            & \quad - \sprod{\pdv{f_h}{T}\pqty{\phi, d^*}}{T'} - \int_\Omega \pdv{p}{T} T'\,T^* \dd{x} + P^* \int_\Omega \pdv{p_\text{fis}}{T} T' \dd{x}. \notag
 \end{align}
 To clarify the notation used in \cref{eq:dLagrdT}, let us for example consider the term $\sprod{\pdv{a}{T}\pqty{\varphi, \varphi^*}}{T'}$: it represents the formal partial derivative of the bilinear form $a$ with respect to the temperature $T$ in the direction $T'$, evaluated at the point $\pqty{\varphi, \varphi^*}$. The same applies to the other similar terms.
-The initial variational formulation of the adjoint problem obtained taking the partial derivatives in \cref{eq:1D_MSR_Lagrangian_adjoint} is of limited practical use. Rather, from it, let us seek the strong form of the adjoint problem, which is relatively easier to interpret and necessary for the eventual numerical implementation. To do so, where possible, we manipulate the bilinear forms $a, f, b_h, \theta$ appearing in \cref{eq:1D_MSR_Lagrangian_adjoint} and effectively calculate the adjoint operators $A^*, F^*, B_h^*, F_h^*, \Theta^*$ (their definitions are omitted here for brevity).
-Doing so requires some integrations by parts, which would usually allow us to calculate appropriate boundary conditions for the adjoint variables by requiring that the boundary terms which contain test functions vanish. In this case, however, since the system is periodic, the boundary terms vanish automatically, so the adjoint variables are simply required to satisfy periodic boundary conditions, just like the direct variables.
+The initial variational formulation of the adjoint problem obtained by taking the partial derivatives in \cref{eq:1D_MSR_Lagrangian_adjoint} is of limited practical use. Following the operator formulation of \cref{sec:adjoint_operators}, we instead seek the strong form of the adjoint problem, which is easier to interpret and is needed for the numerical implementation. To do so, where possible, we manipulate the bilinear forms $a, f, b_h, \theta$ appearing in \cref{eq:1D_MSR_Lagrangian_adjoint} and calculate the adjoint operators $A^*, F^*, B_h^*, F_h^*, \Theta^*$. Their explicit periodic expressions, including the transposed group couplings and reversed convection terms, are derived in \cref{sec:appendix_1D_MSR_adjoint_operators}.
+Doing so requires integrations by parts. The adjoint variables have periodic traces, like the direct variables; the corresponding strong-operator domains also impose periodic diffusive fluxes and, where coefficients are discontinuous, the usual flux-transmission conditions at internal interfaces. These conditions cancel the endpoint and interface terms generated by integration by parts.
 In strong form, the adjoint problem is then given by the following equations:
 \begin{align}
     \pqty{A^* - \frac{1}{\keff} F^*} \varphi^*   & = \pdv{p}{\varphi} T^* - \pdv{p_\text{fis}}{\varphi} P^* + F_h^* d^* \label{eq:1D_MSR_adjoint_neutronic}                                                                           \\
     B_h^* d^*                                    & = \pdv{p}{d}T^* \label{eq:1D_MSR_adjoint_dhp}                                                                                                                                      \\
     \Theta^* T^*                                 & = \pdv{p}{T} T^* - \pdv{p_\text{fis}}{T} P^* - \pqty{\dv{A}{T} - \frac{1}{\keff} \dv{F}{T}} \varphi \cdot \varphi^* + \dv{F_h}{T} \phi \cdot d^* \label{eq:1D_MSR_adjoint_thermal} \\
-    \frac{1}{\keff^2} f\pqty{\varphi, \varphi^*} & = -j^\prime \label{eq:1D_MSR_adjoint_keff}
+    \frac{1}{\keff^2} f\pqty{\varphi, \varphi^*} & = -j^\prime\pqty{\keff} \label{eq:1D_MSR_adjoint_keff}
 \end{align}
 where the $\cdot$ product is simply defined as $\xi\cdot\zeta = \sum_{k=1}^{K} \xi_k \zeta_k$, without integrating in $\Omega$.
-The source terms appearing on the RHS of \cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} appear when taking the partial derivatives of the Lagrangian, due to the nonlinearity of the coupled problem.
-\cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} can be solved for the adjoint variables $\varphi^*, d^*, T^*$.
+The source terms on the \acf{RHS} of \cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} arise when the multiphysics coupling terms in the Lagrangian are differentiated. They can therefore be present even for linear couplings; nonlinearity of the coupled problem is not required.
+Before \cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} can be solved, the scalar multiplier $P^*$ must be fixed as part of the coupled adjoint system. Because the neutronic adjoint operator is singular at the direct eigenvalue, its Fredholm compatibility condition supplies the additional scalar relation that determines $P^*$. The derivation of this relation is given below.
 \begin{remark}
-    The eigenvalue $\keff$ appearing in \cref{eq:1D_MSR_adjoint_neutronic} is fixed (it is the solution of the direct problem). The adjoint problem given by \cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal,eq:1D_MSR_adjoint_keff} is hence a source problem, where the operator $\pqty{A^* - \frac{1}{\keff} F^*}$ in \cref{eq:1D_MSR_adjoint_neutronic} has a kernel of dimension 1, spanned by the eigenvector $\varphi$ of the direct problem.
+    The eigenvalue $\keff$ appearing in \cref{eq:1D_MSR_adjoint_neutronic} is fixed by the direct problem. The direct operator $A-\frac{1}{\keff}F$ has kernel $\spn\Bqty{\varphi}$, whereas the kernel of its adjoint $A^*-\frac{1}{\keff}F^*$ is spanned by an adjoint eigenvector $\varphi^*_0$. Both kernels are one-dimensional under the fundamental-eigenpair assumption of \cref{eq:1D_MSR_matrix_form}.
 \end{remark}
 
-% Note however that the operator $\pqty{A^* - \frac{1}{\keff} F^*}$ in \cref{eq:1D_MSR_adjoint_neutronic} has a kernel of dimension 1, spanned by the eigenvector $\varphi$ of the direct problem.
-Thus, we should first make sure that a solution exists for \cref{eq:1D_MSR_adjoint_neutronic}.
+Thus, we must first ensure that \cref{eq:1D_MSR_adjoint_neutronic} is solvable.
 
 \subsubsection{Existence of a solution to the adjoint neutronic problem}
-According to the Fredholm alternative, we require that the source term on the RHS of \cref{eq:1D_MSR_adjoint_neutronic} is
-orthogonal to the kernel of the direct neutronic operator \cite{Allaire2002}:
+According to the Fredholm alternative, the source term on the \ac{RHS} of \cref{eq:1D_MSR_adjoint_neutronic} must be orthogonal to the kernel of the direct neutronic operator \cite{allaire2018transport}:
 \begin{equation}
     \pqty{\pdv{p}{\varphi} T^* - \pdv{p_\text{fis}}{\varphi} P^* + F_h^* d^*} \perp \ker\pqty{A - \frac{1}{\keff} F} = \spn\pqty{\varphi}.
 \end{equation}
 This condition is enforced using the so far undetermined Lagrange multiplier $P^* \in \mathbb{R}$:
 \begin{equation}\label{eq:1D_MSR_adjoint_power_constraint}
-    \int_\Omega \pqty{\pdv{p}{\varphi} T^* - \pdv{p_\text{fis}}{\varphi} P^* + F_h^* d^*}\cdot \varphi
+    \int_\Omega \pqty{\pdv{p}{\varphi} T^* - \pdv{p_\text{fis}}{\varphi} P^* + F_h^* d^*}\cdot \varphi \dd{x}
     \equiv 0.
 \end{equation}
 First let us manipulate the adjoint \acp{DHP} term, using twice the definition of adjoint operator and \cref{eq:decay_heat_balance,eq:1D_MSR_adjoint_dhp}:
@@ -104,77 +112,31 @@ so that finally we can complete the adjoint problem given by \cref{eq:1D_MSR_adj
 \begin{equation}
     P^* = \int_\Omega T^* \frac{p}{P_\text{fis}} \dd{x}.
 \end{equation}
-Effectively, $P^*$ allows us to project the source term of \cref{eq:1D_MSR_adjoint_neutronic} onto the correct subspace, as was shown in \cref{sec:opti_neutronics}.
+Thus, $P^*$ projects the source term of \cref{eq:1D_MSR_adjoint_neutronic} onto the image of the singular adjoint operator. This is the 1D MSR model counterpart of the critical-eigenvalue solvability result in \cref{lem:neutro_critical_adjoint_existence} and of its scalar-multiplier formulation in \cref{sec:neutro_weak_normalisation}.
 
 \subsubsection{Normalization of the adjoint state}
 Usually, for a generic response which is a function of the direct variables $\varphi, d, T$, the adjoint problem would also include an inhomogeneous source term stemming from the partial derivatives of the response term in the Lagrangian with respect to the direct variables.
 In this specific case, however, the response function $j\pqty{\keff}$ is only a function of the eigenvalue $\keff$. Hence, no inhomogeneous source terms appear in \cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal}. This means that the adjoint problem is defined up to a multiplicative constant. To fix this, we use \cref{eq:1D_MSR_adjoint_keff} as a normalization condition on the adjoint variables $\varphi^*, d^*, T^*$.
 
 \subsection{Adjoint sensitivity}
-Finally, let us calculate the sensitivity of the response function $j\pqty{\keff}$ to a generic optimization variable $\alpha$, which we denote $\dv{j}{\alpha}$. As it was shown in \cref{ch:methodology}, the following result holds.
-\begin{theorem}
+Finally, let us calculate the sensitivity of the response function $j\pqty{\keff}$ to a generic optimization variable $\alpha$, which we denote $\dv{j}{\alpha}$. The general adjoint sensitivity identity of \cref{eq:adjoint_cost_sensitivity_infinite_dim} specializes to the present coupled problem as follows.
+\begin{theorem}[Adjoint sensitivity for the 1D MSR model]\label{thm:1D_MSR_sensitivity}
     If $\pqty{\keff, \varphi, d, T}$ is the solution of the direct problem and $\pqty{\varphi^*, d^*, T^*, P^*}$ is the solution of the adjoint problem, we have
-    % This derivative can be calculated in practice as the partial derivative of the Lagrangian with respect to $\alpha$:
     \begin{equation}\label{eq:1D_MSR_sensitivity}
-        \eval{\dv{j}{\alpha}}_{\keff} = \eval{\pdv{\Lagr}{\alpha}}_{\substack{
-                \pqty{\keff, \varphi, d, T}, \\
-                \pqty{\varphi^*, d^*, T^*, P^*}
-            }}.
+        \dv{j}{\alpha}
+        = \pdv{\Lagr}{\alpha}
+        \pqty{\alpha;
+            \pqty{\keff,\varphi,d,T},
+            \pqty{\varphi^*,d^*,T^*,P^*}}.
     \end{equation}
 \end{theorem}
-The subscript in \cref{eq:1D_MSR_sensitivity} indicates that the partial derivative of the Lagrangian is evaluated at the solutions of the direct and adjoint problems. Hence, once the direct and adjoint problems are solved, this formula directy gives the sensitivities of the response to the input parameters, without any further call to the direct or adjoint solvers. This is the main advantage of adjoint methods over direct methods, which instead require an additional calculation for each variable $\alpha$ to perturb.
+All state and multiplier arguments on the \ac{RHS} of \cref{eq:1D_MSR_sensitivity} are evaluated at the direct and adjoint solutions. Hence, once these problems are solved, the formula directly gives the sensitivities of the response to the input parameters, without any further call to the direct or adjoint solvers. This is the main advantage of adjoint methods over direct methods, which instead require an additional calculation for each variable $\alpha$ to perturb. The adjoint method does not, however, remove the need for parameter differentiation: evaluating $\pdv{\Lagr}{\alpha}$ requires the derivative of every coefficient, source and operator that depends explicitly on $\alpha$, including the relevant derivatives of $A$, $F$, $B_h$, $F_h$, $\Theta$, $p$ and $p_\text{fis}$. A problem-specific proof of \cref{thm:1D_MSR_sensitivity} is given in \cref{sec:appendix_1D_MSR_sensitivity_proof}.
 An example of sensitivity calculation is provided in \cref{subsec:sensitivity_calculation}.
-
-\begin{proof}{Proof of the adjoint sensitivity formula}\label{subappendix:proof}
-    % Let us prove the adjoint sensitivity formula given by \cref{eq:1D_MSR_sensitivity}, rewritten here for clarity:
-    % \begin{equation*}
-    %   \eval{\dv{j}{\alpha}}_{\keff} = \eval{\pdv{\Lagr}{\alpha}}_{\substack{
-    %         \pqty{\keff, \varphi, d, T}, \\
-    %         \pqty{\varphi^*, d^*, T^*, P^*}
-    %       }},
-    % \end{equation*}
-    For any generic set of test functions $\pqty{\hat{\varphi}, \hat{d}, \hat{T}, \hat{P}}$, we have by construction of the Lagrangian given in \cref{eq:1D_MSR_Lagrangian} that
-    \begin{equation}\label{eq:demonstration_1}
-        j\pqty{\keff} = \Lagr\pqty{\alpha; \pqty{\keff, \varphi, d, T}, \pqty{\hat{\varphi}, \hat{d}, \hat{T}, \hat{P}}}
-    \end{equation}
-    since $\pqty{\keff, \varphi, d, T}$ are the solution of \cref{eq:1D_MSR_variational}. Then, taking the total derivative of \cref{eq:demonstration_1} with respect to $\alpha$ in a direction $\alpha'$ gives:
-    \begin{equation}\label{eq:demonstration_2}
-        \dv{j}{\alpha}\pqty{\alpha'} = \dv{\Lagr}{\alpha}\pqty{\alpha'}
-    \end{equation}
-    with
-    \begin{equation}\label{eq:demonstration_3}
-        \dv{\Lagr}{\alpha}\pqty{\alpha'} = \underbrace{\pdv{\Lagr}{\alpha}\pqty{\alpha'}}_{\text{direct term}}
-        + \underbrace{\pdv{\Lagr}{\pqty{\keff, \varphi, d, T}}\pqty{\dv{{\pqty{\keff, \varphi, d, T}}}{\alpha}\pqty{\alpha'}}}_{\text{indirect term}},
-    \end{equation}
-    where $\Lagr$ is evaluated at the point $\pqty{\pqty{\keff, \varphi, d, T}, \pqty{\hat{\varphi}, \hat{d}, \hat{T}, \hat{P}}}$.
-    Up to this point, to calculate the sensitivity $\dv{j}{\alpha}\pqty{\alpha'}$, one would need to calculate both terms in \cref{eq:demonstration_3}, since we are testing against generic test functions $\pqty{\hat{\varphi}, \hat{d}, \hat{T}, \hat{P}}$. We now detail the expression of the indirect terms,
-    \begin{equation}\label{eq:demonstration_indirect_terms}
-        \begin{aligned}
-            \pdv{\Lagr}{\pqty{\keff, \varphi, d, T}}\pqty{\dv{{\pqty{\keff, \varphi, d, T}}}{\alpha}\pqty{\alpha'}}
-             & = \pdv{\Lagr}{\keff}\pqty{\dv{\keff}{\alpha}\pqty{\alpha'}}
-            + \pdv{\Lagr}{\varphi}\pqty{\dv{\varphi}{\alpha}\pqty{\alpha'}} \\
-             & + \pdv{\Lagr}{d}\pqty{\dv{d}{\alpha}\pqty{\alpha'}}
-            + \pdv{\Lagr}{T}\pqty{\dv{T}{\alpha}\pqty{\alpha'}},
-        \end{aligned}
-    \end{equation}
-    where
-    \begin{align}
-        \pdv{\Lagr}{\keff}\pqty{\dv{\keff}{\alpha}\pqty{\alpha'}}     & = \frac{1}{\keff^2} \dv{\keff}{\alpha}\pqty{\alpha'} f\pqty{\varphi, \hat{\varphi}} + j'\pqty{\keff}\dv{\keff}{\alpha}\pqty{\alpha'},                                                                                                    \\
-        \pdv{\Lagr}{\varphi}\pqty{\dv{\varphi}{\alpha}\pqty{\alpha'}} & = a\pqty{\dv{\varphi}{\alpha}\pqty{\alpha'}, \hat{\varphi}} - \frac{1}{\keff} f\pqty{\dv{\varphi}{\alpha}\pqty{\alpha'}, \hat{\varphi}} - f_h\pqty{\dv{\phi}{\alpha}\pqty{\alpha'}, \hat{d}}                                             \\
-                                                                      & \quad - \int_\Omega \pdv{p}{\phi} \cdot \dv{\phi}{\alpha}\pqty{\alpha'} \hat{T} \dd{x} + \hat{P} \int_\Omega \pdv{p_\text{fis}}{\phi} \cdot \dv{\phi}{\alpha}\pqty{\alpha'} \dd{x}, \notag                                               \\
-        \pdv{\Lagr}{d}\pqty{\dv{d}{\alpha}\pqty{\alpha'}}             & = b_h\pqty{\dv{d}{\alpha}\pqty{\alpha'}, \hat{d}} - \int_\Omega \pdv{p}{d} \cdot \dv{d}{\alpha}\pqty{\alpha'} \hat{T} \dd{x},                                                                                                            \\
-        \pdv{\Lagr}{T}\pqty{\dv{T}{\alpha}\pqty{\alpha'}}             & = \theta\pqty{\dv{T}{\alpha}\pqty{\alpha'}, \hat{T}} + \pdv{a}{T}\pqty{\dv{T}{\alpha}\pqty{\alpha'}}\pqty{\varphi, \hat{\varphi}} - \frac{1}{\keff}\pdv{f}{T}\pqty{\dv{T}{\alpha}\pqty{\alpha'}}\pqty{\varphi, \hat{\varphi}}            \\
-                                                                      & \quad - \pdv{f_h}{T}\pqty{\dv{T}{\alpha}\pqty{\alpha'}}\pqty{\phi, \hat{d}} - \int_\Omega \pdv{p}{T} \dv{T}{\alpha}\pqty{\alpha'} \hat{T} \dd{x} + \hat{P} \int_\Omega \pdv{p_\text{fis}}{T} \dv{T}{\alpha}\pqty{\alpha'} \dd{x}. \notag
-    \end{align}
-    However, if we now choose $\pqty{\hat{\varphi}, \hat{d}, \hat{T}, \hat{P}} = \pqty{\varphi^*, d^*, T^*, P^*}$, and apply the variational formulation of the adjoint problem associated to \cref{eq:1D_MSR_Lagrangian_adjoint} with the set of test functions $\pqty{\dv{\varphi}{\alpha}\pqty{\alpha'}, \dv{d}{\alpha}\pqty{\alpha'}, \dv{T}{\alpha}\pqty{\alpha'}, \dv{\keff}{\alpha}\pqty{\alpha'}}$, we infer that the indirect term vanishes.
-    Hence, we finally obtain
-    \cref{eq:1D_MSR_sensitivity}.
-\end{proof}
 
 
 \subsection{Comparison to pure neutronics, other formalisms}
 In this treatment, the neutronics problem is coupled to an additional physics (thermal hydraulics) and the response function observed is a scalar function of the eigenvalue $\keff$. If we removed the thermal hydraulics, we would retrieve the case of ``conventional'' perturbation theory of a purely neutronics problem, where indeed the reactivity is the quantity of interest. Additionally, if the response function was instead taken as a functional of the neutron flux, we would retrieve \ac{GPT}.
 In general, different formalisms exist to derive adjoint methods. The Lagrangian formalism presented here is in practice equivalent to other formalisms found in the literature, such as the different approaches to derive \ac{GPT} \cite{Gandini1987} or the \ac{ASAP} \cite{Cacuci2003,Perko2013}.
-In the Lagrangian formalism, however, the central object is the Lagrangian functional, which includes both the objective function and the constraints. Once the Lagrangian is built, the derivation of adjoint problems and sensitivity formulae is systematic and hence straighforward even in the case of relatively complex coupled problems such as the one treated here.
+In the Lagrangian formalism, however, the central object is the Lagrangian functional, which includes both the objective function and the constraints. Once the Lagrangian is built, the derivation of adjoint problems and sensitivity formulae is systematic and hence straightforward even in the case of relatively complex coupled problems such as the one treated here.
 The procedure shown in this section shows that the coupling between the two physics yields cross terms in the adjoint equations, which is indeed expected. Furthermore, if we added an objective function which is a functional of the direct variables of multiple physics (such as in \ac{GPT} for functionals of the neutron flux), we would obtain additional source terms in the adjoint equations. This case is not treated here, and is left for future work.
 In \cref{subsubsec:example_sensitivity_core_length}, we provide an example of sensitivity calculation using \cref{eq:1D_MSR_sensitivity}, to better illustrate the sensitivity calculation procedure and impact of the coupling on the sensitivity formulae.

@@ -9,6 +9,7 @@
 \usepackage{setspace}
 \usepackage{graphicx}
 \usepackage{float}
+\usepackage{placeins}
 \usepackage{booktabs}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{siunitx}
@@ -70,6 +71,7 @@
 \DeclareAcronym{DNP}{short=DNP,long=Delayed Neutron Precursor}
 \DeclareAcronym{DHP}{short=DHP,long=Decay Heat Precursor}
 \DeclareAcronym{FD}{short=FD,long=Finite Difference}
+\DeclareAcronym{RHS}{short=RHS,long=right-hand side}
 \DeclareAcronym{vf}{short=v.f.,long=variational formulation}
 \DeclareAcronym{DPT}{short=DPT,long=Depletion Perturbation Theory}
 \DeclareAcronym{GPT}{short=GPT,long=Generalized Perturbation Theory}
@@ -184,8 +186,8 @@
 \input{chapters/optimisation/main}
 \setcounter{chapter}{3}
 \input{chapters/msr1D/main}
-\setcounter{chapter}{4}
-\input{chapters/freefem_model.tex}
+% \setcounter{chapter}{4}
+% \input{chapters/benchmark_cnrs/main}
 % \input{chapters/physor_cnrs}
 % \input{chapters/fully_coupled}
 % \input{chapters/05_discussion}
@@ -194,8 +196,7 @@
 \appendix
 \crefalias{chapter}{appendix}
 \input{appendices/optimisation/stokes_saddle}
-\input{appendices/msr1D/data}
-\input{appendices/msr1D/sens_formulae}
+\input{appendices/msr1D/main}
 
 \backmatter
 
