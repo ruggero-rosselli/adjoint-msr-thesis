@@ -23,6 +23,7 @@
 \usepackage{xcolor}
 \usepackage{stmaryrd}
 \usepackage{hyperref}
+\acsetup{make-links = true}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{minted}
 \usepackage{csquotes}
@@ -170,10 +171,19 @@
 % \input{frontmatter/acknowledgements}
 
 \tableofcontents
-% \listoffigures
-% \listoftables
+
+\listoffigures
+\addcontentsline{toc}{chapter}{\listfigurename}
+\adjustmtc
+
+\listoftables
+\addcontentsline{toc}{chapter}{\listtablename}
+\adjustmtc
+
+\input{frontmatter/acronyms}
+% Keep minitoc's internal chapter counter aligned after each starred chapter.
+\adjustmtc
 \input{frontmatter/notation}
-% Keep minitoc's internal chapter counter aligned after the starred chapter.
 \adjustmtc
 
 \mainmatter

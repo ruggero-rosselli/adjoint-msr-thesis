@@ -1,0 +1,12 @@
+\chapter*{Acronyms}
+\addcontentsline{toc}{chapter}{Acronyms}
+\markboth{\MakeUppercase{Acronyms}}{\MakeUppercase{Acronyms}}
+
+\begingroup
+\renewcommand*{\theHtable}{acronyms.\arabic{table}}
+\printacronyms[
+    heading = none,
+    display = all,
+    template = longtable
+]
+\endgroup
