@@ -45,7 +45,9 @@ Let us define the following function spaces:
     \qquad
     \Lambda \equiv H^{-1/2}\pqty{\Gamma_D}^d.
 \end{equation}
-The space $\Lambda$ is the dual space of the trace space $H^{1/2}\pqty{\Gamma_D}^d$. Hence, boundary integrals involving elements of $\Lambda$ are understood in the trace sense. For the pressure, we set
+The space $\Lambda$ is the dual space of the trace space $H^{1/2}\pqty{\Gamma_D}^d$.
+% Hence, boundary integrals involving elements of $\Lambda$ are understood in the trace sense.
+For the pressure, we set
 \begin{equation}
     Q =
     \begin{cases}
@@ -58,19 +60,19 @@ where the zero-mean condition is imposed only when the pressure is otherwise def
 We impose the Dirichlet boundary condition weakly by introducing a boundary Lagrange multiplier $\gamma$. The weak formulation of the steady-state Navier-Stokes problem is then written as follows.
 
 \begin{problem}[Steady-state Navier-Stokes]\label{prob:navier_stokes_weak}
-Find $\pqty{u,p,\tau}\in W\times Q\times\Lambda$ such that, for all
-$\pqty{u',p',\gamma}\in W\times Q\times\Lambda$,
-\begin{align}
-    \int_{\Omega} \sigma:\nabla u' \dd{x}
-    + \int_{\Omega} \rho\pqty{u\cdot\nabla}u\cdot u' \dd{x}
-    - \int_{\Omega} f\cdot u' \dd{x} - \int_{\Gamma_N} h\cdot u' \dd{s}
-    + \int_{\Gamma_D} \tau\cdot u' \dd{s}
-     & = 0, \label{eq:navier_stokes:weak_momentum}  \\
-    -\int_{\Omega} p'\div\pqty{u}\dd{x}
-     & = 0, \label{eq:navier_stokes:weak_mass}      \\
-    \int_{\Gamma_D} \pqty{u-u_D}\cdot\gamma\dd{s}
-     & = 0. \label{eq:navier_stokes:weak_dirichlet}
-\end{align}
+    Find $\pqty{u,p,\tau}\in W\times Q\times\Lambda$ such that, for all
+    $\pqty{u',p',\gamma}\in W\times Q\times\Lambda$,
+    \begin{align}
+        \int_{\Omega} \sigma:\nabla u' \dd{x}
+        + \int_{\Omega} \rho\pqty{u\cdot\nabla}u\cdot u' \dd{x}
+        - \int_{\Omega} f\cdot u' \dd{x} - \int_{\Gamma_N} h\cdot u' \dd{s}
+        + \int_{\Gamma_D} \tau\cdot u' \dd{s}
+         & = 0, \label{eq:navier_stokes:weak_momentum}  \\
+        -\int_{\Omega} p'\div\pqty{u}\dd{x}
+         & = 0, \label{eq:navier_stokes:weak_mass}      \\
+        \int_{\Gamma_D} \pqty{u-u_D}\cdot\gamma\dd{s}
+         & = 0. \label{eq:navier_stokes:weak_dirichlet}
+    \end{align}
 \end{problem}
 
 The multiplier $\tau$ is the boundary reaction associated with the imposed Dirichlet condition. The Neumann boundary condition appears naturally in \cref{eq:navier_stokes:weak_momentum}, while the Dirichlet condition on $\Gamma_D$ is imposed through \cref{eq:navier_stokes:weak_dirichlet}.
@@ -123,10 +125,10 @@ Taking the partial derivative with respect to $u$, we obtain
         \int_{\Omega} \pdv{\jvol}{u}\cdot\delta u \dd{x}
         + \int_{\Omega} \pdv{\jvol}{\nabla{u}}:\nabla{\delta u} \dd{x}
         + \int_{\partial\Omega} \pdv{\jbnd}{u}\cdot\delta u \dd{s} \\
-         & \quad
+         &
         + \int_{\Omega} \mu\symgrad{\delta u}:\nabla{v} \dd{x}
         - \int_{\Omega} q\div\pqty{\delta u} \dd{x}                \\
-         & \quad
+         &
         + \int_{\Omega} \rho\pqty{\delta u\cdot\nabla}u \cdot v \dd{x}
         + \int_{\Omega} \rho\pqty{u\cdot\nabla}\delta u \cdot v \dd{x}
         + \int_{\Gamma_D} \delta u\cdot\lambda \dd{s}.
@@ -165,7 +167,7 @@ If we first take variations $\delta u\in V$, the boundary term on $\Gamma_D$ in 
     \end{equation}
 \end{definition}
 
-This formulation is enough to solve for the adjoint variables $v,q$, for instance using a code like \texttt{FreeFEM++}. The boundary multiplier $\lambda$ appearing in \cref{eq:navier_stokes:lagrangian} is then obtained from the boundary part of the adjoint stationarity condition.
+This formulation is enough to solve for the adjoint variables $v,q$, for instance using a code like FreeFEM. The boundary multiplier $\lambda$ appearing in \cref{eq:navier_stokes:lagrangian} is then obtained from the boundary part of the adjoint stationarity condition.
 
 \subsubsection{Strong adjoint problem}\label{sec:navier_stokes:strong_adjoint}
 
@@ -207,11 +209,11 @@ Using \cref{eq:double_dot_symmetry,eq:triple_product_1,eq:triple_product_2}, we 
         \int_{\Omega} \pdv{\jvol}{u}\cdot\delta u \dd{x}
         + \int_{\Omega} \pdv{\jvol}{\nabla{u}}:\nabla{\delta u} \dd{x}
         + \int_{\partial\Omega} \pdv{\jbnd}{u}\cdot\delta u \dd{s}   \\
-         & \quad
+         &
         + \int_{\Omega} \varsigma:\nabla{\delta u} \dd{x}
         + \int_{\Omega} \rho\pqty{v\cdot\nabla^\transp}u\cdot\delta u \dd{x}
         - \int_{\Omega} \rho\pqty{u\cdot\nabla}v\cdot\delta u \dd{x} \\
-         & \quad
+         &
         + \int_{\Gamma_N} \rho\pqty{u\cdot n}\pqty{\delta u\cdot v} \dd{s}
         + \int_{\Gamma_D} \delta u\cdot\lambda \dd{s},
     \end{aligned}
@@ -235,8 +237,8 @@ Integrating by parts the terms involving $\nabla{\delta u}$ in \cref{eq:navier_s
             - \rho\pqty{u\cdot\nabla}v
         }
         \cdot\delta u
-        \dd{x}   \\
-         & \quad
+        \dd{x} \\
+         &
         + \int_{\Gamma_N}
         \pqty{
             \pdv{\jvol}{\nabla{u}}\cdot n
@@ -245,8 +247,8 @@ Integrating by parts the terms involving $\nabla{\delta u}$ in \cref{eq:navier_s
             + \rho\pqty{u\cdot n}v
         }
         \cdot\delta u
-        \dd{s}   \\
-         & \quad
+        \dd{s} \\
+         &
         + \int_{\Gamma_D}
         \pqty{
             \pdv{\jvol}{\nabla{u}}\cdot n
@@ -258,7 +260,7 @@ Integrating by parts the terms involving $\nabla{\delta u}$ in \cref{eq:navier_s
         \dd{s}.
     \end{aligned}
 \end{equation}
-The boundary terms on $\Gamma_D$ are understood in $\Lambda$, i.e. as boundary functionals acting on the trace of $\delta u$.
+% The boundary terms on $\Gamma_D$ are understood in $\Lambda$, i.e. as boundary functionals acting on the trace of $\delta u$.
 
 To write the pressure equation compactly, we introduce the projection
 \begin{equation}
@@ -304,7 +306,8 @@ Moreover, the boundary part of \cref{eq:navier_stokes:adjoint_v_strong} determin
     - \varsigma\cdot n
     \quad \text{on } \Gamma_D.
 \end{equation}
-This equality is understood in $\Lambda$. The multiplier $\lambda$ is therefore the boundary sensitivity associated with the imposed Dirichlet velocity, with the sign convention used in \cref{eq:navier_stokes:lagrangian}.
+% This equality is understood in $\Lambda$.
+The multiplier $\lambda$ is therefore the boundary sensitivity associated with the imposed Dirichlet velocity, with the sign convention used in \cref{eq:navier_stokes:lagrangian}.
 
 Finally, once the state and adjoint variables are known, the sensitivity with respect to any optimisation variable $\alpha$ is obtained by differentiating the Lagrangian with respect to $\alpha$ only, as in \cref{eq:adjoint_cost_sensitivity_infinite_dim}:
 \begin{equation}\label{eq:navier_stokes:sensitivity_alpha}

@@ -16,7 +16,7 @@ The Dirichlet boundary conditions are
 \end{equation}
 where $u_D = \pqty{1, 0}$ is the lid velocity.
 A schematic of the problem geometry is shown in \cref{fig:cavity}.
-\begin{figure}
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.5\textwidth]{lid_driven_cavity.pdf}
     \caption{Lid-driven cavity problem.}
@@ -259,7 +259,7 @@ We introduce the appropriate spaces necessary for this formulation:
     \Lambda = H^{-1/2}\pqty{\partial\Omega}^2,
 \end{equation}
 where the space $\Lambda$ is the dual space of the trace space $H^{1/2}\pqty{\partial\Omega}^2$.
-Boundary integrals involving elements of $\Lambda$ are understood in the trace sense.
+% Boundary integrals involving elements of $\Lambda$ are understood in the trace sense.
 It is not necessary here to recall the precise construction of the spaces $H^{1/2}\pqty{\partial\Omega}$ and $H^{-1/2}\pqty{\partial\Omega}$ (see, for instance, \cite{lions_magenes_1968_1970}). For the present purpose, they may be understood as the natural spaces of boundary quantities with enough regularity for the following weak boundary terms to be well-defined.
 
 \begin{problem}[Boundary-multiplier Stokes problem]\label{prob:stokes_boundary_lm}

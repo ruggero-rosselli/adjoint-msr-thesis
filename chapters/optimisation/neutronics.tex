@@ -13,7 +13,7 @@ We consider the following diffusion problem:
     \phi                                     & = 0 & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-where $S\pqty{x}$ is the neutron source, $\Sigma_a\pqty{x}\geq 0$ is the macroscopic absorption cross-section, and $D\pqty{x}\geq D_0>0$ is the diffusion coefficient.
+where $S\in L^2\pqty{\Omega}$ is the neutron source, $\Sigma_a\in L^\infty\pqty{\Omega}$ is the macroscopic absorption cross-section and satisfies $\Sigma_a\geq 0$ almost everywhere, and $D\in L^\infty\pqty{\Omega}$ is the diffusion coefficient and satisfies $D\geq D_0>0$ almost everywhere.
 We may formally define the differential operator associated with \cref{eq:neutro_pb} by
 \begin{equation}
   \mathcal{H}\pqty{\phi} = -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi.
@@ -31,7 +31,7 @@ Find $\phi \in H^1_0\pqty{\Omega}$ such that
 \end{problem}
 where $H^1_0\pqty{\Omega}$ is given by \cref{eq:H1_0}.
 
-Under the assumptions $D\in L^\infty\pqty{\Omega}$, $D\pqty{x}\geq D_0>0$, $\Sigma_a\in L^\infty\pqty{\Omega}$, $\Sigma_a\geq 0$, and $S\in L^2\pqty{\Omega}$, there exists a unique solution $\phi\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_var} by \cref{thm:lax_milgram}.
+Under these assumptions, there exists a unique solution $\phi\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_var} by \cref{thm:lax_milgram}.
 
 Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a generic function $\alpha\colon\Omega\to\mathbb{R}$,
 % We assume that, for all admissible functions $\alpha$,
@@ -57,8 +57,7 @@ Here $\mathcal{A}$ denotes the set of admissible optimisation variables. For exa
   \mathcal{A}
   =
   \Bqty{
-    \alpha\in L^2\pqty{\Omega}
-    \mid
+    \alpha\in L^2\pqty{\Omega},\,
     \alpha_{\min}\leq \alpha\pqty{x}\leq \alpha_{\max}
     \text{ for a.e. } x\in\Omega
   }.
@@ -199,7 +198,7 @@ We may introduce the adjoint operator $\mathcal{H}^*$ associated to the adjoint 
 Let us introduce the criticality problem
 \begin{equation}\label{eq:neutro_pb_crit}
   \begin{aligned}
-    -\div\pqty{D\nabla{\phi}} + \Sigma\phi
+    -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi
          & = \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\phi
          &                                             & \text{in } \Omega,         \\
     \phi & = 0
@@ -208,7 +207,7 @@ Let us introduce the criticality problem
 \end{equation}
 where $\pqty{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair (or equivalently first eigenpair or dominant eigenpair), with $\phi \neq 0$. We introduce the operators
 \begin{align}
-  \mathcal{H}\pqty{\phi} & = -\div\pqty{D\nabla{\phi}} + \Sigma\phi, \\
+  \mathcal{H}\pqty{\phi} & = -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi, \\
   \mathcal{F}\pqty{\phi} & = \nu\Sigma_f\phi.
 \end{align}
 The criticality problem can then be written as
@@ -232,7 +231,7 @@ We may also rewrite \cref{eq:neutro_pb_crit} in variational form as follows.
 \begin{problem}[Critical diffusion]\label{prob:neutro_crit_var}
 Find $\pqty{k_{\mathrm{eff}},\phi}\in\mathbb{R}\times \pqty{H^1_0\pqty{\Omega} \setminus \Bqty{0}}$ such that
 \begin{equation}\label{eq:neutro_crit_var}
-  \int_\Omega D\nabla{\phi}\cdot\nabla{\psi} \dd{x} + \int_\Omega \Sigma\phi\psi \dd{x}
+  \int_\Omega D\nabla{\phi}\cdot\nabla{\psi} \dd{x} + \int_\Omega \Sigma_a\phi\psi \dd{x}
   = \frac{1}{k_{\mathrm{eff}}} \int_\Omega \nu\Sigma_f\phi\psi \dd{x}
   \quad \forall \psi\in H^1_0\pqty{\Omega}.
 \end{equation}
@@ -253,7 +252,7 @@ We now formulate the sensitivity problem, using two different techniques to trea
 \subsubsection{Implicit normalisation}\label{sec:neutro_implicit_normalisation}
 
 \begin{problem}[Sensitivity analysis of the critical diffusion problem]\label{prob:neutro_crit_sensitivity}
-Given an admissible design variable $\alpha\in\mathcal{A}$, let $\pqty{k_{\mathrm{eff},\alpha},\phi_\alpha}$ be the solution to \cref{eq:neutro_crit_var}, with coefficients $D\pqty{\alpha}$, $\Sigma\pqty{\alpha}$, and $\Sigma_f\pqty{\alpha}$. The objective is to compute the derivative of the reduced objective
+Given an admissible design variable $\alpha\in\mathcal{A}$, let $\pqty{k_{\mathrm{eff},\alpha},\phi_\alpha}$ be the solution to \cref{eq:neutro_crit_var}, with coefficients $D\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and $\Sigma_f\pqty{\alpha}$. The objective is to compute the derivative of the reduced objective
 \begin{equation}\label{eq:neutro_crit_reduced_objective}
   \mathcal{J} : \mathcal{A} \to \mathbb{R},
   \qquad
@@ -282,7 +281,7 @@ As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce a Lagrangian
     + \int_\Omega
     \pqty{
       D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
-      + \Sigma\pqty{\alpha}\hat{\phi}\hat{p}
+      + \Sigma_a\pqty{\alpha}\hat{\phi}\hat{p}
       - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\hat{\phi}\hat{p}
     }
     \dd{x},
@@ -325,7 +324,7 @@ Using \cref{eq:neutro_varphi_derivative}, we can now calculate
      & = \int_\Omega \pdv{j}{\varphi}\pqty{\alpha,\varphi} \frac{\pqty{\psi - \varphi\sprod{\varphi}{\psi}}}{\norm{\phi}} \dd{x} \\
      & \quad + \int_\Omega \pqty{
       D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
-      + \Sigma\pqty{\alpha}\psi p
+      + \Sigma_a\pqty{\alpha}\psi p
       - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\psi p
     } \dd{x}                                                                                                                     \\
      & = 0 \quad \forall \psi\in H^1_0\pqty{\Omega}.
@@ -345,7 +344,7 @@ where
 \begin{align}
   \mathcal{M}\,p
                & = -\div\pqty{D\pqty{\alpha}\nabla{p}}
-  + \Sigma\pqty{\alpha}p
+  + \Sigma_a\pqty{\alpha}p
   - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}p, \\
   g\pqty{\phi} & = \frac{1}{\norm{\phi}}\pqty{
     \varphi\sprod{\pdv{j}{\varphi}\pqty{\alpha,\varphi}}{\varphi}
@@ -371,7 +370,7 @@ This condition fixes the component of $p$ in the direction of $\phi$.
 \end{lemma}
 
 \begin{proof}
-  Intuitively, the Fredholm alternative in finite dimensions states that, for a matrix $M\in\mathbb{R}^{n\times n}$ with $\ker{M}\neq\Bqty{0}$, the equation $Mx = b$ has a solution if and only if $b\in\Ima{M}=\pqty{\ker{M^\top}}^\perp$\footnote{The transposition $^\top$ is the equivalent of $^*$ for real matrices.}.
+  Intuitively, the Fredholm alternative in finite dimensions states that, for a matrix $M\in\mathbb{R}^{n\times n}$ with $\ker{M}\neq\Bqty{0}$, the equation $Mx = b$ has a solution if and only if $b\in\Ima{M}=\pqty{\ker{M^\top}}^\perp$\footnote{The transposition $^\top$ is the equivalent of $^*$ for real matrices.} \cite{allaire2018transport}.
   Consequently,
   \begin{equation}
     \exists\,p \text{ solution to \cref{eq:neutro_adjoint_var_crit}}
@@ -411,7 +410,7 @@ This condition fixes the component of $p$ in the direction of $\phi$.
   \begin{equation}\label{eq:neutro_gradient_crit}
     J'\pqty{\alpha} = \pdv{j}{\alpha}
     + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
-    + \Sigma'\pqty{\alpha}\phi p
+    + \Sigma_a'\pqty{\alpha}\phi p
     - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f'\pqty{\alpha}\phi p.
   \end{equation}
 \end{theorem}
@@ -465,7 +464,7 @@ where $\phi$ is constrained by \cref{eq:neutro_normalisation_constraint_alt}. We
     \int_\Omega
     \pqty{
       D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
-      + \Sigma\pqty{\alpha}\hat{\phi}\hat{p}
+      + \Sigma_a\pqty{\alpha}\hat{\phi}\hat{p}
       - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\hat{\phi}\hat{p}
     }
     \dd{x}                                      \\
@@ -494,7 +493,7 @@ Stationarity with respect to $\hat{\phi}$ gives, for all $\psi\in H^1_0\pqty{\Om
     \int_\Omega
     \pqty{
       D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
-      + \Sigma\pqty{\alpha}\psi p
+      + \Sigma_a\pqty{\alpha}\psi p
       - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\psi p
     }
     \dd{x}                                                \\
@@ -509,7 +508,7 @@ Hence, the adjoint state satisfies
 \begin{equation}\label{eq:neutro_adjoint_crit_alt}
   \begin{aligned}
     -\div\pqty{D\pqty{\alpha}\nabla{p}}
-    + \pqty{\Sigma\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
+    + \pqty{\Sigma_a\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
       & =
     -\pdv{j}{\phi}\pqty{\alpha,\phi} - \gamma\phi
       &     & \text{in } \Omega,         \\
@@ -523,9 +522,9 @@ The scalar multiplier $\gamma$ is determined by the solvability condition for \c
   \mathcal{M}\pqty{p}
   =
   -\div\pqty{D\pqty{\alpha}\nabla{p}}
-  + \pqty{\Sigma\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}}p.
+  + \pqty{\Sigma_a\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}}p.
 \end{equation}
-As before, $\ker{\mathcal{M}}=\spn\Bqty{\phi}$. Since $\mathcal{M}$ is self-adjoint, the Fredholm alternative requires the right-hand side of \cref{eq:neutro_adjoint_crit_alt} to be orthogonal to $\phi$. Therefore,
+As before, $\ker{\mathcal{M}}=\spn\Bqty{\phi}$. Since $\mathcal{M}$ is self-adjoint, the Fredholm alternative requires the \ac{RHS} of \cref{eq:neutro_adjoint_crit_alt} to be orthogonal to $\phi$ \cite{allaire2018transport}. Therefore,
 \begin{equation}
   \sprod{
     -\pdv{j}{\phi}\pqty{\alpha,\phi} - \gamma\phi
@@ -543,7 +542,7 @@ Substituting \cref{eq:neutro_gamma_alt} into \cref{eq:neutro_adjoint_crit_alt} y
 \begin{equation}\label{eq:neutro_adjoint_crit_alt_equiv}
   \begin{aligned}
     -\div\pqty{D\pqty{\alpha}\nabla{p}}
-    + \pqty{\Sigma\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
+    + \pqty{\Sigma_a\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
       & =
     \phi\sprod{\pdv{j}{\phi}\pqty{\alpha,\phi}}{\phi}
     -
@@ -566,30 +565,29 @@ In this section, we extend the previous results to the multi-group case.
 Let us consider the source problem with $G$ energy groups:
 \begin{equation}\label{eq:neutro_pb_multigroup}
   \begin{aligned}
-    -\div\pqty{D_g\nabla{\phi_g}} + \Sigma_{r,g}\phi_g
-           & = \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'} + S_g
+    -\div\pqty{D^g\nabla{\phi_g}} + \Sigma_r^g\phi_g
+           & = \sum_{\substack{g'=1\\g'\neq g}}^G\Sigma_s^{g'\to g}\phi_{g'} + S_g
            &                                                & \text{in } \Omega,         \\
     \phi_g & = 0
            &                                                & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-for $g \in \bb{1, G}$. Here $D_g\pqty{x}$ is the diffusion coefficient, $\Sigma_{r,g}\pqty{x} = \Sigma_{t,g}\pqty{x} - \Sigma_{s,g\to g}\pqty{x}$ is the macroscopic removal cross-section, $\Sigma_{s,g'\to g}\pqty{x}$ is the macroscopic scattering cross-section from group $g'$ to group $g$, and $S_g\pqty{x}$ is the neutron source in group $g$.
-Usually, neutrons ``slow-down'' as they scatter against the medium, losing their kinetic energy. Hence, especially when few energy groups are used, it is common to only consider \textit{down-scattering} in the multi-group formulation, so that the scattering source in group $g$ only contains contributions from groups $g'<g$.
-This is simply a modelling assumption, and the derivation that follows does not depend on it.
+for $g \in \bb{1, G}$. Here $D^g\pqty{x}$ is the diffusion coefficient, $\Sigma_r^g\pqty{x} = \Sigma_t^g\pqty{x} - \Sigma_s^{g\to g}\pqty{x}$ is the macroscopic removal cross-section, $\Sigma_s^{g'\to g}\pqty{x}$ is the macroscopic scattering cross-section from group $g'$ to group $g$, and $S_g\pqty{x}$ is the neutron source in group $g$.
+Throughout this chapter, $\Sigma_s^{g'\to g}$ denotes the zeroth Legendre moment $\Sigma_{s,0}^{g'\to g}$ of the scattering cross-section; the moment index is omitted for concision.
+The within-group term $g'=g$ is already included in $\Sigma_r^g$, so the explicit scattering source is summed over every $g'\neq g$, retaining both up-scattering and down-scattering.
 
 The variational formulation is obtained by multiplying the equation of each group by a test function $\psi_g\in H^1_0\pqty{\Omega}$ and integrating over $\Omega$.
 
 \begin{problem}[Multi-group source diffusion]\label{prob:neutro_var_multigroup}
-Find $\phi = \pqty{\phi_g}_{g=1}^G \in H^1_0\pqty{\Omega}^G$ such that, $\forall \psi = \pqty{\psi_g}_{g=1}^G\in H^1_0\pqty{\Omega}^G$,
+Find $\phi = \pqty{\phi_g}_{g=1}^G \in H^1_0\pqty{\Omega}^G$ such that, for every $\psi = \pqty{\psi_g}_{g=1}^G\in H^1_0\pqty{\Omega}^G$ and every $g\in\bb{1,G}$,
 \begin{equation}\label{eq:neutro_var_multigroup}
-  \int_\Omega D_g\nabla{\phi_g}\cdot\nabla{\psi_g}\dd{x}
-  + \int_\Omega \Sigma_{r,g}\phi_g\psi_g\dd{x}
+  \int_\Omega D^g\nabla{\phi_g}\cdot\nabla{\psi_g}\dd{x}
+  + \int_\Omega \Sigma_r^g\phi_g\psi_g\dd{x}
   -
   \int_\Omega
-  \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'}\psi_g\dd{x}
+  \sum_{\substack{g'=1\\g'\neq g}}^G\Sigma_s^{g'\to g}\phi_{g'}\psi_g\dd{x}
   =
-  \int_\Omega S_g\psi_g\dd{x}
-  \quad \forall g \in \bb{1, G}.
+  \int_\Omega S_g\psi_g\dd{x}.
 \end{equation}
 \end{problem}
 
@@ -605,11 +603,11 @@ Following \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce the Lagra
     \mathcal{L}\pqty{\alpha,\hat{\phi}_g,\hat{p}_g}
      & = \sum_{g=1}^G \int_\Omega j\pqty{\alpha,\hat{\phi}_g}\dd{x} \\
      & \quad + \sum_{g=1}^G \int_\Omega \pqty{
-      D_g\pqty{\alpha}\nabla{\hat{\phi}_g}\cdot\nabla{\hat{p}_g}
-      + \Sigma_{r,g}\pqty{\alpha}\hat{\phi}_g\hat{p}_g
+      D^g\pqty{\alpha}\nabla{\hat{\phi}_g}\cdot\nabla{\hat{p}_g}
+      + \Sigma_r^g\pqty{\alpha}\hat{\phi}_g\hat{p}_g
     } \dd{x}                                                        \\
      & \quad - \sum_{g=1}^G \int_\Omega \pqty{
-      \sum_{g'<g}\Sigma_{s,g'\to g}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
+      \sum_{\substack{g'=1\\g'\neq g}}^G\Sigma_s^{g'\to g}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
       + S_g\pqty{\alpha}\hat{p}_g
     } \dd{x}.
   \end{aligned}
@@ -628,9 +626,9 @@ Following \cref{eq:adjoint_equation_infinite_dim}, the adjoint state is obtained
 The adjoint state $\pqty{p_g}_{g=1}^G$ is then the solution to the equivalent adjoint problem
 \begin{equation}\label{eq:neutro_adjoint_multigroup}
   \begin{aligned}
-    -\div\pqty{D_g\pqty{\alpha}\nabla{p_g}} + \Sigma_{r,g}\pqty{\alpha} p_g
+    -\div\pqty{D^g\pqty{\alpha}\nabla{p_g}} + \Sigma_r^g\pqty{\alpha} p_g
         & =
-    \sum_{g'>g}\Sigma_{s,g\to g'}\pqty{\alpha}p_{g'}
+    \sum_{\substack{g'=1\\g'\neq g}}^G\Sigma_s^{g\to g'}\pqty{\alpha}p_{g'}
     - \pdv{j}{\phi_g}\pqty{\alpha,\phi_g}
         &     & \text{in } \Omega,         \\
     p_g & = 0
@@ -638,8 +636,8 @@ The adjoint state $\pqty{p_g}_{g=1}^G$ is then the solution to the equivalent ad
   \end{aligned}
 \end{equation}
 for $g \in \bb{1, G}$.
-We see that the order of the scattering term is reversed, i.e. that, if neutrons downscatter, then ``adjoint neutrons'' upscatter instead.
-Indeed, the adjoint operator acting on $p_g$ is exactly the energy group transposed operator of the one acting on $\phi_g$, which we obtain naturally when taking the derivative of the Lagrangian with respect to $\phi_g$.
+The scattering coupling is transposed in energy-group space: a direct coupling from group $g$ to group $g'$ becomes a contribution from $p_{g'}$ to the adjoint equation for $p_g$.
+This transposition arises naturally when taking the derivative of the Lagrangian with respect to $\phi_g$.
 
 Following the same procedure as in the mono-energetic case, and consistently with \cref{eq:adjoint_cost_sensitivity_infinite_dim}, we obtain the sensitivity formula
 \begin{equation}\label{eq:neutro_gradient_multigroup}
@@ -650,15 +648,15 @@ Following the same procedure as in the mono-energetic case, and consistently wit
     +
     \sum_{g=1}^G
     \pqty{
-      D_g'\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
-      + \Sigma_{r,g}'\pqty{\alpha}\phi_g p_g
-      - S_g'\pqty{\alpha}p_g
+      \pqty{D^g}'_{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
+      + \pqty{\Sigma_r^g}'_{\alpha}\phi_g p_g
+      - \pqty{S_g}'_{\alpha}p_g
     }        \\
      & \quad
     -
     \sum_{g=1}^G
-    \sum_{g'<g}
-    \Sigma_{s,g'\to g}'\pqty{\alpha}\phi_{g'}p_g.
+    \sum_{\substack{g'=1\\g'\neq g}}^G
+    \pqty{\Sigma_s^{g'\to g}}'_{\alpha}\phi_{g'}p_g.
   \end{aligned}
 \end{equation}
 
@@ -667,15 +665,15 @@ Following the same procedure as in the mono-energetic case, and consistently wit
 In a multiplying medium, the multi-group criticality problem is given by
 \begin{equation}\label{eq:neutro_pb_multigroup_crit}
   \begin{aligned}
-    -\div\pqty{D_g\nabla{\phi_g}} + \Sigma_{r,g}\phi_g
-           & = \sum_{g'<g}\Sigma_{s,g'\to g}\phi_{g'}
-    + \frac{\chi_g}{k_{\mathrm{eff}}} \sum_{g'=1}^G \nu\Sigma_{f,g'}\phi_{g'}
+    -\div\pqty{D^g\nabla{\phi_g}} + \Sigma_r^g\phi_g
+           & = \sum_{\substack{g'=1\\g'\neq g}}^G\Sigma_s^{g'\to g}\phi_{g'}
+    + \frac{\chi^g}{k_{\mathrm{eff}}} \sum_{g'=1}^G \nu^{g'}\Sigma_f^{g'}\phi_{g'}
            &                                          & \text{in } \Omega,         \\
     \phi_g & = 0
            &                                          & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-for $g \in \bb{1, G}$, where $\pqty{k_{\mathrm{eff}},\pqty{\phi_g}_{g=1}^G}$ is the fundamental eigenpair and furthermore $\nu^g$ is the number of neutrons emitted per fission in group $g$, $\Sigma_{f,g}\pqty{x}$ is the macroscopic fission cross-section in group $g$ and $\chi_g\pqty{x}$ is the fission spectrum in group $g$ (assumed independent of the energy of the incident neutron $g'$).
+for $g \in \bb{1, G}$, where $\pqty{k_{\mathrm{eff}},\pqty{\phi_g}_{g=1}^G}$ is the fundamental eigenpair, $\nu^g$ is the mean number of neutrons emitted per fission induced by a neutron in group $g$, $\Sigma_f^g\pqty{x}$ is the macroscopic fission cross-section in group $g$ and $\chi^g\pqty{x}$ is the fission spectrum in group $g$ (assumed independent of the energy group $g'$ of the neutron inducing fission).
 
 Since the problem is homogeneous, the flux is once again only defined up to a multiplicative constant. We therefore introduce the normalisation condition
 \begin{equation}\label{eq:neutro_multigroup_flux_normalisation}
@@ -696,12 +694,12 @@ so that its corresponding Lagrangian reads
       \sum_{g=1}^G\norm{\hat{\phi}_g} - 1
     }                                         \\
      & \quad + \sum_{g=1}^G\int_\Omega \pqty{
-      D_g\pqty{\alpha}\nabla{\hat{\phi}_g}\cdot\nabla{\hat{p}_g}
-      + \Sigma_{r,g}\pqty{\alpha}\hat{\phi}_g\hat{p}_g
+      D^g\pqty{\alpha}\nabla{\hat{\phi}_g}\cdot\nabla{\hat{p}_g}
+      + \Sigma_r^g\pqty{\alpha}\hat{\phi}_g\hat{p}_g
     } \dd{x}                                  \\
      & \quad - \sum_{g=1}^G\int_\Omega \pqty{
-      \sum_{g'<g}\Sigma_{s,g'\to g}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
-      + \frac{\chi_g\pqty{\alpha}}{\hat{k}_{\mathrm{eff}}} \sum_{g'=1}^G \nu\Sigma_{f,g'}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
+      \sum_{\substack{g'=1\\g'\neq g}}^G\Sigma_s^{g'\to g}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
+      + \frac{\chi^g\pqty{\alpha}}{\hat{k}_{\mathrm{eff}}} \sum_{g'=1}^G \nu^{g'}\Sigma_f^{g'}\pqty{\alpha}\hat{\phi}_{g'}\hat{p}_g
     } \dd{x},
   \end{aligned}
 \end{equation}
@@ -711,12 +709,12 @@ Stationarity with respect to $\hat{p}_g$ gives the criticality problem \cref{eq:
 The adjoint problem is obtained by imposing stationarity with respect to $\hat{\phi}_g$. In strong form, it reads
 \begin{equation}\label{eq:neutro_adjoint_multigroup_crit}
   \begin{aligned}
-    -\div\pqty{D_g\pqty{\alpha}\nabla{p_g}} + \Sigma_{r,g}\pqty{\alpha}p_g
+    -\div\pqty{D^g\pqty{\alpha}\nabla{p_g}} + \Sigma_r^g\pqty{\alpha}p_g
         & =
-    \sum_{g'>g}\Sigma_{s,g\to g'}\pqty{\alpha}p_{g'}
+    \sum_{\substack{g'=1\\g'\neq g}}^G\Sigma_s^{g\to g'}\pqty{\alpha}p_{g'}
     +
-    \frac{\nu\Sigma_{f,g}\pqty{\alpha}}{k_{\mathrm{eff}}}
-    \sum_{g'=1}^G\chi_{g'}\pqty{\alpha}p_{g'} \\
+    \frac{\nu^g\Sigma_f^g\pqty{\alpha}}{k_{\mathrm{eff}}}
+    \sum_{g'=1}^G\chi^{g'}\pqty{\alpha}p_{g'} \\
         & \quad
     -
     \pqty{
@@ -737,14 +735,14 @@ The normalisation condition for the adjoint state is obtained by differentiating
   \frac{1}{k_{\mathrm{eff}}^2}
   \sum_{g=1}^G
   \int_\Omega
-  \chi_g\pqty{\alpha}
-  \sum_{g'=1}^G \nu\Sigma_{f,g'}\pqty{\alpha}\phi_{g'} p_g
+  \chi^g\pqty{\alpha}
+  \sum_{g'=1}^G \nu^{g'}\Sigma_f^{g'}\pqty{\alpha}\phi_{g'} p_g
   \dd{x}
   =
   0.
 \end{equation}
 % With respect to the multigroup source problem, an additional unknown appears in the adjoint problem, namely the Lagrange multiplier $\mu$ associated with the flux normalisation condition. However, the operator acting on $p_g$ is still the transposed operator of the one acting on $\phi_g$.
-Since the adjoint operator in \cref{eq:neutro_adjoint_multigroup_crit} has a non-trivial kernel, the Fredholm alternative requires the source term to be orthogonal to the kernel of the forward critical operator, and the latter kernel is generated by the fundamental flux $\pqty{\phi_g}_{g=1}^G$. Therefore,
+Since the adjoint operator in \cref{eq:neutro_adjoint_multigroup_crit} has a non-trivial kernel, the Fredholm alternative requires the source term to be orthogonal to the kernel of the forward critical operator, and the latter kernel is generated by the fundamental flux $\pqty{\phi_g}_{g=1}^G$ \cite{allaire2018transport}. Therefore,
 \begin{equation}
   \begin{aligned}
     0
@@ -783,7 +781,7 @@ In the particular case of a reaction-rate type response, for instance
   J\pqty{\alpha}
   =
   \sum_{g=1}^G
-  \int_\Omega \Sigma_{r,g}\pqty{\alpha}\phi_g\dd{x},
+  \int_\Omega \Sigma_r^g\pqty{\alpha}\phi_g\dd{x},
 \end{equation}
 one has
 \begin{equation}
@@ -799,14 +797,19 @@ The sensitivity is then given by
     J'\pqty{\alpha} & =
     \sum_{g=1}^G \pdv{j}{\alpha}\pqty{\alpha,\phi_g}
     + \sum_{g=1}^G \pqty{
-      D_g'\pqty{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
-      + \Sigma_{r,g}'\pqty{\alpha}\phi_g p_g
-    }
-    - \sum_{g=1}^G \sum_{g'<g} \Sigma_{s,g'\to g}'\pqty{\alpha}\phi_{g'}p_g \\
-                    &
-    - \frac{1}{k_{\mathrm{eff}}} \sum_{g=1}^G \pqty{
-      \chi_g'\pqty{\alpha} \sum_{g'=1}^G\nu\Sigma_{f,g'}\pqty{\alpha}\phi_{g'}p_g
-      + \chi_g\pqty{\alpha} \sum_{g'=1}^G\nu\Sigma_{f,g'}'\pqty{\alpha}\phi_{g'}p_g
-    }.
+      \pqty{D^g}'_{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
+      + \pqty{\Sigma_r^g}'_{\alpha}\phi_g p_g
+    } \\
+                    & \quad
+    - \sum_{g=1}^G \sum_{\substack{g'=1\\g'\neq g}}^G
+    \pqty{\Sigma_s^{g'\to g}}'_{\alpha}\phi_{g'}p_g \\
+                    & \quad
+    - \frac{1}{k_{\mathrm{eff}}} \sum_{g=1}^G
+    \pqty{\chi^g}'_{\alpha}
+    \sum_{g'=1}^G\nu^{g'}\Sigma_f^{g'}\pqty{\alpha}\phi_{g'}p_g \\
+                    & \quad
+    - \frac{1}{k_{\mathrm{eff}}} \sum_{g=1}^G
+    \chi^g\pqty{\alpha}
+    \sum_{g'=1}^G\nu^{g'}\pqty{\Sigma_f^{g'}}'_{\alpha}\phi_{g'}p_g.
   \end{aligned}
 \end{equation}

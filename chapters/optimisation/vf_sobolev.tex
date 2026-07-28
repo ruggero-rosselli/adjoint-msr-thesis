@@ -4,7 +4,7 @@ The \acp{PDE} considered in the following sections of this chapter are written i
 In this section, we first introduce the Lebesgue and Sobolev spaces needed to define weak solutions, together with the trace operator used to give a rigorous meaning to boundary terms. We then illustrate the passage from a strong formulation to a weak formulation on the simple Poisson problem. Finally, we recall the Lax--Milgram theorem, which provides a standard well-posedness result for linear elliptic variational problems.
 \subsection{Sobolev spaces and traces}
 
-Let $\Omega\subset\mathbb{R}^d$ be a bounded regular domain. We recall the definition of the Lebesgue and Sobolev spaces used in the following sections. The Lebesgue space of square-integrable functions $L^2\pqty{\Omega}$ is defined by
+Let $\Omega\subset\mathbb{R}^d$ be a bounded regular domain, where $d$ denotes the spatial dimension. We recall the definition of the Lebesgue and Sobolev spaces used in the following sections. The Lebesgue space of square-integrable functions $L^2\pqty{\Omega}$ is defined by
 \begin{equation}
     L^2\pqty{\Omega} = \Bqty{u:\Omega\to\mathbb{R},\, \int_\Omega \abs{u}^2 \dd{x} < +\infty},
 \end{equation}
@@ -47,8 +47,7 @@ We then define the Sobolev space of functions with zero trace on the boundary by
     H^1_0\pqty{\Omega}
     =
     \Bqty{
-        u\in H^1\pqty{\Omega}
-        \mid
+        u\in H^1\pqty{\Omega},\,
         \gamma_0 u = 0 \text{ on } \partial\Omega
     }.
 \end{equation}
@@ -76,7 +75,7 @@ Multiplying by $v\in H^1_0\pqty{\Omega}$ and using Green's formula gives
 \begin{equation}
     \int_\Omega -\Delta u v\dd{x} = -\int_{\partial\Omega} \pdv{u}{n} v\dd{s} + \int_\Omega \nabla u\cdot\nabla v\dd{x},
 \end{equation}
-where $\pdv{u}{n}$ is the normal derivative of $u$ on the boundary. However, since $v=0$ on $\partial\Omega$, the boundary term vanishes, and doing the same for the right-hand side of \cref{eq:generic_poisson_strong} gives
+where $\pdv{u}{n}$ is the normal derivative of $u$ on the boundary. However, since $v=0$ on $\partial\Omega$, the boundary term vanishes, and doing the same for the \ac{RHS} of \cref{eq:generic_poisson_strong} gives
 \begin{equation}
     \int_\Omega \nabla u\cdot\nabla v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
 \end{equation}
