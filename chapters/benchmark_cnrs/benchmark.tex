@@ -1,0 +1,98 @@
+\section{CNRS Lid-Driven Cavity Benchmark}
+\label{sec:cnrs-benchmark}
+The physical model and coupling sequence introduced above are examined using the stationary part of the two-dimensional lid-driven cavity benchmark proposed for multiphysics \ac{MSR} codes \cite{Tiberga2020}. The benchmark follows a progressive structure: the individual flow, neutronics and energy problems are first solved separately, after which precursor transport, temperature feedback and buoyancy are introduced successively.
+% This staged construction makes it possible to associate discrepancies with a particular physical model or coupling rather than observing them only in the final fully coupled state.
+
+\subsection{Geometry and reference configuration}
+\label{subsec:cnrs-geometry}
+The domain $\Omega$ is a $\SI{2}{\metre}\times\SI{2}{\metre}$ square cavity filled with a homogeneous, fissile, MSFR-like salt. In the reference lid-driven configuration, the upper lid moves horizontally at $u_\text{lid}=\SI{0.5}{\metre\per\second}$ while the remaining walls are stationary:
+\begin{equation}\label{eq:cnrs-velocity-boundary}
+    u = u_\text{lid} e_1 \quad \text{on } \Gamma_\text{lid},
+    \qquad
+    u = 0 \quad \text{on } \partial\Omega\setminus\Gamma_\text{lid}.
+\end{equation}
+This gives a Reynolds number $\Rey=40$ for the reference (laminar) flow. Results are compared along the two centreline cuts shown in \cref{fig:cnrs-cavity}: the horizontal cut AA' at $x_2=\SI{1}{\metre}$ and the vertical cut BB' at $x_1=\SI{1}{\metre}$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{benchmark_cavity.pdf}
+    \caption[Geometry of the CNRS lid-driven cavity benchmark]{Geometry of the $\SI{2}{\metre}\times\SI{2}{\metre}$ CNRS lid-driven cavity benchmark. The imposed velocity denoted by $u_D$ in the figure is $u_\text{lid}$, and AA' and BB' are the horizontal and vertical comparison cuts, respectively.}
+    \label{fig:cnrs-cavity}
+\end{figure}
+
+The neutronics problem uses six energy groups, with the tabulated cross sections in \cite{Tiberga2020}. A void boundary condition is imposed on $\partial\Omega$, which in the diffusion approximation becomes (\cite{reuss_neutron_2008})
+\begin{equation}\label{eq:cnrs-neutron-vacuum}
+    J_g^- = \frac{1}{4}\phi_g + \frac{D^g}{2}\pdv{\phi_g}{n} = 0 \quad \forall g\in\bb{1,6}.
+    % \qquad \text{on } \partial\Omega,
+\end{equation}
+which provides the diffusion approximation of the benchmark vacuum condition \cite{reuss_neutron_2008}. When precursor transport is activated, eight \ac{DNP} groups are included. The energy equation retains the volumetric heat-removal model introduced above and uses adiabatic walls,
+\begin{equation}\label{eq:cnrs-adiabatic-boundary}
+    -k\pdv{T}{n}=0
+    \qquad \text{on } \partial\Omega.
+\end{equation}
+The complete material data and reference solutions are given in the benchmark specification and comparison study \cite{Tiberga2020}.
+
+\subsection{Sequence of stationary problems}
+\label{subsec:cnrs-steps}
+The stationary calculations considered in this chapter are summarised in \cref{tab:cnrs-steps}. The notation $q^{j}$ identifies a field $q$ calculated at benchmark step $j$.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \caption{Sequence of stationary CNRS benchmark calculations considered in this chapter.}
+    \label{tab:cnrs-steps}
+    \begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
+        \toprule
+        Step & Problem solved & Prescribed data or newly activated coupling & Observables \\
+        \midrule
+        0.1
+        & Incompressible Navier--Stokes
+        & Lid-driven boundary conditions; buoyancy inactive
+        & $u_x(AA')$, $u_y(AA')$;\newline
+        $u_x(BB')$, $u_y(BB')$ \\
+        0.2
+        & Six-group diffusion eigenproblem
+        & Static salt and uniform temperature
+        & $R_\text{fis}(AA')$;\newline
+        $\rho^{0.2}$ \\
+        0.3
+        & Energy equation
+        & $u^{0.1}$ and $p_\text{fis}^{0.2}$ prescribed; no feedback to the other blocks
+        & $T(AA')$, $T(BB')$ \\
+        1.1
+        & Neutronics with eight \ac{DNP} balance equations
+        & Precursor diffusion, advection by $u^{0.1}$ and decay
+        & $\sum_i\lambda_i c_i(AA')$, $\sum_i\lambda_i c_i(BB')$;\newline
+        $\eval{\Delta\rho}^{1.1}_{0.2}$ \\
+        1.2
+        & Coupled neutronics and energy equations
+        & Temperature feedback and fission heating activated; $u^{0.1}$ remains fixed
+        & $T(AA')$, $T(BB')$;\newline
+        $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}(AA')$, $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}(BB')$;\newline
+        $\eval{\Delta\rho}^{1.2}_{1.1}$ \\
+        1.3
+        & Fully coupled neutronics and thermal hydraulics
+        & Buoyancy activated and $u_\text{lid}=0$; partitioned coupling of the neutronics and monolithic thermal-hydraulics solvers
+        & $u_x(AA')$, $u_y(AA')$, $u_x(BB')$, $u_y(BB')$;\newline
+        $T(AA')$, $T(BB')$;\newline
+        $\sum_i\lambda_i c_i(AA')$, $\sum_i\lambda_i c_i(BB')$;\newline
+        $\eval{\Delta\rho}^{1.3}_{0.2}$ \\
+        1.4
+        & Fully coupled parametric calculation
+        & Lid velocity and prescribed fission power varied
+        & $\eval{\Delta\rho}^{1.4}_{0.2}(P_\text{fis},u_\text{lid})$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+Steps 0.1--0.3 first establish the three single-physics solution operations and the one-way transfer of velocity and power to the energy equation. Step 1.1 then embeds the advected, diffused and decaying precursor concentrations in the neutronics eigenproblem. Step 1.2 closes the feedback loop between neutronics and temperature while retaining the velocity from Step 0.1. In Step 1.3, all walls are stationary and the flow is driven by buoyancy alone; the coupled state is obtained with the partitioned strategy of \cref{sec:freefem-solution-strategy}.
+Finally, Step 1.4 restores the moving lid and applies the complete stationary calculation to
+\begin{equation*}
+    u_\text{lid}
+    \in \Bqty{0.0,0.1,0.2,0.3,0.4,0.5}\si{\metre\per\second},
+    \qquad
+    P_\text{fis}
+    \in \Bqty{0.2,0.4,0.6,0.8,1.0}\si{\giga\watt},
+\end{equation*}
+for a total of $6\times5=30$ fully coupled stationary cases. The transient portion of the benchmark is not considered in this chapter.
+\FloatBarrier

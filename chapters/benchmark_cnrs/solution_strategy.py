@@ -781,7 +781,7 @@ def draw_workflow_panel(ax, font_scale):
     ax.text(
         outer_x + 0.22,
         outer_y + outer_h - 0.20,
-        r"Coupled Picard\\ iterations ($n\in\mathbb{N}$)",
+        r"Outer Picard iteration ($n=0,1,\ldots$)",
         ha="left",
         va="top",
         fontsize=HEADING_FONTSIZE * font_scale,

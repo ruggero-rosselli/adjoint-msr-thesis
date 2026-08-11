@@ -1,0 +1,162 @@
+\section{Numerical Implementation in FreeFEM}
+\label{sec:freefem-numerical-implementation}
+Having defined the continuous model and its coupling structure, we now describe its finite element discretisation. The implementation is organised into separate neutronics and thermal hydraulics solvers; their assembly into a complete stationary calculation is described in \cref{sec:freefem-solution-strategy}.
+
+\subsection{FreeFEM platform}
+FreeFEM is a finite element code that can solve partial differential equations through weak formulations on unstructured and adapted meshes \cite{FreeFEM}. Its \texttt{mesh} and \texttt{fespace} objects describe the geometry and discrete spaces, while \texttt{varf} objects express variational forms that can be assembled into matrices. The \texttt{problem} abstraction similarly supports nonlinear problems solved through successive linearisations.
+
+In the implementation considered here, the geometry, material fields and boundary labels are treated as problem data. The variational forms define reusable solver operations into which these data are substituted. This separation allows the same numerical structure to be adapted to different \ac{MSR} configurations without embedding a particular geometry or set of boundary conditions in the model description.
+
+\subsection{Neutronics solver}
+The neutronics solver evaluates the generalised eigenvalue problem \cref{eq:freefem-eig}. We choose \texttt{P1} elements for both the neutron fluxes and the \ac{DNP} concentrations. The corresponding composite FreeFEM finite element space is represented schematically by
+\begin{minted}{freefem}
+fespace fefluxesprecs(Th, [P1, ..., P1, P1, ..., P1]);
+\end{minted}
+where the first $G$ \texttt{P1} elements are for the neutron fluxes and the last $N$ \texttt{P1} elements are for the \acp{DNP} concentrations.
+The variational formulations are obtained by multiplying \cref{eq:freefem-neutron-diffusion,eq:freefem-dnp-balance} by test functions, integrating by parts and applying the boundary conditions supplied with the problem. For example, a schematic 2D formulation has the structure
+\begin{minted}{freefem}
+varf a([phi, c], [vphi, vc]) = int2d(Th)( ... ) + int1d(Th)( ... ) + on(...);
+varf fshifted([phi, c], [vphi, vc]) = int2d(Th)( ... );
+\end{minted}
+where the first argument of the \texttt{varf} is the trial function and the second argument is the test function.
+Here, the \texttt{int2d} operator performs a 2D integration over the domain $\Omega$, while the \texttt{int1d} operator performs a 1D integration over the boundary $\partial\Omega$, accounting for Neumann (or Robin) boundary conditions. The \texttt{on} operator imposes Dirichlet boundary conditions on the specified boundaries.
+Let $F_0$ denote the physical production matrix $F$ appearing in \cref{eq:freefem-eig}. For the shift-invert interface used below, the implementation incorporates the contributions $-\sigma A$ directly into the second variational form. Substituting the composite finite element space therefore assembles $A$ and the shifted operator $F_\sigma=F_0-\sigma A$ without performing matrix subtraction in FreeFEM. In the code, $F_\sigma$ is stored in the matrix named \texttt{F}:
+\begin{minted}{freefem}
+matrix A = a(fefluxesprecs, fefluxesprecs);
+matrix F = fshifted(fefluxesprecs, fefluxesprecs); // F_sigma = F_0 - sigma A
+\end{minted}
+The advective \ac{DNP} balance equations can optionally use the \ac{SUPG} stabilisation described in \cref{subsec:freefem-supg}. This option acts only on the precursor equations; no \ac{SUPG} term is applied to the neutron diffusion equations.
+
+The parallel sparse direct solver \texttt{MUMPS} is used for the linear systems because it provides a robust and straightforward option for the present implementation \cite{Amestoy2001}. The generalised eigenvalue problem is solved through the ARPACK interface \cite{Lehoucq1998}:
+\begin{minted}{freefem}
+int k = EigenValue(
+    F,
+    A,
+    tol=1.0E-12,   // tolerance for convergence
+    sym=false,     // non-symmetric problem
+    value=ev,      // eigenvalues
+    vector=eV1,    // eigenvectors
+    nev=1,         // number of eigenvalues to compute
+    which="LM",    // largest |1 / (keff - sigma)|
+    sigma=sigma    // shift used to recover keff
+);
+\end{minted}
+where \texttt{k} is the number of converged eigenvalues.
+Indeed, if $F_0x=\keff Ax$, then
+\begin{equation*}
+    F_\sigma^{-1}Ax = \frac{1}{\keff-\sigma}x.
+\end{equation*}
+Hence, \texttt{which="LM"} selects the largest-magnitude eigenvalue of the transformed problem, which corresponds to the physical eigenvalue $\keff$ closest to $\sigma$. Passing \texttt{sigma} to \texttt{EigenValue} does not shift the operator again, but rather enables the interface to recover and return $\keff$ from the transformed eigenvalue. Typically, one eigenpair is requested and $\sigma=1$ targets the mode nearest criticality.
+% This assumes that the desired fundamental mode is the physical mode closest to unity, rather than requesting the largest physical eigenvalue directly.
+The eigenvector is then normalised such that the total fission power is equal to a given value $P_\text{fis}$.
+
+\subsection{Thermal hydraulics solver}
+The thermal hydraulics solver treats the momentum, continuity and energy equations as a single nonlinear problem. We discretise the $d$ velocity components with \texttt{P2} elements and the pressure with \texttt{P1} elements, forming the classical Taylor--Hood pair \cite{TaylorHood1973}. Being a scalar, the temperature is also discretised using \texttt{P1} elements:
+\begin{minted}{freefem}
+fespace Vh(Th, P2);  // velocity
+fespace Ph(Th, P1);  // pressure
+fespace Uh(Th, P1);  // temperature
+\end{minted}
+As discussed for the Navier--Stokes problem in \cref{subsec:navier_stokes}, when the velocity boundary conditions leave the pressure undetermined up to an additive constant, the null space can be removed exactly by imposing a pressure normalisation, such as a zero-mean condition. In the numerical implementation, the linear system may instead be regularised by adding a small pressure-penalty term $\epsilon p$ to the mass conservation \cref{eq:navier_stokes:mass}. For a nonzero penalty this formulation is not strictly equivalent, since it introduces a small perturbation of the incompressibility constraint, but it approaches the normalised formulation as the penalty tends to zero.
+
+The temperature equation can optionally use the \ac{SUPG} stabilisation described in \cref{subsec:freefem-supg}. This option acts only on the temperature equation; no \ac{SUPG} term is applied to the Taylor--Hood discretisation of the momentum and continuity equations.
+
+The weak residuals of the momentum, continuity and energy balances are combined in a single FreeFEM \texttt{problem}. Newton's method is used to solve simultaneously for $(\delta u,\delta p,\delta T)$. The following schematic excerpt illustrates the 2D case:
+\begin{minted}{freefem}
+problem LinNS([dUx, dUy, dp, dT], [Uhx, Uhy, ph, Tp])
+    = int2d(Th)( ... );
+
+LinNS;
+Ux[] -= dUx[];
+Uy[] -= dUy[];
+p[]  -= dp[];
+T[]  -= dT[];
+\end{minted}
+The Jacobian contains the derivatives of the momentum convection term, the temperature convection term and the Boussinesq buoyancy source. Convergence is monitored from the relative norms of the velocity, pressure and temperature increments. For difficult cases, a continuation procedure can additionally ramp up gravity and ramp down the viscosity to their target values during the first nonlinear iterations.
+
+\subsection{Optional SUPG stabilisation}
+\label{subsec:freefem-supg}
+Both the \ac{DNP} concentrations and the temperature satisfy advection--diffusion--reaction equations. When advection dominates diffusion on the chosen mesh, their standard Galerkin discretisations may exhibit non-physical oscillations. The solvers therefore provide residual-based \ac{SUPG} stabilisation as an option that can be activated independently for either transported field; a modern presentation of the method is given in \cite{Quarteroni2017}.
+
+To illustrate its principle, consider a scalar field $z$ governed by
+\begin{equation}\label{eq:freefem-supg-operator}
+    \mathcal{L}z
+    \coloneqq -\div\pqty{\varepsilon\grad z}
+    + u\cdot\grad z
+    + r z
+    = q,
+\end{equation}
+where $\varepsilon>0$, $r\geq 0$ and $q$ denote the diffusion coefficient, reaction coefficient and source, respectively. The associated Galerkin bilinear form can be decomposed into the symmetric diffusion--reaction contribution
+\begin{equation*}
+    a_\mathrm{s}\pqty{z,v}
+    = \int_\Omega
+    \pqty{\varepsilon\grad z\cdot\grad v + r z v}
+    \dd{x}
+\end{equation*}
+and the advective contribution
+\begin{equation*}
+    a_\mathrm{a}\pqty{z,v}
+    = \int_\Omega \pqty{u\cdot\grad z}v\dd{x}.
+\end{equation*}
+For an incompressible velocity and boundary conditions that cancel the advective boundary term, integration by parts gives
+\begin{equation*}
+    a_\mathrm{a}\pqty{z,v} = -a_\mathrm{a}\pqty{v,z},
+    \qquad
+    a_\mathrm{a}\pqty{z,z}=0.
+\end{equation*}
+Under these assumptions, advection is skew-symmetric in the $L^2$ inner product and contributes no positive quadratic term with which to control discrete oscillations. In an advection-dominated regime, the symmetric diffusion--reaction contribution may be too weak to provide that control.
+
+The \ac{SUPG} method biases the test function in the local streamline direction:
+\begin{equation}\label{eq:freefem-supg-test-function}
+    v_h^\mathrm{SUPG}\big|_K
+    = v_h + \tau_K u\cdot\grad v_h
+    \qquad \text{on each mesh element } K.
+\end{equation}
+The residual-based form used in the implementation supplements the standard Galerkin formulation by
+\begin{equation}\label{eq:freefem-supg-residual}
+    \sum_K \int_K
+    \tau_K\pqty{\mathcal{L}z_h-q}
+    u\cdot\grad v_h
+    \dd{x}.
+\end{equation}
+The leading advection--advection contribution,
+\begin{equation*}
+    \sum_K \int_K \tau_K
+    \pqty{u\cdot\grad z_h}
+    \pqty{u\cdot\grad v_h}
+    \dd{x},
+\end{equation*}
+is symmetric and positive semi-definite when $\tau_K\geq0$. This positive term directly penalises the discrete derivative along streamlines. With an appropriate choice of $\tau_K$, it supplies streamline dissipation without directly adding crosswind diffusion. Because the complete strong residual appears in \cref{eq:freefem-supg-residual}, the method is strongly consistent: the stabilising term vanishes for any sufficiently smooth exact solution.
+
+The element-wise parameter $\tau_K$ balances the local time scales of advection, diffusion and reaction, and its precise definition is application-dependent. The value adopted for the CNRS cavity implementation is specified with the calculation settings in \cref{subsec:cnrs-results-settings}. Setting $\tau_K=0$ recovers the standard Galerkin formulation and provides the switch with which stabilisation can be disabled for either transported field.
+
+For precursor group $i$, \cref{eq:freefem-supg-operator} is recovered with $\varepsilon=D$, $r=\lambda_i$ and the fission source on the \ac{RHS} of \cref{eq:freefem-dnp-balance}. The residual contribution is included consistently in both the transport--loss matrix $A$ and the physical production matrix $F_0$; consequently, the shifted matrix $F_\sigma=F_0-\sigma A$ contains the corresponding combination of stabilised terms.
+
+For the temperature equation divided by $\rho c_p$, the corresponding coefficients are $\varepsilon=k/(\rho c_p)$, $r=\gamma\pqty{x}/(\rho c_p)$ and $q=\pqty{p_\text{fis}+\gamma\pqty{x}T_\text{HX}}/(\rho c_p)$. Its \ac{SUPG} residual is linearised with respect to velocity and temperature in the thermal hydraulics Newton solve, while the dependence of $\tau_K$ itself is frozen during each Newton step.
+
+We note that FreeFEM also provides the \texttt{convect} operator, which offers a characteristic Galerkin treatment of advection by evaluating a known field at the upstream foot of a characteristic \cite{FreeFEM}, removing the need for an additional stabilisation procedure entirely. This alternative is not retained here, primarily because its standard pseudo-time formulation is not directly compatible with the present \ac{DNP} equations, which are part of the generalised eigenvalue problem.
+% Applying \texttt{convect} only to the thermal hydraulics equations would therefore treat advection differently from precursor transport, whereas applying it to the precursors as well would require reformulating the neutronics solver through a nested pseudo-time iteration or an explicitly assembled characteristic pullback operator. The present implementation instead retains a common Eulerian finite element treatment for the temperature and precursor equations, with optional \ac{SUPG} stabilisation for both.
+
+\subsection{Numerical Solution Strategy}
+\label{sec:freefem-solution-strategy}
+We now combine the solvers described above to obtain a stationary solution of the coupled neutronics and thermal hydraulics problem. The two solver operations have different mathematical structures. For prescribed temperature and velocity fields, the neutronics block is a generalised eigenvalue problem, completed by normalising its eigenvector to the prescribed fission power. For a prescribed fission-power density, the thermal hydraulics block is instead a nonlinear forced problem, solved here by Newton's method. Although the complete coupled system could in principle be recast as a monolithic nonlinear problem by retaining $\keff$ as an unknown and adding the power-normalisation constraint, the specialised solvers developed above naturally lead to a partitioned fixed-point iteration in which the coupling fields are frozen and exchanged between block solves. The coupling hierarchy in \cref{fig:msr-core-coupling-hierarchy} then motivates the chosen ordering: the neutronics solve first supplies an updated $p_\text{fis}$ to the strongly power-dependent thermal hydraulics block, whereas the comparatively weaker temperature and velocity feedbacks are returned to neutronics at the following outer iteration.
+
+Robust initial fields are constructed before starting this outer iteration:
+\begin{enumerate}
+    \item solve the neutronics problem with $T=T_\text{ref}$ and $u=0$, then normalise the eigenvector to the prescribed total fission power, retaining $\pqty{\phi^0,c^0,\keff^0}$ and the resulting $p_\text{fis}^0$;
+    \item independently, construct a boundary-compatible flow field. When required by nonhomogeneous velocity data, a Stokes solution is used to initialise a Navier--Stokes Newton solve with the buoyancy term inactive, yielding $(u^0,p^0)$;
+    \item hold $u^0$ and $p_\text{fis}^0$ fixed while solving the energy equation for the initial temperature $T^0$;
+    \item use the complete uncoupled state $\pqty{\phi^0,c^0,\keff^0,u^0,p^0,T^0}$ to initialise the partitioned iteration.
+\end{enumerate}
+
+At outer iteration $n$, the neutronics update uses $(T^n,u^n)$ to calculate $\pqty{\phi,c,\keff}^{n+1}$ and $p_\text{fis}^{n+1}$. The thermal hydraulics update then uses this power distribution, with $(u,p,T)^n$ as the initial guess for its Newton solve, to calculate $(u,p,T)^{n+1}$. The convergence of all variables is assessed from successive coupled states; otherwise, the new fields become the input to the next Picard iteration. The complete sequence is summarised in \cref{fig:msr-core-solution-workflow}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{solution_strategy.pdf}
+    \caption[Solution workflow for the coupled MSR core calculation]{Initialisation and outer partitioned iteration used to obtain the coupled stationary \ac{MSR} core state.
+    % Filled rounded boxes denote solver operations, square-cornered boxes denote data or state objects, and the diamond denotes the convergence decision. The solid and dashed enclosing frames group the initialisation and Picard stages, respectively. Variables inside solver blocks are calculated there, while labels beside arrows identify the quantities passed between stages.
+    }
+    \label{fig:msr-core-solution-workflow}
+\end{figure}
+\FloatBarrier

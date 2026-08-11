@@ -1,0 +1,183 @@
+\section{FreeFEM Benchmark Results}
+\label{sec:cnrs-freefem-results}
+The FreeFEM calculations presented below were originally reported in the PHYSOR conference paper \cite{Rosselli2026FreeFEMCavity}, and the complete dataset used for the comparison is available in \cite{rosselli_2025_freefem_msr_cavity}. They are compared with the benchmark results reported by the original participants \cite{Tiberga2020} and with the additional APOLLO3--TrioCFD calculations performed at CEA \cite{Greiner2023}. Because the participants use different meshes and, for neutronics, different angular approximations, the quantities reported below are code-to-code discrepancies rather than errors with respect to an exact solution.
+
+The symbol $\rho$ is used for both salt density and reactivity, with the intended meaning distinguished by context. In this section, reactivity is defined as
+\begin{equation}\label{eq:cnrs-reactivity}
+    \rho=1-\frac{1}{\keff}.
+\end{equation}
+Reactivities and reactivity changes are reported in \si{pcm} (\num{E-5}).
+
+\subsection{Calculation settings and scope}
+\label{subsec:cnrs-results-settings}
+The calculations desccribed in \cite{Rosselli2026FreeFEMCavity} used \texttt{P2} elements for the neutron fluxes, precursor concentrations and temperature, and were unstabilised: the transported scalar equations were solved with the standard Galerkin formulation, corresponding to $\tau_K=0$ in \cref{subsec:freefem-supg}. By contrast, this chapter discusses the improved implementation, which uses \texttt{P1} elements for these scalar fields and activates \ac{SUPG} stabilisation for the transported precursor concentrations and temperature. The corresponding updated results have not yet been published. The effects of the stabilisation are discussed qualitatively starting from Step~0.3.
+
+\paragraph{Current SUPG parameterisation.}
+For the current cavity implementation, the nonzero \ac{SUPG} parameter combines the element-wise advective, diffusive and reactive inverse time scales. Following the intrinsic-time and element-Péclet-number construction discussed in \cite{CodinaOnateCervera1992}, and using the smooth advective--diffusive coefficient proposed in \cite{Codina2000OrthogonalSubscales}, it is taken as
+\begin{equation}\label{eq:freefem-supg-tau}
+    \tau_K
+    =
+    \bqty{
+        \pqty{\frac{2\norm{u}}{h_K}}^2
+        + \pqty{\frac{4\varepsilon}{h_K^2}}^2
+        + r^2
+    }^{-1/2},
+\end{equation}
+where $h_K$ is the triangle diameter. The $r^2$ contribution extends the advective--diffusive expression by including the reaction time scale of the generic operator in \cref{eq:freefem-supg-operator}. This expression is used only when stabilisation is enabled; the conference-paper results reported below instead correspond to $\tau_K=0$, as stated above.
+
+No mesh is prescribed by the benchmark. The FreeFEM calculations use a uniform $100\times100$ square grid, with every square divided into two triangles, while the other participants employ their own spatial discretisations. Profiles are compared along the AA' and BB' cuts defined in \cref{fig:cnrs-cavity}. The comparison set comprises the CNRS SP$_1$ and SP$_3$ solvers, the PoliMi and PSI diffusion solvers, the TUD S$_2$ and S$_6$ solvers, and the CEA diffusion, SP$_3$ and S$_8$ solvers. The flow-only comparison includes CEA's TrioCFD.
+
+\subsection{Reference single-physics steps}
+\label{subsec:cnrs-results-reference}
+
+\subsubsection{Step 0.1: lid-driven flow}
+The FreeFEM velocity field is shown in \cref{fig:cnrs-step-01-streamlines}, and all four benchmark centreline velocity profiles are compared in \cref{fig:cnrs-step-01-profiles}. The profiles obtained by the different codes are qualitatively very close. Across the four components and cuts reported in \cref{tab:cnrs-step-01-discrepancies}, the relative $L^2$ discrepancies range from \SI{0.52}{\percent} to \SI{1.30}{\percent}; the largest is obtained against PSI for $u_y$ along BB'. The $100\times100$ mesh was consequently retained for the remaining calculations.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/benchmark/01/step01_streamlines.pdf}
+    \caption[Step 0.1 FreeFEM velocity field]{Step 0.1 FreeFEM velocity field and streamlines.}
+    \label{fig:cnrs-step-01-streamlines}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/benchmark/01/step01_velocity_cuts_2x2.pdf}
+    \caption[Step 0.1 centreline velocity profiles]{Step 0.1 comparison of both velocity components along the AA' and BB' centreline cuts.}
+    \label{fig:cnrs-step-01-profiles}
+\end{figure}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Step 0.1: relative $L^2$ discrepancies, in \si{\percent}, between FreeFEM and the comparison codes for the centreline velocity profiles.}
+    \label{tab:cnrs-step-01-discrepancies}
+    \begin{tabularx}{\linewidth}{l*{5}{Z}}
+        \toprule
+        Quantity               & CNRS & PoliMi & PSI  & TUD  & TrioCFD \\
+        \midrule
+        $u_x\pqty{\text{AA'}}$ & 1.11 & 0.92   & 0.55 & 1.16 & 0.68    \\
+        $u_y\pqty{\text{AA'}}$ & 0.81 & 0.70   & 0.52 & 0.88 & 0.69    \\
+        $u_x\pqty{\text{BB'}}$ & 0.67 & 1.16   & 0.80 & 0.69 & 0.82    \\
+        $u_y\pqty{\text{BB'}}$ & 0.71 & 0.97   & 1.30 & 0.86 & 1.12    \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+As an additional check, the momentum advection was also treated with FreeFEM's characteristic-Galerkin \texttt{convect} operator. Its velocity solution differed from the Newton solution by less than \SI{0.01}{\percent} for this case. This agreement supports the stationary flow calculation, although \texttt{convect} is not retained in the common solver formulation for the reasons discussed in \cref{subsec:freefem-supg}.
+
+\subsubsection{Step 0.2: static neutronics}
+The calculated fission-power density is shown in \cref{fig:cnrs-step-02-power}, and the fission-rate profile along AA' is compared in \cref{fig:cnrs-step-02-profile}. The comparison includes diffusion models as well as SP$_N$ and S$_N$ transport approximations, so a part of the observed spread is attributable to the angular model rather than to the FreeFEM discretisation alone.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/benchmark/02/step02_power_heatmap.pdf}
+    \caption[Step 0.2 FreeFEM fission-power density]{Step 0.2 FreeFEM fission-power density.}
+    \label{fig:cnrs-step-02-power}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.7\linewidth]{figures/benchmark/02/step02_fission_rate_AA.pdf}
+    \caption[Step 0.2 fission-rate profile]{Step 0.2 comparison of the fission-rate profile along AA'.}
+    \label{fig:cnrs-step-02-profile}
+\end{figure}
+
+The relative profile discrepancies in \cref{tab:cnrs-profile-discrepancies} remain below \SI{1}{\percent}, ranging from \SI{0.11}{\percent} against CEA-diff to \SI{0.79}{\percent} against PoliMi. The absolute reactivities in \cref{tab:cnrs-reactivities} span \SI{353.7}{\pcm} to \SI{584.5}{\pcm} across all models. FreeFEM gives \SI{465.9}{\pcm}, only \SI{0.1}{\pcm} below CEA-diff, which uses the closest neutronics approximation and the same spatial mesh.
+
+\subsubsection{Step 0.3: energy equation}
+The temperature field is shown in \cref{fig:cnrs-step-03-temperature}, and the AA' and BB' comparisons are shown in \cref{fig:cnrs-step-03-profiles}. The AA' discrepancies range from \SI{0.09}{\percent} to \SI{0.22}{\percent}, while those along BB' range from \SI{0.22}{\percent} to \SI{0.43}{\percent}. FreeFEM predicts a slightly lower temperature near the top centre of the cavity. The enlarged centreline profile also reveals small spatial oscillations in this unstabilised calculation, consistently with the use of $\tau_K=0$.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/benchmark/03/step03_temperature_heatmap.pdf}
+    \caption[Step 0.3 FreeFEM temperature field]{Step 0.3 FreeFEM temperature field.}
+    \label{fig:cnrs-step-03-temperature}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/benchmark/03/step03_temperature_cuts.pdf}
+    \caption[Step 0.3 centreline temperature profiles]{Step 0.3 comparison of the temperature profiles along the AA' and BB' centreline cuts.}
+    \label{fig:cnrs-step-03-profiles}
+\end{figure}
+\FloatBarrier
+
+\subsection{Coupled steps}
+\label{subsec:cnrs-results-coupled}
+
+\subsubsection{Step 1.1: precursor transport}
+The total precursor activity density $\sum_i\lambda_i c_i$ is shown in \cref{fig:cnrs-step-11-activity}, and the AA' and BB' comparisons are shown in \cref{fig:cnrs-step-11-profiles}. Because the precursor equations and the energy equation are both of diffusion--advection--reaction type and use the same prescribed velocity, the activity-density field resembles the Step 0.3 temperature field. The profiles agree reasonably with the comparison codes, although the unstabilised FreeFEM solution again displays small oscillations along BB'.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{figures/benchmark/11/step11_dnp_activity_heatmap.pdf}
+    \caption[Step 1.1 FreeFEM precursor activity density]{Step 1.1 FreeFEM total \ac{DNP} activity density.}
+    \label{fig:cnrs-step-11-activity}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/benchmark/11/step11_dnp_activity_cuts.pdf}
+    \caption[Step 1.1 centreline precursor-activity profiles]{Step 1.1 comparison of the total \ac{DNP} activity-density profiles along the AA' and BB' centreline cuts.}
+    \label{fig:cnrs-step-11-profiles}
+\end{figure}
+\FloatBarrier
+
+The activity discrepancies range from \SI{0.54}{\percent} to \SI{1.09}{\percent} along AA' and from \SI{0.94}{\percent} to \SI{1.51}{\percent} along BB'. Precursor circulation produces a FreeFEM reactivity change $\eval{\Delta\rho}^{1.1}_{0.2}=\SI{-59.3}{\pcm}$, compared with values between \SI{-60.7}{\pcm} and \SI{-63.0}{\pcm} for the other codes. The smaller magnitude of the FreeFEM effect is consistent with the remaining differences in the precursor distribution.
+
+\subsubsection{Step 1.2: temperature feedback at fixed velocity}
+Step 1.2 closes the neutronics--temperature feedback loop while retaining $u^{0.1}$. Temperature discrepancies remain between \SI{0.08}{\percent} and \SI{0.43}{\percent}. The relative discrepancies in the fission-rate change are larger: \SI{1.08}{\percent}--\SI{3.47}{\percent} along AA' and \SI{0.94}{\percent}--\SI{2.67}{\percent} along BB', as illustrated in \cref{fig:cnrs-step-12-results}. This is likely due to the accumulation of discrepancies already observed in Steps 0.3 and 1.1.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.48\linewidth]{PHYSOR2026/Cavity/Step_1.2/Delta_fisrate_AA_all.pdf}\hfill
+    \includegraphics[width=0.48\linewidth]{PHYSOR2026/Cavity/Step_1.2/Delta_fisrate_BB_all.pdf}
+    \caption[Step 1.2 fission-rate feedback results]{Step 1.2 comparison of the fission-rate change $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}$ along AA' (left) and BB' (right).}
+    \label{fig:cnrs-step-12-results}
+\end{figure}
+
+FreeFEM calculates $\eval{\Delta\rho}^{1.2}_{1.1}=\SI{-1144.5}{\pcm}$. This differs by \SI{2.9}{\pcm} from CEA-diff and by only \SI{0.7}{\pcm} from TUD-S$_2$. The much greater magnitude of this change than the approximately \SI{60}{\pcm} precursor-circulation effect confirms that temperature feedback dominates the reactivity response in this configuration.
+
+\subsubsection{Step 1.3: buoyancy-driven coupled state}
+The complete buoyancy-driven state is illustrated in \cref{fig:cnrs-step-13-fields}. Temperature is particularly consistent across the comparison set, with discrepancies no greater than \SI{0.16}{\percent}. The largest velocity discrepancy is \SI{2.13}{\percent} for $u_x$ along AA', while the largest precursor-activity discrepancy is \SI{2.58}{\percent} along BB'. These maxima occur against different reference codes and may reflect differences in both the coupled solution strategies and neutronics models.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.44\linewidth]{PHYSOR2026/Cavity/Step_1.3/streamlines.pdf}\hfill
+    \includegraphics[width=0.44\linewidth]{PHYSOR2026/Cavity/Step_1.3/temperature.pdf}
+
+    \medskip
+    \includegraphics[width=0.44\linewidth]{PHYSOR2026/Cavity/Step_1.3/power.pdf}\hfill
+    \includegraphics[width=0.44\linewidth]{PHYSOR2026/Cavity/Step_1.3/lambdaC.pdf}
+    \caption[Step 1.3 FreeFEM coupled fields]{Step 1.3 FreeFEM coupled fields. Top: velocity streamlines and temperature. Bottom: fission-power density and total \ac{DNP} activity density.}
+    \label{fig:cnrs-step-13-fields}
+\end{figure}
+
+The resulting reactivity change is $\eval{\Delta\rho}^{1.3}_{0.2}=\SI{-1205.0}{\pcm}$. It is within \SI{1.2}{\pcm} of CEA-diff, whereas the complete comparison set spans \SI{-1227.0}{\pcm} to \SI{-1183.8}{\pcm}. The profile discrepancies for Steps 0.2--1.3 are collected in \cref{tab:cnrs-profile-discrepancies}.
+
+\input{chapters/benchmark_cnrs/profile_discrepancies}
+\FloatBarrier
+
+\subsubsection{Step 1.4: fully coupled parameter sweep}
+For the case $u_\text{lid}=\SI{0.5}{\metre\per\second}$ and $P_\text{fis}=\SI{1}{\giga\watt}$, FreeFEM gives $\eval{\Delta\rho}^{1.4}_{0.2}=\SI{-1190.2}{\pcm}$. The corresponding CEA-diff value is \SI{-1191.4}{\pcm}, a difference of \SI{1.2}{\pcm}; the TUD-S$_2$ and TUD-S$_6$ values differ from FreeFEM by \SI{2.8}{\pcm} and \SI{20.5}{\pcm}, respectively. The results for this case and the preceding reactivity comparisons are collected in \cref{tab:cnrs-reactivities}.
+
+The discrepancy surfaces over all 30 parameter combinations are shown in \cref{fig:cnrs-step-14-reactivity}. Relative to CEA-diff, the discrepancy grows with lid velocity at low power but decreases as the prescribed power increases. The difference from TUD-S$_2$ remains of the order of a few pcm with comparatively weak parameter dependence. By contrast, the magnitude of the difference from TUD-S$_6$ increases strongly with power and only weakly with lid velocity, consistently with the different neutronics approximations.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.58\linewidth]{PHYSOR2026/Cavity/Step_1.4/FFvsCEA-diff.pdf}
+
+    \medskip
+    \includegraphics[width=0.47\linewidth]{PHYSOR2026/Cavity/Step_1.4/FF_vs_TUD-S2.pdf}\hfill
+    \includegraphics[width=0.47\linewidth]{PHYSOR2026/Cavity/Step_1.4/FF_vs_TUD-S6.pdf}
+    \caption[Step 1.4 reactivity discrepancies]{Step 1.4 reactivity discrepancies, defined as the FreeFEM value minus the comparison-code value, over the lid-velocity and power parameter grid. Top: CEA-diff. Bottom: TUD-S$_2$ (left) and TUD-S$_6$ (right).}
+    \label{fig:cnrs-step-14-reactivity}
+\end{figure}
+
+\input{chapters/benchmark_cnrs/reactivities}
+\FloatBarrier
+
+\subsection{Interim assessment}
+The available results provide a consistent code-to-code verification of the staged FreeFEM implementation. Temperature discrepancies do not exceed \SI{0.43}{\percent} in any reported step, and most other profile discrepancies remain below \SI{2}{\percent}. The principal exceptions are the Step 1.2 fission-rate change, which reaches \SI{3.47}{\percent}, and selected Step 1.3 velocity and precursor profiles, which reach \SI{2.13}{\percent} and \SI{2.58}{\percent}, respectively. Reactivity changes are especially close to the CEA diffusion calculation, whose physical and spatial approximations most closely resemble those used in FreeFEM.
+
+These comparisons verify implementation consistency against independent codes; they do not constitute experimental validation. Together with the small oscillations observed in the unstabilised fields, they also identify advection-dominated temperature and precursor transport as a principal candidate for numerical reassessment when the benchmark is regenerated with the current finite element spaces and the optional \ac{SUPG} treatment.
