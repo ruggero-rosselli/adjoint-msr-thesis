@@ -57,37 +57,35 @@ An updated version of \cref{fig:simple_loop} taking into account these modelling
   \caption{Schematic of the 1D fuel salt loop.}
   \label{fig:loop}
 \end{figure}
-A mesh convergence study is performed, and in the following a uniform meshing of \num{60000} cells is used, yielding a $\keff = \num{1.06321}$. The calculated neutron fluxes and \ac{DNP} groups activities are shown in \Cref{fig:MSFR_fluxes,fig:MSFR_DNP_activities}.
-The produced and exchanged power profiles and the salt temperature profile obtained are shown in \Cref{fig:MSFR_profiles}. The fixed point scheme convergence is shown in \Cref{fig:MSFR_convergence}, where the residual for $\keff$ is defined as $\frac{\abs{\keff^{n+1} - \keff^n}}{\keff^n}$ and the residuals for any other spatial variable $\xi$ are defined as $\frac{\norm{\xi^{n+1} - \xi^n}_{L^2}}{\norm{\xi^n}_{L^2}}$.
+A mesh convergence study is performed, and in the following a uniform meshing of \num{60000} cells is used, yielding a $\keff = \num{1.06321}$.
+% The calculated neutron fluxes and \ac{DNP} groups activities are shown in \Cref{fig:MSFR_fluxes,fig:MSFR_DNP_activities}.
+\Cref{fig:MSFR_fluxes} shows the calculated neutron fluxes, which are centered in the core region and decrease in the inactive regions. \Cref{fig:MSFR_DNP_activities} shows the calculated \ac{DNP} activities; the shorter lived groups are more concentrated in the core region, while the longer lived groups are transported by the flow and are more skewed towards the outlet of the core region.
+The produced and exchanged power profiles and the salt temperature profile obtained are shown in \Cref{fig:MSFR_profiles}. The power produced greatly resembles the neutron flux distributions from \Cref{fig:MSFR_fluxes}, but drops abruptly at the core interfaces, since the fission cross section drops to zero. Outside the core region, however, the power is small but not zero, due to the decay of the \acp{DHP}. The power exchanged at the heat exchanger follows a spatial negative exponential profile, as expected from \Cref{eq:energy_conservation}. The temperature increases greatly in the core region, where most of the power is produced, keeps increasing slightly in the ``hot leg'', due to the decay of the \acp{DHP}, and then decreases in the heat exchanger region, where the heat is transferred to the secondary loop.
+The fixed point scheme convergence is shown in \Cref{fig:MSFR_convergence}, where the residual for $\keff$ is defined as $\frac{\abs{\keff^{n+1} - \keff^n}}{\keff^n}$ and the residuals for any other spatial variable $\xi$ are defined as $\frac{\norm{\xi^{n+1} - \xi^n}_{L^2}}{\norm{\xi^n}_{L^2}}$.
 The problem converges rapidly, with the residuals decreasing by several orders of magnitude in only a few iterations.
 \begin{figure}[htb]
   \centering
-  \begin{minipage}[b]{0.45\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_all_flux_groups}
-    \caption{Calculated neutron fluxes.}
-    \label{fig:MSFR_fluxes}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.53\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_all_dnp_groups}
-    \caption{Calculated \ac{DNP} activities.}
-    \label{fig:MSFR_DNP_activities}
-  \end{minipage}
-  \begin{minipage}[b]{0.52\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_coupled_power_temperature}
-    \caption{Calculated power densities and temperature profiles.}
-    \label{fig:MSFR_profiles}
-  \end{minipage}
-  \hfill
-  \begin{minipage}[b]{0.47\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_coupled_residuals}
-    \caption{Convergence of the direct problem solution.}
-    \label{fig:MSFR_convergence}
-  \end{minipage}
+  \includegraphics[width=0.6\linewidth]{msr1d_all_flux_groups}
+  \caption{Calculated neutron fluxes.}
+  \label{fig:MSFR_fluxes}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{msr1d_all_dnp_groups}
+  \caption{Calculated \ac{DNP} activities.}
+  \label{fig:MSFR_DNP_activities}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{msr1d_coupled_power_temperature}
+  \caption{Calculated power densities and temperature profiles.}
+  \label{fig:MSFR_profiles}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{msr1d_coupled_residuals}
+  \caption{Convergence of the direct problem solution.}
+  \label{fig:MSFR_convergence}
 \end{figure}
 
 \subsection{Adjoint Problem Solution}\label{subsec:adjoint_problem_solution}
@@ -113,32 +111,27 @@ A further observation is that performing sub-iterations in \Cref{eq:1D_MSR_adjoi
 The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown in \Cref{fig:MSFR_adjoint_fluxes,fig:MSFR_adjoint_DNP_activities}, while the adjoint temperature and \acp{DHP} profiles are shown in \Cref{fig:MSFR_adjoint_temperature}.
 \begin{figure}[htb]
   \centering
-  \begin{minipage}{0.49\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_adjoint_results}
-    \caption{Convergence of the adjoint problem solution.}
-    \label{fig:MSFR_adjoint_convergence}
-  \end{minipage}
-  \hfill
-  \begin{minipage}{0.49\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_all_adjoint_flux_groups}
-    \caption{Calculated adjoint neutron fluxes.}
-    \label{fig:MSFR_adjoint_fluxes}
-  \end{minipage}
-  \begin{minipage}{0.49\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_all_adjoint_dnp_groups}
-    \caption{Calculated adjoint \ac{DNP} concentrations.}
-    \label{fig:MSFR_adjoint_DNP_activities}
-  \end{minipage}
-  \hfill
-  \begin{minipage}{0.49\textwidth}
-    \centering
-    \includegraphics[width=\textwidth]{msr1d_adjoint_temp_dhps}
-    \caption{Calculated adjoint temperature and \ac{DHP} concentrations profiles.}
-    \label{fig:MSFR_adjoint_temperature}
-  \end{minipage}
+  \includegraphics[width=0.6\linewidth]{msr1d_adjoint_results}
+  \caption{Convergence of the adjoint problem solution.}
+  \label{fig:MSFR_adjoint_convergence}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{msr1d_all_adjoint_flux_groups}
+  \caption{Calculated adjoint neutron fluxes.}
+  \label{fig:MSFR_adjoint_fluxes}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{msr1d_all_adjoint_dnp_groups}
+  \caption{Calculated adjoint \ac{DNP} concentrations.}
+  \label{fig:MSFR_adjoint_DNP_activities}
+\end{figure}
+\begin{figure}[htb]
+  \centering
+  \includegraphics[width=0.6\linewidth]{msr1d_adjoint_temp_dhps}
+  \caption{Calculated adjoint temperature and \ac{DHP} concentrations profiles.}
+  \label{fig:MSFR_adjoint_temperature}
 \end{figure}
 \begin{remark}
   According to \cref{lem:lagrange_multiplier_sensitivity}, the adjoint variables express the sensitivity of the response function $j\pqty{\keff}$ to changes of the levels of the constraints, \cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors,eq:1D_MSR_power_constraint,eq:decay_heat_balance,eq:energy_conservation}. Their units in \cref{fig:MSFR_adjoint_fluxes,fig:MSFR_adjoint_DNP_activities,fig:MSFR_adjoint_temperature} reflect this.
