@@ -2,8 +2,8 @@
 The 1D MSR model was implemented in python using the \texttt{scipy.sparse} module. A finite volumes (P0) scheme is used hereafter, with a uniform mesh and upwind advection. All the equations are solved on the whole domain $\Omega$, with periodic boundary conditions hard-coded in the discretized operators.
 
 \subsection{Direct Problem Solution}\label{subsec:direct_problem_solution}
-To solve the neutronics eigenvalue problem given by \Cref{eq:1D_MSR_matrix_form}, a dedicated method assembles the global matrices $A$ and $F$ (i.e. for all energy and \ac{DNP} groups). The \texttt{scipy.sparse.linalg.eigs} function then returns the eigenvalue $\keff$ and eigenvector $\varphi$.
-On the other hand, the source problems given by \Cref{eq:decay_heat_balance,eq:energy_conservation} are simply solved using the \texttt{scipy.sparse.linalg.spsolve} function for each balance equation.
+To solve the neutronics eigenvalue problem given by \cref{eq:1D_MSR_matrix_form}, a dedicated method assembles the global matrices $A$ and $F$ (i.e. for all energy and \ac{DNP} groups). The \texttt{scipy.sparse.linalg.eigs} function then returns the eigenvalue $\keff$ and eigenvector $\varphi$.
+On the other hand, the source problems given by \cref{eq:decay_heat_balance,eq:energy_conservation} are simply solved using the \texttt{scipy.sparse.linalg.spsolve} function for each balance equation.
 The neutronics and thermal hydraulics are coupled via a fixed-point iteration scheme, which runs until convergence of all the problem's variables $\keff, \varphi, d, T$.
 
 \subsubsection{MSFR data}\label{subsubsec:MSFR_data}
@@ -12,7 +12,7 @@ It has been verified that the macroscopic cross sections are linearly dependent 
 \begin{equation}\label{eq:temperature_dependence}
   \Sigma^g_r\pqty{T} = \Sigma^g_r\pqty{T_\text{ref}}\pqty{1 - \alpha_T\pqty{T - T_\text{ref}}} \quad \text{with } \alpha_T = \SI{2.0e-4}{\per\kelvin}.
 \end{equation}
-Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some reasonable 1D-equivalent fuel circuit parameters were chosen, in order to reproduce some of the actually known 3D parameters. For instance, the 1D core length and circulation velocity $u$ are chosen to yield the 3D circulation time of \SI{4}{\second}. Some of the reference parameters are summarized in \Cref{tab:MSFR_3D_data}.
+Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some reasonable 1D-equivalent fuel circuit parameters were chosen, in order to reproduce some of the actually known 3D parameters. For instance, the 1D core length and circulation velocity $u$ are chosen to yield the 3D circulation time of \SI{4}{\second}. Some of the reference parameters are summarized in \cref{tab:MSFR_3D_data}.
 \begin{table}[htb]
   \caption{Known MSFR data \cite{Brovchenko2019}.}
   \begin{tabularx}{\columnwidth}{XXXX}
@@ -34,7 +34,7 @@ To model the ``active'' and inactive regions of the circuit, the homogeneous-sal
      & x\in\Omega\setminus\bqty{x_\text{in},x_\text{out}}.
   \end{cases}
 \end{equation}
-Similarly, to model the heat exchanger, the coefficient $H$ in \Cref{eq:energy_conservation} is set to zero outside the heat exchanger region. Away from the two core interfaces, the total cross sections $\pqty{\Sigma_t^g}_{g=1,\dots,G}$ are therefore defined piecewise by
+Similarly, to model the heat exchanger, the coefficient $H$ in \cref{eq:energy_conservation} is set to zero outside the heat exchanger region. Away from the two core interfaces, the total cross sections $\pqty{\Sigma_t^g}_{g=1,\dots,G}$ are therefore defined piecewise by
 \begin{equation}\label{eq:sigma_t}
   \Sigma_t^g\pqty{x}
   = \begin{cases}
@@ -53,15 +53,15 @@ so that they are also discontinuous.
 An updated version of \cref{fig:simple_loop} taking into account these modelling choices is shown in \cref{fig:loop}.
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.8\linewidth]{loop.pdf}
+  \includegraphics[width=0.6\linewidth]{loop.pdf}
   \caption{Schematic of the 1D fuel salt loop.}
   \label{fig:loop}
 \end{figure}
 A mesh convergence study is performed, and in the following a uniform meshing of \num{60000} cells is used, yielding a $\keff = \num{1.06321}$.
-% The calculated neutron fluxes and \ac{DNP} groups activities are shown in \Cref{fig:MSFR_fluxes,fig:MSFR_DNP_activities}.
+% The calculated neutron fluxes and \ac{DNP} groups activities are shown in \cref{fig:MSFR_fluxes,fig:MSFR_DNP_activities}.
 \Cref{fig:MSFR_fluxes} shows the calculated neutron fluxes, which are centered in the core region and decrease in the inactive regions. \Cref{fig:MSFR_DNP_activities} shows the calculated \ac{DNP} activities; the shorter lived groups are more concentrated in the core region, while the longer lived groups are transported by the flow and are more skewed towards the outlet of the core region.
-The produced and exchanged power profiles and the salt temperature profile obtained are shown in \Cref{fig:MSFR_profiles}. The power produced greatly resembles the neutron flux distributions from \Cref{fig:MSFR_fluxes}, but drops abruptly at the core interfaces, since the fission cross section drops to zero. Outside the core region, however, the power is small but not zero, due to the decay of the \acp{DHP}. The power exchanged at the heat exchanger follows a spatial negative exponential profile, as expected from \Cref{eq:energy_conservation}. The temperature increases greatly in the core region, where most of the power is produced, keeps increasing slightly in the ``hot leg'', due to the decay of the \acp{DHP}, and then decreases in the heat exchanger region, where the heat is transferred to the secondary loop.
-The fixed point scheme convergence is shown in \Cref{fig:MSFR_convergence}, where the residual for $\keff$ is defined as $\frac{\abs{\keff^{n+1} - \keff^n}}{\keff^n}$ and the residuals for any other spatial variable $\xi$ are defined as $\frac{\norm{\xi^{n+1} - \xi^n}_{L^2}}{\norm{\xi^n}_{L^2}}$.
+The produced and exchanged power profiles and the salt temperature profile obtained are shown in \cref{fig:MSFR_profiles}. The power produced greatly resembles the neutron flux distributions from \cref{fig:MSFR_fluxes}, but drops abruptly at the core interfaces, since the fission cross section drops to zero. Outside the core region, however, the power is small but not zero, due to the decay of the \acp{DHP}. The power exchanged at the heat exchanger follows a spatial negative exponential profile, as expected from \cref{eq:energy_conservation}. The temperature increases greatly in the core region, where most of the power is produced, keeps increasing slightly in the ``hot leg'', due to the decay of the \acp{DHP}, and then decreases in the heat exchanger region, where the heat is transferred to the secondary loop.
+The fixed-point scheme convergence is shown in \cref{fig:MSFR_convergence}, where the residual for $\keff$ is defined as $\frac{\abs{\keff^{n+1} - \keff^n}}{\keff^n}$ and the residuals for any other spatial variable $\xi$ are defined as $\frac{\norm{\xi^{n+1} - \xi^n}_{L^2}}{\norm{\xi^n}_{L^2}}$.
 The problem converges rapidly, with the residuals decreasing by several orders of magnitude in only a few iterations.
 \begin{figure}[htb]
   \centering
@@ -95,20 +95,20 @@ First, we perform a preliminary calculation of the adjoint \textit{eigenvalue} p
   A^*\varphi^*_0 = \frac{1}{\keff^*}F^*\varphi^*_0
 \end{equation}
 solving for the fundamental eigenvalue $\keff^*$ and eigenvector $\varphi^*_0$. Obtaining $\keff^*=\keff$ verifies the adjoint problem's implementation. This also allows us to calculate $\ker\pqty{A^* - \frac{1}{\keff}F^*} = \spn\Bqty{\varphi^*_0}$.
-Then, \Cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal,eq:1D_MSR_adjoint_keff} are solved iteratively.
-In particular, since the operator $\pqty{A^* - \frac{1}{\keff}F^*}$ is non-invertible, the neutronics \Cref{eq:1D_MSR_adjoint_neutronic} is solved for $\varphi^*$ via sub-iterations:
+Then, \cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal,eq:1D_MSR_adjoint_keff} are solved iteratively by the following fixed-point algorithm.
+Since the operator $\pqty{A^* - \frac{1}{\keff}F^*}$ is non-invertible, the neutronics \cref{eq:1D_MSR_adjoint_neutronic} is solved for $\varphi^*$ via sub-iterations:
 \begin{equation}\label{eq:1D_MSR_adjoint_neutronic_subiterations}
   \pqty{A^* - \frac{\pqty{1-\varepsilon}}{\keff}F^*} \varphi^{*,\pqty{n+1}} = \frac{\varepsilon}{\keff}F^*\varphi^{*,\pqty{n}} + \textcolor{black}{\pdv{p}{\varphi}s^*\pqty{T^*} + F_h^* d^*}.
 \end{equation}
 where $\varepsilon \in \left(0,1\right]$ is an eigenvalue shift that makes the LHS operator invertible. In particular, for $\varepsilon=1$, the LHS operator simply becomes $A^*$. This choice leads to a slow but stable convergence. On the other hand, for $\varepsilon\rightarrow 0$, while the LHS operator becomes singular, the convergence is achieved faster. A value of $\varepsilon = \num{1.0e-2}$ is retained for a good balance between convergence speed and numerical precision.
-Then \Cref{eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} are solved for $d^*$ and $T^*$, respectively.
-The normalization constraint \Cref{eq:1D_MSR_adjoint_keff} is imposed at each iteration.
-In practice, the response function $j\pqty{\keff}$ must be defined to evaluate $j^\prime\pqty{\keff}$ in \Cref{eq:1D_MSR_adjoint_keff}. Choosing the reactivity $j\pqty{\keff}=1-\frac{1}{\keff}$ gives $j^\prime\pqty{\keff}=\frac{1}{\keff^2}$, so the normalization becomes $f\pqty{\varphi,\varphi^*}=-1$.
-The adjoint problem is solved for the \ac{MSFR} case, using the problem data and the direct problem solution $\pqty{\keff, \varphi, d, T}$ obtained previously. Its convergence is shown in \Cref{fig:MSFR_adjoint_convergence}.
+Then \cref{eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} are solved for $d^*$ and $T^*$, respectively.
+The normalisation constraint \cref{eq:1D_MSR_adjoint_keff} is imposed at each iteration by multiplying the current values of $\pqty{\varphi^*,d^*,T^*,P^*}$ by a common constant.
+In practice, the response function $j\pqty{\keff}$ must be defined to evaluate $j^\prime\pqty{\keff}$ in \cref{eq:1D_MSR_adjoint_keff}. Choosing the reactivity $j\pqty{\keff}=1-\frac{1}{\keff}$ gives $j^\prime\pqty{\keff}=\frac{1}{\keff^2}$, so the normalisation becomes $f\pqty{\varphi,\varphi^*}=-1$.
+The adjoint problem is solved for the \ac{MSFR} case, using the problem data and the direct problem solution $\pqty{\keff, \varphi, d, T}$ obtained previously. Its convergence is shown in \cref{fig:MSFR_adjoint_convergence}.
 It is noted that the adjoint problem with $\varepsilon = \num{1.0e-2}$ requires a few more iterations to converge to the same tolerance as the direct problem, with only slightly worse convergence rate.
-Some dependence on the initial guess is also observed: using the eigenvector $\varphi^*_0$ as an initial guess for the adjoint neutronics \Cref{eq:1D_MSR_adjoint_neutronic} slightly reduces the calculation time.
-A further observation is that performing sub-iterations in \Cref{eq:1D_MSR_adjoint_neutronic_subiterations} until convergence at each main iteration of the fixed-point scheme is not necessary. In fact, entirely avoiding sub-iterations yields a similar convergence rate, with only a slightly higher number of main iterations to reach convergence, but reducing the overall computation time.
-The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown in \Cref{fig:MSFR_adjoint_fluxes,fig:MSFR_adjoint_DNP_activities}, while the adjoint temperature and \acp{DHP} profiles are shown in \Cref{fig:MSFR_adjoint_temperature}.
+Some dependence on the initial guess is also observed: using the eigenvector $\varphi^*_0$ as an initial guess for the adjoint neutronics \cref{eq:1D_MSR_adjoint_neutronic} slightly reduces the calculation time.
+A further observation is that performing sub-iterations in \cref{eq:1D_MSR_adjoint_neutronic_subiterations} until convergence at each main iteration of the fixed-point scheme is not necessary. In fact, entirely avoiding sub-iterations yields a similar convergence rate, with only a slightly higher number of main iterations to reach convergence, but reducing the overall computation time.
+The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown in \cref{fig:MSFR_adjoint_fluxes,fig:MSFR_adjoint_DNP_activities}, while the adjoint temperature and \acp{DHP} profiles are shown in \cref{fig:MSFR_adjoint_temperature}.
 \begin{figure}[htb]
   \centering
   \includegraphics[width=0.6\linewidth]{msr1d_adjoint_results}
@@ -138,22 +138,26 @@ The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown i
 \end{remark}
 
 \subsection{Sensitivity Calculation}\label{subsec:sensitivity_calculation}
-The adjoint sensitivities of the response function $j\pqty{\keff} = 1 - \frac{1}{\keff}$ are calculated using \Cref{eq:1D_MSR_sensitivity} for various input parameters, and compared to \acf{FD} calculations, which are taken as reference. An appropriate perturbation size is chosen for each parameter to ensure that the calculated \ac{FD} sensitivities are not affected by numerical noise (if the perturbation size is too small) or nonlinear effects (if the perturbation size is too large). For most parameters, the perturbation size is taken as \num{e-4} times the nominal parameter value.
-To be able to compare sensitivities to different parameters (with different units), we define the normalized sensitivity $S_\alpha$ by multiplying by the nominal parameter value:
+The adjoint sensitivities of the response function $j\pqty{\keff} = 1 - \frac{1}{\keff}$ are calculated using \cref{eq:1D_MSR_sensitivity} for various input parameters, and compared to \acf{FD} calculations, which are taken as reference. An appropriate perturbation size is chosen for each parameter to ensure that the calculated \ac{FD} sensitivities are not affected by numerical noise (if the perturbation size is too small) or nonlinear effects (if the perturbation size is too large). For most parameters, the perturbation size is taken as \num{e-4} times the nominal parameter value.
+To be able to compare sensitivities to different parameters (with different units), we write $\widetilde{j}\pqty{\alpha}=j\pqty{\keff\pqty{\alpha}}$ and define the normalised sensitivity $S_\alpha$ by multiplying its derivative by the nominal parameter value:
 \begin{equation}
-  S_\alpha \coloneq \dv{j\pqty{\keff}}{\alpha}\cdot \alpha.
+  S_\alpha \coloneq \dv{\widetilde{j}}{\alpha}\cdot \alpha.
 \end{equation}
-For all parameters $\alpha$, then, $S_\alpha$ has the same unit as the response function $j\pqty{\keff}$. In this case, since $j\pqty{\keff}$ is a reactivity, we decided to express $S_\alpha$ in \si{\pcm}.
+For all parameters $\alpha$, then, $S_\alpha$ has the same unit as the response function $j\pqty{\keff}$. In this case, since $j\pqty{\keff}$ is a reactivity, we express $S_\alpha$ in \si{\pcm}.
 
 \subsubsection{Example of sensitivity calculation: core length}\label{subsubsec:example_sensitivity_core_length}
-To demonstrate an example of a sensitivity calculation using \Cref{eq:1D_MSR_sensitivity}, let us consider the particular case of the sensitivity of the reactivity $j\pqty{\keff}$ to the core length $\ell_\text{core}$. To perturb this parameter, we assume for simplicity that only the position of the core outlet $x_\text{out}$ is perturbed, while the position of its inlet $x_\text{in}$ and the total length of the circuit $\ell_\text{tot}$ are left unchanged, so that $\pdv{\ell_\text{core}} = \pdv{x_\text{out}}$. Let us remind that in our model, the impact of $\ell_\text{core}$ is on the fission cross sections, which are set to zero outside the core region.
+To demonstrate an example of a sensitivity calculation using \cref{eq:1D_MSR_sensitivity}, let us consider the particular case of the sensitivity of the reactivity $\widetilde{j}$ to the core length $\ell_\text{core}$. To perturb this parameter, we assume for simplicity that only the position of the core outlet $x_\text{out}$ is perturbed, while the position of its inlet $x_\text{in}$ and the total length of the circuit $\ell_\text{tot}$ are left unchanged, so that $\pdv{\ell_\text{core}} = \pdv{x_\text{out}}$. In our model, this displaces the discontinuity in the fission cross sections and, through \cref{eq:sigma_t}, the discontinuities in the total cross sections and diffusion coefficients.
 Let us first consider a simple bilinear form
 \begin{equation}
   m\pqty{\ell_\text{core}; \phi, \phi^*} \coloneq \int_\Omega \phi^* \Sigma_f \phi \dd{x}
 \end{equation}
 with
 \begin{equation}
-  \Sigma_f\pqty{x; \ell_\text{core}} = \mathds{1}\pqty{x_\text{in} + \ell_\text{core} - x} \hat{\Sigma}_f\pqty{x} = \mathds{1}\pqty{x_\text{out} - x} \hat{\Sigma}_f\pqty{x},
+  \Sigma_f\pqty{x; \ell_\text{core}}
+  = \mathds{1}\pqty{x-x_\text{in}}
+  \mathds{1}\pqty{x_\text{in} + \ell_\text{core} - x}
+  \widehat{\Sigma}_f\pqty{x},
+  \qquad x_\text{out}=x_\text{in}+\ell_\text{core},
 \end{equation}
 where $\mathds{1}$ is the Heaviside step function, defined by
 \begin{equation}
@@ -163,20 +167,22 @@ where $\mathds{1}$ is the Heaviside step function, defined by
     1, & z > 0.
   \end{cases}
 \end{equation}
-Its value at $z=0$ is irrelevant here. The function $\hat{\Sigma}_f$ is a continuous fission cross section (which still depends on the position $x$ via the temperature $T$ due to feedback effects).
-Then, the partial derivative of this bilinear form with respect to $\ell_\text{core}$ is
+Its value at $z=0$ is irrelevant here. The function $\widehat{\Sigma}_f$ is a continuous fission cross section, which still depends on the position $x$ via the temperature $T$ due to feedback effects. Here and below, the partial parameter derivative keeps the direct and adjoint fields fixed, and the superscripts $^-$ and $^+$ denote one-sided traces from the core and loop sides of the interface, respectively. Since the inlet is fixed, the only dependence on $\ell_\text{core}$ is through the moving outlet $x_\text{out}$. Splitting the integral at this interface and using $\pdv{\ell_\text{core}}=\pdv{x_\text{out}}$ therefore gives
 \begin{align}
-  \pdv{m}{\ell_\text{core}} & = \pdv{x_\text{out}} \pqty{\int_\Omega \phi^* \Sigma_f \phi \dd{x}}                                                                                 \\
-                            & = \pdv{x_\text{out}} \pqty{\int_{0}^{x_\text{out}} \phi^* \Sigma_f \phi \dd{x} + \int_{x_\text{out}}^{\ell_\text{tot}} \phi^* \Sigma_f \phi \dd{x}} \\
-                            & = \phi^*\pqty{x_\text{out}^-} \Sigma_f\pqty{x_\text{out}^-} \phi\pqty{x_\text{out}^-}
-  - \underbrace{\phi^*\pqty{x_\text{out}^+} \Sigma_f\pqty{x_\text{out}^+} \phi\pqty{x_\text{out}^+}}_{=0\ \text{ since }\ \Sigma_f\pqty{x_\text{out}^+}=0}
+  \pdv{m}{\ell_\text{core}}
+   & = \pdv{x_\text{out}}
+  \pqty{\int_\Omega \phi^*\Sigma_f\phi\dd{x}} \\
+   & = \pdv{x_\text{out}}
+  \pqty{\int_0^{x_\text{out}} \phi^*\Sigma_f\phi\dd{x}
+  + \int_{x_\text{out}}^{\ell_\text{tot}} \phi^*\Sigma_f\phi\dd{x}} \\
+   & = \eval{\phi^*\Sigma_f\phi}_{x=x_\text{out}^-}
+  - \underbrace{\eval{\phi^*\Sigma_f\phi}_{x=x_\text{out}^+}}_{=0\ \text{since}\ \Sigma_f\pqty{x_\text{out}^+}=0} \\
+   & = \eval{\phi^*\widehat{\Sigma}_f\phi}_{x=x_\text{out}^-}.
 \end{align}
-where the superscripts $^-$ and $^+$ indicate the limit from the left and right of the discontinuity at $x=x_\text{out}$, respectively.
-Ultimately, the formula obtained is a particular case of the formulae available in the literature for perturbations of interface positions in neutronics problems, such as in \cite{Favorite2010}, Equation (32).
-Applying the same procedure for all the terms of the Lagrangian in \Cref{eq:1D_MSR_Lagrangian} containing fission cross sections, we obtain the total sensitivity of the reactivity to $\ell_\text{core}$:
+Applying the same one-dimensional interface differentiation to all the explicitly $\ell_\text{core}$-dependent terms of the Lagrangian in \cref{eq:1D_MSR_Lagrangian} gives
 \begin{equation}\label{eq:sensitivity_core_length_full}
   \begin{aligned}
-    \dv{j}{\ell_\text{core}} & = \pdv{a}{\ell_\text{core}}\pqty{\varphi, \varphi^*} - \frac{1}{\keff} \pdv{f}{\ell_\text{core}}\pqty{\varphi, \varphi^*} - \pdv{f_h}{\ell_\text{core}}\pqty{\phi, d^*} - \pdv{\int_\Omega p T^* \dd{x}}{\ell_\text{core}} + P^*\pdv{\int_\Omega p_\text{fis} \dd{x}}{\ell_\text{core}} \\
+    \dv{\widetilde{j}}{\ell_\text{core}} & = \pdv{a}{\ell_\text{core}}\pqty{\varphi, \varphi^*} - \frac{1}{\keff} \pdv{f}{\ell_\text{core}}\pqty{\varphi, \varphi^*} - \pdv{f_h}{\ell_\text{core}}\pqty{\phi, d^*} - \pdv{\int_\Omega p T^* \dd{x}}{\ell_\text{core}} + P^*\pdv{\int_\Omega p_\text{fis} \dd{x}}{\ell_\text{core}} \\
                              & =
     \sum_{g=1}^{G} \pqty{\eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^-} - \eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^+}} + \sum_{g=1}^{G} \eval{\Sigma_f^g \phi_g \phi^*_g}_{x=x_\text{out}^-}
     \\
@@ -193,20 +199,19 @@ Applying the same procedure for all the terms of the Lagrangian in \Cref{eq:1D_M
     ,
   \end{aligned}
 \end{equation}
-where we suppose that the solution is regular enough so that the diffusion term is well-defined at the discontinuity.
-\Cref{eq:sensitivity_core_length_full} also explicitly shows the effect of the coupling between neutronics and thermal hydraulics on the sensitivity formula, which contains terms stemming from both physics. More examples of sensitivity calculations using \Cref{eq:1D_MSR_sensitivity} are provided in \Cref{appendix:sensitivity_formulae}.
+In this one-dimensional setting, we assume that the direct and adjoint solutions are piecewise regular enough for the one-sided traces of the diffusion terms to be well defined. The extension of this calculation to higher spatial dimensions is not addressed here. Ultimately, the formula obtained is a particular case of the formulae available in the literature for perturbations of interface positions in neutronics problems. An example is given by Favorite and Bledsoe, who derive an interface formula and apply it to a two-dimensional cylindrical $r$--$z$ reactor-physics problem \cite[Equation~(32) and Section~5.2]{Favorite2010}. \Cref{eq:sensitivity_core_length_full} also explicitly shows the effect of the coupling between neutronics and thermal hydraulics on the sensitivity formula, which contains terms stemming from both physics. More examples of sensitivity calculations using \cref{eq:1D_MSR_sensitivity} are provided in \cref{appendix:sensitivity_formulae}.
 
 \subsubsection{Results}
 
 \Cref{tab:sens_various} presents a few examples of sensitivities of the response to some global reactor model parameters. The core length $\ell_\text{core}$ is found to be the most influential parameter, followed by the heat exchanger temperature $T_\text{HX}$.
 The relative errors between the two calculation methods are all below \SI{0.1}{\percent} for the ``simple'' parameters, namely $P_\text{fis}, T_\text{HX}, H, u$.
-In fact, these parameters only appear a very limited number of times in the model equations, so that their sensitivities are also the result of the sum of only a few contributions, as is shown in \Cref{appendix:sensitivity_formulae}, \Cref{eq:sensitivity_P_fis,eq:sensitivity_T_HX,eq:sensitivity_H,eq:sensitivity_u}.
-On the other hand, the more ``complex'' parameters $\ell_\text{core}$, $\alpha_T$ exhibit higher relative errors, of the order of \SI{1}{\percent}. Indeed, these two parameters appear repeatedly in several model equations, so that their sensitivities are the result of the sum of multiple contributions, as shown in \Cref{eq:sensitivity_core_length_full,eq:sensitivity_alpha_T}. Furthermore, both of those formulae contain terms with positive and negative effects, which partially compensate each other. Hence, the relative error on these sensitivities will be amplified.
+In fact, these parameters only appear a very limited number of times in the model equations, so that their sensitivities are also the result of the sum of only a few contributions, as is shown in \cref{appendix:sensitivity_formulae}, \cref{eq:sensitivity_P_fis,eq:sensitivity_T_HX,eq:sensitivity_H,eq:sensitivity_u}.
+On the other hand, the more ``complex'' parameters $\ell_\text{core}$, $\alpha_T$ exhibit higher relative errors, of the order of \SI{1}{\percent}. Indeed, these two parameters appear repeatedly in several model equations, so that their sensitivities are the result of the sum of multiple contributions, as shown in \cref{eq:sensitivity_core_length_full,eq:sensitivity_alpha_T}. Furthermore, both of those formulae contain terms with positive and negative effects, which partially compensate each other. Hence, the relative error on these sensitivities will be amplified.
 The signs of all the calculated sensitivities are also consistent with physical intuition.
 \input{chapters/msr1D/sensitivities/sens_various}
 
 \Cref{tab:sens_beta} shows the sensitivities of $j\pqty{\keff}$ to the six delayed neutron fractions $\beta_i$. The sensitivities are all negative, as expected, since increasing these fractions increases the number of \acp{DNP} transported by the moving fuel and in turn the number of delayed neutrons decaying outside the core region, hence decreasing the reactivity.
-These sensitivities, albeit relatively small in magnitude (if compared to the sensitivities in \Cref{tab:sens_various}), are calculated with very good precision, with relative errors mainly of the order of \SI{e-2}{\percent}. The sensitivity to $\beta_6$ (i.e. the shortest-lived \ac{DNP} group) is the lowest in magnitude, therefore it has the highest relative error.
+These sensitivities, albeit relatively small in magnitude (if compared to the sensitivities in \cref{tab:sens_various}), are calculated with very good precision, with relative errors mainly of the order of \SI{e-2}{\percent}. The sensitivity to $\beta_6$ (i.e. the shortest-lived \ac{DNP} group) is the lowest in magnitude, therefore it has the highest relative error.
 \input{chapters/msr1D/sensitivities/sens_dnps}
 
 \Cref{tab:sens_beta_dhp} shows the sensitivities of $j\pqty{\keff}$ to the three \ac{DHP} fractions $\beta_i^h$. These sensitivities are all positive, as expected, since increasing these fractions increases the proportion of decay heat transported outside the core, hence reducing the temperature in the core and increasing the reactivity due to an overall negative temperature feedback. However, their magnitude is relatively small, hence even tiny discrepancies in their calculation lead to high relative errors, of the order of a few percent.

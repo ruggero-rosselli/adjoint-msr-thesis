@@ -1,13 +1,18 @@
 \section{1D MSR Model}\label{sec:nse-1D_MSR_model}
 
 A simplified 1D model for the neutronics--thermal hydraulics coupled \ac{MSR} is proposed in this section.
-We introduce a periodic 1D domain $\Omega = \bqty{0,\ell_\text{tot}} \subset \mathbb{R}$, representing the closed fuel salt circuit of length $\ell_\text{tot}$. A schematic of the loop is shown in \cref{fig:simple_loop}.
+We represent the closed fuel salt circuit of length $\ell_\text{tot}$ by the periodic 1D domain
+\begin{equation}\label{eq:1D_MSR_domain}
+  \Omega = \bqty{0,\ell_\text{tot}} \subset \mathbb{R},
+\end{equation}
+whose endpoints are identified through periodic boundary conditions. A schematic of the loop is shown in \cref{fig:simple_loop}.
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.8\linewidth]{simple_loop.pdf}
   \caption{Schematic of the 1D fuel salt loop.}
   \label{fig:simple_loop}
 \end{figure}
+Throughout this chapter, we retain the multidimensional notations $\grad$ and $\div$. On the 1D loop defined in \cref{eq:1D_MSR_domain}, they simply denote differentiation with respect to the curvilinear abscissa $x$ along the loop, with the usual scalar and vector interpretations.
 
 \subsection{Neutronics model}
 Using multigroup neutron diffusion theory, we introduce a set of $G$ equations for the neutron fluxes $\phi = \pqty{\phi_g}_{g=1,\dots,G}$ in $\Omega$, where $G$ is the number of energy groups:
@@ -52,7 +57,7 @@ Together, \Cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors
   .
 \end{align}
 We suppose that \Cref{eq:1D_MSR_matrix_form} admits a unique fundamental eigenvalue $\keff$ and associated eigenvector $\varphi$, defined up to a multiplicative constant and also periodic in $\Omega$.
-We then impose a normalization condition to fix this constant. To do so, let us first define the local fission power density $p_\text{fis}$ in $\Omega$:
+We then impose a normalisation condition to fix this constant. To do so, let us first define the local fission power density $p_\text{fis}$ in $\Omega$:
 \begin{equation}\label{eq:local_fission_power_density}
   p_\text{fis}\pqty{\phi} = \sum_{g=1}^{G} \pqty{\kappa\Sigma_f}^g \phi_g,
 \end{equation}
@@ -64,17 +69,17 @@ where, for each $g\in\bb{1,G}$, $\kappa^g$ is the energy released per fission in
 \subsection{Decay heat model}
 In practice, a part of the fission power is actually temporarily ``stored'' by radioactive species called \acp{DHP}, which then release it later upon their radioactive decay. Since these species are transported by the fuel salt, $N_h$ balance equations are added for the decay heat concentrations $d = \pqty{d_i}_{i=1,\dots,N_h}$ of \ac{DHP} groups in $\Omega$:
 \begin{equation}\label{eq:decay_heat_balance}
-  \underbrace{-\div\pqty{D\grad{d_i}} + u\cdot\grad{d_i} + \lambda^h_i d_i}_{\coloneqq B_hd} = \underbrace{\beta^h_i \sum_{g=1}^{G} \pqty{\kappa\Sigma_{f}}^g\phi_g}_{\coloneqq F_h\phi}
+  \underbrace{-\div\pqty{D\grad{d_i}} + u\cdot\grad{d_i} + \lambda^h_i d_i}_{\coloneqq B_hd} = \underbrace{\beta^h_i p_\text{fis}\pqty{\phi}}_{\coloneqq F_h\phi}
   \qquad \text{in }\Omega,\quad \forall i \in \bb{1,N_h},
 \end{equation}
 where we recall that $D$ is the common effective diffusivity defined above, whereas $\lambda^h_i$ is the decay constant of the $i$-th \ac{DHP} group and $\beta^h_i$ is the fraction of fission power released by the $i$-th \ac{DHP} group; $d$ is also periodic in $\Omega$.
 The actual local power density is then
 \begin{equation}\label{eq:local_power_density}
-  p\pqty{x} = \pqty{1-\sum_{i=1}^{N_h}\beta^h_i}\sum_{g=1}^{G} \pqty{\kappa\Sigma_{f}}^g\phi_g + \sum_{i=1}^{N_h} \lambda^h_i d_i.
+  p\pqty{x} = \pqty{1-\sum_{i=1}^{N_h}\beta^h_i}p_\text{fis}\pqty{\phi}\pqty{x} + \sum_{i=1}^{N_h} \lambda^h_i d_i\pqty{x}.
 \end{equation}
 
 \subsection{Thermal hydraulics model}
-A constant section 1D model is used for the thermal hydraulics. Since, we recall, the fuel salt is assumed incompressible $\pqty{\div u = 0}$, this translates to a constant velocity $u$ along the whole circuit.
+A constant section 1D model is used for the thermal hydraulics. On the 1D domain $\Omega$ defined in \cref{eq:1D_MSR_domain}, incompressibility reads $\div u = \dv{u}{x} = 0$ and therefore the velocity $u$ is constant along the whole circuit.
 Since the pressure is not needed here, the momentum equation is not considered. Using a simple heat exchanger model, an enthalpy balance for a molten salt flowing in a 1D pipe gives an equation for the temperature $T$ in $\Omega$:
 \begin{equation}
   -\div\pqty{k\grad T} + \rho u\cdot\grad\pqty{c_p T} = p - H\pqty{T - T_\text{HX}}
@@ -88,11 +93,20 @@ Rearranging, we have
 \end{equation}
 If $k$, $\rho$ or $c_p$ were functions of $T$, additional nonlinearities would appear. In the thermal balance used here, however, all three coefficients are considered constant.
 
-The coupling between the neutronics and the thermal hydraulics is two-way:
+The coupling between the neutronics and the thermal hydraulics is two-way, as summarized in \cref{fig:1D_MSR_coupling}:
 \begin{itemize}
   \item $\mathcal{N}\to\mathcal{TH}$: The local power density $p\pqty{x}$ given by \Cref{eq:local_power_density} and calculated via \Cref{eq:1D_MSR_matrix_form,eq:1D_MSR_power_constraint,eq:decay_heat_balance} is imposed as a source term in \Cref{eq:energy_conservation}.
   \item $\mathcal{TH}\to\mathcal{N}$: The temperature $T$ calculated in \Cref{eq:energy_conservation} is used to modify the nuclear data (diffusion coefficients and cross sections) in \Cref{eq:1D_MSR_matrix_form,eq:1D_MSR_power_constraint,eq:decay_heat_balance,eq:local_power_density} via several possible feedback laws, depending on the specific case. In practice, a linear temperature dependence is introduced in \cref{subsubsec:MSFR_data,eq:temperature_dependence}.
 \end{itemize}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{coupling.pdf}
+  \caption{Coupling structure of the periodic 1D \ac{MSR} model.}
+  \label{fig:1D_MSR_coupling}
+\end{figure}
+
+Taken together, the coupled state equations and the power normalisation form a particular case of (nonlinear) affine eigenvalue problem \cite{Blondel2005}. This structure arises more generally in coupled neutronics--thermal-hydraulics calculations \cite{Greiner2023}. After spatial discretisation, this observation connects the present model to the finite-dimensional theory of normalised nonnegative affine eigenvalue problems developed by \cite{Blondel2005}, which provides sufficient conditions for the existence and uniqueness of a normalised nonnegative eigenpair. The hypotheses of those finite-dimensional results are not verified here, so this connection is not an existence theorem for the continuous coupled PDE model; it nevertheless provides a possible theoretical route for studying existence of solutions to its finite-dimensional discretisations.
 
 % To model the ``active'' and inactive regions of the circuit, the fission cross sections $\pqty{\Sigma_f^g}_{g=1,\dots,G}$ are set to zero outside the core region $\bqty{x_\text{in}, x_\text{out}}$.
 % Similarly, to model the heat exchanger, the coefficient $H$ in \Cref{eq:energy_conservation} is set to zero outside the heat exchanger region $\bqty{x^\text{HX}_\text{in}, x^\text{HX}_\text{out}}$.
