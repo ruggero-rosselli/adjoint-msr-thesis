@@ -1,4 +1,6 @@
 # LaTeX build artifacts
+/main.pdf
+/main-diffHEAD.*
 *.aux
 *.acn
 *.acr
