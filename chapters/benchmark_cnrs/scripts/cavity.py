@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
+from pathlib import Path as FilePath
+
 import matplotlib as mpl
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, FancyArrowPatch, PathPatch
 from matplotlib.path import Path
+
+REPO_ROOT = FilePath(__file__).resolve().parents[3]
 
 mpl.rcParams.update(
     {
@@ -232,7 +236,7 @@ ax.add_patch(
 fig.subplots_adjust(left=0.20, bottom=0.18, right=0.88, top=0.88)
 
 plt.savefig(
-    "figures/benchmark/benchmark_cavity.pdf",
+    REPO_ROOT / "figures" / "benchmark" / "benchmark_cavity.pdf",
     bbox_inches="tight",
     # pad_inches=0.04,
 )
