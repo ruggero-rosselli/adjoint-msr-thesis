@@ -855,7 +855,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         6.2,
         4.72,
-        r"$p_{\mathrm{fis}}^{n+1}$",
+        r"$\pqty{p_{\mathrm{fis}}^{n+1},u^n,T^n}$",
         font_scale=font_scale,
         ha="left",
     )

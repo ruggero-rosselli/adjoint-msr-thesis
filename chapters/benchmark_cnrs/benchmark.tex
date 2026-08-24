@@ -15,35 +15,39 @@ This gives a Reynolds number $\Rey=40$ for the reference (laminar) flow. Results
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.6\linewidth]{benchmark_cavity.pdf}
-    \caption[Geometry of the CNRS lid-driven cavity benchmark]{Geometry of the $\SI{2}{\metre}\times\SI{2}{\metre}$ CNRS lid-driven cavity benchmark. The imposed velocity denoted by $u_D$ in the figure is $u_\text{lid}$, and AA' and BB' are the horizontal and vertical comparison cuts, respectively.}
+    \includegraphics[width=0.5\linewidth]{benchmark_cavity.pdf}
+    \caption[Geometry of the CNRS lid-driven cavity benchmark]{Geometry of the CNRS lid-driven cavity benchmark.}
     \label{fig:cnrs-cavity}
 \end{figure}
 
-The neutronics problem uses six energy groups, with the tabulated cross sections in \cite{Tiberga2020}. A void boundary condition is imposed on $\partial\Omega$, which in the diffusion approximation becomes (\cite{reuss_neutron_2008})
+The neutronics problem uses six energy groups and eight \ac{DNP} groups. A void boundary condition for the neutron fluxes is imposed on $\partial\Omega$, which in the diffusion approximation becomes the Robin boundary condition (\cite{reuss_neutron_2008})
 \begin{equation}\label{eq:cnrs-neutron-vacuum}
-    J_g^- = \frac{1}{4}\phi_g + \frac{D^g}{2}\pdv{\phi_g}{n} = 0 \quad \forall g\in\bb{1,6}.
+    J_g^- = \frac{1}{4}\phi_g + \frac{D^g}{2}\pdv{\phi_g}{n} = 0 \quad \forall g\in\bb{1,6},
     % \qquad \text{on } \partial\Omega,
 \end{equation}
-which provides the diffusion approximation of the benchmark vacuum condition \cite{reuss_neutron_2008}. When precursor transport is activated, eight \ac{DNP} groups are included. The energy equation retains the volumetric heat-removal model introduced above and uses adiabatic walls,
+where $J_g^-$ is the incoming neutron current for group $g$ and $n$ is the outward normal to the boundary. \Cref{eq:cnrs-neutron-vacuum} is imposed exactly in FreeFEM, via the \texttt{int1d} operator. The reference imposed fission power is $P_\text{fis}=\SI{1}{\giga\watt}$.
+The impermeability of the cavity walls imposed for the \ac{DNP} balance equations reads
+\begin{equation}\label{eq:cnrs-dnp-impermeable}
+    -D\pdv{c_i}{n} = 0 \quad \forall i\in\bb{1,8}.
+\end{equation}
+A uniform coefficient $\gamma = \SI{1E6}{\watt\per\cubic\metre\per\kelvin}$ is prescribed for the volumetric heat exchanger model introduced in \cref{eq:volumetric-heat-sink}. The cavity walls are adiabatic, i.e. the energy equation is completed by the boundary condition
 \begin{equation}\label{eq:cnrs-adiabatic-boundary}
-    -k\pdv{T}{n}=0
-    \qquad \text{on } \partial\Omega.
+    -k\pdv{T}{n}=0 \qquad \text{on } \partial\Omega.
 \end{equation}
 The complete material data and reference solutions are given in the benchmark specification and comparison study \cite{Tiberga2020}.
 
 \subsection{Sequence of stationary problems}
 \label{subsec:cnrs-steps}
-The stationary calculations considered in this chapter are summarised in \cref{tab:cnrs-steps}. The notation $q^{j}$ identifies a field $q$ calculated at benchmark step $j$.
+The stationary calculations considered in this chapter are summarised in \cref{tab:cnrs-steps}. The notation $q^{j}$ identifies a field $q$ calculated at benchmark step $j$, while $\eval{\Delta q}^{j}_{i}$ denotes the difference between the field $q$ at step $j$ and its value at step $i<j$, i.e. $\eval{\Delta q}^{j}_{i} = q^{j} - q^{i}$.
 
 \begin{table}[htbp]
     \centering
     \small
-    \caption{Sequence of stationary CNRS benchmark calculations considered in this chapter.}
+    \caption{Stationary steps of the CNRS benchmark.}
     \label{tab:cnrs-steps}
     \begin{tabularx}{\linewidth}{@{}l Y Y Y@{}}
         \toprule
-        Step & Problem solved & Prescribed data or newly activated coupling & Observables \\
+        Step & Problem solved & Details & Observables \\
         \midrule
         0.1
         & Incompressible Navier--Stokes
@@ -85,7 +89,7 @@ The stationary calculations considered in this chapter are summarised in \cref{t
     \end{tabularx}
 \end{table}
 
-Steps 0.1--0.3 first establish the three single-physics solution operations and the one-way transfer of velocity and power to the energy equation. Step 1.1 then embeds the advected, diffused and decaying precursor concentrations in the neutronics eigenproblem. Step 1.2 closes the feedback loop between neutronics and temperature while retaining the velocity from Step 0.1. In Step 1.3, all walls are stationary and the flow is driven by buoyancy alone; the coupled state is obtained with the partitioned strategy of \cref{sec:freefem-solution-strategy}.
+Steps 0.1--0.3 first establish the three single-physics solution operations and the one-way transfer of velocity and power to the energy equation. Step 1.1 then add \ac{DNP} transport to the neutronics eigenvalue problem. Step 1.2 closes the feedback loop between neutronics and temperature while retaining the velocity from Step 0.1 fixed. In Step 1.3, all walls are stationary and the flow is driven by buoyancy alone (in FreeFEM,the coupled state is obtained with the simplified strategy given in \cref{sec:freefem-solution-strategy}).
 Finally, Step 1.4 restores the moving lid and applies the complete stationary calculation to
 \begin{equation*}
     u_\text{lid}
@@ -94,5 +98,6 @@ Finally, Step 1.4 restores the moving lid and applies the complete stationary ca
     P_\text{fis}
     \in \Bqty{0.2,0.4,0.6,0.8,1.0}\si{\giga\watt},
 \end{equation*}
-for a total of $6\times5=30$ fully coupled stationary cases. The transient portion of the benchmark is not considered in this chapter.
+for a total of $6\times5=30$ fully coupled stationary cases.
+The transient portion of the benchmark is not considered in this thesis.
 \FloatBarrier

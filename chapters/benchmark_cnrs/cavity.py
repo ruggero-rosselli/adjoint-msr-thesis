@@ -132,7 +132,7 @@ ax.add_patch(
 ax.text(
     top_arrow_end + top_arrow_label_gap,
     top_arrow_y,
-    r"$u_D$",
+    r"$u_\text{lid}$",
     ha="left",
     va="center",
     fontsize=velocity_label_fontsize,
@@ -232,7 +232,7 @@ ax.add_patch(
 fig.subplots_adjust(left=0.20, bottom=0.18, right=0.88, top=0.88)
 
 plt.savefig(
-    "figures/optimisation/benchmark_cavity.pdf",
+    "figures/benchmark/benchmark_cavity.pdf",
     bbox_inches="tight",
     # pad_inches=0.04,
 )
