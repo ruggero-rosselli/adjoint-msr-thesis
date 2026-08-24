@@ -1,8 +1,10 @@
 \begin{table}[htbp]
     \centering
-    \caption{Steps 0.2--1.3: relative profile discrepancies, in \si{\percent}, between FreeFEM and the comparison codes.}
+    \caption{Steps 0.2--1.3: relative profile discrepancies, in \si{\percent}, between the updated FreeFEM calculations using \texttt{P1} scalar elements with \ac{SUPG} stabilisation and the comparison codes. Green cells denote a smaller discrepancy than the corresponding unstabilised \texttt{P2} value, red cells a larger one; values unchanged at the shown precision are not coloured.}
     \label{tab:cnrs-profile-discrepancies}
     \begingroup
+    \newcommand{\bettercell}[1]{\cellcolor{green!20}#1}
+    \newcommand{\worsecell}[1]{\cellcolor{red!20}#1}
     \scriptsize
     \setlength{\tabcolsep}{2.5pt}
     \renewcommand{\arraystretch}{1.12}
@@ -23,45 +25,45 @@
             \midrule
             0.2
             & $R_\text{fis}\pqty{\text{AA'}}$
-            & 0.49 & 0.24 & 0.79 & 0.49 & 0.72 & 0.16 & 0.11 & 0.21 & 0.20 \\
+            & 0.49 & 0.24 & \bettercell{0.78} & 0.49 & \bettercell{0.71} & \worsecell{0.17} & 0.11 & \worsecell{0.22} & \worsecell{0.21} \\
             \midrule
             \multirow{2}{*}{0.3}
             & $T\pqty{\text{AA'}}$
-            & 0.11 & 0.10 & 0.15 & 0.09 & 0.15 & 0.14 & 0.18 & 0.22 & 0.22 \\
+            & 0.11 & 0.10 & \bettercell{0.14} & \worsecell{0.10} & 0.15 & 0.14 & \worsecell{0.19} & 0.22 & \worsecell{0.23} \\
             & $T\pqty{\text{BB'}}$
-            & 0.22 & 0.23 & 0.25 & 0.32 & 0.24 & 0.28 & 0.42 & 0.43 & 0.43 \\
+            & \bettercell{0.16} & \bettercell{0.17} & \bettercell{0.21} & \bettercell{0.26} & \bettercell{0.17} & \bettercell{0.22} & \bettercell{0.35} & \bettercell{0.37} & \bettercell{0.37} \\
             \midrule
             \multirow{2}{*}{1.1}
             & $\sum_i\lambda_i c_i\pqty{\text{AA'}}$
-            & 0.63 & 0.76 & 0.54 & 0.68 & 0.66 & 0.73 & 1.01 & 1.08 & 1.09 \\
+            & \worsecell{0.66} & \worsecell{0.80} & \worsecell{0.56} & 0.68 & \bettercell{0.50} & \bettercell{0.64} & \worsecell{1.02} & \worsecell{1.10} & \worsecell{1.11} \\
             & $\sum_i\lambda_i c_i\pqty{\text{BB'}}$
-            & 1.19 & 1.25 & 1.10 & 1.08 & 0.94 & 1.06 & 1.46 & 1.51 & 1.51 \\
+            & \bettercell{0.89} & \bettercell{0.97} & \bettercell{0.81} & \bettercell{0.81} & \bettercell{0.56} & \bettercell{0.74} & \bettercell{1.14} & \bettercell{1.20} & \bettercell{1.21} \\
             \midrule
             \multirow{4}{*}{1.2}
             & $T\pqty{\text{AA'}}$
-            & 0.15 & 0.14 & 0.12 & 0.08 & 0.16 & 0.14 & 0.16 & 0.20 & 0.20 \\
+            & 0.15 & 0.14 & 0.12 & \worsecell{0.09} & \bettercell{0.15} & 0.14 & \worsecell{0.17} & 0.20 & \worsecell{0.21} \\
             & $T\pqty{\text{BB'}}$
-            & 0.23 & 0.24 & 0.31 & 0.32 & 0.26 & 0.29 & 0.42 & 0.43 & 0.43 \\
+            & \bettercell{0.16} & \bettercell{0.18} & \bettercell{0.24} & \bettercell{0.24} & \bettercell{0.17} & \bettercell{0.21} & \bettercell{0.34} & \bettercell{0.35} & \bettercell{0.35} \\
             & $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}\pqty{\text{AA'}}$
-            & 1.47 & 1.13 & 1.73 & 3.47 & 2.40 & 2.38 & 1.08 & 1.46 & 1.40 \\
+            & \bettercell{1.43} & \bettercell{1.07} & \bettercell{1.67} & \bettercell{3.42} & \bettercell{2.39} & \bettercell{2.37} & \bettercell{1.05} & \bettercell{1.44} & \bettercell{1.38} \\
             & $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}\pqty{\text{BB'}}$
-            & 0.94 & 1.04 & 1.30 & 0.99 & 2.67 & 1.89 & 1.44 & 1.69 & 1.69 \\
+            & \bettercell{0.91} & \bettercell{0.98} & \bettercell{1.25} & \bettercell{0.93} & \worsecell{2.70} & 1.89 & \bettercell{1.35} & \bettercell{1.59} & \bettercell{1.59} \\
             \midrule
             \multirow{7}{*}{1.3}
             & $T\pqty{\text{AA'}}$
-            & 0.07 & 0.05 & 0.14 & 0.08 & 0.11 & 0.04 & 0.12 & 0.13 & 0.14 \\
+            & 0.07 & 0.05 & 0.14 & 0.08 & 0.11 & 0.04 & \worsecell{0.13} & 0.13 & 0.14 \\
             & $T\pqty{\text{BB'}}$
-            & 0.08 & 0.05 & 0.16 & 0.06 & 0.16 & 0.10 & 0.14 & 0.16 & 0.16 \\
+            & \worsecell{0.09} & 0.05 & \bettercell{0.15} & \worsecell{0.07} & \bettercell{0.15} & \bettercell{0.09} & \worsecell{0.15} & 0.16 & \worsecell{0.17} \\
             & $u_x\pqty{\text{AA'}}$
-            & 0.45 & 0.08 & 0.44 & 2.01 & 0.70 & 0.26 & 1.91 & 2.13 & 2.13 \\
+            & 0.45 & \worsecell{0.10} & 0.44 & 2.01 & 0.70 & 0.26 & \worsecell{1.92} & 2.13 & 2.13 \\
             & $u_y\pqty{\text{AA'}}$
-            & 0.44 & 0.15 & 0.26 & 0.62 & 0.63 & 0.18 & 1.17 & 1.18 & 1.18 \\
+            & \bettercell{0.43} & \bettercell{0.14} & 0.26 & 0.62 & 0.63 & \worsecell{0.19} & 1.17 & 1.18 & 1.18 \\
             & $u_y\pqty{\text{BB'}}$
-            & 0.40 & 0.15 & 0.21 & 1.00 & 0.49 & 0.17 & 0.69 & 0.55 & 0.55 \\
+            & \bettercell{0.39} & 0.15 & 0.21 & 1.00 & 0.49 & 0.17 & 0.69 & \bettercell{0.54} & 0.55 \\
             & $\sum_i\lambda_i c_i\pqty{\text{AA'}}$
-            & 0.77 & 0.80 & 0.99 & 0.64 & 0.47 & 0.29 & 1.46 & 1.51 & 1.52 \\
+            & \worsecell{0.79} & 0.80 & \worsecell{1.00} & \worsecell{0.65} & \bettercell{0.44} & \bettercell{0.24} & \worsecell{1.48} & \worsecell{1.53} & \worsecell{1.54} \\
             & $\sum_i\lambda_i c_i\pqty{\text{BB'}}$
-            & 2.58 & 2.53 & 0.52 & 2.38 & 0.67 & 0.24 & 1.09 & 1.03 & 1.04 \\
+            & \worsecell{2.68} & \worsecell{2.65} & \worsecell{0.59} & \worsecell{2.49} & \bettercell{0.63} & \bettercell{0.15} & \worsecell{1.21} & \worsecell{1.16} & \worsecell{1.17} \\
             \bottomrule
         \end{tabular}%
     }
