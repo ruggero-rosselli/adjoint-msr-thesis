@@ -1,4 +1,5 @@
 # LaTeX build artifacts
+/build/
 /main.pdf
 /main-diffHEAD.*
 *.aux
@@ -42,3 +43,5 @@ desktop.ini
 # Specific folders
 versions/
 _minted/
+papers/
+scripts/
