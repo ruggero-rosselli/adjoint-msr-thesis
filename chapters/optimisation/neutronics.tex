@@ -85,7 +85,7 @@ As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce a Lagrangian
 \begin{equation}\label{eq:neutro_lagrangian}
   \begin{aligned}
     \mathcal{L}\pqty{\alpha,\hat{\phi},\hat{p}}
-     & = J\pqty{\alpha} + \sprod{F\pqty{\alpha,\hat{\phi}}}{\hat{p}} \\
+     & = J\pqty{\alpha,\hat{\phi}} + \sprod{F\pqty{\alpha,\hat{\phi}}}{\hat{p}} \\
      & = \int_\Omega j\pqty{\alpha,\hat{\phi}} \dd{x}
     + \int_\Omega \pqty{
       D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
@@ -406,9 +406,9 @@ This condition fixes the component of $p$ in the direction of $\phi$.
 \end{proof}
 
 \begin{theorem}\label{thm:neutro_gradient_crit}
-  Let $\pqty{k_{\mathrm{eff}},\phi}$ be the fundamental eigenpair of \cref{eq:neutro_pb_crit}, with $\varphi$ defined by \cref{eq:neutro_flux_normalisation}, and let $p$ be the solution to \cref{eq:neutro_adjoint_var_crit} satisfying \cref{eq:neutro_adjoint_crit_keff}. Then the sensitivity of $J$ at $\alpha$ is given by
+  Let $\pqty{k_{\mathrm{eff}},\phi}$ be the fundamental eigenpair of \cref{eq:neutro_pb_crit}, with $\varphi$ defined by \cref{eq:neutro_flux_normalisation}, and let $p$ be the solution to \cref{eq:neutro_adjoint_var_crit} satisfying \cref{eq:neutro_adjoint_crit_keff}. Then the sensitivity of $\mathcal{J}$ at $\alpha$ is given by
   \begin{equation}\label{eq:neutro_gradient_crit}
-    J'\pqty{\alpha} = \pdv{j}{\alpha}
+    \mathcal{J}'\pqty{\alpha} = \pdv{j}{\alpha}
     + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
     + \Sigma_a'\pqty{\alpha}\phi p
     - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f'\pqty{\alpha}\phi p.
@@ -418,12 +418,12 @@ This condition fixes the component of $p$ in the direction of $\phi$.
 \begin{proof}
   Since $\pqty{k_{\mathrm{eff}},\phi}$ solves the critical problem, the constraint term in the Lagrangian vanishes. Therefore,
   \begin{equation}
-    J\pqty{\alpha} = \mathcal{L}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}} \quad \forall \hat{p}\in H^1_0\pqty{\Omega}.
+    \mathcal{J}\pqty{\alpha} = \mathcal{L}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}} \quad \forall \hat{p}\in H^1_0\pqty{\Omega}.
   \end{equation}
   Differentiating this identity with respect to $\alpha$ in an admissible direction $\eta$, as in \cref{eq:direct_cost_sensitivity_infinite_dim}, gives
   \begin{equation}
     \begin{aligned}
-      \sprod{J'\pqty{\alpha}}{\eta}
+      \sprod{\mathcal{J}'\pqty{\alpha}}{\eta}
        & = \sprod{\pdv{\mathcal{L}}{\alpha}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}}{\eta}
       + \sprod{\pdv{\mathcal{L}}{\hat{k}_{\mathrm{eff}}}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}}{k'_{\mathrm{eff},\alpha}\pqty{\eta}} \\
        & \quad + \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\pqty{\alpha,k_{\mathrm{eff}},\phi,\hat{p}}}{\phi'_\alpha\pqty{\eta}}.
@@ -431,7 +431,7 @@ This condition fixes the component of $p$ in the direction of $\phi$.
   \end{equation}
   We now choose $\hat{p}=p$. By the definition of the adjoint state in \cref{eq:neutro_adjoint_crit}, the term involving $\phi'_\alpha\pqty{\eta}$ vanishes. By the normalisation condition \cref{eq:neutro_adjoint_crit_keff}, the term involving $k'_{\mathrm{eff},\alpha}\pqty{\eta}$ also vanishes. Therefore,
   \begin{equation}
-    \sprod{J'\pqty{\alpha}}{\eta} = \sprod{\pdv{\mathcal{L}}{\alpha}\pqty{\alpha,k_{\mathrm{eff}},\phi,p}}{\eta},
+    \sprod{\mathcal{J}'\pqty{\alpha}}{\eta} = \sprod{\pdv{\mathcal{L}}{\alpha}\pqty{\alpha,k_{\mathrm{eff}},\phi,p}}{\eta},
   \end{equation}
   which is the critical-eigenvalue counterpart of the abstract adjoint sensitivity formula \cref{eq:adjoint_cost_sensitivity_infinite_dim}.
   An explicit calculation gives \cref{eq:neutro_gradient_crit}.
@@ -445,7 +445,7 @@ In the previous derivation, the response was written directly in terms of the no
 \end{equation}
 and a response
 \begin{equation}\label{eq:neutro_cost_crit_alt}
-  J\pqty{\alpha}
+  \mathcal{J}\pqty{\alpha}
   =
   \kappa\pqty{k_{\mathrm{eff}}}
   +
@@ -682,7 +682,7 @@ Since the problem is homogeneous, the flux is once again only defined up to a mu
 
 A response function is introduced as
 \begin{equation}\label{eq:neutro_multigroup_crit_response}
-  J\pqty{\alpha} = \kappa\pqty{k_{\mathrm{eff}}} + \sum_{g=1}^G \int_\Omega j\pqty{\alpha,\phi_g}\dd{x},
+  \mathcal{J}\pqty{\alpha} = \kappa\pqty{k_{\mathrm{eff}}} + \sum_{g=1}^G \int_\Omega j\pqty{\alpha,\phi_g}\dd{x},
 \end{equation}
 so that its corresponding Lagrangian reads
 \begin{equation}\label{eq:neutro_lagrangian_multigroup_crit}
@@ -778,7 +778,7 @@ This allows us to explicitly write the adjoint source term.
 
 In the particular case of a reaction-rate type response, for instance
 \begin{equation}
-  J\pqty{\alpha}
+  \mathcal{J}\pqty{\alpha}
   =
   \sum_{g=1}^G
   \int_\Omega \Sigma_r^g\pqty{\alpha}\phi_g\dd{x},
@@ -787,14 +787,14 @@ one has
 \begin{equation}
   \mu
   =
-  -J\pqty{\alpha}
+  -\mathcal{J}\pqty{\alpha}
 \end{equation}
 provided that the flux normalisation \cref{eq:neutro_multigroup_flux_normalisation} is used.
 
 The sensitivity is then given by
 \begin{equation}\label{eq:neutro_gradient_multigroup_crit}
   \begin{aligned}
-    J'\pqty{\alpha} & =
+    \mathcal{J}'\pqty{\alpha} & =
     \sum_{g=1}^G \pdv{j}{\alpha}\pqty{\alpha,\phi_g}
     + \sum_{g=1}^G \pqty{
       \pqty{D^g}'_{\alpha}\nabla{\phi_g}\cdot\nabla{p_g}
