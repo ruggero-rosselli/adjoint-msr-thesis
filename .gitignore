@@ -28,6 +28,10 @@
 *.vrb
 *.xdv
 
+# Python caches
+__pycache__/
+*.py[cod]
+
 # Latexmk
 *.dvi
 *.ps
@@ -41,7 +45,8 @@ desktop.ini
 .matplotlib-cache/
 
 # Specific folders
-versions/
+versions/*
+!versions/manifest.tsv
 _minted/
 papers/
 scripts/
