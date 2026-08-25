@@ -3,7 +3,7 @@
 Having defined the continuous model and its coupling structure, we now describe its finite element discretisation. The implementation is organised into separate neutronics and thermal hydraulics solvers; their assembly into a complete stationary calculation is described in \cref{sec:freefem-solution-strategy}.
 
 \subsection{FreeFEM platform}
-FreeFEM is a finite element code that can solve partial differential equations through weak formulations on unstructured and adapted meshes \cite{FreeFEM}.
+FreeFEM is a finite element code that can solve partial differential equations through weak formulations on unstructured and adapted meshes \cite{Hecht2012}.
 Its \texttt{mesh} and \texttt{fespace} objects describe the geometry and finite element spaces, while \texttt{varf} objects express variational forms that can be assembled into \texttt{matrix} matrices. The \texttt{problem} keyword can also be used instead of \texttt{varf} to directly define a problem and solve it in a single step.
 
 % In the implementation considered here, the geometry, material fields and boundary labels are treated as problem data. The variational forms define reusable solver operations into which these data are substituted. This separation allows the same numerical structure to be adapted to different \ac{MSR} configurations without embedding a particular geometry or set of boundary conditions in the model description.
@@ -144,7 +144,7 @@ For precursor group $i$, \cref{eq:freefem-supg-operator} is recovered with $\var
 
 For the temperature equation (normalised by dividing by $\rho c_p$), the corresponding parameters are $\varepsilon=k/(\rho c_p)$, $r=\gamma\pqty{x}/(\rho c_p)$ and $q=\pqty{p_\text{fis}+\gamma\pqty{x}T_\text{HX}}/(\rho c_p)$. Its \ac{SUPG} residual is linearised with respect to velocity and temperature in the thermal hydraulics Newton solve, while the dependence of $\tau_K$ itself is frozen during each Newton step.
 
-We note that FreeFEM also provides the \texttt{convect} operator, which offers a characteristic treatment of advection by evaluating a known field at the upstream foot of a characteristic \cite{FreeFEM}, removing the need for an additional stabilisation procedure entirely. This alternative is not retained here, primarily because its standard pseudo-time formulation is not directly compatible with the present \ac{DNP} equations, which are part of the generalised eigenvalue problem.
+We note that FreeFEM also provides the \texttt{convect} operator, which offers a characteristic treatment of advection by evaluating a known field at the upstream foot of a characteristic \cite{Hecht2012}, removing the need for an additional stabilisation procedure entirely. This alternative is not retained here, primarily because its standard pseudo-time formulation is not directly compatible with the present \ac{DNP} equations, which are part of the generalised eigenvalue problem.
 
 \subsection{Numerical Solution Strategy}
 \label{sec:freefem-solution-strategy}
