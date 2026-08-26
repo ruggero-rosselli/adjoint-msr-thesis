@@ -1,0 +1,264 @@
+#!/usr/bin/env python
+"""Cross-platform PDF and latexdiff builds for the thesis."""
+
+from __future__ import annotations
+
+import argparse
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+from typing import BinaryIO
+
+
+REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_ROOT_DOCUMENT = REPOSITORY_ROOT / "main.tex"
+
+
+class BuildError(RuntimeError):
+    """A user-facing manuscript build error."""
+
+
+def required_command(environment_name: str, default: str) -> str:
+    configured = os.environ.get(environment_name, "").strip()
+    command = configured or default
+    resolved = shutil.which(command)
+    if resolved:
+        return resolved
+
+    candidate = Path(command).expanduser()
+    if candidate.is_file():
+        return str(candidate.resolve())
+
+    if configured:
+        raise BuildError(
+            f"{environment_name} does not identify an executable: {configured}"
+        )
+    raise BuildError(
+        f"Required command not found on PATH: {default}; "
+        f"set {environment_name} explicitly"
+    )
+
+
+def run(
+    command: list[str],
+    *,
+    cwd: Path = REPOSITORY_ROOT,
+    capture_output: bool = False,
+    stdout: BinaryIO | None = None,
+) -> subprocess.CompletedProcess[str] | subprocess.CompletedProcess[bytes]:
+    try:
+        if capture_output:
+            return subprocess.run(
+                command,
+                cwd=cwd,
+                check=True,
+                text=True,
+                capture_output=True,
+            )
+        return subprocess.run(
+            command,
+            cwd=cwd,
+            check=True,
+            stdout=stdout,
+        )
+    except FileNotFoundError as error:
+        raise BuildError(f"Required command not found: {command[0]}") from error
+    except subprocess.CalledProcessError as error:
+        rendered = " ".join(command)
+        detail = ""
+        if isinstance(error.stderr, str):
+            detail = error.stderr.strip()
+        elif isinstance(error.stdout, str):
+            detail = error.stdout.strip()
+        if detail:
+            raise BuildError(f"Command failed: {rendered}\n{detail}") from error
+        raise BuildError(f"Command failed: {rendered}") from error
+
+
+def resolve_root_document(value: str | Path) -> Path:
+    candidate = Path(value).expanduser()
+    if not candidate.is_absolute():
+        candidate = REPOSITORY_ROOT / candidate
+    if not candidate.is_file() and candidate.suffix.lower() != ".tex":
+        tex_candidate = candidate.with_suffix(".tex")
+        if tex_candidate.is_file():
+            candidate = tex_candidate
+    if not candidate.is_file():
+        raise BuildError(f"LaTeX root document not found: {candidate}")
+
+    root_document = candidate.resolve()
+    try:
+        root_document.relative_to(REPOSITORY_ROOT)
+    except ValueError as error:
+        raise BuildError(
+            f"The LaTeX root document must be inside {REPOSITORY_ROOT}"
+        ) from error
+    return root_document
+
+
+def build_pdf(root_document: str | Path = DEFAULT_ROOT_DOCUMENT) -> Path:
+    root_document = resolve_root_document(root_document)
+    latexmk = required_command("LATEXMK", "latexmk")
+    auxiliary_directory = REPOSITORY_ROOT / "build" / "latex"
+    output_pdf = REPOSITORY_ROOT / f"{root_document.stem}.pdf"
+    auxiliary_directory.mkdir(parents=True, exist_ok=True)
+
+    run(
+        [
+            latexmk,
+            "-synctex=1",
+            "-interaction=nonstopmode",
+            "-file-line-error",
+            "-halt-on-error",
+            "-pdf",
+            "-emulate-aux-dir",
+            f"-outdir={REPOSITORY_ROOT}",
+            f"-auxdir={auxiliary_directory}",
+            str(root_document),
+        ]
+    )
+    if not output_pdf.is_file():
+        raise BuildError(f"LaTeX build completed without producing {output_pdf}")
+    return output_pdf
+
+
+def extract_head_tree(git: str, destination: Path, archive_path: Path) -> None:
+    with archive_path.open("wb") as archive_stream:
+        run(
+            [git, "-C", str(REPOSITORY_ROOT), "archive", "--format=tar", "HEAD"],
+            stdout=archive_stream,
+        )
+
+    destination.mkdir(parents=True, exist_ok=True)
+    with tarfile.open(archive_path, mode="r") as archive:
+        destination_root = destination.resolve()
+        for member in archive.getmembers():
+            member_path = (destination / member.name).resolve()
+            if (
+                member_path != destination_root
+                and destination_root not in member_path.parents
+            ):
+                raise BuildError(f"Unsafe path in Git archive: {member.name}")
+        archive.extractall(destination)
+
+
+def flatten_document(latexpand: str, root_relative: Path, cwd: Path, output: Path) -> None:
+    with output.open("wb") as output_stream:
+        run(
+            [latexpand, root_relative.as_posix()],
+            cwd=cwd,
+            stdout=output_stream,
+        )
+
+
+def build_latexdiff(root_document: str | Path = DEFAULT_ROOT_DOCUMENT) -> Path:
+    root_document = resolve_root_document(root_document)
+    git = required_command("GIT", "git")
+    latexmk = required_command("LATEXMK", "latexmk")
+    latexdiff = required_command("LATEXDIFF", "latexdiff")
+    latexpand = required_command("LATEXPAND", "latexpand")
+
+    run(
+        [git, "-C", str(REPOSITORY_ROOT), "rev-parse", "--verify", "HEAD"],
+        capture_output=True,
+    )
+    root_relative = root_document.relative_to(REPOSITORY_ROOT)
+    root_stem = root_document.stem
+    diff_directory = REPOSITORY_ROOT / "build" / "latexdiff"
+    diff_tex = diff_directory / f"{root_stem}-diffHEAD.tex"
+    diff_pdf = REPOSITORY_ROOT / f"{root_stem}-diffHEAD.pdf"
+    diff_directory.mkdir(parents=True, exist_ok=True)
+
+    with tempfile.TemporaryDirectory(prefix="thesis-latexdiff-") as temporary:
+        temporary_root = Path(temporary)
+        head_tree = temporary_root / "HEAD"
+        archive_path = temporary_root / "HEAD.tar"
+        old_flat = temporary_root / f"{root_stem}-HEAD-flat.tex"
+        new_flat = temporary_root / f"{root_stem}-working-flat.tex"
+
+        extract_head_tree(git, head_tree, archive_path)
+        flatten_document(latexpand, root_relative, head_tree, old_flat)
+        flatten_document(latexpand, root_relative, REPOSITORY_ROOT, new_flat)
+
+        with diff_tex.open("wb") as diff_stream:
+            run(
+                [
+                    latexdiff,
+                    "--type=CFONT",
+                    "--math-markup=off",
+                    "--graphics-markup=new-only",
+                    "--disable-citation-markup",
+                    "--label=HEAD",
+                    "--label=working tree",
+                    str(old_flat),
+                    str(new_flat),
+                ],
+                stdout=diff_stream,
+            )
+
+    layout_options = [
+        "-emulate-aux-dir",
+        f"-outdir={REPOSITORY_ROOT}",
+        f"-auxdir={diff_directory}",
+    ]
+    run([latexmk, "-C", *layout_options, str(diff_tex)])
+    run(
+        [
+            latexmk,
+            "-pdf",
+            "-interaction=nonstopmode",
+            "-file-line-error",
+            "-halt-on-error",
+            *layout_options,
+            str(diff_tex),
+        ]
+    )
+    if not diff_pdf.is_file():
+        raise BuildError(f"Latexdiff build completed without producing {diff_pdf}")
+    return diff_pdf
+
+
+def relative_output(path: Path) -> str:
+    try:
+        return path.relative_to(REPOSITORY_ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    pdf_parser = subparsers.add_parser("pdf", help="build the current manuscript")
+    pdf_parser.add_argument("--root", default=str(DEFAULT_ROOT_DOCUMENT))
+
+    diff_parser = subparsers.add_parser(
+        "latexdiff", help="compare HEAD with the current working tree"
+    )
+    diff_parser.add_argument("--root", default=str(DEFAULT_ROOT_DOCUMENT))
+    return parser
+
+
+def main() -> int:
+    args = build_parser().parse_args()
+    try:
+        if args.command == "pdf":
+            output = build_pdf(args.root)
+        elif args.command == "latexdiff":
+            output = build_latexdiff(args.root)
+        else:
+            raise BuildError(f"Unknown build command: {args.command}")
+    except BuildError as error:
+        print(f"error: {error}", file=sys.stderr)
+        return 1
+
+    print(f"Produced file: {relative_output(output)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

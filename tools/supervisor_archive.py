@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+#!/usr/bin/env python
 """Build, archive, validate, and optionally publish supervisor PDFs."""
 
 from __future__ import annotations
@@ -15,6 +15,8 @@ import sys
 import tempfile
 from datetime import date, datetime
 from xml.etree import ElementTree
+
+from thesis_build import BuildError, build_pdf as build_manuscript_pdf
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -236,25 +238,10 @@ def repository_state() -> str:
 
 
 def build_pdf() -> None:
-    latexmk = os.environ.get("LATEXMK") or shutil.which("latexmk")
-    if not latexmk:
-        raise ArchiveError("latexmk is not available on PATH; set LATEXMK explicitly")
-
-    BUILD_DIRECTORY.mkdir(parents=True, exist_ok=True)
-    run(
-        [
-            latexmk,
-            "-synctex=1",
-            "-interaction=nonstopmode",
-            "-file-line-error",
-            "-halt-on-error",
-            "-pdf",
-            "-emulate-aux-dir",
-            f"-outdir={REPOSITORY_ROOT}",
-            f"-auxdir={BUILD_DIRECTORY}",
-            str(MAIN_TEX),
-        ]
-    )
+    try:
+        build_manuscript_pdf(MAIN_TEX)
+    except BuildError as error:
+        raise ArchiveError(str(error)) from error
     if not MAIN_PDF.is_file():
         raise ArchiveError("LaTeX build completed without producing main.pdf")
     if not FLS_PATH.is_file():

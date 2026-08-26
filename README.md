@@ -6,15 +6,69 @@ LaTeX sources for Ruggero Rosselli's doctoral thesis:
 
 The manuscript develops adjoint sensitivity methods for coupled molten-salt-reactor modelling. The active chapters cover the optimisation and Lagrangian framework, a simplified one-dimensional MSR model, and a multidimensional FreeFEM benchmark.
 
+## Requirements
+
+The root document is `main.tex`. The build requires:
+
+- Python 3.10 or newer, available as `python`;
+- TeX Live 2026 with pdfLaTeX, Biber, `latexmk`, Minted 3, `latexdiff`, and `latexpand`;
+- Git, which provides the committed baseline used by the latexdiff build.
+
+GNU Make is optional: it provides short convenience commands, but all build logic lives in the cross-platform Python driver. The GitHub CLI (`gh`) is only required for the optional publication workflow. Broad `-shell-escape` access is not required with the current Minted and TeX Live versions.
+
+The Python, Git, and TeX Live executables must be available on `PATH`. Individual tools may alternatively be specified with the `GIT`, `LATEXMK`, `LATEXDIFF`, and `LATEXPAND` environment variables.
+
 ## Build
 
-The root document is `main.tex`. The current toolchain uses TeX Live 2026, pdfLaTeX, Biber, `latexmk`, Minted 3, GNU Make, and Python 3.10 or newer.
+The canonical command is:
+
+```bash
+python tools/thesis_build.py pdf
+```
+
+If GNU Make is installed, the equivalent convenience target is:
 
 ```bash
 make pdf
 ```
 
-The final document is written to `main.pdf`; auxiliary files remain under `build/latex/`. The local LaTeX Workshop recipe uses the same output layout. Broad `-shell-escape` access is not required with the current Minted and TeX Live versions.
+The final document is written to `main.pdf`; auxiliary files remain under `build/latex/`.
+
+### Review changes against `HEAD`
+
+Generate a marked-up comparison between the committed `HEAD` manuscript and the current working tree with:
+
+```bash
+python tools/thesis_build.py latexdiff
+```
+
+or, equivalently:
+
+```bash
+make latexdiff
+```
+
+Uncommitted changes are intentionally accepted. Included files are flattened in temporary copies before `latexdiff` runs, so changes distributed across chapters and other inputs appear in one comparison. The resulting `main-diffHEAD.pdf` is written to the repository root and its generated source and auxiliary files remain under `build/latexdiff/`.
+
+### LaTeX Workshop
+
+The tracked `.vscode/settings.json` provides two recipes:
+
+- `thesis: PDF`, which is the default recipe used on save;
+- `latexdiff: HEAD -> working tree`.
+
+These recipes call `tools/thesis_build.py`; they do not duplicate the `latexmk` or `latexdiff` options. The same driver is used by the Make targets and by the supervisor archive workflow.
+
+### Windows
+
+The canonical Python commands work natively from PowerShell or Command Prompt and do not require Bash, GNU Make, or Unix `tar` and temporary-file utilities. With Python and TeX Live on `PATH`, use the same commands as on Linux:
+
+```powershell
+python tools/thesis_build.py pdf
+python tools/thesis_build.py latexdiff
+```
+
+If a Python installation exposes only the Windows launcher, `py -3.14` may be used in place of `python`. The Make targets also work when GNU Make is installed, but Make remains optional. The shared LaTeX Workshop recipes use `python` and therefore work unchanged on Linux and Windows when that command is on `PATH`.
 
 ## Repository layout
 
@@ -28,6 +82,7 @@ The final document is written to `main.pdf`; auxiliary files remain under `build
 - `Notes/`: working derivations and standalone notes
 - `versions/`: sent manuscripts, returned annotated PDFs, and their manifest
 - `tools/`: repository workflow helpers
+- `.vscode/settings.json`: shared, path-independent LaTeX Workshop recipes
 - `build/`: ignored LaTeX and review-build intermediates
 
 ## Supervisor review workflow
@@ -94,7 +149,7 @@ make supervisor-snapshot-publish SCOPE=full
 The underlying helper also accepts a conventional command-line flag:
 
 ```bash
-python3 tools/supervisor_archive.py snapshot --scope full --publish
+python tools/supervisor_archive.py snapshot --scope full --publish
 ```
 
 Retry or preview publication of an existing snapshot with:

@@ -1,0 +1,43 @@
+{
+    "latex-workshop.latex.tools": [
+        {
+            "name": "thesis-pdf",
+            "command": "python",
+            "args": [
+                "%DIR%/tools/thesis_build.py",
+                "pdf",
+                "--root",
+                "%DOC%"
+            ],
+            "cwd": "%DIR%"
+        },
+        {
+            "name": "latexdiff-head",
+            "command": "python",
+            "args": [
+                "%DIR%/tools/thesis_build.py",
+                "latexdiff",
+                "--root",
+                "%DOC%"
+            ],
+            "cwd": "%DIR%"
+        }
+    ],
+    "latex-workshop.latex.recipes": [
+        {
+            "name": "thesis: PDF",
+            "tools": [
+                "thesis-pdf"
+            ]
+        },
+        {
+            "name": "latexdiff: HEAD -> working tree",
+            "tools": [
+                "latexdiff-head"
+            ]
+        }
+    ],
+    "latex-workshop.latex.recipe.default": "thesis: PDF",
+    "latex-workshop.latex.outDir": "%DIR%",
+    "latex-workshop.latex.auxDir": "%DIR%/build/latex"
+}

@@ -1,5 +1,8 @@
-PYTHON ?= python3
+PYTHON ?= python
 LATEXMK ?= latexmk
+LATEXDIFF ?= latexdiff
+LATEXPAND ?= latexpand
+ROOT_TEX ?= main.tex
 
 SCOPE ?= full
 NOTE ?=
@@ -11,34 +14,44 @@ REVIEWER ?=
 SNAPSHOT ?=
 DRY_RUN ?= 0
 
-export PYTHON LATEXMK SCOPE NOTE PUBLISH ALLOW_PUBLIC FILE SENT REVIEWER SNAPSHOT DRY_RUN
+export PYTHON LATEXMK LATEXDIFF LATEXPAND SCOPE NOTE PUBLISH ALLOW_PUBLIC FILE SENT REVIEWER SNAPSHOT DRY_RUN
 
 .DEFAULT_GOAL := help
 
-.PHONY: help pdf supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
+.PHONY: help pdf latexdiff supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
+
+define HELP_TEXT
+make pdf
+    Build main.pdf with auxiliary files under build/latex/.
+
+make latexdiff [ROOT_TEX=main.tex]
+    Compare HEAD with the working tree and build main-diffHEAD.pdf.
+
+make supervisor-snapshot SCOPE=full [NOTE="..."] [PUBLISH=1]
+    Build and archive the current manuscript; dirty trees are allowed.
+
+make supervisor-snapshot-publish SCOPE=full
+    Build, archive, and publish in one command.
+
+make supervisor-feedback FILE=/path/to/annotated.pdf SENT=<id> REVIEWER=<initials>
+    Archive an annotated PDF and link it to the sent snapshot.
+
+make supervisor-publish SNAPSHOT=<id> [DRY_RUN=1]
+    Publish or preview publication of an existing sent snapshot.
+
+make supervisor-check
+    Validate the manifest schema and all archived PDF checksums.
+endef
 
 help:
-	@printf '%s\n' \
-		'make pdf' \
-		'    Build main.pdf with auxiliary files under build/latex/.' \
-		'' \
-		'make supervisor-snapshot SCOPE=full [NOTE="..."] [PUBLISH=1]' \
-		'    Build and archive the current manuscript; dirty trees are allowed.' \
-		'' \
-		'make supervisor-snapshot-publish SCOPE=full' \
-		'    Build, archive, and publish in one command.' \
-		'' \
-		'make supervisor-feedback FILE=/path/to/annotated.pdf SENT=<id> REVIEWER=<initials>' \
-		'    Archive an annotated PDF and link it to the sent snapshot.' \
-		'' \
-		'make supervisor-publish SNAPSHOT=<id> [DRY_RUN=1]' \
-		'    Publish or preview publication of an existing sent snapshot.' \
-		'' \
-		'make supervisor-check' \
-		'    Validate the manifest schema and all archived PDF checksums.'
+	$(info $(HELP_TEXT))
+	@$(PYTHON) -c "pass"
 
 pdf:
-	@$(PYTHON) tools/supervisor_archive.py build
+	@$(PYTHON) tools/thesis_build.py pdf --root "$(ROOT_TEX)"
+
+latexdiff:
+	@$(PYTHON) tools/thesis_build.py latexdiff --root "$(ROOT_TEX)"
 
 supervisor-snapshot:
 	@$(PYTHON) tools/supervisor_archive.py snapshot
