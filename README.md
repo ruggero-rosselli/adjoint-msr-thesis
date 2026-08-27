@@ -34,7 +34,7 @@ make pdf
 
 The final document is written to `main.pdf`; auxiliary files remain under `build/latex/`.
 
-### Review changes against `HEAD`
+### Review changes against a committed baseline
 
 Generate a marked-up comparison between the committed `HEAD` manuscript and the current working tree with:
 
@@ -48,7 +48,19 @@ or, equivalently:
 make latexdiff
 ```
 
-Uncommitted changes are intentionally accepted. Included files are flattened in temporary copies before `latexdiff` runs, so changes distributed across chapters and other inputs appear in one comparison. The resulting `main-diffHEAD.pdf` is written to the repository root and its generated source and auxiliary files remain under `build/latexdiff/`.
+To compare against another commit, branch, or tag, pass it explicitly:
+
+```bash
+python tools/thesis_build.py latexdiff --baseline supervisor-2026-08-25_114221_full_8913c5e-source-clean
+```
+
+or:
+
+```bash
+make latexdiff BASE=supervisor-2026-08-25_114221_full_8913c5e-source-clean
+```
+
+Uncommitted changes are intentionally accepted. Included files are flattened in temporary copies before `latexdiff` runs, so changes distributed across chapters and other inputs appear in one comparison. The resulting PDF is written to the repository root as `main-diff<baseline>.pdf`, with characters that are unsafe in filenames replaced by hyphens. The default remains `main-diffHEAD.pdf`. Generated source and auxiliary files remain under `build/latexdiff/`.
 
 ### LaTeX Workshop
 
@@ -57,7 +69,7 @@ The tracked `.vscode/settings.json` provides two recipes:
 - `thesis: PDF`, which is the default recipe used on save;
 - `latexdiff: HEAD -> working tree`.
 
-These recipes call `tools/thesis_build.py`; they do not duplicate the `latexmk` or `latexdiff` options. The same driver is used by the Make targets and by the supervisor archive workflow.
+These recipes call `tools/thesis_build.py`; they do not duplicate the `latexmk` or `latexdiff` options. The editor recipe uses the default `HEAD` baseline, while arbitrary baselines can be selected through the Python or Make commands above. The same driver is used by the Make targets and by the supervisor archive workflow.
 
 ### Windows
 

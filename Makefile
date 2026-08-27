@@ -3,6 +3,7 @@ LATEXMK ?= latexmk
 LATEXDIFF ?= latexdiff
 LATEXPAND ?= latexpand
 ROOT_TEX ?= main.tex
+BASE ?= HEAD
 
 SCOPE ?= full
 NOTE ?=
@@ -24,8 +25,8 @@ define HELP_TEXT
 make pdf
     Build main.pdf with auxiliary files under build/latex/.
 
-make latexdiff [ROOT_TEX=main.tex]
-    Compare HEAD with the working tree and build main-diffHEAD.pdf.
+make latexdiff [BASE=HEAD] [ROOT_TEX=main.tex]
+    Compare BASE with the working tree and build main-diff<BASE>.pdf.
 
 make supervisor-snapshot SCOPE=full [NOTE="..."] [PUBLISH=1]
     Build and archive the current manuscript; dirty trees are allowed.
@@ -51,7 +52,7 @@ pdf:
 	@$(PYTHON) tools/thesis_build.py pdf --root "$(ROOT_TEX)"
 
 latexdiff:
-	@$(PYTHON) tools/thesis_build.py latexdiff --root "$(ROOT_TEX)"
+	@$(PYTHON) tools/thesis_build.py latexdiff --root "$(ROOT_TEX)" --baseline "$(BASE)"
 
 supervisor-snapshot:
 	@$(PYTHON) tools/supervisor_archive.py snapshot
