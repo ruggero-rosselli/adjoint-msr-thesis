@@ -3,7 +3,7 @@
 Having defined the continuous model and its coupling structure, we now describe its finite element discretisation. The implementation is organised into separate neutronics and thermal hydraulics solvers; their assembly into a complete stationary calculation is described in \cref{sec:freefem-solution-strategy}.
 
 \subsection{FreeFEM platform}
-FreeFEM is a finite element code that can solve partial differential equations through weak formulations on unstructured and adapted meshes \cite{Hecht2012}.
+FreeFEM is a finite element code that can solve partial differential equations through weak formulations on unstructured and adapted meshes. Because these weak formulations can be assembled and combined within the same high-level language, it is particularly convenient for prototyping multiphysics models such as the present one. Its documentation and distribution also provide numerous examples that can be adapted to new problems \cite{Hecht2012}.
 Its \texttt{mesh} and \texttt{fespace} objects describe the geometry and finite element spaces, while \texttt{varf} objects express variational forms that can be assembled into \texttt{matrix} matrices. The \texttt{problem} keyword can also be used instead of \texttt{varf} to directly define a problem and solve it in a single step.
 
 % In the implementation considered here, the geometry, material fields and boundary labels are treated as problem data. The variational forms define reusable solver operations into which these data are substituted. This separation allows the same numerical structure to be adapted to different \ac{MSR} configurations without embedding a particular geometry or set of boundary conditions in the model description.
@@ -21,7 +21,7 @@ varf fshift([phi, c], [vphi, vc]) = int2d(Th)( ... );
 \end{minted}
 where the first argument of each \texttt{varf} is the trial function and the second argument is the test function.
 Here, the \texttt{int2d} operator integrates over the 2D domain $\Omega$, while the \texttt{int1d} operator integrates over the 1D boundary $\partial\Omega$, accounting for Neumann (or Robin) boundary conditions. The \texttt{on} operator imposes Dirichlet boundary conditions on the specified boundaries.
-For the shift-invert interface used below, the implementation incorporates the contributions $-\sigma A$ directly into the second variational form. Substituting the composite finite element space therefore assembles $A$ and $F-\sigma A$ without performing matrix subtraction in FreeFEM. In the code, the latter is stored in the matrix named \texttt{Fshift}:
+The shift-invert form of the FreeFEM/ARPACK \texttt{EigenValue} interface used below takes the shifted operator as its first matrix argument. This dictates the construction of the second variational form: the implementation incorporates the contributions $-\sigma A$ directly into it. Substituting the composite finite element space therefore assembles $A$ and $F-\sigma A$ without performing matrix subtraction in FreeFEM. In the code, the latter is stored in the matrix named \texttt{Fshift}:
 \begin{minted}{freefem}
 matrix A = a(fefluxesprecs, fefluxesprecs);
 matrix Fshift = fshift(fefluxesprecs, fefluxesprecs); // = F - sigma A
@@ -30,7 +30,7 @@ Optionally, the \ac{SUPG} stabilisation described in \cref{subsec:freefem-supg} 
 
 The parallel sparse direct solver \texttt{MUMPS} is used for the linear systems because it provides a robust and straightforward option for the present implementation \cite{Amestoy2001}. During testing, it also proved slightly faster than \texttt{UMFPACK} \cite{Davis2004}. The generalised eigenvalue problem is solved through the ARPACK interface \cite{Lehoucq1998}:
 \begin{minted}{freefem}
-int k = EigenValue(
+int m = EigenValue(
     Fshift,
     A,
     tol=1.0E-12,   // tolerance for convergence
@@ -42,7 +42,7 @@ int k = EigenValue(
     sigma=sigma    // shift used to recover keff
 );
 \end{minted}
-where \texttt{k} is the number of converged eigenvalues.
+where \texttt{m} is the number of converged eigenvalues.
 Indeed, if $Fx=\keff Ax$, then
 \begin{equation*}
     \pqty{F-\sigma A}^{-1}Ax = \frac{1}{\keff-\sigma}x.
@@ -58,7 +58,7 @@ fespace Vh(Th, P2);  // velocity
 fespace Ph(Th, P1);  // pressure
 fespace Uh(Th, P1);  // temperature
 \end{minted}
-As discussed for the Navier--Stokes problem in \cref{subsec:navier_stokes}, when the velocity boundary conditions leave the pressure undetermined up to an additive constant, the null space can be removed exactly by imposing a pressure normalisation, such as a zero-mean condition. In the numerical implementation, the linear system may instead be regularised by adding a small pressure-penalty term $\epsilon p$ to the mass conservation \cref{eq:navier_stokes:mass}. For a nonzero penalty this formulation is not strictly equivalent, since it introduces a small perturbation of the incompressibility constraint, but it approaches the normalised formulation as the penalty tends to zero.
+As discussed for the Navier--Stokes problem in \cref{subsec:navier_stokes}, when the velocity boundary conditions leave the pressure undetermined up to an additive constant, the null space can be removed exactly by imposing a pressure normalisation, such as a zero-mean condition. In the numerical implementation, the linear system is instead regularised by adding a small pressure-penalty term $\epsilon p$ to the mass conservation \cref{eq:navier_stokes:mass}. For a nonzero penalty this formulation is not strictly equivalent, since it introduces a small perturbation of the incompressibility constraint, but it approaches the normalised formulation as the penalty tends to zero.
 
 The temperature equation can optionally use the \ac{SUPG} stabilisation described in \cref{subsec:freefem-supg}. This option acts only on the temperature equation, leaving the momentum and continuity equations unchanged.
 
@@ -76,9 +76,13 @@ Uy[] -= dUy[];
 p[]  -= dp[];
 T[]  -= dT[];
 \end{minted}
-The Jacobian contains the derivatives of the momentum convection term, the temperature convection term and the Boussinesq buoyancy source.
+The Jacobian contains the derivatives of the momentum convection term, the temperature convection term and the Boussinesq buoyancy source. These derivatives are derived by hand and implemented explicitly in the variational form.
 Dirichlet boundary conditions cannot be imposed via the residual terms for $\pqty{u, p, T}$, as they must be imposed via the \texttt{on} operator, which here is dedicated to the increment variables $\pqty{\delta u, \delta p, \delta T}$. Hence, the initial guess for the Newton iteration must already satisfy any Dirichlet boundary conditions, and the \texttt{on} operator is used to enforce homogeneous Dirichlet conditions on the increments\footnote{Although this has not been tested, imposing the Dirichlet boundary conditions weakly is likely still possible following the approach in \cref{app:stokes_saddle_point}.}. This is shown below in \cref{sec:freefem-solution-strategy}.
+% TODO(supervisor review, 2026-08-27): Add representative iteration counts
+% once convergence data and the reporting tolerance have been fixed.
 Convergence is monitored from the relative norms of the velocity, pressure and temperature increments. If the solver does not converge, an optional stabilisation procedure can additionally ramp up buoyancy and ramp down the viscosity to their target values during the first nonlinear iterations.
+% TODO(supervisor review, 2026-08-27): Choose a distinct name, and determine
+% whether a reference is appropriate, for this gravity-viscosity continuation.
 
 \subsection{Optional SUPG stabilisation}
 \label{subsec:freefem-supg}
@@ -150,21 +154,15 @@ We note that FreeFEM also provides the \texttt{convect} operator, which offers a
 \label{sec:freefem-solution-strategy}
 The specialised solvers developed above naturally lead to a partitioned fixed-point iteration in which the coupling fields are frozen and exchanged between block solves.
 
-First, let us discuss the problem initialisation.
-
-The neutronics solver does not require an initial guess for the eigenvector\footnote{The \texttt{Eigenvalue} interface, based on ARPACK, can in fact be provided an initial guess; however, testing has shown that even ``good'' guesses only marginally reduce computation time, hence no initial neutronics guess is used in general.}, and furthermore is relatively insensitive to the temperature and velocity fields. It is therefore solved first to calculate a relatively accurate initial fission power distribution.
+First, let us discuss the problem initialisation. In view of the coupling hierarchy shown in \cref{fig:msr-core-coupling-hierarchy}, the neutronics block is relatively insensitive to the temperature and velocity fields. Moreover, its eigensolver does not require an initial guess for the eigenvector\footnote{The \texttt{EigenValue} interface, based on ARPACK, can in fact be provided an initial guess; however, testing has shown that even ``good'' guesses only marginally reduce computation time, hence no initial neutronics guess is used in general.}. It is therefore solved first to calculate a relatively accurate initial fission power distribution.
 
 On the other hand, the thermal hydraulics solver, based on the Newton method, is sensitive to the initial guess for the velocity, pressure, temperature and fission power fields. To construct this initial guess, we use simpler, decoupled solvers.
-First, a Stokes problem is solved to impose any Dirichlet boundary conditions on the velocity field, as discussed in \cref{subsec:thermal_hydraulics_solver}.
-Then, the Navier-Stokes problem is solved without buoyancy to obtain an improved initial velocity field, again using Newton iterations. The resulting velocity field, together with the initial fission power distribution, is then used to solve the energy equation for the initial temperature field, completing the initial guess for the coupled state.
+First, the Stokes equations \cref{eq:stokes1,eq:stokes2} are solved to impose any Dirichlet boundary conditions on the velocity field, as discussed in \cref{subsec:thermal_hydraulics_solver}.
+Then, the Navier--Stokes equations \cref{eq:navier_stokes:momentum,eq:navier_stokes:mass} are solved without buoyancy to obtain an improved initial velocity field, again using Newton iterations. The resulting velocity field, together with the initial fission power distribution, is then used to solve the energy balance \cref{eq:freefem-energy-balance} for the initial temperature field, completing the initial guess for the coupled state.
 
 These initial solves can be simplified if, for instance, the problem is purely dependent on natural convection, without any imposed velocity boundary conditions or external sources of momentum. In that case, the initial guess for the velocity field can simply be set to zero and the temperature field can be set to a uniform reference temperature value. The additional stabilisation procedure described in \cref{subsec:thermal_hydraulics_solver} can then be used to ramp up the buoyancy and ramp down the viscosity during the first Newton iterations, which is often sufficient to obtain convergence of the thermal hydraulics solver.
 
 The calculated initial fields are then used to start the outer Picard iteration, which alternates between the neutronics and thermal hydraulics solves until convergence. The complete workflow is summarised in \cref{fig:msr-core-solution-workflow}.
-
-Due to the coupling hierarchy in \cref{fig:msr-core-coupling-hierarchy}, the neutronics block is relatively weakly dependent on the thermal hydraulics fields, and can therefore be solved first to calculate an accurate initial fission power distribution. The thermal hydraulics solver, based on the Newton method, is more sensitive to the initial guess.
-
-Taking into account the coupling hierarchy in \cref{fig:msr-core-coupling-hierarchy}, to ensure convergence of the iterative scheme, a robust initial guess is first constructed for the coupled state. Then, the outer Picard iteration alternates between the neutronics and thermal hydraulics solves until convergence. The complete workflow is summarised in \cref{fig:msr-core-solution-workflow}.
 
 \begin{figure}[htbp]
     \centering
