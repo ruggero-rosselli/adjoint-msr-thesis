@@ -1,6 +1,7 @@
 \section{CNRS Lid-Driven Cavity Benchmark}
 \label{sec:cnrs-benchmark}
-The physical model and coupling sequence introduced above are examined using the stationary part of the two-dimensional lid-driven cavity benchmark proposed for multiphysics \ac{MSR} codes \cite{Tiberga2020}. The benchmark follows a progressive structure: the individual flow, neutronics and energy problems are first solved separately, after which precursor transport, temperature feedback and buoyancy are introduced successively.
+% TODO(supervisor review, 2026-08-27): Confirm the phrase "applied to".
+The physical model and coupling sequence introduced above are applied to the stationary part of the two-dimensional lid-driven cavity benchmark proposed for multiphysics \ac{MSR} codes \cite{Tiberga2020}. The benchmark follows a progressive structure: the individual flow, neutronics and energy problems are first solved separately, after which precursor transport, temperature feedback and buoyancy are introduced successively. For completeness, the following subsections restate the benchmark specification needed for the calculations presented here.
 % This staged construction makes it possible to associate discrepancies with a particular physical model or coupling rather than observing them only in the final fully coupled state.
 
 \subsection{Geometry and reference configuration}
@@ -34,11 +35,11 @@ A uniform coefficient $\gamma = \SI{1E6}{\watt\per\cubic\metre\per\kelvin}$ is p
 \begin{equation}\label{eq:cnrs-adiabatic-boundary}
     -k\pdv{T}{n}=0 \qquad \text{on } \partial\Omega.
 \end{equation}
-The complete material data and reference solutions are given in the benchmark specification and comparison study \cite{Tiberga2020}.
+All material properties used here, including the macroscopic cross-sections and diffusion coefficients, are taken from the benchmark specification, which also provides the reference results used for comparison \cite{Tiberga2020}.
 
 \subsection{Sequence of stationary problems}
 \label{subsec:cnrs-steps}
-The stationary calculations considered in this chapter are summarised in \cref{tab:cnrs-steps}. The notation $q^{j}$ identifies a field $q$ calculated at benchmark step $j$, while $\eval{\Delta q}^{j}_{i}$ denotes the difference between the field $q$ at step $j$ and its value at step $i<j$, i.e. $\eval{\Delta q}^{j}_{i} = q^{j} - q^{i}$.
+The stationary calculations considered in this chapter are summarised in \cref{tab:cnrs-steps}. The notation $q^{j}$ identifies a field $q$ calculated at benchmark step $j$, while $\eval{\Delta q}^{j}_{i}$ denotes the difference between the field $q$ at step $j$ and its value at step $i<j$, i.e. $\eval{\Delta q}^{j}_{i} = q^{j} - q^{i}$. In particular, the superscripted quantities $\rho^j$ and $\eval{\Delta\rho}^{j}_{i}$ in the table denote reactivity; the bare symbol $\rho$ in the physical model denotes the salt density.
 
 \begin{table}[htbp]
     \centering
