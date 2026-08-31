@@ -1,0 +1,151 @@
+\subsection{Weak formulation of the coupled benchmark problem}
+\label{sec:freefem-direct-variational}
+
+The abstract variational framework and the required Sobolev spaces were
+introduced in \cref{sec:variational_formulations}, while the weak
+Navier--Stokes problem with a boundary Lagrange multiplier was established in
+\cref{prob:navier_stokes_weak}. We therefore only assemble those ingredients
+for the present cavity. This gives a concrete multidimensional counterpart of
+the one-dimensional formulation in \cref{eq:1D_MSR_variational}, and will be
+the direct problem used to construct the adjoint in
+\cref{chap:fully-coupled}.
+
+As in \cref{chap:msr1D}, let
+\begin{equation*}
+    \varphi=\pqty{\phi,c},
+    \qquad
+    \varphi'=\pqty{\phi',c'},
+\end{equation*}
+denote the compound neutronics state and test function. Both belong to the
+compound neutronics space
+\begin{equation*}
+    \mathcal{V}_\varphi
+    \coloneqq H^1\pqty{\Omega}^{G+N}.
+\end{equation*}
+The volume
+contributions to the neutronics forms are those of
+\cref{eq:1D_MSR_variational_bilinear_forms_absorption,eq:1D_MSR_variational_bilinear_forms_fission},
+with the multidimensional velocity $u$ and with the temperature-dependent
+coefficients of
+\cref{eq:density-temperature,eq:xs-temperature,eq:diff-temperature}. Denote
+these volume contributions by
+$a_\Omega\pqty{\varphi,\varphi'}$ and
+$f\pqty{\varphi,\varphi'}$. Here and below, dependencies on fields belonging
+to the other physics blocks are left implicit in the form notation. The only
+additional neutronics term
+specific to the cavity is the Robin contribution, so that
+\begin{equation}
+    a\pqty{\varphi,\varphi'}
+    \coloneqq
+    a_\Omega\pqty{\varphi,\varphi'}
+    +\int_{\partial\Omega}
+    \sum_{g=1}^{G}\frac{1}{2}\phi_g\phi'_g\dd{s}.
+    \label{eq:fully-coupled-form-a}
+\end{equation}
+
+For the fluid equations, use the spaces $W$, $Q$ and $\Lambda$ defined in
+\cref{subsec:navier_stokes}. Since the cavity boundary is entirely subject to
+Dirichlet velocity data, here $Q=L^2_0\pqty{\Omega}$ and
+$\Lambda=H^{-1/2}\pqty{\partial\Omega}^{d}$. Let $\tau\in\Lambda$ be the
+boundary reaction and $\tau'\in\Lambda$ its test direction. Following the
+saddle-point construction in \cref{app:stokes_saddle_point}, define
+\begin{align}
+    ns\pqty{u,p,\tau;u',p',\tau'}
+     & \coloneqq
+    \int_\Omega
+    \pqty{
+        \mu\symgrad{u}:\grad{u'}
+        -p\div{u'}
+        +\rho\pqty{u\cdot\grad}u\cdot u'
+        -p'\div{u}
+    }
+    \dd{x}
+    \notag\\
+     & \quad
+    +\int_\Omega
+    \rho\alpha_V\pqty{T-T_\text{ref}}g\cdot u'\dd{x}
+    \notag\\
+     & \quad
+    +\int_{\partial\Omega}\tau\cdot u'\dd{s}
+    +\int_{\partial\Omega}\pqty{u-u_D}\cdot\tau'\dd{s},
+    \label{eq:fully-coupled-form-ns}
+\end{align}
+where $u_D$ is given by \cref{eq:cnrs-velocity-boundary}. The last term imposes the velocity boundary
+condition weakly; $\tau$ is the corresponding boundary reaction, rather than
+a prescribed traction.
+
+The remaining forms are
+\begin{align}
+    \theta\pqty{T;T'}
+     & \coloneqq
+    \int_\Omega
+    \pqty{
+        k\grad{T}\cdot\grad{T'}
+        +\rho c_p\pqty{u\cdot\grad{T}}T'
+        +\gamma\pqty{x}\pqty{T-T_\text{HX}}T'
+        -p_\text{fis}T'
+    }
+    \dd{x},
+    \label{eq:fully-coupled-form-theta}\\
+    \pi\pqty{\varphi;P'}
+     & \coloneqq
+    P'
+    \pqty{
+        \int_\Omega p_\text{fis}\dd{x}
+        -P_\text{fis}
+    },
+    \qquad P'\in\mathbb{R}.
+    \label{eq:fully-coupled-form-pi}
+\end{align}
+In particular, the dependence of $p_\text{fis}$ on $\phi$ and $T$ through the
+macroscopic fission cross-sections remains understood from
+\cref{eq:xs-temperature}.
+
+Collect the direct variables and test variables as
+\begin{equation*}
+    y=\pqty{\keff,\varphi,u,p,\tau,T},
+    \qquad
+    z=\pqty{\varphi',u',p',\tau',T',P'}.
+\end{equation*}
+The coupled weak residual is the scalar functional
+\begin{align}
+    \mathcal{R}\pqty{y;z}
+     & \coloneqq
+    a\pqty{\varphi,\varphi'}
+    -\frac{1}{\keff}f\pqty{\varphi,\varphi'}
+    \notag\\
+     & \quad
+    +ns\pqty{u,p,\tau;u',p',\tau'}
+    +\theta\pqty{T;T'}
+    +\pi\pqty{\varphi;P'}.
+    \label{eq:fully-coupled-residual}
+\end{align}
+It is linear in the test tuple $z$, but nonlinear in the coupled state $y$.
+The complete direct problem is therefore:
+\begin{problem}[Fully coupled stationary cavity problem]
+\label{prob:fully-coupled-direct}
+Find
+\begin{equation*}
+    y\in
+    \mathbb{R}^+
+    \times \mathcal{V}_\varphi
+    \times W\times Q\times\Lambda\times H^1\pqty{\Omega}
+\end{equation*}
+such that $\mathcal{R}\pqty{y;z}=0$ for every
+\begin{equation*}
+    z\in
+    \mathcal{V}_\varphi
+    \times W\times Q\times\Lambda\times H^1\pqty{\Omega}
+    \times\mathbb{R}.
+\end{equation*}
+\end{problem}
+
+The Robin neutron condition is represented by the boundary term in
+\cref{eq:fully-coupled-form-a}; the impermeable precursor and adiabatic thermal
+conditions generate no additional boundary terms. The preceding residual
+describes the complete coupled problem used in Steps~1.3 and~1.4. The earlier
+benchmark steps are obtained by retaining the relevant blocks and freezing or
+disabling the couplings listed in \cref{tab:cnrs-steps}. This is the continuous,
+unstabilised formulation; the implementation and its optional discrete
+\ac{SUPG} contributions are described in
+\cref{subsec:cnrs-freefem-implementation}.

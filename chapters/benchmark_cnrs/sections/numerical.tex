@@ -1,12 +1,12 @@
-\section{Numerical Implementation in FreeFEM}
+\section{Template Solver in FreeFEM}
 \label{sec:freefem-numerical-implementation}
-Having defined the continuous model and its coupling structure, we now describe its finite element discretisation. The implementation is organised into separate neutronics and thermal hydraulics solvers; their assembly into a complete stationary calculation is described in \cref{sec:freefem-solution-strategy}.
+Having defined the template continuous model and its coupling structure, we now describe its finite element discretisation. The implementation is organised into separate neutronics and thermal hydraulics solvers; their assembly into a complete stationary calculation is described in \cref{sec:freefem-solution-strategy}.
 
 \subsection{FreeFEM platform}
 FreeFEM is a finite element code that can solve partial differential equations through weak formulations on unstructured and adapted meshes \cite{Hecht2012}.
 Its \texttt{mesh} and \texttt{fespace} objects describe the geometry and finite element spaces, while \texttt{varf} objects express variational forms that can be assembled into \texttt{matrix} matrices. The \texttt{problem} keyword can also be used instead of \texttt{varf} to directly define a problem and solve it in a single step.
 
-% In the implementation considered here, the geometry, material fields and boundary labels are treated as problem data. The variational forms define reusable solver operations into which these data are substituted. This separation allows the same numerical structure to be adapted to different \ac{MSR} configurations without embedding a particular geometry or set of boundary conditions in the model description.
+In the implementation considered here, the geometry, material fields and boundary labels are treated as problem data. The variational forms define reusable solver operations into which these data are substituted. This separation allows the same numerical structure to be adapted to different \ac{MSR} configurations without embedding a particular geometry or set of boundary conditions in the model description.
 
 \subsection{Neutronics solver}
 The neutronics solver evaluates the generalised eigenvalue problem \cref{eq:freefem-eig}. We choose \texttt{P1} elements for both the neutron fluxes and the \ac{DNP} concentrations. The corresponding composite FreeFEM finite element space is schematically
@@ -20,7 +20,7 @@ varf a([phi, c], [vphi, vc]) = int2d(Th)( ... ) + int1d(Th)( ... ) + on(...);
 varf fshift([phi, c], [vphi, vc]) = int2d(Th)( ... );
 \end{minted}
 where the first argument of each \texttt{varf} is the trial function and the second argument is the test function.
-Here, the \texttt{int2d} operator integrates over the 2D domain $\Omega$, while the \texttt{int1d} operator integrates over the 1D boundary $\partial\Omega$, accounting for Neumann (or Robin) boundary conditions. The \texttt{on} operator imposes Dirichlet boundary conditions on the specified boundaries.
+Here, the \texttt{int2d} operator integrates over the 2D domain $\Omega$, while the \texttt{int1d} operator integrates over the 1D boundary $\partial\Omega$, accounting for Neumann (or Robin) boundary conditions. The \texttt{on} operator imposes Dirichlet boundary data algebraically; with its default \texttt{tgv} value, FreeFEM does so by applying a very large penalty to the corresponding boundary degrees of freedom.
 For the shift-invert interface used below, the implementation incorporates the contributions $-\sigma A$ directly into the second variational form. Substituting the composite finite element space therefore assembles $A$ and $F-\sigma A$ without performing matrix subtraction in FreeFEM. In the code, the latter is stored in the matrix named \texttt{Fshift}:
 \begin{minted}{freefem}
 matrix A = a(fefluxesprecs, fefluxesprecs);
@@ -58,7 +58,7 @@ fespace Vh(Th, P2);  // velocity
 fespace Ph(Th, P1);  // pressure
 fespace Uh(Th, P1);  // temperature
 \end{minted}
-As discussed for the Navier--Stokes problem in \cref{subsec:navier_stokes}, when the velocity boundary conditions leave the pressure undetermined up to an additive constant, the null space can be removed exactly by imposing a pressure normalisation, such as a zero-mean condition. In the numerical implementation, the linear system may instead be regularised by adding a small pressure-penalty term $\epsilon p$ to the mass conservation \cref{eq:navier_stokes:mass}. For a nonzero penalty this formulation is not strictly equivalent, since it introduces a small perturbation of the incompressibility constraint, but it approaches the normalised formulation as the penalty tends to zero.
+As discussed for the Navier--Stokes problem in \cref{subsec:navier_stokes}, when the velocity boundary conditions leave the pressure undetermined up to an additive constant, the null space can be removed exactly by taking $Q=L^2_0\pqty{\Omega}$ or by imposing an equivalent pressure normalisation. The particular regularisation used for the cavity correction problem is specified in \cref{subsec:cnrs-freefem-implementation}.
 
 The temperature equation can optionally use the \ac{SUPG} stabilisation described in \cref{subsec:freefem-supg}. This option acts only on the temperature equation, leaving the momentum and continuity equations unchanged.
 
@@ -76,8 +76,7 @@ Uy[] -= dUy[];
 p[]  -= dp[];
 T[]  -= dT[];
 \end{minted}
-The Jacobian contains the derivatives of the momentum convection term, the temperature convection term and the Boussinesq buoyancy source.
-Dirichlet boundary conditions cannot be imposed via the residual terms for $\pqty{u, p, T}$, as they must be imposed via the \texttt{on} operator, which here is dedicated to the increment variables $\pqty{\delta u, \delta p, \delta T}$. Hence, the initial guess for the Newton iteration must already satisfy any Dirichlet boundary conditions, and the \texttt{on} operator is used to enforce homogeneous Dirichlet conditions on the increments\footnote{Although this has not been tested, imposing the Dirichlet boundary conditions weakly is likely still possible following the approach in \cref{app:stokes_saddle_point}.}. This is shown below in \cref{sec:freefem-solution-strategy}.
+The Jacobian contains the derivatives of the momentum convection term, the temperature convection term and the Boussinesq buoyancy source. The \texttt{on} term is applied to the velocity increments and, with the default value of \texttt{tgv}, modifies their boundary degrees of freedom by a large penalty. The initial velocity must therefore satisfy the prescribed boundary data, while homogeneous boundary values for $\delta u$ preserve them under the Newton updates. The exact residual and linearisation used for the cavity benchmark are given in \cref{subsec:cnrs-freefem-implementation}.
 Convergence is monitored from the relative norms of the velocity, pressure and temperature increments. If the solver does not converge, an optional stabilisation procedure can additionally ramp up buoyancy and ramp down the viscosity to their target values during the first nonlinear iterations.
 
 \subsection{Optional SUPG stabilisation}
@@ -116,7 +115,7 @@ Let $\mathcal{T}_h$ be a triangulation of $\Omega$, composed of elements $K$, an
 \begin{equation*}
     \tau_K = \frac{h_K}{2\norm{u}_K}.
 \end{equation*}
-This expression corresponds to the advection-dominated limit; the parameter used for the present cavity calculations is specified in \cref{subsec:cnrs-results-settings}. The \ac{SUPG} method then biases the finite element test function in the local streamline direction:
+This expression corresponds to the advection-dominated limit; more complete problem-specific choices may also account for the diffusive and reactive time scales. The parameter retained for the cavity calculations is specified in \cref{subsec:cnrs-results-settings}. The \ac{SUPG} method then biases the finite element test function in the local streamline direction:
 \begin{equation}\label{eq:freefem-supg-test-function}
     v_h^\mathrm{SUPG}\big|_K
     = v_h + \tau_K u\cdot\grad v_h
@@ -142,7 +141,7 @@ Setting $\tau_K=0$ recovers the unstabilised finite element formulation and prov
 
 For precursor group $i$, \cref{eq:freefem-supg-operator} is recovered with $\varepsilon=D$, $r=\lambda_i$ and the fission source on the \ac{RHS} of \cref{eq:freefem-dnp-balance}. The residual contribution is included consistently in both the transport--loss matrix $A$ and the physical production matrix $F$; consequently, the shifted matrix $F-\sigma A$, stored as \texttt{Fshift}, contains the corresponding combination of stabilised terms.
 
-For the temperature equation (normalised by dividing by $\rho c_p$), the corresponding parameters are $\varepsilon=k/(\rho c_p)$, $r=\gamma\pqty{x}/(\rho c_p)$ and $q=\pqty{p_\text{fis}+\gamma\pqty{x}T_\text{HX}}/(\rho c_p)$. Its \ac{SUPG} residual is linearised with respect to velocity and temperature in the thermal hydraulics Newton solve, while the dependence of $\tau_K$ itself is frozen during each Newton step.
+For the temperature equation (normalised by dividing by $\rho c_p$), the corresponding parameters are $\varepsilon=k/(\rho c_p)$, $r=\gamma\pqty{x}/(\rho c_p)$ and $q=\pqty{p_\text{fis}+\gamma\pqty{x}T_\text{HX}}/(\rho c_p)$. Its \ac{SUPG} residual is linearised with respect to velocity and temperature in the thermal-hydraulics Newton solve; the derivative used for the cavity problem is given in \cref{subsec:cnrs-freefem-implementation}.
 
 We note that FreeFEM also provides the \texttt{convect} operator, which offers a characteristic treatment of advection by evaluating a known field at the upstream foot of a characteristic \cite{Hecht2012}, removing the need for an additional stabilisation procedure entirely. This alternative is not retained here, primarily because its standard pseudo-time formulation is not directly compatible with the present \ac{DNP} equations, which are part of the generalised eigenvalue problem.
 
