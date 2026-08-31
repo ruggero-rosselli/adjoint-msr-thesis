@@ -1,0 +1,201 @@
+\section{FreeFEM Implementation}
+\label{sec:freefem-adjoint-implementation}
+
+The adjoint calculation reuses the converged direct state produced by the
+solver of \cref{sec:freefem-numerical-implementation}: the mesh, the direct
+neutronics eigenvector, $\keff$, the velocity, the temperature and the
+normalised fission-power density are read from disk and remain fixed throughout
+the adjoint solve. Although \cref{sec:fully-coupled-direct} allows a generic
+response $j\pqty{\keff}$, the present implementation is specialised to the
+reactivity
+\begin{equation*}
+    \rho=1-\frac{1}{\keff}.
+\end{equation*}
+The scalar fields $\phi_g^*$, $c_i^*$ and $T^*$ are discretised with
+\texttt{P1} elements, while $u^*$ and $p^*$ use the same
+\texttt{P2}--\texttt{P1} Taylor--Hood pair as the direct
+thermal-hydraulics problem.
+
+\subsection{Adjoint neutronics eigenmode}
+\label{subsec:freefem-adjoint-eigenmode}
+
+The coupled source-adjoint iteration is initialised by solving the homogeneous
+adjoint neutronics eigenproblem at the converged direct velocity and
+temperature. Splitting the neutronics unknown into its flux and precursor
+components, the code assembles the block operators
+\begin{equation}
+    A_h^*
+    =
+    \begin{bmatrix}
+        \pqty{L-H}_h^* & 0 \\
+        -S_{d,h}^*     & U_h^*
+    \end{bmatrix},
+    \qquad
+    F_h^*
+    =
+    \begin{bmatrix}
+        F_{p,h}^* & F_{d,h}^* \\
+        0         & 0
+    \end{bmatrix}.
+    \label{eq:freefem-adjoint-neutronics-blocks}
+\end{equation}
+Here $L-H$ contains multigroup leakage, removal, scattering and the neutron
+Robin term; $S_d$ is the delayed-neutron source, $U$ is the precursor
+advection--diffusion--decay operator, and $F_p$ and $F_d$ are the prompt and
+delayed production blocks. In particular, the scattering indices and the
+off-diagonal flux--precursor blocks are interchanged relative to the direct
+operator, while precursor advection is reversed.
+
+As for the direct solve, the shift $\sigma=1$ is introduced before calling
+ARPACK. The matrices passed to \texttt{EigenValue} are
+\begin{equation*}
+    F_{h,\mathrm{shift}}^*=F_h^*-\sigma A_h^*,
+    \qquad A_h^*,
+\end{equation*}
+so that the largest-magnitude eigenvalue of
+\begin{equation*}
+    \pqty{F_h^*-\sigma A_h^*}^{-1}A_h^*
+\end{equation*}
+corresponds to the physical eigenvalue closest to $\sigma$. A single
+nonsymmetric eigenpair is requested with a tolerance of $10^{-12}$. Its
+eigenvector provides only the initial $(\phi^*,c^*)$ fields: its arbitrary
+scale is fixed later by the response-dependent adjoint normalisation.
+
+\subsection{Partitioned coupled adjoint solve}
+\label{subsec:freefem-coupled-adjoint-solve}
+
+The source problem is linear once the converged direct state is frozen, but its
+physics blocks remain coupled. The implementation therefore mirrors the
+partitioned strategy of the direct solver and applies a block
+Gauss--Seidel iteration. At outer iteration $m$, it performs the following
+sequence:
+\begin{enumerate}
+    \item solve jointly for
+          $(u^{*,m+1},p^{*,m+1},T^{*,m+1})$ using the current neutronics
+          adjoints and power multiplier;
+    \item update the scalar power multiplier using
+          \cref{eq:fully-coupled-adjoint-power};
+    \item solve the six-group adjoint flux equations using the updated thermal
+          adjoint fields and the current precursor adjoints;
+    \item solve the eight adjoint precursor equations using the updated flux
+          adjoints;
+    \item normalise the compound neutronics adjoint and test convergence.
+\end{enumerate}
+In FreeFEM, the central part of this sequence is implemented as
+\begin{minted}{freefem}
+AdjointTH;
+Ps = int2d(Th)(Ts * power / Pfis);
+AdjointFlux;
+AdjointDNP;
+norm = normalisation();
+phis1[] /= norm;
+cs1[]   /= norm;
+\end{minted}
+where \texttt{phis1[]} and \texttt{cs1[]} refer to the complete six- and
+eight-component coefficient vectors, respectively.
+
+For the reactivity response, \cref{eq:fully-coupled-adjoint-keff} requires
+\begin{equation}
+    f\pqty{\varphi,\varphi^*}=-1.
+    \label{eq:freefem-adjoint-normalisation}
+\end{equation}
+The function \texttt{normalisation()} returns
+$-f\pqty{\varphi,\varphi^*}$, after which both components of $\varphi^*$ are
+divided by this value. The condition in
+\cref{eq:freefem-adjoint-normalisation} is imposed before the first coupled
+iteration and again after every neutronics update.
+
+The three block matrices depend only on the fixed direct state and can be
+reused between iterations. Their linear systems are treated with the sparse
+direct solver. The homogeneous trace of $u^*$ derived in
+\cref{sec:fully-coupled-adjoint} is imposed algebraically with
+\texttt{on(1,2,3,4,...)}. As in the direct Newton correction, the discrete
+pressure null space is regularised through
+\begin{equation*}
+    -\epsilon_p\int_\Omega p'p^*\dd{x},
+    \qquad \epsilon_p=10^{-10},
+\end{equation*}
+rather than by constructing an explicitly zero-mean pressure space.
+
+Convergence is measured from the sum of the squared relative $L^2$ changes of
+the six flux adjoints, eight precursor adjoints, two velocity components,
+pressure and temperature:
+\begin{equation}
+    \varepsilon_\mathrm{adj}^{m}
+    \coloneqq
+    \sum_{z^*\in\mathcal{Z}^*}
+    \frac{\norm{z^{*,m}-z^{*,m-1}}_{L^2\pqty{\Omega}}^2}
+         {\norm{z^{*,m}}_{L^2\pqty{\Omega}}^2},
+    \label{eq:freefem-adjoint-convergence}
+\end{equation}
+where $\mathcal{Z}^*$ denotes these 18 field components. The present driver
+stops when $\varepsilon_\mathrm{adj}^{m}<10^{-8}$, with a maximum of ten
+iterations.
+
+The complete initialisation, block iteration and post-processing sequence is
+summarised in \cref{fig:freefem-adjoint-solution-workflow}, generated by
+\path{chapters/adjoint_freefem/scripts/solution_strategy.py}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/adjoint_freefem/solution_strategy.pdf}
+    \caption[Solution workflow for the coupled adjoint calculation]{Initialisation,
+    block Gauss--Seidel iteration and sensitivity post-processing used for the
+    coupled stationary adjoint calculation. The converged direct solution is
+    held fixed throughout.}
+    \label{fig:freefem-adjoint-solution-workflow}
+\end{figure}
+\FloatBarrier
+
+\subsection{Stabilisation and discrete interpretation}
+\label{subsec:freefem-adjoint-stabilisation}
+
+The adjoint precursor and temperature equations retain the \ac{SUPG}
+stabilisation used for the direct transported scalars. Their transport
+operators and streamline directions are assembled with the reversed velocity,
+while the stabilisation parameters are evaluated from the converged direct
+fields and held fixed during the adjoint solve. Thus, for the unstabilised
+terms, the implementation is the finite-element realisation of
+\cref{prob:fully-coupled-adjoint}; for the stabilised terms, it is a separately
+assembled, optimise-then-discretise adjoint. It should not yet be identified
+with the exact algebraic transpose of the complete stabilised direct matrix.
+
+This distinction also affects parameter sensitivities. The present
+postprocessor evaluates derivatives of the continuous residual but does not
+include the explicit parameter derivatives of the \ac{SUPG} contributions or
+of their element-wise stabilisation parameters. They should therefore be
+interpreted as approximate continuous-adjoint sensitivities, not as exact
+derivatives of the stabilised discrete residual.
+An exact discrete-adjoint interpretation would require transposing the
+assembled stabilised direct operators and differentiating every explicit
+parameter occurrence in the discrete residual. Its numerical consequences
+must consequently be assessed through finite-difference comparisons before
+the sensitivities are interpreted quantitatively.
+
+\subsection{Sensitivity post-processing}
+\label{subsec:freefem-adjoint-sensitivities}
+
+Once the direct and adjoint states have converged, the derivative with respect
+to a scalar model parameter $q$ is evaluated without another field solve:
+\begin{equation}
+    \dv{\mathcal{J}}{q}
+    =\pdv{J}{q}
+    +\pdv{\mathcal{R}}{q}\pqty{y;z^*}.
+    \label{eq:freefem-adjoint-sensitivity}
+\end{equation}
+The dedicated FreeFEM postprocessor substitutes the stored direct and adjoint
+fields into these integrals. It currently covers the prescribed power and lid
+speed; the thermal-hydraulic parameters $\alpha_V$, $\gamma$, $\rho$, $\nu$,
+$c_p$, $\Pr$, $\mathrm{Sc}$ and $g$; the group-wise diffusion, total, scattering and
+fission cross-sections; the neutron yields and prompt and delayed spectra; the
+precursor decay constants and fractions; and the group-wise fission energies.
+The exported quantities are dimensional derivatives of reactivity, rather
+than relative sensitivities or values in pcm. Scalars, vectors and matrices are
+flattened by the Python driver into the columns
+\texttt{parameter}, \texttt{index} and \texttt{sensitivity} of a CSV file.
+
+The present source-adjoint and sensitivity programs use a common mesh for all
+physics fields. The Python interface accepts distinct thermal-hydraulics and
+neutronics meshes, but the FreeFEM programs currently replace the former by
+the latter; consequently, identical meshes and coefficient orderings are a
+requirement of this implementation.

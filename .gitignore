@@ -51,3 +51,5 @@ versions/*
 _minted/
 papers/
 scripts/
+!chapters/adjoint_freefem/scripts/
+!chapters/adjoint_freefem/scripts/*.py
