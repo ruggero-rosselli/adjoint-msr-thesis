@@ -79,7 +79,7 @@ If a Python installation exposes only the Windows launcher, `py -3.14` may be us
 - `bibliography/`: BibLaTeX databases
 - `figures/`: manuscript figures grouped by chapter
 - `Modele_these_IP_Paris/`: Institut Polytechnique de Paris cover sources and assets
-- `Notes/`: working derivations and standalone notes
+- `drafts/`: preserved exploratory manuscript material not included in the thesis build
 - `versions/`: sent manuscripts, returned annotated PDFs, and their manifest
 - `tools/`: repository workflow helpers
 - `.vscode/settings.json`: shared, path-independent LaTeX Workshop recipes

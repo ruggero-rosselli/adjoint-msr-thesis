@@ -46,6 +46,7 @@ desktop.ini
 .matplotlib-cache/
 
 # Specific folders
+/Notes/
 versions/*
 !versions/manifest.tsv
 _minted/
