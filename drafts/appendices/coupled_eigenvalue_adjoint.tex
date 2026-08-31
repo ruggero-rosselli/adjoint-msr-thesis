@@ -1,0 +1,429 @@
+\chapter[Eigenvalue adjoint problems]{Singularity and normalisation of eigenvalue adjoint problems}
+\label{appendix:eigenvalue_adjoint_singularity}
+
+Eigenvalue problems differ from ordinary state equations because an eigenvector is not determined until a normalisation has been imposed.  This elementary observation has two consequences for adjoint calculations.  First, regularity must be assessed for the eigenvalue equation and its normalisation together.  Second, the equation obtained by differentiating only with respect to the state variables may be singular even though the complete normalised problem is locally well posed.  The scalar stationarity equation associated with the eigenvalue then removes the remaining adjoint freedom.
+
+This appendix makes these points precise.  The finite-dimensional setting is treated first because it gives exact algebraic statements and corresponds directly to the discretised problems solved in practice.  The uncoupled generalised eigenproblem and the coupled neutronics--thermal-hydraulics problem are then obtained as special cases.  A final section records the additional hypotheses required to carry the same reasoning over to infinite-dimensional operators.  In particular, the assertions concerning the continuous problem below are conditional: they are not an existence theorem for the coupled PDE model.
+
+Throughout the appendix, $J$ denotes an unreduced response, which may depend independently on the state and the eigenvalue, whereas
+\begin{equation}\label{eq:app_eig_reduced_response_definition}
+    \mathcal{J}\pqty{\alpha}
+    \coloneqq
+    J\pqty{\alpha,z_\alpha,k_\alpha}
+\end{equation}
+denotes the corresponding reduced response evaluated along the solution branch.  This distinction is important whenever $J$ contains a state-dependent contribution.
+
+\section{Baseline: a regular source problem}
+\label{sec:app_eig_source_problem}
+
+It is useful first to recall the nonsingular case.  Let a conventional state $z\in\mathbb{R}^{n}$ be defined by a square source problem
+\begin{equation}
+    \mathcal{S}\pqty{\alpha,z}=0,
+    \qquad
+    \mathcal{S}:\mathbb{R}^{p}\times\mathbb{R}^{n}\longrightarrow\mathbb{R}^{n}.
+\end{equation}
+If $D_z\mathcal{S}$ is nonsingular, the adjoint multiplier $w^*$ associated with a response $J\pqty{\alpha,z}$ is the unique solution of
+\begin{equation}\label{eq:app_eig_regular_source_adjoint}
+    \pqty{D_z\mathcal{S}}^\top w^*=-D_zJ.
+\end{equation}
+The state $z$ may contain one field or several coupled fields; coupling alone changes the block structure but not this conclusion. No nullspace constant and no additional scalar adjoint equation occur as long as the complete state Jacobian is nonsingular. The additional structure of an eigenvalue adjoint instead comes from separating the state columns from the eigenvalue column in the Jacobian of a normalised problem.
+
+\section{A regular normalised eigenvalue problem}
+\label{sec:app_eig_abstract_problem}
+
+Let $\alpha\in\mathbb{R}^{p}$ be a vector of parameters, let $z\in\mathbb{R}^{n}$ collect all state variables, and let $k\in\mathbb{R}$ be an eigenvalue.  We write the complete, normalised direct problem as
+\begin{equation}\label{eq:app_eig_abstract_residual}
+    \mathcal{R}\pqty{\alpha,z,k}=0,
+    \qquad
+    \mathcal{R}:\mathbb{R}^{p}\times\mathbb{R}^{n}\times\mathbb{R}
+    \longrightarrow\mathbb{R}^{n+1}.
+\end{equation}
+One of the $n+1$ equations in \cref{eq:app_eig_abstract_residual} is the normalisation constraint.  At a solution $\pqty{\alpha,z,k}$, introduce
+\begin{equation}\label{eq:app_eig_jacobian_blocks}
+    K\coloneqq D_z\mathcal{R}\in\mathbb{R}^{\pqty{n+1}\times n},
+    \qquad
+    b\coloneqq D_k\mathcal{R}\in\mathbb{R}^{n+1},
+    \qquad
+    \mathsf{J}_{\mathcal R}\coloneqq\bqty{K\;b}.
+\end{equation}
+The subscript in $\mathsf{J}_{\mathcal R}$ distinguishes the residual Jacobian from the response $J$ and its reduced form $\mathcal J$.
+
+\begin{assumption}[Regular normalised solution]\label{ass:app_eig_regular_point}
+    The residual $\mathcal{R}$ is continuously differentiable near the solution under consideration and the augmented Jacobian
+    \begin{equation}
+        \mathsf{J}_{\mathcal R}=D_{\pqty{z,k}}\mathcal{R}
+    \end{equation}
+    is nonsingular.
+\end{assumption}
+
+Under \cref{ass:app_eig_regular_point}, the implicit function theorem gives a unique differentiable local branch $\alpha\mapsto\pqty{z_\alpha,k_\alpha}$.  This assumption is stronger, and more precise, than merely saying that the unnormalised eigenproblem has a fundamental eigenpair.  In particular, simplicity of an eigenvector does not by itself verify transversality with respect to $k$ or independence of the normalisation equation.
+
+\begin{proposition}[Nullspace of the truncated adjoint]\label{prop:app_eig_truncated_kernel}
+    Under \cref{ass:app_eig_regular_point}, $K$ has full column rank and
+    \begin{equation}\label{eq:app_eig_kernel_dimension}
+        \dim\ker K^\top=1.
+    \end{equation}
+    Moreover, if $0\neq w_0^*\in\ker K^\top$, then
+    \begin{equation}\label{eq:app_eig_transversality_h}
+        b^\top w_0^*\neq0.
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    Because the $n+1$ columns of $\mathsf{J}_{\mathcal R}$ are linearly independent, its first $n$ columns are linearly independent and hence $\operatorname{rank}K=n$. The image of $K$ therefore has codimension one in $\mathbb{R}^{n+1}$, so the rank--nullity theorem applied to $K^\top$ gives \cref{eq:app_eig_kernel_dimension}. If a nonzero $w_0^*\in\ker K^\top$ also satisfied $b^\top w_0^*=0$, then $\mathsf{J}_{\mathcal R}^\top w_0^*=0$, contradicting the nonsingularity of $\mathsf{J}_{\mathcal R}$.
+\end{proof}
+
+The adjective \emph{truncated} refers to the omission of the eigenvalue column $b$.  Thus, the singularity in \cref{prop:app_eig_truncated_kernel} is a structural feature of the state-only adjoint equation; it does not make the complete normalised direct or adjoint system singular.
+
+\subsection{Response-dependent adjoint equations}
+\label{sec:appendix_eigenvalue_responses}
+
+For illustration, a response may have the separable form
+\begin{equation}\label{eq:app_eig_response_split}
+    J\pqty{\alpha,z,k}=r\pqty{\alpha,z}+g\pqty{k},
+\end{equation}
+where an explicit dependence of $g$ on $\alpha$ could be included without changing the argument.  Separability is not required: the equations below depend only on the two partial derivatives $D_zJ$ and $\partial_kJ$, evaluated at the direct solution.  With an aggregate multiplier $w^*\in\mathbb{R}^{n+1}$, define
+\begin{equation}\label{eq:app_eig_abstract_lagrangian}
+    \Lagr\pqty{\alpha,z,k,w^*}
+    =J\pqty{\alpha,z,k}
+    +\pqty{w^*}^\top\mathcal{R}\pqty{\alpha,z,k}.
+\end{equation}
+Stationarity with respect to $z$ and $k$ gives, respectively,
+\begin{align}
+    K^\top w^* &=-D_zJ, \label{eq:app_eig_truncated_adjoint}\\
+    b^\top w^* &=-\partial_kJ. \label{eq:app_eig_scalar_adjoint}
+\end{align}
+Together, these equations form the square system
+\begin{equation}\label{eq:app_eig_full_adjoint}
+    \mathsf{J}_{\mathcal R}^\top w^*
+    =-\begin{bmatrix}D_zJ\\\partial_kJ\end{bmatrix},
+\end{equation}
+which has exactly one solution under \cref{ass:app_eig_regular_point}.
+
+By contrast, \cref{eq:app_eig_truncated_adjoint} alone has an affine one-dimensional set of solutions. If $w_p^*$ is one particular solution and $w_0^*$ is any nonzero generator of $\ker K^\top$, then
+\begin{equation}\label{eq:app_eig_affine_adjoint_solution}
+    w^*=w_p^*+\omega w_0^*,
+    \qquad
+    \omega=-\frac{\partial_kJ+b^\top w_p^*}{b^\top w_0^*}.
+\end{equation}
+The denominator is nonzero by \cref{prop:app_eig_truncated_kernel}. One may choose the convenient representative $b^\top w_p^*=0$, sometimes called a gauge choice, but this is not an additional physical equation and is not needed for uniqueness of the full adjoint.
+
+The following classification is local: it concerns $D_zJ$ and $\partial_kJ$ at the solution and therefore also applies to a nonseparable response.
+\begin{enumerate}
+    \item For a \emph{pure eigenvalue response}, $D_zJ=0$ and $\partial_kJ\neq0$.  The truncated problem is homogeneous, $w^*=\omega w_0^*$, and \cref{eq:app_eig_scalar_adjoint} fixes its common scale:
+          \begin{equation}\label{eq:app_eig_pure_eigenvalue_scaling}
+              \omega=-\frac{\partial_kJ}{b^\top w_0^*}.
+          \end{equation}
+    \item For a \emph{pure state response}, $D_zJ\neq0$ and $\partial_kJ=0$. The state-adjoint equation is inhomogeneous and its one-dimensional freedom is fixed by $b^\top w^*=0$. This scalar equation is a side condition, not a normalisation of a homogeneous adjoint mode.
+    \item For a \emph{mixed response}, both partial derivatives are nonzero and \cref{eq:app_eig_affine_adjoint_solution} applies.  Equivalently, one may use the invariant decomposition $w^*=w_z^*+w_k^*$, where
+          \begin{align}
+              K^\top w_z^*&=-D_zJ,
+              & b^\top w_z^*&=0,\\
+              K^\top w_k^*&=0,
+              & b^\top w_k^*&=-\partial_kJ.
+          \end{align}
+    \item For a \emph{parameter-only response at the point considered}, $D_zJ=0$ and $\partial_kJ=0$.  The unique full adjoint is $w^*=0$, so the reduced derivative contains only the explicit parameter derivative $D_\alpha J$.  A nonzero homogeneous solution cannot be normalised to satisfy this zero forcing.
+\end{enumerate}
+
+Once \cref{eq:app_eig_full_adjoint} is satisfied, differentiating the Lagrangian along the direct solution branch eliminates the state and eigenvalue derivatives.  For every parameter direction $\eta\in\mathbb{R}^{p}$,
+\begin{equation}\label{eq:app_eig_abstract_sensitivity}
+    D\mathcal{J}\pqty{\alpha}\bqty{\eta}
+    =D_\alpha J\pqty{\alpha,z,k}\bqty{\eta}
+    +\pqty{w^*}^\top D_\alpha\mathcal{R}\pqty{\alpha,z,k}\bqty{\eta}.
+\end{equation}
+The partial derivatives in \cref{eq:app_eig_abstract_sensitivity} are taken with $z$ and $k$ fixed.  This formula therefore retains any explicit parameter dependence of the response as well as that of every equation in the residual.
+
+\section{Uncoupled generalised eigenproblem}
+\label{sec:app_eig_uncoupled}
+
+The preceding structure is already present in an uncoupled generalised eigenproblem, such as the critical neutronics problems of \cref{sec:opti_neutronics}. Let $A,F\in\mathbb{R}^{m\times m}$ and seek $\pqty{\phi,k}$ such that
+\begin{equation}\label{eq:app_eig_generalised_direct}
+    M\pqty{k}\phi=0,
+    \qquad
+    M\pqty{k}\coloneqq A-\frac{1}{k}F,
+    \qquad
+    \mathcal{C}\pqty{\phi}=0.
+\end{equation}
+The last equation is a chosen normalisation constraint, and $\ell\coloneqq D_\phi\mathcal{C}\pqty{\phi}$ denotes its gradient at the solution. The complete residual and its Jacobian blocks are
+\begin{equation}\label{eq:app_eig_uncoupled_jacobian}
+    \mathcal{R}\pqty{\phi,k}
+    =\begin{bmatrix}M\pqty{k}\phi\\\mathcal{C}\pqty{\phi}\end{bmatrix},
+    \qquad
+    K=\begin{bmatrix}M\pqty{k}\\\ell^\top\end{bmatrix},
+    \qquad
+    b=\begin{bmatrix}k^{-2}F\phi\\0\end{bmatrix}.
+\end{equation}
+
+For clarity, the hypotheses that make this normalised problem regular are stated explicitly.
+\begin{assumption}[Simple and transverse algebraic eigenpair]\label{ass:app_eig_uncoupled_regular}
+    There exist nonzero right and left eigenvectors $\phi$ and $\psi$ such that
+    \begin{equation}\label{eq:app_eig_uncoupled_kernels}
+        \ker M=\spn\Bqty{\phi},
+        \qquad
+        \ker M^\top=\spn\Bqty{\psi},
+    \end{equation}
+    and the two transversality conditions
+    \begin{equation}\label{eq:app_eig_uncoupled_transversality}
+        \ell^\top\phi\neq0,
+        \qquad
+        \psi^\top F\phi\neq0
+    \end{equation}
+    hold.
+\end{assumption}
+
+\begin{proposition}[Regularity of the normalised eigenpair]\label{prop:app_eig_uncoupled_regular}
+    Under \cref{ass:app_eig_uncoupled_regular}, the augmented Jacobian
+    \begin{equation}
+        \mathsf{J}_{\mathcal R}
+        =\begin{bmatrix}
+            M & k^{-2}F\phi\\
+            \ell^\top&0
+        \end{bmatrix}
+    \end{equation}
+    is nonsingular.
+\end{proposition}
+
+\begin{proof}
+    Suppose that
+    \begin{equation}
+        \mathsf{J}_{\mathcal R}
+        \begin{bmatrix}x\\\kappa\end{bmatrix}
+        =0.
+    \end{equation}
+    Pairing the first block equation
+    \begin{equation}
+        Mx+\kappa k^{-2}F\phi=0
+    \end{equation}
+    with $\psi$ gives $\kappa k^{-2}\psi^\top F\phi=0$, hence $\kappa=0$. It follows that $x\in\ker M$, so $x=\omega\phi$. The last block equation and $\ell^\top\phi\neq0$ then give $\omega=0$. Thus, the square matrix $\mathsf{J}_{\mathcal R}$ has a trivial kernel.
+\end{proof}
+
+For a response $J\pqty{\alpha,\phi,k}=r\pqty{\alpha,\phi}+g\pqty{k}$, let $p\in\mathbb{R}^{m}$ be the multiplier of the eigenvalue equation and $\mu\in\mathbb{R}$ the multiplier of the normalisation.  The adjoint equations are
+\begin{align}
+    M^\top p+\mu\ell&=-D_\phi r, \label{eq:app_eig_uncoupled_state_adjoint}\\
+    k^{-2}\pqty{F\phi}^\top p&=-g'\pqty{k}. \label{eq:app_eig_uncoupled_scalar_adjoint}
+\end{align}
+Pairing \cref{eq:app_eig_uncoupled_state_adjoint} with the direct eigenvector determines the scalar multiplier:
+\begin{equation}\label{eq:app_eig_uncoupled_mu}
+    \mu=-\frac{\phi^\top D_\phi r}{\ell^\top\phi}.
+\end{equation}
+For a pure eigenvalue response, $\mu=0$ and $p=\omega\psi$, with
+\begin{equation}\label{eq:app_eig_uncoupled_scaling}
+    \omega=-\frac{k^2g'\pqty{k}}{\psi^\top F\phi}.
+\end{equation}
+In particular, for the reactivity $g\pqty{k}=1-k^{-1}$, \cref{eq:app_eig_uncoupled_scalar_adjoint} becomes
+\begin{equation}\label{eq:app_eig_uncoupled_reactivity_normalisation}
+    \pqty{F\phi}^\top p=-1.
+\end{equation}
+For a pure state response, \cref{eq:app_eig_uncoupled_mu} first makes the singular equation compatible and \cref{eq:app_eig_uncoupled_scalar_adjoint} then selects one solution by imposing a zero pairing. For a mixed response, the same two equations combine the state forcing and the eigenvalue forcing exactly as in \cref{sec:appendix_eigenvalue_responses}.
+
+Only in a genuinely self-adjoint setting may one choose $\psi=\phi$. For a multigroup, transport or coupled problem, the left eigenvector should not be identified with the direct eigenvector without an additional symmetry argument.
+
+\section{Coupled eigenvalue problem}
+\label{sec:appendix_eigenvalue_coupled}
+
+We now apply the abstract construction to the coupled MSR model of \cref{sec:nse-1D_MSR_model}. At the continuous level, let
+\begin{equation}
+    z=\pqty{\varphi,d,T},
+    \qquad
+    w^*=\pqty{\varphi^*,d^*,T^*,P^*},
+\end{equation}
+where $P^*$ is the multiplier of the prescribed-power constraint.  In schematic strong form, the normalised residual is
+\begin{equation}\label{eq:app_eig_msr_residual}
+    \mathcal{R}\pqty{z,\keff}
+    =\begin{bmatrix}
+        R_{\mathrm{N}}\\R_{\mathrm{DHP}}\\R_{\mathrm{TH}}\\R_P
+    \end{bmatrix}
+    =\begin{bmatrix}
+        \pqty{A\pqty{T}-\keff^{-1}F\pqty{T}}\varphi\\
+        B_h d-F_h\pqty{T}\phi\\
+        \Theta T-p\pqty{\varphi,d,T}-HT_{\mathrm{HX}}\\
+        \displaystyle\int_\Omega p_{\mathrm{fis}}\pqty{\phi;T}\dd{x}-P_{\mathrm{fis}}
+    \end{bmatrix}.
+\end{equation}
+Here, $\phi$ denotes the neutron-flux components of $\varphi$. The semicolon in $p_{\mathrm{fis}}\pqty{\phi;T}$ exposes the temperature dependence of its coefficients, which is left implicit in the notation of \cref{eq:local_fission_power_density}. Boundary, periodicity and transmission conditions are included in the operator domains, or in the discrete spaces after discretisation. The four residual blocks correspond to \cref{eq:1D_MSR_matrix_form,eq:decay_heat_balance,eq:energy_conservation,eq:1D_MSR_power_constraint}.
+
+The state Jacobian has the block structure
+\begin{equation}\label{eq:app_eig_msr_state_jacobian}
+    K=D_z\mathcal{R}
+    =\begin{bmatrix}
+        A-\keff^{-1}F & 0 & D_T R_{\mathrm{N}}\\
+        D_\varphi R_{\mathrm{DHP}} & B_h & D_T R_{\mathrm{DHP}}\\
+        D_\varphi R_{\mathrm{TH}} & D_dR_{\mathrm{TH}} & D_TR_{\mathrm{TH}}\\
+        D_\varphi R_P & 0 & D_TR_P
+    \end{bmatrix},
+\end{equation}
+where every block is evaluated at the direct solution.  In particular, $D_\varphi R_{\mathrm{DHP}}$ contains $-F_h$, while $D_\varphi R_{\mathrm{TH}}$ and $D_dR_{\mathrm{TH}}$ contain the negative derivatives of the power source.  The eigenvalue column is especially simple:
+\begin{equation}\label{eq:app_eig_msr_eigenvalue_column}
+    b=D_{\keff}\mathcal{R}
+    =\begin{bmatrix}
+        \keff^{-2}F\varphi\\0\\0\\0
+    \end{bmatrix}.
+\end{equation}
+
+\begin{remark}[Direction of coupling]\label{rem:app_eig_coupling_direction}
+    For a one-way coupled direct problem, a suitable ordering of the state variables makes $K$ block triangular; its transpose is triangular in the opposite direction, so information propagates backwards through the adjoint coupling.  A two-way coupling introduces off-diagonal blocks in both directions.  In either case, the conclusions below depend on regularity of the complete augmented Jacobian, not on the visual form of the block diagram or on equation counting.
+\end{remark}
+
+At the discrete level, suppose that the augmented Jacobian $\mathsf{J}_{\mathcal R}=\bqty{K\;b}$ is nonsingular. This is the direct analogue of \cref{ass:app_eig_regular_point}; it is an assumption about the complete coupled and normalised problem, rather than a consequence of counting equations or of simplicity of the frozen neutronics eigenpair. Then \cref{prop:app_eig_truncated_kernel} applies. In particular, the homogeneous coupled state-adjoint equations
+\begin{equation}\label{eq:app_eig_msr_global_kernel}
+    K^\top w_0^*=0,
+    \qquad
+    w_0^*=\pqty{\widehat{\varphi}^*,\widehat d^*,\widehat T^*,\widehat P^*},
+\end{equation}
+have a one-dimensional solution space, and every nonzero solution satisfies
+\begin{equation}\label{eq:app_eig_msr_nonzero_pairing}
+    \keff^{-2}f\pqty{\varphi,\widehat{\varphi}^*}
+    =b^\top w_0^*\neq0.
+\end{equation}
+
+For the pure eigenvalue response $j\pqty{\keff}$ used in \cref{sec:nse-lagrangian_formulation}, the unreduced response $J$ of this appendix is $j$, while its reduced form $\mathcal J$ is denoted $\widetilde j$ in \cref{thm:1D_MSR_sensitivity}. The complete adjoint is a common multiple $w^*=\omega w_0^*$ of the global coupled mode, where
+\begin{equation}\label{eq:app_eig_msr_global_scaling}
+    \omega=-\frac{\keff^2j'\pqty{\keff}}
+            {f\pqty{\varphi,\widehat{\varphi}^*}}.
+\end{equation}
+For the reactivity $j\pqty{\keff}=1-\keff^{-1}$, this reduces to
+\begin{equation}
+    \omega=-\frac{1}{f\pqty{\varphi,\widehat{\varphi}^*}}.
+\end{equation}
+When $j'\pqty{\keff}\neq0$, solving the homogeneous coupled adjoint equations and multiplying all four components by the same constant is both a mathematical characterisation and the numerical normalisation used in \cref{subsec:adjoint_problem_solution}. The nonzero denominator in \cref{eq:app_eig_msr_global_scaling} follows from regularity of the complete Jacobian; it is not an independent normalisation hypothesis. If $j'\pqty{\keff}=0$, the unique full adjoint is instead zero.
+
+For a state or mixed response, however, the first three block adjoint equations acquire the corresponding derivatives of the response.  The coupled adjoint is no longer, in general, a rescaled homogeneous mode.  It must instead be obtained from the full inhomogeneous system \cref{eq:app_eig_full_adjoint}, or from the decomposition following \cref{eq:app_eig_affine_adjoint_solution}.
+
+\subsection{Frozen neutronics equation}
+\label{sec:appendix_eigenvalue_frozen_neutronics}
+
+The preceding global statement must be distinguished from a Fredholm argument applied to the neutronics equation alone.  Fix $T^*$ and $d^*$ and set
+\begin{equation}
+    M\coloneqq A\pqty{T}-\keff^{-1}F\pqty{T}.
+\end{equation}
+At the algebraic level, assume
+\begin{equation}\label{eq:app_eig_frozen_kernels}
+    \ker M=\spn\Bqty{\varphi},
+    \qquad
+    \ker M^\top=\spn\Bqty{\varphi_0^*},
+    \qquad
+    \operatorname{rank}M=n_\varphi-1.
+\end{equation}
+For the continuous variational operator, the corresponding statements below additionally require $M$ to have closed range and to be Fredholm of index zero. These conditional hypotheses are stated more explicitly in \cref{sec:app_eig_infinite_dimensional}.
+The frozen adjoint neutronics equation reads
+\begin{equation}\label{eq:app_eig_frozen_neutronics_equation}
+    M^\top\varphi^*
+    =\pdv{p}{\varphi}T^*
+     -\pdv{p_{\mathrm{fis}}}{\varphi}P^*
+     +F_h^\top d^*.
+\end{equation}
+It has a solution if and only if its right-hand side is orthogonal to the \emph{direct} kernel $\ker M$ \cite{allaire2018transport}. Consequently, provided that
+\begin{equation}\label{eq:app_eig_frozen_denominator}
+    \sprod{\pdv{p_{\mathrm{fis}}}{\varphi}}{\varphi}\neq0,
+\end{equation}
+the compatibility condition uniquely determines
+\begin{equation}\label{eq:app_eig_frozen_power_multiplier}
+    P^*
+    =\frac{
+        \sprod{\pdv{p}{\varphi}T^*+F_h^\top d^*}{\varphi}}
+        {\sprod{\pdv{p_{\mathrm{fis}}}{\varphi}}{\varphi}}.
+\end{equation}
+For a power density linear in $\varphi$ at fixed temperature, the denominator is the imposed positive power $P_{\mathrm{fis}}$. More precisely, $P^*$ enforces that the source belongs to $\Ima M^\top$; it does not itself constitute a projection operator.
+
+If, in addition, $d$ and $d^*$ satisfy the direct and adjoint decay-heat equations and $p$ is linear and homogeneous in $\pqty{\varphi,d}$ at fixed $T$, then
+\begin{equation}
+    \sprod{F_h^\top d^*}{\varphi}
+    =\sprod{d^*}{F_h\phi}
+    =\sprod{B_h^\top d^*}{d}
+    =\sprod{\pdv{p}{d}T^*}{d}.
+\end{equation}
+Under precisely these extra conditions, \cref{eq:app_eig_frozen_power_multiplier} simplifies to
+\begin{equation}\label{eq:app_eig_frozen_power_multiplier_simplified}
+    P^*=\frac{1}{P_{\mathrm{fis}}}
+    \int_\Omega T^*p\dd{x}.
+\end{equation}
+This shorter expression should not be used when $d^*$ is merely an arbitrary fixed source in \cref{eq:app_eig_frozen_neutronics_equation}.
+
+Once compatibility holds, the frozen neutronics solution has the form
+\begin{equation}\label{eq:app_eig_frozen_affine_solution}
+    \varphi^*=\varphi_p^*+\omega\varphi_0^*,
+    \qquad \omega\in\mathbb{R},
+\end{equation}
+where $\varphi_p^*$ is any particular solution.  The nonuniqueness therefore involves the \emph{adjoint} null eigenvector $\varphi_0^*$, not the direct eigenvector $\varphi$, except in a self-adjoint special case.
+
+It is also important not to identify $\varphi_0^*$ with the neutronics component $\widehat{\varphi}^*$ of the global mode in \cref{eq:app_eig_msr_global_kernel}. The global mode simultaneously contains $\widehat d^*$, $\widehat T^*$ and $\widehat P^*$, and its neutronics equation generally has a nonzero coupled source. Adding $\omega\varphi_0^*$ while leaving the other global adjoint variables fixed will, in general, violate the thermal adjoint equation. It is the scalar eigenvalue stationarity equation that fixes the amplitude of the \emph{global} coupled mode.
+
+\section{Conditional infinite-dimensional extension}
+\label{sec:app_eig_infinite_dimensional}
+
+The finite-dimensional proof extends to Hilbert spaces, but only after the relevant functional-analytic properties have been assumed. Let $X$ be the state space and $Y$ the residual space, and suppose
+\begin{equation}
+    \mathcal{R}:\mathcal{A}\times X\times\mathbb{R}\longrightarrow Y
+\end{equation}
+is continuously Fr\'echet differentiable near a solution.  Define
+\begin{equation}
+    K=D_z\mathcal{R}:X\longrightarrow Y,
+    \qquad
+    b=D_k\mathcal{R}\in Y,
+\end{equation}
+and assume that
+\begin{equation}\label{eq:app_eig_banach_isomorphism}
+    \mathsf{J}_{\mathcal R}=D_{\pqty{z,k}}\mathcal{R}:X\times\mathbb{R}\longrightarrow Y
+\end{equation}
+is a bounded isomorphism. The image under $\mathsf{J}_{\mathcal R}$ of the closed codimension-one subspace $X\times\Bqty{0}$ is $\Ima K$. It is therefore closed and has codimension one. Consequently,
+\begin{equation}\label{eq:app_eig_banach_kernel}
+    \ker K^*=\pqty{\Ima K}^{\perp}
+\end{equation}
+is one-dimensional. Moreover, every nonzero $w_0^*\in\ker K^*$ satisfies $\sprod{b}{w_0^*}\neq0$: otherwise $w_0^*$ would be orthogonal to both $\Ima K$ and $b$, and hence $\mathsf{J}_{\mathcal R}^*w_0^*=0$, contradicting injectivity of $\mathsf{J}_{\mathcal R}^*$. The full adjoint equation is therefore uniquely solvable, and the implicit function theorem supplies the local solution branch used in the sensitivity calculation.
+
+This is an assumption of a regular point, not a proof that the coupled MSR operator has this property.  For the frozen neutronics argument, one must separately assume that the variational operator $M$ is Fredholm of index zero with closed range and one-dimensional direct kernel.  Then its adjoint kernel is also one-dimensional and
+\begin{equation}
+    \Ima M^*=\pqty{\ker M}^{\perp},
+\end{equation}
+which justifies the compatibility condition used in \cref{sec:appendix_eigenvalue_frozen_neutronics}. If $M$ is instead regarded as an unbounded strong operator, it must be densely defined and closed, and the domains of $M$ and $M^*$ must include the appropriate boundary and transmission conditions. Singularity alone does not imply any of these Fredholm properties.
+
+\section{Summary}
+\label{sec:app_eig_summary}
+
+The role of each equation is summarised in \cref{tab:app_eig_summary}.  The central distinction is between the frozen neutronics nullspace, which controls compatibility of one block equation, and the global coupled nullspace, whose scale is fixed by eigenvalue stationarity.
+
+Thus, common multiplication of all adjoint fields is a justified normalisation procedure only for a pure eigenvalue response and only at a regular normalised solution.  State-dependent and mixed responses require the corresponding inhomogeneous adjoint equations.  In all cases, the sensitivity formula follows from the complete adjoint system, not from the singular state block in isolation.
+
+\begin{table}[H]
+    \centering
+    \caption{Adjoint equations and the conclusions that follow under the assumptions stated in this appendix.}
+    \label{tab:app_eig_summary}
+    \small
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        Object & Required hypothesis & Consequence \\
+        \midrule
+        Regular source problem
+        & The complete state Jacobian is nonsingular
+        & The adjoint is unique directly, whether the state equations are uncoupled or coupled; no scalar normalisation equation is needed. \\
+        \addlinespace
+        Normalised uncoupled eigenproblem
+        & Simple right and left kernels and both transversality conditions in \cref{ass:app_eig_uncoupled_regular}
+        & The normalisation multiplier enforces compatibility; the eigenvalue-stationarity equation fixes the component along the left eigenvector. \\
+        \addlinespace
+        Frozen neutronics $M^{*}$
+        & Fredholm index zero with simple direct and adjoint kernels
+        & Compatibility is tested against $\ker M=\spn\Bqty{\varphi}$; $P^*$ enforces compatibility and $\varphi^*$ remains free up to $\varphi_0^*$. \\
+        \addlinespace
+        Truncated coupled adjoint $K^{*}$
+        & Full normalised Jacobian $\mathsf{J}_{\mathcal R}=\bqty{K\;b}$ is an isomorphism
+        & Its kernel is one-dimensional and every nonzero global mode $w_0^*$ satisfies $\sprod{b}{w_0^*}\neq0$. \\
+        \addlinespace
+        Pure eigenvalue response
+        & $D_zJ=0$ and $\partial_kJ\neq0$
+        & The adjoint is a nonzero global homogeneous mode whose common scale is fixed by $b^\top w^*=-\partial_kJ$. \\
+        \addlinespace
+        Pure state response
+        & $D_zJ\neq0$ and $\partial_kJ=0$
+        & The truncated adjoint is inhomogeneous; $b^\top w^*=0$ fixes its nullspace component. \\
+        \addlinespace
+        Mixed response
+        & $D_zJ\neq0$ and $\partial_kJ\neq0$
+        & The unique adjoint is the sum of a state-response particular solution and a scaled global homogeneous mode. \\
+        \addlinespace
+        Parameter-only response
+        & $D_zJ=0$ and $\partial_kJ=0$
+        & The full adjoint is zero and only the explicit parameter derivative remains in the sensitivity. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}

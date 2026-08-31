@@ -1,0 +1,802 @@
+\chapter{Molten Salt Reactors Models}
+\label{chap:msr-modelling-literature}
+
+% \section{Introduction}
+% \label{sec:msr-models-introduction}
+
+% Molten salt reactors differ from solid-fuel reactors in a way that is mathematically simple to state but far-reaching in its consequences: in liquid-fuel concepts, the fuel is not a stationary material distribution, but a moving fluid. The same medium contains the fissile material, produces heat, transports this heat away from the core, carries delayed neutron precursors, and evolves chemically and isotopically during operation. The neutronics and thermal hydraulics are therefore not merely coupled through temperature feedback, as in standard solid-fuel reactor calculations. They are coupled through the motion of the fuel itself.
+
+% This chapter reviews the principal models used in the literature to represent this coupling. The goal is not to provide an exhaustive catalogue of numerical codes, but rather to clarify what physical system is being modelled in each family of approaches, why that level of modelling is chosen, and how representative codes implement the corresponding equations. The emphasis is therefore on the structure of the models rather than on software architecture.
+
+% The literature considered here is strongly centred on liquid-fuel molten salt reactors, in particular the Molten Salt Fast Reactor (MSFR), because it has served as a reference case for many recent coupled neutronics--thermal-hydraulics studies. The MSFR is a fast-spectrum, graphite-free, circulating-fuel reactor concept, generally operated in a thorium fuel cycle, with the fuel salt acting simultaneously as fuel and coolant. It has been used for core-physics studies, safety-oriented transient calculations, delayed-neutron-precursor analyses, fuel-cycle and burnup studies, benchmark exercises, and code verification activities \cite{Fiorina2013MSFRPhysics,Brovchenko2013DesignSafety,Fiorina2014Transient,Brovchenko2019Benchmark,Habtemariam2024Dimensionality}.
+
+% The models discussed below may be arranged along four main axes:
+% \begin{enumerate}
+%     \item the neutronics approximation, ranging from point kinetics to diffusion, $SP_3$, $S_N$, and Monte Carlo transport;
+%     \item the thermal-hydraulics approximation, ranging from lumped or one-dimensional loop models to multi-dimensional Reynolds-averaged Navier-Stokes (RANS), porous-medium, and two-phase models;
+%     \item the representation of the liquid-fuel effects, especially delayed-neutron-precursor transport, fuel density feedback, decay heat, fuel processing, and, in some cases, gas bubbles or fission-product removal;
+%     \item the simulated domain, ranging from core-only models to whole primary-loop or system-level models.
+% \end{enumerate}
+
+% This hierarchy is useful because different modelling choices answer different questions. Fuel-cycle and design studies require accurate reactivity coefficients, breeding ratios, isotopic inventories, and decay heat. Safety and transient studies require coupled feedback, precursor redistribution, and thermal-hydraulic response. Verification and validation studies require well-specified benchmark configurations and reproducible observables. Adjoint sensitivity analysis, which is the subject of this thesis, requires in addition a clear mathematical structure for the coupled state equations.
+
+% \section{Specific Features of Liquid-Fuel MSR Modelling}
+% \label{sec:liquid-fuel-specificities}
+
+% The central modelling difficulty in a liquid-fuel MSR is that the fuel composition and the heat source are embedded in a moving fluid. This introduces several effects that have no direct analogue, or only a weak analogue, in classical solid-fuel reactor models.
+
+% First, delayed neutron precursors are transported by the fuel velocity field. A precursor created in a high-importance region may decay in a low-importance region, or even outside the core. The effective delayed neutron fraction is therefore reduced with respect to a static-fuel calculation and becomes dependent on the velocity field, on the external-loop residence time, and on the spatial importance distribution \cite{Aufiero2014BetaEff,Hu2017OpenMCTANSY,Jaradat2024GriffinPronghornCNRS}. This is a first-order effect for reactor kinetics, because the fuel circulation time and the precursor lifetimes are of comparable order in many MSR concepts \cite{Brovchenko2019Benchmark}.
+
+% Second, the neutronic feedback is not only a temperature feedback in the usual Doppler sense. The fuel salt density changes with temperature, and because fissile material is dissolved in the salt, density changes directly alter the local heavy-metal density. In fast-spectrum systems such as the MSFR, this density feedback is often one of the dominant stabilizing mechanisms. Thus, a coupled model must specify how cross sections, diffusion coefficients, and fission sources depend on fuel temperature, fuel density, and, in longer-term studies, composition \cite{Fiorina2013MSFRPhysics,Aufiero2014OpenFOAM,AbouJaoude2021MOOSEUncertainty}.
+
+% Third, the heat source is volumetric and mobile. Power is generated in the liquid salt, while the same salt transports heat to heat exchangers. In a core-only approximation, this may be represented by inlet and outlet boundary conditions. In a primary-loop model, pumps, heat exchangers, and external fuel inventory must be represented explicitly or through distributed source and sink terms \cite{Fiorina2014Transient,Aufiero2014OpenFOAM,Brovchenko2019Benchmark}.
+
+% Fourth, fuel processing is part of the physics. Online reprocessing changes the inventory of soluble and insoluble fission products, affects decay heat, changes poisoning and reactivity, and may alter thermophysical properties. Fuel-cycle and burnup models therefore require source, removal, and feed terms that are absent from standard batch-depletion problems \cite{Fiorina2013MSFRPhysics,Aufiero2013SerpentBurnup,Brovchenko2019Benchmark}.
+
+% Finally, some design-specific phenomena may become part of the neutronics--thermal-hydraulics problem itself. In the MSFR, helium bubbling is proposed for the removal of gaseous fission products and metallic particles. Since the bubble distribution depends on the flow field and the void reactivity effect depends on neutron importance, the void feedback cannot be assessed accurately without a coupled, spatial model of both phases and neutronics \cite{Cervi2019Bubbles}.
+
+% \section{A Minimal Coupled MSR State Model}
+% \label{sec:minimal-msr-state-model}
+
+% Before reviewing the model families in the literature, it is useful to write a generic coupled formulation. Let $\Omega_f$ denote the fuel-salt region, $\Omega_n$ the neutronic domain, and $\Omega_T$ the thermal-hydraulic domain. These domains may coincide in core-only homogeneous models, but generally differ when reflectors, blankets, external loops, heat exchangers, or structural materials are represented.
+
+% A common deterministic model uses multi-group neutron diffusion with delayed neutron precursor transport:
+% \begin{align}
+%     \frac{1}{v_g}\frac{\partial \phi_g}{\partial t}
+%     -
+%     \nabla \cdot \left(D_g \nabla \phi_g\right)
+%     +
+%     \Sigma_{r,g}\phi_g
+%      & =
+%     \sum_{g' \neq g}\Sigma_{s,g'\to g}\phi_{g'}
+%     +
+%     \chi_{p,g}(1-\beta)\sum_{g'=1}^{G}\nu\Sigma_{f,g'}\phi_{g'}
+%     +
+%     \chi_{d,g}\sum_{i=1}^{I}\lambda_i C_i ,
+%     \label{eq:generic-diffusion}
+%     \\
+%     \frac{\partial C_i}{\partial t}
+%     +
+%     \nabla\cdot(\mathbf{u} C_i)
+%     -
+%     \nabla\cdot(D^C_i\nabla C_i)
+%      & =
+%     \beta_i \sum_{g=1}^{G}\nu\Sigma_{f,g}\phi_g
+%     -
+%     \lambda_i C_i ,
+%     \qquad i=1,\dots,I .
+%     \label{eq:generic-precursor}
+% \end{align}
+% Here $\phi_g$ is the neutron flux in group $g$, $C_i$ is the concentration of the $i$-th delayed neutron precursor family, $\mathbf{u}$ is the fuel velocity, and $D_i^C$ is an effective precursor diffusivity, often associated with turbulent mixing. In stationary criticality calculations, the fission source is divided by the eigenvalue $k_{\mathrm{eff}}$. In transient calculations, the eigenvalue form is replaced by a time-dependent neutron balance with a physical normalization or prescribed reactivity insertion.
+
+% The thermal-hydraulics part may range from a lumped model to full Navier-Stokes. A representative incompressible or weakly compressible single-phase model reads
+% \begin{align}
+%     \nabla\cdot\mathbf{u} & = 0 ,
+%     \label{eq:incompressibility}
+%     \\
+%     \rho\left(
+%     \frac{\partial \mathbf{u}}{\partial t}
+%     +
+%     \mathbf{u}\cdot\nabla\mathbf{u}
+%     \right)
+%                           & =
+%     -\nabla p
+%     +
+%     \nabla\cdot\left[\mu_{\mathrm{eff}}\left(\nabla \mathbf{u}+\nabla \mathbf{u}^{T}\right)\right]
+%     +
+%     \rho \mathbf{g}
+%     +
+%     \mathbf{f}_{\mathrm{pump}}
+%     +
+%     \mathbf{f}_{\mathrm{loss}},
+%     \label{eq:momentum}
+%     \\
+%     \rho c_p
+%     \left(
+%     \frac{\partial T}{\partial t}
+%     +
+%     \mathbf{u}\cdot\nabla T
+%     \right)
+%                           & =
+%     \nabla\cdot(k_{\mathrm{eff}}\nabla T)
+%     +
+%     Q_f(\boldsymbol{\phi})
+%     -
+%     Q_{\mathrm{HX}}(T,\mathbf{u}) .
+%     \label{eq:energy}
+% \end{align}
+% The volumetric heat source $Q_f$ is determined by the fission power distribution, for instance
+% \begin{equation}
+%     Q_f(\boldsymbol{\phi})
+%     =
+%     E_f \sum_{g=1}^{G}\Sigma_{f,g}\phi_g ,
+%     \label{eq:fission-power}
+% \end{equation}
+% possibly plus decay heat. The heat sink $Q_{\mathrm{HX}}$ is used when heat exchangers are represented as distributed sinks rather than by detailed conjugate heat transfer. The pump and loss terms in Eq.~\eqref{eq:momentum} are similarly used to represent momentum addition and pressure drop in simplified loop models \cite{Fiorina2014Transient,Aufiero2014OpenFOAM}.
+
+% The coupling is completed by the dependence of cross sections and material properties on the thermal-hydraulic state:
+% \begin{equation}
+%     \Sigma_x
+%     =
+%     \Sigma_x(T,\rho,\mathbf{N}),
+%     \qquad
+%     D_g=D_g(T,\rho,\mathbf{N}),
+%     \qquad
+%     \rho=\rho(T,\mathbf{N}),
+%     \label{eq:feedback}
+% \end{equation}
+% where $\mathbf{N}$ denotes the nuclide inventory. In fuel-cycle models, $\mathbf{N}$ is itself a state variable governed by depletion, decay, feed, and removal equations. In short-term transient models, $\mathbf{N}$ is often frozen, while $T$, $\rho$, $\mathbf{u}$, $\phi_g$, and $C_i$ are evolved.
+
+% This model is not a single model used identically in all papers. Rather, it is a convenient envelope within which most deterministic MSR models can be placed. Each literature model corresponds to a reduction or extension of Eqs.~\eqref{eq:generic-diffusion}--\eqref{eq:feedback}: point kinetics removes the spatial flux equation; static neutronics removes time dependence and often the precursor equation; fuel-cycle models retain nuclide evolution but usually simplify thermal hydraulics; CFD models retain the velocity field with high spatial resolution; transport models replace Eq.~\eqref{eq:generic-diffusion} by a higher-order angular approximation.
+
+% \acp{MSR} are not defined by a single mathematical model. They form a family of reactor concepts in which the modelling choices depend strongly on the question being asked: core design, fuel-cycle performance, transient safety, code verification, licensing-oriented validation, uncertainty propagation, or sensitivity analysis. In this chapter, the objective is therefore not to list codes one after another, but to identify the main classes of models used to describe liquid-fuel MSRs and to clarify what physical assumptions distinguish them.
+
+
+For all types of nuclear reactors and in particular for \acp{MSR}, several models exist for different applications, such as core design or safety analyses. To be able to position the work of this thesis, in this chapter we review the main classes of models used in the literature to simulate the physics of liquid-fuel \acp{MSR}. For each model, we describe the application domain and provide representative numerical code implementations.
+
+% The literature on MSR modelling can consequently be read as a sequence of reductions of a common coupled problem. At one end are static core-physics and fuel-cycle models, used to study criticality, feedback coefficients, breeding, isotope evolution, and decay heat. At the other end are spatial transient multiphysics models, in which neutron kinetics, precursor transport, thermal hydraulics, and feedbacks are solved together. Between these extremes lie point-kinetics models, quasi-static methods, system codes, porous-medium models, CFD-based models, and transport or Monte Carlo corrections. Each model class keeps some physical mechanisms explicit and projects others onto effective parameters.
+
+% The focus of this chapter is the \emph{what} and the \emph{why}: what equations are solved, what physical effects are retained, and why a given level of fidelity is used. The \emph{how}---that is, the numerical implementation in codes such as COMSOL, OpenFOAM, GeN-Foam, Griffin--Pronghorn, Moltres, TANSY, SERPENT, SCALE, MCNP, or other dedicated tools---is discussed only insofar as it illustrates that a given model class is used in practice.
+
+\section{General Structure of Liquid-Fuel MSR Models}
+\label{sec:general-structure-msr-models}
+
+The central feature of liquid-fuel MSRs is that the fuel itself flows. Indeed, the molten salt is at the same time the fissile medium, the coolant, the carrier of delayed neutron precursors, and the material whose density and temperature provide the dominant neutronic feedbacks. This makes the coupling between neutronics and thermal hydraulics more structural than in solid-fuel reactors.
+
+Let us first start with a generic mathematical description of the neutronics problem in a liquid-fuel MSR. Let $\psi(\mathbf{x},\boldsymbol{\Omega},E,t)$ denote the angular neutron flux at position $\mathbf{x}$, direction $\boldsymbol{\Omega}$, energy $E$, and time $t$. Let $\Omega_f$ be the flowing fuel-salt domain, which may include only the core or the whole primary fuel circuit depending on the model. A generic neutron balance in a liquid-fuel MSR can be written as the integro-differential equation
+\begin{align}
+    \frac{1}{v(E)} \frac{\partial \psi}{\partial t} & + \boldsymbol{\Omega}\cdot\nabla \psi + \Sigma_t(\mathbf{x},E,t)\psi \nonumber                                                                                                                               \\
+                                                    & = \int_0^\infty \int_{4\pi} \Sigma_s \left(\mathbf{x},E'\rightarrow E,\boldsymbol{\Omega}'\cdot\boldsymbol{\Omega},t\right)\psi(\mathbf{x},\boldsymbol{\Omega}',E',t) \,d\boldsymbol{\Omega}'\,dE' \nonumber \\
+                                                    & \quad + \frac{\chi_p(E)}{4\pi} \left(1-\beta(\mathbf{x},t)\right) \int_0^\infty \int_{4\pi} \nu\Sigma_f(\mathbf{x},E',t) \psi(\mathbf{x},\boldsymbol{\Omega}',E',t) \,d\boldsymbol{\Omega}'\,dE' \nonumber   \\
+                                                    & \quad + \frac{1}{4\pi} \sum_{i=1}^{I} \chi_{d,i}(E)\lambda_i C_i(\mathbf{x},t). \label{eq:continuous-transport-msr}
+\end{align}
+Here $\Sigma_t$, $\Sigma_s$, and $\Sigma_f$ are the total, scattering, and fission cross sections, $\chi_p$ and $\chi_{d,i}$ are prompt and delayed neutron spectra, $\beta_i$ and $\lambda_i$ are the delayed neutron fraction and decay constant of precursor family $i$, respectively, and $C_i$ is the corresponding precursor concentration.
+The cross sections $\Sigma_{x=t,f,s}$ depend on the local thermophysical and compositional state of the fuel, for instance
+\[
+    \mathcal{S}
+    =
+    \left(
+    T,\rho,\mathbf{u},\mathbf{N},\alpha_g,\dots
+    \right),
+\]
+where $T$ is temperature, $\rho$ is density, $\mathbf{u}$ is the fuel velocity, $\mathbf{N}$ is the nuclide vector, and $\alpha_g$ may denote a gas volume fraction when bubbling or two-phase effects are included. This notation emphasizes that the neutronic operator is not fixed: it depends on the thermal-hydraulic and material state.
+
+The delayed neutron precursors are transported by the moving fuel. A representative spatial balance for precursor family $i$ is
+\begin{align}
+    \frac{\partial C_i}{\partial t}
+    +
+    \nabla\cdot\left(\mathbf{u}C_i\right)
+    -
+    \nabla\cdot\left(D_i^C\nabla C_i\right)
+     & =
+    \beta_i(\mathbf{x},t)
+    \int_0^\infty
+    \int_{4\pi}
+    \nu\Sigma_f(\mathbf{x},E,t)
+    \psi(\mathbf{x},\boldsymbol{\Omega},E,t)
+    \,d\boldsymbol{\Omega}\,dE
+    -
+    \lambda_i C_i .
+    \label{eq:continuous-precursor-msr}
+\end{align}
+The effective diffusivity $D_i^C$ is often used to represent turbulent mixing. In the external part of the primary circuit, the fission source term vanishes but advection and decay remain. This is the mathematical origin of the reduction of the effective delayed neutron fraction in circulating-fuel reactors: precursors born in the core may decay in regions of lower neutron importance, or outside the core altogether \cite{Aufiero2014BetaEff,Fiorina2014Transient,Hu2017OpenMCTANSY,Jaradat2024GriffinPronghornCNRS}.
+
+The thermal-hydraulic part of the model is usually written in conservation form. In a single-phase description, one may write
+\begin{align}
+    \frac{\partial \rho}{\partial t}
+    +
+    \nabla\cdot(\rho\mathbf{u})
+     & =0,
+    \label{eq:generic-mass-msr}
+    \\
+    \frac{\partial \rho\mathbf{u}}{\partial t}
+    +
+    \nabla\cdot(\rho\mathbf{u}\otimes\mathbf{u})
+     & =
+    -\nabla p
+    +
+    \nabla\cdot\boldsymbol{\tau}
+    +
+    \rho\mathbf{g}
+    +
+    \mathbf{f}_{\mathrm{pump}}
+    -
+    \mathbf{f}_{\mathrm{loss}},
+    \label{eq:generic-momentum-msr}
+    \\
+    \frac{\partial \rho h}{\partial t}
+    +
+    \nabla\cdot(\rho\mathbf{u}h)
+     & =
+    \nabla\cdot(k_{\mathrm{eff}}\nabla T)
+    +
+    q_f[\psi]
+    +
+    q_{\mathrm{decay}}
+    -
+    q_{\mathrm{HX}} .
+    \label{eq:generic-energy-msr}
+\end{align}
+Here $h$ is the specific enthalpy, $\boldsymbol{\tau}$ is the viscous or effective turbulent stress tensor, $q_f$ is the fission heat source, $q_{\mathrm{decay}}$ is the decay heat contribution, and $q_{\mathrm{HX}}$ is a heat-extraction term. The pump and pressure-loss terms may be explicit component models, distributed source terms, or boundary conditions, depending on whether the model represents only the core, an equivalent loop, or the whole primary circuit.
+
+The fission heat source is obtained from the neutron field as
+\begin{equation}
+    q_f[\psi]
+    =
+    \int_0^\infty
+    \int_{4\pi}
+    \kappa_f(E)
+    \Sigma_f(\mathbf{x},E,t)
+    \psi(\mathbf{x},\boldsymbol{\Omega},E,t)
+    \,d\boldsymbol{\Omega}\,dE,
+    \label{eq:continuous-fission-source-msr}
+\end{equation}
+where $\kappa_f$ is the recoverable energy per fission. If decay heat is explicitly transported by the fuel, one may introduce decay-heat precursor variables $H_m$ satisfying equations of the same advective-decay type as Eq.~\eqref{eq:continuous-precursor-msr},
+\begin{equation}
+    \frac{\partial H_m}{\partial t}
+    +
+    \nabla\cdot(\mathbf{u}H_m)
+    =
+    f_m q_f
+    -
+    \lambda_m^H H_m,
+    \qquad
+    q_{\mathrm{decay}}
+    =
+    \sum_m \lambda_m^H H_m .
+    \label{eq:decay-heat-continuous-msr}
+\end{equation}
+
+The feedback loop is closed by the dependence of nuclear data and material properties on the coupled state:
+\begin{equation}
+    \Sigma_x=\Sigma_x(T,\rho,\mathbf{N},\alpha_g,\dots),
+    \qquad
+    \rho=\rho(T,\mathbf{N},\alpha_g,\dots),
+    \qquad
+    \mu=\mu(T,\mathbf{N},\dots),
+    \qquad
+    k=k(T,\mathbf{N},\dots).
+    \label{eq:feedback-closure-msr}
+\end{equation}
+Thus, even before discretization, the coupled MSR problem is nonlinear. The neutron field determines the heat source; the heat source determines the temperature and density fields; the temperature and density fields modify the cross sections; and the velocity field redistributes delayed neutron precursors and, if included, decay heat and other transported species.
+
+Equations~\eqref{eq:continuous-transport-msr}--\eqref{eq:feedback-closure-msr} should not be understood as the literal model solved by every code. Rather, they form a useful parent model from which most models in the literature are obtained by approximation. The multigroup diffusion equations used in many MSFR studies are obtained by angular and energy discretization followed by a diffusion approximation. Point-kinetics models are obtained by projecting the neutron field onto a small number of amplitudes. System codes replace the multidimensional thermal-hydraulic equations by one-dimensional or lumped component balances. Monte Carlo calculations retain a more faithful transport description but are generally used for reference calculations, cross-section generation, or burnup rather than for tightly coupled transient simulations.
+
+This hierarchy is important because the modelling question changes with the application. For core design and fuel-cycle studies, one needs accurate criticality, feedback coefficients, isotopic inventories, and reprocessing effects \cite{Fiorina2013MSFRPhysics,Aufiero2013SerpentBurnup,Brovchenko2019Benchmark}. For safety analysis, one needs the transient interaction between power, temperature, density, flow, and delayed neutron precursor redistribution \cite{Fiorina2014Transient,Aufiero2014OpenFOAM,Habtemariam2024Dimensionality}. For verification and validation, one needs simplified but well-defined benchmark problems and comparisons with available experimental data, such as the MSRE benchmark \cite{Clarno2023MSREBenchmark,Jaradat2024GriffinPronghornCNRS}. For sensitivity analysis, and especially for adjoint methods, one needs a coupled state model whose dependencies are explicit enough to be differentiated.
+
+The following sections therefore classify the literature by model family. Each family is described first in terms of the physical equations retained, and only then in terms of representative implementations.
+
+\section{Static Core-Physics and Fuel-Cycle Models}
+\label{sec:static-core-physics-fuel-cycle-models}
+
+\subsection{Purpose of the model class}
+
+The first important class of MSR models is not primarily a transient multiphysics model. It is the static core-physics and fuel-cycle model. Its purpose is to answer questions such as:
+\begin{itemize}
+    \item What fissile inventory is required for criticality?
+    \item What are the temperature and density feedback coefficients?
+    \item What is the breeding ratio or conversion ratio?
+    \item How does the isotopic inventory evolve under online feed and reprocessing?
+    \item What are the decay heat and radiotoxicity implications?
+\end{itemize}
+
+These questions are design questions before they are safety questions. For the MSFR, they are used to justify the fast-spectrum, graphite-free design and to compare thorium-based and uranium--plutonium-based strategies \cite{Fiorina2013MSFRPhysics,Brovchenko2019Benchmark}. They are also needed to provide cross sections, kinetic parameters, and feedback coefficients for lower-order transient models.
+
+\subsection{Mathematical structure}
+
+The neutronics in this class is usually treated by a high-quality static transport or diffusion calculation:
+\begin{equation}
+    \mathcal{L}(\mathbf{N},T,\rho)\phi
+    =
+    \frac{1}{k_{\mathrm{eff}}}\mathcal{F}(\mathbf{N},T,\rho)\phi ,
+    \label{eq:static-eigenvalue}
+\end{equation}
+where $\mathbf{N}$ is the nuclide vector. The depletion part is governed by Bateman-type equations, modified to include online feed and removal:
+\begin{equation}
+    \frac{dN_j}{dt}
+    =
+    \sum_k b_{k\to j}\lambda_k N_k
+    -
+    \lambda_j N_j
+    +
+    \sum_k \sigma_{k\to j}\Phi N_k
+    -
+    \sigma_{a,j}\Phi N_j
+    +
+    F_j^{\mathrm{feed}}
+    -
+    R_j^{\mathrm{rem}} .
+    \label{eq:burnup-feed-removal}
+\end{equation}
+The removal term may represent soluble fission-product extraction, insoluble fission-product bubbling, protactinium extraction, or other processing assumptions. The feed term may represent thorium feed, uranium feed, or reactivity control by continuous adjustment of fissile material.
+
+In the ERANOS/EQL3D-based MSFR studies, online reprocessing is represented by modifying the depletion equations through effective removal constants for fission products. In the SERPENT-2 extension, online reprocessing is introduced directly into the Monte Carlo burnup calculation, together with a reactivity control algorithm \cite{Fiorina2013MSFRPhysics,Aufiero2013SerpentBurnup}. These models are not detailed thermal-hydraulic models, but they determine the core composition and feedback parameters used by subsequent coupled simulations.
+
+\subsection{Representative implementations}
+
+Fiorina et al. use an ERANOS-based EQL3D procedure adapted to the MSFR to compute equilibrium fuel-cycle states, safety parameters, isotope evolution, decay heat, and radiotoxicity. Selected results are benchmarked against SERPENT, and a COMSOL few-group diffusion model is also assessed as a step toward transient multiphysics modelling \cite{Fiorina2013MSFRPhysics}. Aufiero et al. extend SERPENT-2 to account for online fuel reprocessing and reactivity control, allowing Monte Carlo burnup analysis of the MSFR fuel salt and structural material evolution \cite{Aufiero2013SerpentBurnup}. Brovchenko et al. present a broader EVOL/MARS neutronic benchmark for the MSFR, comparing different tools, nuclear data, and initial fissile compositions, with the objective of verifying partner codes and supporting the definition of a reference design \cite{Brovchenko2019Benchmark}.
+
+The important modelling point is that these approaches simulate the reactor as an evolving composition and criticality problem. They do not resolve all short-time thermal-hydraulic feedbacks, but they provide the material state around which transient and sensitivity models are later built.
+
+\section{Point-Kinetics and Low-Dimensional Circulating-Fuel Models}
+\label{sec:point-kinetics-low-dimensional}
+
+\subsection{Purpose of the model class}
+
+Point-kinetics and low-dimensional models are used when the objective is rapid transient analysis, control-oriented studies, scoping calculations, or uncertainty propagation. Historically, they were among the first models used for MSRs, because they can represent the dominant delayed-neutron effects of fuel circulation without solving a full spatial neutronics problem at every time step.
+
+For liquid-fuel systems, however, classical point kinetics must be modified. Delayed neutron precursors are not fixed in the core. They are born in the core, transported through the loop, may decay outside the core, and return to the core after a residence time. Therefore, even if the neutron flux is reduced to a single amplitude, the precursor balance cannot always be reduced consistently to a single lumped variable.
+
+A generic point-kinetics model for circulating fuel may be written as
+\begin{align}
+    \frac{dn}{dt}
+     & =
+    \frac{\rho(t)-\beta_{\mathrm{eff}}^{\mathrm{circ}}}{\Lambda}n
+    +
+    \sum_{i=1}^{I}\lambda_i C_i^{\mathrm{core}},
+    \label{eq:point-neutron}
+    \\
+    \frac{dC_i^{\mathrm{core}}}{dt}
+     & =
+    \frac{\beta_i}{\Lambda}n
+    -
+    \lambda_i C_i^{\mathrm{core}}
+    -
+    \frac{1}{\tau_c}C_i^{\mathrm{core}}
+    +
+    \frac{1}{\tau_e}C_i^{\mathrm{ext}}e^{-\lambda_i\tau_e},
+    \label{eq:point-core-precursor}
+    \\
+    \frac{dC_i^{\mathrm{ext}}}{dt}
+     & =
+    \frac{1}{\tau_c}C_i^{\mathrm{core}}
+    -
+    \lambda_i C_i^{\mathrm{ext}}
+    -
+    \frac{1}{\tau_e}C_i^{\mathrm{ext}} ,
+    \label{eq:point-external-precursor}
+\end{align}
+where $n(t)$ is the neutron amplitude, $C_i^{\mathrm{core}}$ and $C_i^{\mathrm{ext}}$ are lumped precursor inventories in the core and external circuit, $\tau_c$ and $\tau_e$ are characteristic residence times, $\Lambda$ is the generation time, and $\beta_{\mathrm{eff}}^{\mathrm{circ}}$ is an effective delayed neutron fraction corrected for circulation.
+
+The advantage of this model is its speed and transparency. The weakness is that it hides the spatial distribution of neutron importance and precursor decay. This weakness is not cosmetic. In circulating-fuel systems, the delayed neutron effectiveness depends on where precursors are produced and where they decay. Since neutron importance is spatially nonuniform, residence-time-only corrections can overestimate the delayed neutron contribution \cite{Aufiero2014BetaEff}. Recent dimensionality studies similarly show that fully lumped models are not reliable when local temperature, velocity, and precursor redistribution matter \cite{Habtemariam2024Dimensionality}.
+
+\subsection{When the model is useful}
+
+Low-dimensional models remain useful in several contexts:
+\begin{itemize}
+    \item early design exploration, when many configurations must be screened;
+    \item control and system studies, where the full three-dimensional solution is too costly;
+    \item uncertainty quantification, where thousands of model evaluations may be required;
+    \item preliminary safety studies, provided the reduced parameters are calibrated against higher-fidelity models.
+\end{itemize}
+
+The key condition is calibration. A reduced MSR kinetics model should not be treated as fundamental. It should be interpreted as a projection of a spatial model onto a few dominant variables, and its validity is tied to the flow pattern and operating regime used for the calibration \cite{Habtemariam2024Dimensionality}.
+
+\section{Diffusion-Based Coupled Core Models}
+\label{sec:diffusion-core-models}
+
+\subsection{Purpose of the model class}
+
+The most common deterministic multiphysics model for MSRs couples multi-group neutron diffusion, delayed-neutron-precursor transport, and thermal hydraulics. This is the central model class in the literature considered here. It is sufficiently detailed to represent spatial feedback, precursor drift, and core power redistribution, but sufficiently inexpensive to allow transient simulation, parametric studies, and coupling to CFD-like thermal hydraulics.
+
+This model class is used for:
+\begin{itemize}
+    \item preliminary transient analysis;
+    \item design optimization of the core and fuel circuit;
+    \item safety studies such as unprotected transient overpower, loss of flow, and loss of heat sink;
+    \item verification of MSR multiphysics solvers;
+    \item sensitivity and uncertainty studies.
+\end{itemize}
+
+\subsection{Equations}
+
+The neutronics model is generally the multi-group diffusion equation, coupled to precursor balance equations:
+\begin{align}
+    \frac{1}{v_g}\frac{\partial \phi_g}{\partial t}
+     & =
+    \nabla\cdot D_g\nabla \phi_g
+    -
+    \Sigma_{r,g}\phi_g
+    +
+    \sum_{g'\neq g}\Sigma_{s,g'\to g}\phi_{g'}
+    +
+    \chi_{p,g}(1-\beta)\sum_{g'=1}^{G}\nu\Sigma_{f,g'}\phi_{g'}
+    +
+    \chi_{d,g}\sum_{i=1}^{I}\lambda_i C_i ,
+    \label{eq:diffusion-time-dependent}
+    \\
+    \frac{\partial C_i}{\partial t}
+    +
+    \nabla\cdot(\mathbf{u} C_i)
+     & =
+    \nabla\cdot(D_i^C\nabla C_i)
+    +
+    \beta_i \sum_{g=1}^{G}\nu\Sigma_{f,g}\phi_g
+    -
+    \lambda_i C_i .
+    \label{eq:precursor-time-dependent}
+\end{align}
+In eigenvalue form, the fission source is divided by $k_{\mathrm{eff}}$. In circulating-fuel systems the precursor equation cannot be eliminated from the eigenvalue problem, because the delayed source depends on the velocity field and on the decay constants. This is a conceptual difference from static-fuel diffusion eigenvalue problems.
+
+The thermal-hydraulics model is usually one of the following:
+\begin{enumerate}
+    \item an incompressible RANS model with an energy equation;
+    \item a porous-medium RANS model for coarse-mesh components;
+    \item a simplified channel or multi-channel model;
+    \item a full or partial primary-loop model with pump and heat-exchanger source terms.
+\end{enumerate}
+For incompressible single-phase flow, the model is close to Eqs.~\eqref{eq:incompressibility}--\eqref{eq:energy}. For porous-medium formulations, the conservation equations are volume-averaged and contain porosity, friction, and sub-scale heat-transfer terms. This approach is used, for example, in GeN-Foam-type models, where porous regions can represent complex components without changing the governing equation set across the domain \cite{Habtemariam2024Dimensionality}.
+
+\subsection{The MSFR 2D transient model}
+
+A representative early coupled model is the 2D axisymmetric MSFR transient model of Fiorina et al. \cite{Fiorina2014Transient}. In that work, two independently developed models, one at Politecnico di Milano and one at TU Delft, are benchmarked against each other. Both include a coupled, node-wise representation of turbulent fuel-salt flow, neutron diffusion, and delayed-neutron-precursor diffusion and convection. The computational domain is a simplified two-dimensional $r$--$z$ representation of the MSFR primary circuit. The external loops are represented by an annular approximation, with pumps and heat exchangers modelled through distributed momentum sources and heat sinks.
+
+This class of model is particularly useful for preliminary safety characterization. It can simulate unprotected transient overpower (UTOP), unprotected loss of flow (ULOF), unprotected loss of heat sink (ULOHS), chilled inlet transients, and pump overspeed. Its limitations are associated with the axisymmetric representation of inherently three-dimensional flow structures. In the MSFR, local recirculation zones, hot spots, and asymmetric loop effects may be important, and therefore a two-dimensional model can reproduce global trends while missing local thermal-hydraulic effects.
+
+\subsection{OpenFOAM-based three-dimensional models}
+
+Aufiero et al. developed an OpenFOAM model for three-dimensional MSFR transient analysis \cite{Aufiero2014OpenFOAM}. The model couples neutron diffusion, RANS equations, energy balance, and delayed-neutron-precursor balance equations. One of its motivations is precisely that two-dimensional axial symmetry is insufficient for asymmetric transients such as single pump failure and for realistic turbulent flow structures. In that model, pumps and heat exchangers are represented as distributed momentum and energy source terms, while albedo boundary conditions and one-speed diffusion are used to reduce computational cost.
+
+The OpenFOAM family of models illustrates a common modelling compromise: one accepts a simplified neutronics model, often one-speed or few-group diffusion, in order to retain a more realistic three-dimensional thermal-hydraulic field. This is reasonable when the main uncertainty is local heat removal, flow redistribution, or precursor drift rather than angular neutron transport.
+
+\subsection{OpenMC/TANSY and two-step diffusion models}
+
+Hu et al. propose an OpenMC/TANSY sequence in which OpenMC generates homogenized few-group cross sections and TANSY, based on OpenFOAM and finite volumes, performs full-core coupled neutronics--thermal-hydraulics calculations \cite{Hu2017OpenMCTANSY}. The model follows a two-step reactor-physics strategy:
+\begin{enumerate}
+    \item continuous-energy Monte Carlo is used to generate few-group cross sections;
+    \item the deterministic full-core solver uses those cross sections in a coupled diffusion and thermo-fluid calculation.
+\end{enumerate}
+This is a standard compromise in reactor analysis. Monte Carlo is used where its geometric and spectral accuracy is most valuable, while deterministic diffusion is used for coupled full-core calculations because it is much cheaper and easier to couple to thermal hydraulics.
+
+The OpenMC/TANSY work also highlights a key issue in MSR homogenization: fast-spectrum MSR group constants are sensitive to the chosen energy structure. Cross-section generation is not a purely technical preprocessing step; it is part of the model definition.
+
+\subsection{MOOSE-based Griffin--Pronghorn models}
+
+The Griffin--Pronghorn coupled models developed in the MOOSE framework represent another major deterministic implementation family \cite{AbouJaoude2021MOOSEUncertainty,Jaradat2024GriffinPronghornCNRS}. Griffin provides deterministic neutronics, while Pronghorn provides coarse-mesh multi-dimensional thermal hydraulics. In the MSR extension, Griffin supplies power or fission source information to Pronghorn; Pronghorn computes temperature, density, velocity, pressure, and delayed-neutron-precursor distributions; those fields are returned to Griffin for cross-section updates and delayed-source reconstruction.
+
+The governing physics is again diffusion plus precursor transport plus thermal hydraulics. The numerical and software distinction is that MOOSE allows these physics to be coupled through MultiApps and transfer systems, with Picard iterations or, in principle, Jacobian-free Newton--Krylov coupling. The model is well suited to verification workflows, sensitivity studies, and eventually licensing-oriented multiphysics analysis because it is embedded in a software ecosystem designed for multiphysics coupling and quality assurance.
+
+\section{Effective Delayed Neutron Fraction and Precursor-Importance Models}
+\label{sec:beff-models}
+
+\subsection{Why this model class is central}
+
+The calculation of the effective delayed neutron fraction in an MSR is not a minor kinetic-parameter calculation. It is one of the clearest examples of how liquid fuel changes the mathematical problem. In a solid-fuel reactor, the delayed neutron source remains where the precursor is born. In a circulating-fuel reactor, precursors are convected and may decay in a region of different neutron importance. Hence,
+\begin{equation}
+    \beta_{\mathrm{eff}}^{\mathrm{circ}}
+    \neq
+    \beta_{\mathrm{eff}}^{\mathrm{static}},
+    \qquad
+    \beta_{\mathrm{eff}}^{\mathrm{circ}}
+    =
+    \beta_{\mathrm{eff}}^{\mathrm{circ}}(\mathbf{u},\Omega_{\mathrm{loop}},\phi,\phi^\dagger).
+    \label{eq:beta-circ-dependence}
+\end{equation}
+The dependence on both the forward flux $\phi$ and the adjoint flux $\phi^\dagger$ is essential. The precursor velocity field determines where the delayed neutron is emitted, but the adjoint flux determines how important that emission is.
+
+\subsection{Analytical correction models}
+
+A simple correction consists in multiplying the static-fuel delayed neutron fraction by the fraction of precursors that decay inside the core:
+\begin{equation}
+    \beta_{\mathrm{eff}}^{\mathrm{circ}}
+    \approx
+    f_{\mathrm{core}}\,
+    \beta_{\mathrm{eff}}^{\mathrm{static}} .
+    \label{eq:simple-beta-correction}
+\end{equation}
+This residence-time correction captures the fact that some delayed neutrons are emitted outside the core and are effectively lost. However, it neglects the spatial variation of neutron importance inside the core. It treats all in-core delayed neutron emissions as equally effective and all out-of-core emissions as ineffective. Aufiero et al. show that this can overestimate the effective delayed neutron fraction in circulating conditions \cite{Aufiero2014BetaEff}.
+
+A more refined correction includes a spatial importance weighting. In abstract form, one may write
+\begin{equation}
+    \beta_{\mathrm{eff}}^{\mathrm{circ}}
+    \propto
+    \sum_i
+    \int_{\Omega_f}
+    \int_{\Omega_f}
+    \phi^\dagger(\mathbf{r})
+    \chi_{d}(\mathbf{r})
+    K_i(\mathbf{r}'\to\mathbf{r};\mathbf{u})
+    S_i(\mathbf{r}')
+    \,d\mathbf{r}'\,d\mathbf{r},
+    \label{eq:importance-beta-correction}
+\end{equation}
+where $S_i(\mathbf{r}')$ is the production distribution of precursor family $i$ and $K_i$ is the probability density that a precursor born at $\mathbf{r}'$ decays at $\mathbf{r}$. This expression makes explicit why the problem is adjoint in nature: the importance of the delayed emission point matters.
+
+\subsection{Deterministic and Monte Carlo treatments}
+
+Aufiero et al. compare analytical, deterministic, and Monte Carlo approaches for the MSFR \cite{Aufiero2014BetaEff}. The deterministic model solves forward and adjoint multi-group diffusion equations in OpenFOAM, together with convective and turbulent-diffusive precursor balance equations. The Monte Carlo approach extends SERPENT-2 to drift precursors according to the fuel velocity field. The agreement between deterministic and Monte Carlo approaches supports the use of diffusion-based spatial models for this class of kinetic parameters, while also showing the importance of including realistic velocity fields and neutron importance.
+
+From the viewpoint of this thesis, this literature is especially relevant because the effective delayed neutron fraction is itself an adjoint-weighted quantity. It shows that in MSRs the adjoint is not only a formal sensitivity tool; it is already needed to define physically meaningful kinetic parameters.
+
+\section{Transport, $SP_3$, and Monte Carlo Extensions}
+\label{sec:transport-sp3-monte-carlo}
+
+\subsection{Diffusion as the baseline}
+
+Diffusion is the dominant neutronics approximation in coupled MSR models because it is computationally efficient, easy to couple to thermal hydraulics, and accurate enough for many homogeneous or weakly heterogeneous fast-spectrum MSR calculations. The MSFR, in particular, has often been treated successfully with diffusion-based multiphysics models \cite{Fiorina2014Transient,Aufiero2014OpenFOAM,Hu2017OpenMCTANSY,Habtemariam2024Dimensionality}.
+
+However, diffusion is not uniformly adequate. Its limitations become more visible when:
+\begin{itemize}
+    \item the geometry is heterogeneous;
+    \item voids or bubbles introduce local spectral and leakage effects;
+    \item reflector and blanket effects are important;
+    \item high-fidelity reference solutions are needed;
+    \item validation against benchmark experiments is the objective.
+\end{itemize}
+
+\subsection{$SP_3$ models}
+
+The $SP_3$ approximation provides a compromise between diffusion and full transport. It retains more transport information than diffusion while remaining much cheaper than $S_N$ or Monte Carlo in multiphysics transient settings. Cervi et al. use diffusion, $SP_3$, and Monte Carlo approaches to assess the void reactivity effect of the MSFR helium bubbling system \cite{Cervi2019Bubbles}. In that problem, the bubble distribution is not uniform and depends on the thermal-hydraulic field. Since the void effect depends on neutron importance, diffusion may be less reliable than $SP_3$ or Monte Carlo.
+
+The relevant modelling lesson is that transport corrections are not always needed globally. They become important when a localized perturbation interacts with a nonuniform importance field. In such cases, the error is not merely a scalar bias in $k_{\mathrm{eff}}$; it can affect the spatial distribution of reactivity worth.
+
+\subsection{$S_N$ transport models}
+
+Discrete ordinates models have also been used in high-fidelity MSR multiphysics. The PHANTOM-SN/DGFlows line, summarized in the MOOSE workflow paper, couples an $S_N$ transport solver to a discontinuous-Galerkin thermal-hydraulic solver, with precursor advection capability \cite{AbouJaoude2021MOOSEUncertainty}. This model class is attractive when one wants a deterministic transport treatment rather than diffusion, especially for fast-spectrum systems and benchmark-quality calculations.
+
+The cost is increased complexity. Angular discretization, stabilization of transport sweeps, and cross-section treatment become part of the coupled problem. Such models are therefore less common for routine parametric transient studies, but they are important as higher-fidelity references.
+
+\subsection{Monte Carlo models}
+
+Monte Carlo methods are widely used for:
+\begin{itemize}
+    \item generating few-group cross sections;
+    \item benchmarking deterministic calculations;
+    \item validating reactivity coefficients and criticality;
+    \item burnup and isotopic evolution studies;
+    \item special perturbation analyses such as bubble reactivity.
+\end{itemize}
+
+SERPENT, OpenMC, MCNP, and SCALE appear in the uploaded corpus in different roles. SERPENT is used to benchmark ERANOS and COMSOL-based MSFR core calculations \cite{Fiorina2013MSFRPhysics}; SERPENT-2 is extended for online reprocessing and burnup \cite{Aufiero2013SerpentBurnup}; OpenMC is used to generate few-group cross sections for TANSY \cite{Hu2017OpenMCTANSY}; Serpent 2 is coupled to OpenFOAM bubble distributions for helium bubbling analysis \cite{Cervi2019Bubbles}; and SCALE, Serpent, and MCNP are compared on the MSRE benchmark for validation of criticality and reactivity coefficients \cite{Clarno2023MSREBenchmark}.
+
+Monte Carlo is rarely the solver of choice for tightly coupled transient neutronics--thermal-hydraulics because of cost, statistical noise, and coupling complexity. Its role is instead to provide high-fidelity neutronic data or reference solutions for deterministic models.
+
+\section{Thermal-Hydraulics Model Hierarchy}
+\label{sec:thermal-hydraulics-hierarchy}
+
+\subsection{Lumped and system-level models}
+
+The simplest thermal-hydraulic models represent the core and external loop by lumped temperatures, residence times, heat-transfer coefficients, and pressure losses. These are appropriate for early stability studies, control models, and system scoping. Their natural coupling partner is point kinetics or a low-order spatial neutronics model.
+
+For MSRs, system models are especially important because a large fraction of the fuel may reside outside the core. In the MSFR reference configuration, approximately half of the fuel salt is in the core and half in external circuits \cite{Brovchenko2019Benchmark}. Therefore, even a low-order model must account for external-loop residence time and heat removal.
+
+\subsection{One-dimensional and channel models}
+
+One-dimensional or channel-like models resolve the direction of flow while averaging over transverse directions. They are useful for loop transients, heat-exchanger modelling, and computationally inexpensive safety studies. They can include precursor transport in the flow direction:
+\begin{equation}
+    \frac{\partial C_i}{\partial t}
+    +
+    u(s)\frac{\partial C_i}{\partial s}
+    =
+    \beta_i S_f(s,t)
+    -
+    \lambda_i C_i ,
+    \label{eq:1d-precursor}
+\end{equation}
+with suitable delay or continuity conditions between core and external loop.
+
+The weakness is that they cannot capture multidimensional recirculation, mixing, local hot spots, and spatial redistribution of precursors in complex geometries. Recent dimensionality comparisons show that one-dimensional and two-dimensional models can reproduce main trends but require calibration and may hide first-order local effects when the flow pattern changes \cite{Habtemariam2024Dimensionality}.
+
+\subsection{RANS and CFD-based models}
+
+The most common high-fidelity thermal-hydraulic approximation in MSR coupled models is RANS. It allows the simulation of turbulent fuel-salt flow, volumetric heat generation, thermal feedback, and precursor advection in realistic two- or three-dimensional geometries. OpenFOAM-based models and GeN-Foam are representative examples \cite{Aufiero2014OpenFOAM,Habtemariam2024Dimensionality}. Pronghorn provides a coarse-mesh, multi-dimensional alternative in the MOOSE ecosystem \cite{AbouJaoude2021MOOSEUncertainty,Jaradat2024GriffinPronghornCNRS}.
+
+RANS models are used when the velocity field itself is a quantity of interest. This is the case for:
+\begin{itemize}
+    \item hot-spot identification;
+    \item pump failure and asymmetric transients;
+    \item precursor redistribution;
+    \item bubble distribution;
+    \item core-shape optimization.
+\end{itemize}
+
+The model may be incompressible, weakly compressible, or Boussinesq. In many fast-spectrum MSR calculations, incompressible Navier-Stokes equations are solved for the flow field, while density variations are retained in the neutronic feedback and, when needed, in buoyancy terms. This separation is a modelling compromise: it avoids the cost and stiffness of fully compressible flow while retaining the dominant reactivity feedback due to fuel expansion.
+
+\subsection{Porous-medium and coarse-mesh models}
+
+Porous-medium models are a bridge between CFD and system codes. Instead of resolving each channel or component, they solve volume-averaged conservation equations with porosity, drag, and sub-scale heat-transfer correlations. GeN-Foam uses this approach to treat clear-fluid and porous regions in a single equation set \cite{Habtemariam2024Dimensionality}. Pronghorn similarly targets coarse-mesh reactor thermal hydraulics and can be coupled to Griffin for MSR precursor transport and feedback \cite{Jaradat2024GriffinPronghornCNRS}.
+
+The advantage is computational efficiency and the ability to model large domains. The cost is closure dependence. Friction factors, Nusselt correlations, turbulent diffusivities, and porous drag terms become part of the model assumptions.
+
+\subsection{Two-phase models}
+
+Two-phase models are used when gas bubbles or boiling-like phenomena are relevant. For the MSFR helium bubbling system, Cervi et al. use an Euler--Euler two-phase OpenFOAM solver to compute the helium distribution and then evaluate the void reactivity effect using diffusion, $SP_3$, and Monte Carlo neutronics \cite{Cervi2019Bubbles}. This is a special-purpose extension of the standard single-phase coupled model.
+
+The important point is that the additional phase is not only a thermal-hydraulic complication. It changes the neutronics by modifying density and void distribution, and the reactivity effect depends on where the bubbles are located relative to neutron importance.
+
+\section{Domain Extent: Core-Only, Primary Loop, and Plant Models}
+\label{sec:domain-extent}
+
+\subsection{Core-only models}
+
+Core-only models are appropriate when the external loop can be represented by boundary conditions, residence-time corrections, or fixed inlet temperature and velocity. They are useful for criticality, feedback coefficients, local power distribution, and some benchmark problems. The CNRS benchmark used for Griffin--Pronghorn verification, for example, is a simplified two-dimensional cavity problem designed to verify coupled MSR physics rather than to represent a full plant \cite{Jaradat2024GriffinPronghornCNRS}.
+
+Core-only models are mathematically clean and useful for adjoint derivations because the domain and boundary conditions are simple. However, they cannot directly represent delayed-neutron decay in the external loop unless an effective inlet condition or residence-time correction is supplied.
+
+\subsection{Primary-loop models}
+
+Primary-loop models include the core, pumps, heat exchangers, and external fuel inventory, either explicitly or through source terms. They are needed when external-loop transit time, heat removal, or loop asymmetries affect the transient. The MSFR literature often represents the 16 external loops either as an annular equivalent loop in two-dimensional axisymmetric models or as explicit loop sectors in three-dimensional models \cite{Fiorina2014Transient,Aufiero2014OpenFOAM,Brovchenko2019Benchmark}.
+
+The primary-loop model is the natural domain for MSR safety analysis because it includes both the region of fission power production and the region where precursors may decay outside the core. It also allows pump and heat-exchanger failures to be modelled more physically.
+
+\subsection{Plant and system models}
+
+Full plant models include the intermediate circuit, power conversion system, decay heat removal systems, draining systems, and possibly fuel processing. The uploaded corpus focuses mostly on core and primary-loop physics, but Brovchenko et al. emphasize that MSFR safety requires system decomposition and identification of interactions between components in contact with the fuel salt \cite{Brovchenko2013DesignSafety}. This is particularly important for decay heat, draining, and design-basis accident definition.
+
+From the standpoint of adjoint sensitivity analysis, plant-level models pose a different challenge. They are often hybrid systems containing PDEs, ODEs, algebraic constraints, component correlations, and switching logic. They are essential for licensing and safety, but less convenient for deriving a clean PDE-constrained adjoint.
+
+\section{Special Physics: Reprocessing, Decay Heat, Bubbles, and Composition}
+\label{sec:special-physics}
+
+\subsection{Online reprocessing and fuel evolution}
+
+Online reprocessing is one of the defining features of many liquid-fuel MSR concepts. In fuel-cycle models, it appears as removal terms in the nuclide evolution equations. For isotope $j$, one may write
+\begin{equation}
+    \frac{dN_j}{dt}
+    =
+    \left(\frac{dN_j}{dt}\right)_{\mathrm{decay}}
+    +
+    \left(\frac{dN_j}{dt}\right)_{\mathrm{transmutation}}
+    +
+    F_j^{\mathrm{feed}}
+    -
+    \lambda_{j,\mathrm{rem}}N_j .
+    \label{eq:online-reprocessing}
+\end{equation}
+The removal constant $\lambda_{j,\mathrm{rem}}$ depends on whether the species is soluble, insoluble, extracted by bubbling, processed chemically, or retained in the salt.
+
+Fiorina et al. and Aufiero et al. show that this modelling is essential for MSFR fuel-cycle analysis, because it affects breeding, fission-product inventory, decay heat, radiotoxicity, and solubility constraints \cite{Fiorina2013MSFRPhysics,Aufiero2013SerpentBurnup}. In the MSFR, the purpose of reprocessing is not only neutronic. Because the fast spectrum reduces the poisoning impact of many fission products, control of physicochemical salt properties is also a central motivation \cite{Brovchenko2019Benchmark}.
+
+\subsection{Decay heat}
+
+Decay heat matters differently in liquid-fuel systems because the fuel may be drained, processed, or located in several parts of the plant. Brovchenko et al. focus on decay heat as a preliminary safety-design parameter for the MSFR and study unprotected loss-of-heat-sink transients \cite{Brovchenko2013DesignSafety}. The model question is not only how much heat is produced, but where it is produced and which system must remove it.
+
+In coupled transient models, decay heat may be included through additional precursor-like equations:
+\begin{equation}
+    \frac{\partial H_m}{\partial t}
+    +
+    \nabla\cdot(\mathbf{u}H_m)
+    =
+    f_m Q_f
+    -
+    \lambda_m^H H_m ,
+    \label{eq:decay-heat-precursor}
+\end{equation}
+with a heat source contribution
+\begin{equation}
+    Q_{\mathrm{decay}}
+    =
+    \sum_m \lambda_m^H H_m .
+    \label{eq:decay-heat-source}
+\end{equation}
+This structure is mathematically analogous to delayed-neutron-precursor transport, but the physical effect enters the energy equation rather than the neutron balance.
+
+\subsection{Helium bubbling and void effects}
+
+The helium bubbling system introduces a two-phase distribution into the fuel circuit. A uniform void fraction is not sufficient when the void reactivity depends on spatial importance. Cervi et al. show that the difference between a uniform bubble distribution and a flow-derived bubble distribution can be significant, and they compare diffusion, $SP_3$, and Monte Carlo treatments of the resulting void effect \cite{Cervi2019Bubbles}.
+
+A generic model introduces a gas volume fraction $\alpha_g$ and modifies the mixture density, cross sections, and possibly compressibility:
+\begin{equation}
+    \rho_m
+    =
+    (1-\alpha_g)\rho_l+\alpha_g\rho_g,
+    \qquad
+    \Sigma_x
+    =
+    \Sigma_x(\alpha_g,T,\rho_l,\mathbf{N}).
+    \label{eq:void-feedback}
+\end{equation}
+The bubble distribution itself is obtained from a two-phase thermal-hydraulic model. This is a case where the thermal-hydraulic model determines the spatial structure of the neutronic perturbation.
+
+\subsection{Thermophysical-property uncertainty}
+
+As fuel composition evolves, salt thermophysical properties may change. Abou-Jaoude et al. use Griffin--Pronghorn simulations to assess the impact of thermophysical-property perturbations on safety-relevant quantities during unprotected loss-of-forced-flow accidents \cite{AbouJaoude2021MOOSEUncertainty}. This changes the modelling question from ``what is the nominal transient?'' to ``which property variations could move the reactor outside acceptable safety bounds?''
+
+Mathematically, the material laws
+\begin{equation}
+    \rho=\rho(T,\mathbf{N}),\qquad
+    \mu=\mu(T,\mathbf{N}),\qquad
+    k=k(T,\mathbf{N}),\qquad
+    c_p=c_p(T,\mathbf{N})
+    \label{eq:property-laws}
+\end{equation}
+become uncertain inputs. This is directly connected to sensitivity analysis. The state equations remain the same, but the response of interest is differentiated with respect to uncertain physical parameters.
+
+\section{Dimensionality and Model Fidelity}
+\label{sec:dimensionality}
+
+The question of dimensionality is not merely numerical. It determines which physical effects can exist in the model. A zero-dimensional model cannot represent spatial precursor drift. A one-dimensional model can represent residence time but not recirculation. A two-dimensional axisymmetric model can represent radial and axial distributions but not azimuthal loop asymmetries. A three-dimensional model can represent asymmetric pump failures, nonuniform inlet conditions, local hot spots, and realistic recirculation.
+
+Habtemariam et al. systematically compare 1D, 2D, and 3D representations of thermal hydraulics and precursor transport/diffusion, together with spatial and point-neutronics models, for fast-spectrum MSR safety analysis \cite{Habtemariam2024Dimensionality}. Their conclusion is not that low-dimensional models are useless. Rather, 1D and 2D models can reproduce main trends and remain valuable for design, control, or uncertainty quantification, but they require calibration and may fail when flow patterns change.
+
+This conclusion can be summarized as follows:
+\begin{equation}
+    \mathrm{validity}(\mathcal{M}_{\mathrm{red}})
+    =
+    \mathrm{validity}\left(
+    \Pi \mathcal{M}_{3D}
+    \;\middle|\;
+    \mathrm{same\ flow\ regime,\ same\ dominant\ feedbacks}
+    \right),
+    \label{eq:reduced-model-validity}
+\end{equation}
+where $\Pi$ denotes the reduction from a high-dimensional model to a lower-dimensional one. The reduced model is not wrong by definition, but it is conditional on the regime for which it was calibrated.
+
+For this thesis, this is an important point. A model chosen for adjoint sensitivity analysis need not be the highest-fidelity model available. It must, however, retain the couplings relevant to the response of interest. If the response depends mainly on global power and average temperature, a reduced model may suffice. If it depends on local hot spots, local precursor redistribution, or spatially localized perturbations, a spatial PDE model is required.
+
+\section{Verification, Validation, and Benchmark Models}
+\label{sec:vv-benchmark-models}
+
+Verification and validation models answer a different question from design or safety models. Their purpose is to determine whether codes solve the intended equations correctly, whether different implementations agree on the same benchmark, and whether predictions are consistent with available experimental data.
+
+The EVOL/MARS neutronic benchmark compares multiple code packages adapted for liquid-fuel reactors and investigates the dependence of MSFR core characteristics on nuclear data \cite{Brovchenko2019Benchmark}. It confirms general agreement for important static parameters while also showing sensitivity to nuclear databases and modelling assumptions.
+
+The CNRS benchmark used for Griffin--Pronghorn verification is a simplified coupled neutronics--thermal-hydraulics problem. Its purpose is not full plant realism but controlled verification of flowing-fuel physics, DNP transport, steady-state coupling, and transient response \cite{Jaradat2024GriffinPronghornCNRS}. This is an example of a model intentionally simplified to make code-to-code comparison meaningful.
+
+The MSRE benchmark serves a different role. Clarno et al. compare SCALE, Serpent, and MCNP against the MSRE benchmark for initial criticality and reactivity coefficients \cite{Clarno2023MSREBenchmark}. This is primarily a neutronic validation problem rather than a full coupled transient model. Its importance lies in quantifying code and nuclear-data variability for MSR applications and in highlighting how modelling details such as bound scattering treatment, temperature treatment, and geometry approximations affect criticality and reactivity coefficients.
+
+For coupled MSR modelling, verification and validation therefore occur at several levels:
+\begin{enumerate}
+    \item verification of neutronics solvers on standard diffusion or transport benchmarks;
+    \item verification of thermal-hydraulics solvers on canonical flow problems;
+    \item verification of precursor transport in simplified MSR benchmarks;
+    \item code-to-code comparison on MSFR-like configurations;
+    \item validation against MSRE experimental data where available.
+\end{enumerate}
+The scarcity of experimental liquid-fuel MSR data explains why code-to-code benchmarks remain prominent. It also means that sensitivity and uncertainty analysis are not optional refinements; they are part of the credibility argument for model-based MSR design.
+
+\section{Synthesis of Model Families}
+\label{sec:model-family-synthesis}
+
+The different MSR models in the literature may be summarized by the following hierarchy.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Principal model families used for liquid-fuel MSR analysis.}
+    \label{tab:msr-model-families}
+    \begin{tabular}{llll}
+        \hline
+        Model class            & Main state variables                               & Typical purpose              & Representative works                                     \\
+        \hline
+        Fuel-cycle/static core & $\phi$, $\mathbf{N}$                               & Design, breeding, decay heat & \cite{Fiorina2013MSFRPhysics,Aufiero2013SerpentBurnup}   \\
+        Point/low-dimensional  & $n$, $C_i$, $T$                                    & Control, scoping, UQ         & \cite{Habtemariam2024Dimensionality}                     \\
+        Diffusion + TH         & $\phi_g$, $C_i$, $T$, $\mathbf{u}$                 & Transients, safety           & \cite{Fiorina2014Transient,Aufiero2014OpenFOAM}          \\
+        Diffusion + system TH  & $\phi_g$, $C_i$, loop states                       & Plant response               & \cite{Hu2017OpenMCTANSY,Jaradat2024GriffinPronghornCNRS} \\
+        $SP_3$/transport       & angular moments or ordinates                       & Heterogeneity, reference     & \cite{Cervi2019Bubbles,AbouJaoude2021MOOSEUncertainty}   \\
+        Monte Carlo assisted   & histories, tallies, XS                             & XS, validation, reference    & \cite{Hu2017OpenMCTANSY,Clarno2023MSREBenchmark}         \\
+        Two-phase MSR          & $\alpha_g$, $\mathbf{u}_l$, $\mathbf{u}_g$, $\phi$ & Bubbling, void effects       & \cite{Cervi2019Bubbles}                                  \\
+        \hline
+    \end{tabular}
+\end{table}
+
+The central trend is clear. Early and design-oriented studies often start from static transport, diffusion, and fuel-cycle calculations. Safety and transient studies then require spatial coupling between neutron kinetics, precursor transport, and thermal hydraulics. As the question becomes more local or more benchmark-oriented, higher-fidelity transport and Monte Carlo methods enter, usually as reference tools or cross-section generators rather than as routine coupled transient solvers.
+
+\section{Positioning of the Present Work}
+\label{sec:positioning-present-work}
+
+The model developed in this thesis should be read within this hierarchy. It is not intended to replace all modelling classes above. Rather, it occupies the part of the model space where the coupled PDE structure is explicit enough for adjoint sensitivity analysis, while still retaining the essential liquid-fuel MSR mechanisms.
+
+The essential mechanisms to retain are:
+\begin{itemize}
+    \item spatial neutron flux;
+    \item thermal feedback through temperature and density;
+    \item fuel motion through an advective thermal-hydraulic field;
+    \item delayed-neutron-precursor redistribution;
+    \item a mathematically explicit coupling between neutronics and thermal hydraulics.
+\end{itemize}
+This naturally leads to a diffusion-based neutronics model coupled to an incompressible or weakly compressible thermal-hydraulic model and precursor balance equations. Such a model is consistent with the dominant deterministic MSR multiphysics literature \cite{Fiorina2014Transient,Aufiero2014OpenFOAM,Hu2017OpenMCTANSY,AbouJaoude2021MOOSEUncertainty,Jaradat2024GriffinPronghornCNRS}, while remaining sufficiently transparent for continuous and discrete adjoint derivations.
+
+The choice of diffusion rather than $SP_3$, $S_N$, or Monte Carlo is not a claim that transport effects are never important. The literature indicates that transport corrections may matter for localized heterogeneities, void distributions, and benchmark-quality neutronic calculations \cite{Cervi2019Bubbles,Clarno2023MSREBenchmark}. The choice is instead methodological: for adjoint sensitivity analysis of a coupled MSR model, the first necessary step is a state system whose nonlinear coupling is explicit and differentiable. Diffusion-based multiphysics provides this structure while capturing the dominant feedbacks of circulating-fuel systems.
+
+Similarly, the choice of a spatial model rather than point kinetics follows from the role of precursor drift and neutron importance. Since circulating-fuel kinetics depends on where precursors are produced and where they decay, the adjoint weighting of delayed neutron sources is inherently spatial \cite{Aufiero2014BetaEff}. A purely lumped model would obscure precisely the mechanisms that motivate an adjoint treatment.
+
+Finally, the model used in this thesis may be interpreted as a controlled intermediate-fidelity model. It is more detailed than point kinetics or purely system-level models, because it resolves spatial flux, temperature, velocity, and precursor fields. It is less detailed than full transport-CFD or two-phase models, because it does not attempt to resolve every geometric, angular, or multiphase effect. This is the appropriate level for developing and analysing adjoint sensitivities of coupled MSR neutronics--thermal-hydraulics equations.
+
+\section{Conclusion}
+\label{sec:msr-modelling-conclusion}
+
+The literature on liquid-fuel MSR modelling is best understood not as a list of codes, but as a hierarchy of physical models. At the lowest level, point-kinetics and lumped thermal models describe global reactor dynamics and residence-time effects. Static core-physics and fuel-cycle models determine criticality, feedback coefficients, breeding, isotopic evolution, decay heat, and radiotoxicity. The central multiphysics class couples neutron diffusion, delayed-neutron-precursor transport, and thermal hydraulics, usually with finite-volume or finite-element discretizations and Picard-type nonlinear coupling. Higher-fidelity extensions introduce $SP_3$, $S_N$, Monte Carlo reference calculations, two-phase flow, or detailed system modelling when the application requires them.
+
+Across this hierarchy, the distinctive physics of MSRs remains the same: the fuel moves. This motion couples neutron kinetics, heat transport, delayed neutron sources, material composition, and safety response. Therefore, the central modelling question is not only how accurately one solves neutronics or thermal hydraulics in isolation, but which couplings are retained and which are projected away.
+
+For the purpose of adjoint sensitivity analysis, the most relevant model family is the spatial deterministic coupled PDE model: neutron diffusion, thermal hydraulics, and precursor transport, with temperature and density feedback. It captures the mechanisms that distinguish liquid-fuel reactors from solid-fuel reactors while preserving a mathematical structure suitable for adjoint derivation. The following chapters build on this model class and specialize it to the formulation implemented in this work.

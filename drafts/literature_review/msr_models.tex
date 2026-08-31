@@ -1,0 +1,1166 @@
+% Thesis chapter source: intended for inclusion with \input{...} or \include{...}.
+% Required packages: amsmath, amssymb, booktabs, longtable, tabularx, array.
+% The source deliberately uses only generic \cite{...} commands so that it is
+% compatible with conventional BibTeX/natbib and biblatex projects.
+% Bibliography database: drafts/literature_review/msr_models.bib
+
+\chapter[Stationary modelling of molten-salt reactors]{Stationary Reactor-Physics and Thermal-Hydraulics Models for Molten-Salt Reactors}
+\label{chap:msr_stationary_models}
+
+\section{Scope and organising principles}
+\label{sec:msr_scope}
+
+Molten-salt reactor (MSR) modelling is not defined by a single canonical
+geometry or a single multiphysics system.  The term covers liquid-fuelled
+reactors, in which the fissile material circulates with the carrier salt, and
+solid-fuelled salt-cooled reactors, in which the salt transports heat but the
+fuel and its delayed-neutron precursors remain fixed.  It also covers thermal,
+epithermal and fast spectra; graphite-moderated channel lattices and
+nominally homogeneous fuel regions; single-fluid and fuel--blanket systems;
+and forced- and natural-circulation concepts.  Reviews by Serp et al. and the
+IAEA give the broader technological taxonomy and show why no one model can
+represent this design space without qualification \cite{Serp2014,IAEA2023MSR}.
+
+This chapter presents a comprehensive \emph{model-selection taxonomy} for
+stationary calculations.  Here, stationary means that the Eulerian fields are
+time independent.  It does not mean that the salt is motionless.  A stationary
+liquid-fuelled calculation can therefore contain finite velocity, continuous
+transport of delayed-neutron and decay-heat precursors, continuous removal and
+feed of nuclides, and heat exchange in an external circuit.  Their time
+derivatives vanish, but their advective terms do not.  A depletion history or a
+transient can in turn be approximated by a sequence of such stationary
+operating points.
+
+The decisive modelling choices are best regarded as independent axes:
+
+\begin{enumerate}
+    \item the \emph{question} to be answered, such as cross-section generation,
+          criticality, power shape, reactivity coefficients, effective kinetics
+          parameters, temperature margins, pump requirements or fuel-cycle
+          performance;
+    \item the \emph{physical domain}, from an infinite mixture or representative
+          cell to the core, the primary vessel, or the complete fuel-salt loop;
+    \item the \emph{physics retained}, including neutron energy and angular
+          resolution, salt flow, conjugate heat transfer, precursor transport,
+          nuclide evolution, gas transport, thermal expansion and structural
+          deformation;
+    \item the \emph{closure at every truncated boundary}; and
+    \item the \emph{numerical fidelity}, ranging from point models and
+          homogenised diffusion to continuous-energy Monte Carlo and
+          high-resolution computational fluid dynamics (CFD).
+\end{enumerate}
+
+These axes should not be conflated.  A three-dimensional mesh is not
+automatically high fidelity if it uses inappropriate few-group constants or
+an inconsistent loop closure.  Conversely, a one-dimensional or point model
+can be the most defensible tool when the target quantity is a global balance
+and its closures have been calibrated against a higher-order calculation.
+The classical foundations of transport, diffusion and reactor analysis are
+given in Refs.~\cite{BellGlasstone1970,DuderstadtHamilton1976,LewisMiller1993,Stacey2007,Hebert2009};
+the distinctive feature of a liquid-fuelled MSR is that material motion enters
+the neutronic source distribution.
+
+\subsection{Reactor families that change the model}
+\label{subsec:msr_families}
+
+Table~\ref{tab:msr_families} identifies the first physical distinction to make.
+The focus of the remainder of this chapter is liquid fuel, because it requires
+the additional precursor, composition and circuit closures.  Salt-cooled
+solid-fuel systems remain within scope as an important limiting case.
+
+\begin{table}[htbp]
+    \centering
+    \caption{MSR features that materially change a stationary model.}
+    \label{tab:msr_families}
+    \small
+    \begin{tabularx}{\textwidth}{@{}p{0.22\textwidth}XX@{}}
+        \toprule
+        Reactor feature & Neutronic consequence                                                    & Thermal-hydraulic and material consequence \\
+        \midrule
+        Liquid fuel, fast spectrum
+                        & Weak geometrical moderation; broad leakage and reflector effects;
+        delayed-neutron source displaced by flow
+                        & Volumetric heat generation in the moving salt; three-dimensional
+        recirculating cavity flow is often important                                                                                            \\
+        Liquid fuel, graphite moderated
+                        & Strong channel/lattice heterogeneity, resonance self-shielding and
+        graphite thermal-scattering treatment; graphite ageing changes the cell
+                        & Conjugate salt--graphite heat transfer; channel-wise flow distribution;
+        graphite temperature differs from salt temperature                                                                                      \\
+        Two-fluid core and blanket
+                        & Coupled core--blanket importance, leakage and breeding; interfaces and
+        separate compositions must be represented
+                        & Two hydraulically distinct circuits with interfacial heat transfer and
+        possible permeation or leakage terms                                                                                                    \\
+        Solid fuel, salt cooled
+                        & Conventional fixed-fuel precursor equations; explicit TRISO, plate or
+        pebble heterogeneity may control group constants
+                        & Heat is generated mainly in solids and conducted to the salt; subchannel
+        or porous-medium models can replace a homogeneous liquid-fuel cavity                                                                    \\
+        Subcritical/source-driven system
+                        & Fixed-source or source-multiplication problem instead of an ordinary
+        critical eigenvalue alone
+                        & The heat source follows the driven flux and source availability                                                       \\
+        Free surface, gas entrainment or drain configuration
+                        & Salt--gas interfaces and void reactivity require material regions and
+        potentially transport treatment of streaming
+                        & Multiphase flow, cover gas, moving interfaces, freezing and draining may
+        invalidate a single-phase stationary approximation                                                                                      \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The Molten Salt Reactor Experiment (MSRE) remains the principal integral
+reference for a circulating-fuel reactor.  Its design analysis and
+delayed-neutron predictions document effects that were subsequently revisited
+with three-dimensional models \cite{Haubenreich1964,Haubenreich1962,Kophazi2009}.
+The earlier single-fluid breeder study remains a useful example of how the core,
+blanket, heat-removal circuit and processing assumptions enter one design model
+\cite{Robertson1971}; later work illustrates the additional spatial coupling in
+a moderated circulating-fuel concept \cite{Nagy2014}.
+Fast-spectrum reference designs, particularly the Molten Salt Fast Reactor
+(MSFR), have motivated several modern code and benchmark developments
+\cite{Brovchenko2019,Tiberga2020Benchmark}.
+
+\section{Start from the response quantity, not the dimension}
+\label{sec:msr_response}
+
+A model is adequate only relative to a specified response and error tolerance.
+The same reactor may therefore require several domains.  A representative cell
+can be appropriate for preparing homogenised data, a full-core model for the
+power distribution, a core-plus-one-dimensional-loop model for delayed-neutron
+return, and a local CFD model for an outlet hot spot.  Table~\ref{tab:response_models}
+gives defensible starting points rather than mandatory prescriptions.
+
+\begin{longtable}{@{}p{0.23\textwidth}p{0.31\textwidth}p{0.36\textwidth}@{}}
+    \caption{Typical stationary responses and useful model hierarchies.}
+    \label{tab:response_models}                                                                                                           \\
+    \toprule
+    Target response & Minimum useful model                                                                & Reference or escalation model \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Target response & Minimum useful model                                                                & Reference or escalation model \\
+    \midrule
+    \endhead
+    Infinite-medium spectrum and reaction rates
+                    & Zero-dimensional homogeneous continuous-energy or multigroup calculation
+                    & Representative heterogeneous cell or supercell with leakage correction                                              \\
+    Few-group constants for a moderated channel
+                    & One-dimensional slab/cylindrical cell if separability is demonstrated
+                    & Two-dimensional lattice/supercell; three-dimensional segment for axial
+    end effects or control features                                                                                                       \\
+    Criticality and global leakage
+                    & Two-dimensional $r$--$z$ or symmetric planar core for an actually symmetric state
+                    & Full three-dimensional continuous-energy Monte Carlo or verified
+    deterministic transport                                                                                                               \\
+    Local power and control worth
+                    & Multigroup three-dimensional core with explicit control states
+                    & Continuous-energy three-dimensional model with local heterogeneity                                                  \\
+    Reflector savings or vessel heating
+                    & Core with an explicit homogenised reflector
+                    & Heterogeneous reflector, vessel and shielding transport model                                                       \\
+    Reactivity coefficients
+                    & Perturbed critical calculations with a consistent material-state model
+                    & Coupled temperature/density/deformation calculation with covariance or
+    sampling analysis                                                                                                                     \\
+    Effective delayed-neutron fraction
+                    & Adjoint-weighted core model plus a loop residence-time closure
+                    & Spatial precursor transport in core and circuit with adjoint importance                                             \\
+    Nominal core temperatures and pressure drop
+                    & One-dimensional network or porous-medium core model
+                    & Three-dimensional Reynolds-averaged Navier--Stokes (RANS) core calculation                                          \\
+    Mixing, hot spots and thermal striping
+                    & Three-dimensional RANS with conjugate heat transfer
+                    & Scale-resolving simulation and local mesh/turbulence refinement                                                     \\
+    Whole-plant heat balance and natural circulation
+                    & Zero-/one-dimensional system model
+                    & Coupled system--CFD model for components with multidimensional mixing                                               \\
+    Fuel-cycle equilibrium and inventories
+                    & Well-mixed depletion with feed/removal terms
+                    & Multi-zone or advection--reaction composition field with explicit processing delays                                 \\
+    Freezing, draining or gas entrainment
+                    & Usually outside a single stationary model
+                    & Multiphase, moving-interface and/or phase-change transient model                                                    \\
+    \bottomrule
+\end{longtable}
+
+The practical implication is a hierarchy of evidence.  Low-order models make
+large design spaces and sensitivity studies affordable.  Intermediate
+deterministic multiphysics models resolve feedback and spatial coupling.
+Continuous-energy Monte Carlo, refined CFD and dedicated experiments provide
+reference information for selected states.  The hierarchy is credible when
+quantities are transferred conservatively and discrepancies are propagated as
+model-form uncertainty, not when the highest-dimensional calculation is simply
+declared to be the truth.
+
+\section{Nuclear data and cross-section preparation}
+\label{sec:msr_xs}
+
+\subsection{Continuous-energy and multigroup representations}
+
+Continuous-energy Monte Carlo avoids energy-group condensation and is therefore
+well suited to reference criticality, spectral indices and local reaction
+rates.  OpenMC and Serpent are representative general-purpose implementations
+\cite{Romano2015,Leppanen2015}.  It does not, however, remove modelling choices:
+the evaluated nuclear-data library, temperature interpolation, unresolved and
+resolved resonance treatment, thermal-scattering laws, material composition,
+geometry, convergence of the fission source and statistical uncertainty remain
+part of the result.
+
+Multigroup transport or diffusion requires problem-dependent macroscopic data.
+For a homogenisation region $V$ and energy group $g$, a reaction-rate-preserving
+scalar cross section has the generic form
+\begin{equation}
+    \Sigma_{x,g}^{\mathrm{hom}}
+    =
+    \frac{\displaystyle
+        \int_V\!\int_{E_g}\Sigma_x(\mathbf r,E)\,
+        \phi(\mathbf r,E)\,\mathrm dE\,\mathrm dV}
+    {\displaystyle
+        \int_V\!\int_{E_g}\phi(\mathbf r,E)\,
+        \mathrm dE\,\mathrm dV}.
+    \label{eq:xs_condensation}
+\end{equation}
+Scattering matrices, fission spectra, transport corrections and diffusion
+coefficients require their own consistent weighting.  Equation~\eqref{eq:xs_condensation}
+preserves the selected reference reaction rate; it does not guarantee the
+correct leakage, interface current or response after the environment changes.
+Superhomogenisation factors, equivalence parameters or discontinuity factors
+can be introduced to preserve selected fluxes and currents, but those factors
+inherit the state and environment of the reference problem.
+
+For MSRs, the cross-section state is generally a function of fuel-salt
+temperature, salt density, isotopic and chemical composition, moderator and
+structural temperatures, void or gas fraction, and control configuration.  In
+a graphite-moderated design, separate fuel and graphite temperatures are needed
+because Doppler, salt-density and graphite-spectrum effects are physically
+distinct.  A coefficient obtained by changing temperature while holding an
+unphysical set of densities or dimensions fixed is a derivative of that
+artificial path, not necessarily an operating feedback coefficient.
+
+\subsection{Geometries used to generate group constants}
+\label{subsec:xs_geometry}
+
+Cross-section calculations form their own spatial hierarchy:
+
+\begin{description}
+    \item[Infinite homogeneous mixture (nominally 0-D).]
+          A material repeated without leakage is useful for screening salts, estimating
+          spectra and checking inventories.  It cannot reproduce a graphite channel,
+          surface leakage, finite-reflector return or spatial self-shielding.
+
+    \item[One-dimensional slab or cylindrical cell.]
+          A slab can represent a repeated plate-like sequence; a cylindrical cell can
+          approximate a circular salt channel and surrounding graphite.  The model is
+          efficient for resonance and thermalisation studies when transverse leakage
+          is either negligible or supplied by a buckling correction.  A 1-D slab does
+          not ``calculate cross sections'' in a universal sense: it calculates data
+          weighted by the spectrum and leakage assumptions of that slab.
+
+    \item[Two-dimensional lattice cell or supercell.]
+          This is normally the preferred unit for non-separable channel lattices,
+          corners, multiple channel sizes, control elements and interfaces between core
+          zones.  A supercell should include enough neighbours that the central region
+          experiences the intended spectral environment.
+
+    \item[Three-dimensional representative segment.]
+          Axial spacers, plena, channel ends, control insertion and axial reflector
+          transitions can require a finite 3-D segment.  Periodic axial boundaries are
+          appropriate only for a genuinely repeated segment.
+
+    \item[Full-core reference calculation.]
+          A full-core continuous-energy solution can produce spatially varying group
+          constants or benchmark a homogenised model.  It is expensive, and using its
+          exact full-core flux to condense constants can conceal a lack of
+          generalisability when those constants are later used at perturbed states.
+\end{description}
+
+Reflector, blanket, vessel, control and shielding regions require independent
+data generated in representative spectra.  Applying fuel-region constants to a
+reflector or condensing reflector constants in an infinite reflector normally
+gives the wrong spectrum.  A core--reflector supercell, colour-set or a leakage
+spectrum extracted from a larger model is preferable.  For a liquid-fuel core,
+the composition used to prepare data must also match the assumed online
+processing and burnup state; SCALE-based and other depletion workflows have
+been developed for this purpose \cite{Betzler2017,Rykhlevskii2019}.
+
+\subsection{Cell boundary conditions}
+
+Reflective or periodic boundaries on a representative cell model an infinite
+repetition.  They are appropriate for an interior lattice environment, not for
+a peripheral cell next to a finite reflector.  A white boundary isotropises
+the return and can be a useful approximation in special homogenisation
+schemes, but it destroys angular information.  A geometric or energy-dependent
+albedo, a leakage or $B_1$ spectrum correction, or an explicit supercell can
+represent the environment more faithfully.  Vacuum is appropriate only if the
+modelled cell actually borders a non-returning exterior; it is not a generic
+cell condition.
+
+Two checks are particularly important.  First, the spatial, energy and angular
+weighting used to generate data must be documented.  Second, the downstream
+solver must interpret density consistently.  If macroscopic cross sections are
+tabulated as functions of salt temperature and already contain thermal-density
+changes, multiplying them again by a separate density ratio double counts the
+feedback.  Conversely, using temperature-dependent microscopic data without
+updating number densities omits it.
+
+\section{Stationary neutronic problem classes}
+\label{sec:msr_neutronics}
+
+\subsection{Eigenvalue, fixed-source and response problems}
+
+The ordinary stationary criticality calculation is a $k$-eigenvalue problem.
+For a liquid fuel, a consistent multigroup schematic form is
+\begin{align}
+    \mathcal L_g\psi_g
+     & = \mathcal S_g\psi \notag                              \\
+     & \quad + \frac{\chi_{p,g}}{4\pi k}
+    \left(1-\sum_i\beta_i\right)
+    \sum_{g'}\nu\Sigma_{f,g'}\phi_{g'} \notag                 \\
+     & \quad + \frac{1}{4\pi}\sum_i\chi_{d,i,g}\lambda_i C_i,
+    \label{eq:transport_precursor}                            \\
+    \div(\mathbf u C_i)
+    -\div(D_{C,i}\boldsymbol\nabla C_i)
+    +\lambda_i C_i
+     & = \frac{\beta_i}{k}\sum_g\nu\Sigma_{f,g}\phi_g .
+    \label{eq:stationary_precursor}
+\end{align}
+Here $\psi_g$ and $\phi_g$ are the angular and scalar fluxes, $C_i$ is the
+concentration of delayed-neutron precursor group $i$, $\mathbf u$ is the salt
+velocity and $D_{C,i}$ is an optional effective diffusivity.  The exact
+normalisation and allocation of $k$ between prompt and delayed sources varies
+between formulations; what matters is that the total fission source is treated
+once and that Eqs.~\eqref{eq:transport_precursor}--\eqref{eq:stationary_precursor}
+are mutually consistent.  With zero velocity and fixed fuel they reduce to the
+usual local precursor equilibrium.
+
+Other stationary neutronic problems answer different questions:
+
+\begin{itemize}
+    \item a \emph{critical search} adjusts fissile concentration, control
+          position, geometry or another parameter until $k=1$;
+    \item an $\alpha$-eigenvalue problem estimates the asymptotic time behaviour
+          of the linearised neutron population and is not interchangeable with
+          $k_{\mathrm{eff}}$ in a strongly non-critical system;
+    \item a \emph{fixed-source} problem is required for source-driven or
+          subcritical configurations and for shielding/heating responses;
+    \item a forward/adjoint pair provides importance-weighted responses,
+          perturbation sensitivities, generation time and effective delayed
+          fraction; and
+    \item repeated perturbed eigenvalue or coupled solutions provide temperature,
+          density, void, control and composition coefficients.
+\end{itemize}
+
+In circulating fuel, $\beta_{\mathrm{eff}}$ cannot in general be obtained by
+multiplying a static value by the fraction of precursors that decay inside the
+core.  Precursors decay at different locations with different neutron
+importance.  Adjoint weighting is therefore required for a rigorous effective
+quantity, as demonstrated for the MSFR \cite{Aufiero2014Beta}.  Point-kinetics
+models can include transit and residence times and remain useful for systems
+analysis, provided their spatially collapsed parameters are derived from and
+checked against a distributed model \cite{Wooten2018,Greenwood2019}.
+
+\subsection{Angular and spatial approximations}
+
+At each geometry level, the neutron equation can be solved by continuous- or
+multigroup Monte Carlo, discrete ordinates ($S_N$), method of characteristics,
+spherical harmonics ($P_N$), simplified $P_N$, diffusion, nodal diffusion or a
+response/fission-matrix method.  Transport methods are preferred where angular
+streaming, strong absorbers, large voids or sharp material interfaces matter.
+Diffusion is efficient in optically thick, weakly anisotropic regions and is
+often adequate for global feedback iterations after validation.  Coarse-mesh,
+nodal and reduced-order methods can preserve selected full-order responses at
+much lower cost; fission-matrix and multiphysics reduced-order examples have
+been applied to MSR analysis \cite{Laureau2017,German2022}.
+
+The main spatial domains are as follows:
+
+\begin{description}
+    \item[Point/0-D core.]  Flux, power and sometimes temperature
+          are represented by amplitudes.  This level supports screening and whole-plant
+          control studies, not leakage or local margins.
+
+    \item[One-dimensional model.]  A slab, radial cylinder or axial channel is
+          retained.  A 1-D radial model resolves core--reflector leakage; a 1-D axial
+          model resolves inlet-to-
+          outlet feedback and precursor drift.  Neither captures transverse coupling.
+
+    \item[Two-dimensional planar model.]  An $x$--$y$ slice can resolve lateral
+          core heterogeneity and a half-, quarter- or sector-core symmetry reduction.
+          It normally needs an axial leakage correction or a calibrated height.
+
+    \item[Two-dimensional axisymmetric model.]  An $r$--$z$ model represents
+          radial and axial leakage and is powerful for an axisymmetric cavity.  It
+          cannot represent discrete external-loop ports, azimuthal control patterns,
+          swirl or asymmetric inlet jets.
+
+    \item[Three-dimensional core.]  This is the natural domain for local power,
+          asymmetric controls, penetrations and a three-dimensional temperature or
+          precursor field.  Core, reflectors, plena, vessel and shielding may be added
+          in layers according to the response.
+
+    \item[Three-dimensional core and primary circuit.]  Extending neutron
+          transport through the complete loop is necessary only when external fuel
+          experiences non-negligible fission or when streaming/return from the loop
+          affects the response.  In many designs the efficient and physically adequate
+          choice is a core-and-reflector neutron domain coupled to a whole-loop
+          hydraulic and precursor domain.
+\end{description}
+
+The last distinction is fundamental: the domains of different equations need
+not coincide.  ``Full loop'' for delayed precursors or thermal hydraulics does
+not imply ``full loop'' for neutron transport.
+
+\subsection{When symmetry reductions are valid}
+\label{subsec:symmetry}
+
+A half-core, quarter-core or rotational sector is exact only if the geometry,
+materials, temperatures, control positions, flow field, precursor field,
+external-loop connections and imposed conditions share that symmetry.  In a
+liquid-fuelled reactor, a symmetric material layout is insufficient: one inlet
+and one outlet can break the delayed-source symmetry even if their effect on
+the prompt flux appears small.  A symmetry plane is also inappropriate for a
+localised perturbation, rod misalignment, blocked channel or uneven processing
+return.  The intended response matters: symmetry may be adequate for nominal
+$k_{\mathrm{eff}}$ but inadequate for a limiting hot spot.
+
+Useful reduced configurations include a 2-D half-cut across a genuinely
+bilateral core, a rotational sector with periodic boundaries for repeated
+modules, and an $r$--$z$ meridional section for an axisymmetric cavity.  Their
+qualification should compare at least one nominal and one perturbed state with
+a less constrained model, rather than checking only mesh convergence inside
+the reduced domain.
+
+\section{Neutronic boundaries and artificial truncations}
+\label{sec:msr_neutronic_bc}
+
+Boundary conditions should state what lies beyond the computational domain.
+Names such as ``vacuum'', ``reflective'', ``albedo'' and ``void'' are not
+synonyms.  In particular, a reflector is a material region, an albedo is a
+response condition, and a void is a low-density material region.  Only vacuum
+is a no-return external boundary.
+
+For a transport domain with outward normal $\mathbf n$, the ideal vacuum
+condition is
+\begin{equation}
+    \psi_g(\mathbf r,\boldsymbol\Omega)=0,
+    \qquad
+    \boldsymbol\Omega\!\cdot\mathbf n<0,
+    \label{eq:transport_vacuum}
+\end{equation}
+so that no angular flux enters the domain.  A specular reflecting surface maps
+each incoming direction to its mirror direction,
+\begin{equation}
+    \psi_g(\mathbf r,\boldsymbol\Omega)
+    =\psi_g\!\left(\mathbf r,
+    \boldsymbol\Omega-2(\boldsymbol\Omega\!\cdot\mathbf n)\mathbf n\right),
+    \label{eq:specular}
+\end{equation}
+with the equality interpreted between the incident and reflected directions.
+Periodic conditions map position and direction to a partner face and are the
+correct choice for translational or rotational repetition.  White conditions
+return particles with an angularly diffuse distribution.  An albedo condition
+returns a specified fraction through a scalar, group-wise, angle-dependent or
+full response operator.
+
+In diffusion theory, $\mathbf J_g=-D_g\boldsymbol\nabla\phi_g$.  A symmetry
+plane imposes $\mathbf n\!\cdot\mathbf J_g=0$.  The common $P_1$/Marshak vacuum
+approximation can be written
+\begin{equation}
+    \phi_g+2D_g\frac{\partial\phi_g}{\partial n}=0,
+    \label{eq:marshak}
+\end{equation}
+for an outward normal, or replaced by a zero-flux condition at an extrapolated
+distance.  If an albedo $a_g$ is defined as the ratio of incoming to outgoing
+partial current, the corresponding $P_1$ net-current condition is
+\begin{equation}
+    \mathbf n\!\cdot\mathbf J_g
+    =\frac{1-a_g}{2(1+a_g)}\phi_g .
+    \label{eq:diffusion_albedo}
+\end{equation}
+Because definitions of albedo differ among codes, the partial-current
+convention and sign must be stated rather than inferred from a code keyword.
+
+\begin{longtable}{@{}p{0.18\textwidth}p{0.31\textwidth}p{0.41\textwidth}@{}}
+    \caption{Stationary neutronic boundary and interface choices.}
+    \label{tab:neutronic_bc}                                                                                                       \\
+    \toprule
+    Condition & Physical meaning                                                              & Appropriate and inappropriate uses \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Condition & Physical meaning                                                              & Appropriate and inappropriate uses \\
+    \midrule
+    \endhead
+    Vacuum/black
+              & Zero incoming angular flux; approximate leakage into a non-returning exterior
+              & External boundary sufficiently far outside the active system.  It should not
+    replace a finite void gap followed by a vessel or reflector when return and
+    streaming matter.                                                                                                              \\
+    Specular reflection
+              & Mirror symmetry; zero normal current in diffusion
+              & Exact geometrical symmetry plane.  It is not a surrogate for a finite
+    reflector and becomes wrong when controls, ports, flow or temperatures break
+    the symmetry.                                                                                                                  \\
+    Translational or rotational periodicity
+              & Outgoing angular flux and fields enter a matching repeated face
+              & Infinite lattice, repeated axial segment or rotational core sector.  It
+    requires matching materials and state on partner faces.                                                                        \\
+    White/diffuse return
+              & Return current is redistributed isotropically according to the adopted rule
+              & Selected cell and response approximations.  It cannot preserve a strongly
+    directional streaming field.                                                                                                   \\
+    Scalar or group-wise albedo
+              & A fraction of leakage returns, possibly energy dependent
+              & Compact replacement for an external region after calibration.  A single
+    scalar is generally state and response dependent.                                                                              \\
+    Angular response matrix
+              & Incoming flux/current is a linear response to outgoing phase-space flux
+              & High-order core--reflector, core--loop or global/local coupling where simple
+    albedo is inadequate.                                                                                                          \\
+    Prescribed source or incident flux
+              & Specified external particles enter the domain
+              & Beam, source-driven, shielding or global/local calculation; not an ordinary
+    autonomous criticality closure.                                                                                                \\
+    Explicit material continuation
+              & Transport equation is solved across an internal interface
+              & Preferred treatment of reflector, blanket, vessel, shield and finite void
+    whenever their feedback on the target response is material.                                                                    \\
+    \bottomrule
+\end{longtable}
+
+\subsection{Reflector, albedo and void models}
+
+An explicit reflector is the least ambiguous model: its composition, density,
+temperature and geometry determine neutron return, absorption and spectral
+shift.  It may be represented heterogeneously, homogenised with validated group
+constants, or replaced by a response/albedo obtained from a higher-order
+reflector calculation.  The last option is attractive for repeated coupled
+iterations but is normally energy-, angle-, position- and state-dependent.
+Setting the core boundary reflective corresponds to a mirror image or infinite
+repetition and therefore overstates the return from an ordinary finite
+reflector.  A vacuum boundary at the core edge gives the opposite limiting
+idealisation.  These two limits can be useful as sensitivity bounds, but
+neither is a reflector model.
+
+A void must be created as a region with the intended gas or low-density
+composition.  Neutrons can stream through it, interact with structures beyond
+it and return.  If the void is optically large or strongly streaming, diffusion
+can be inaccurate even when diffusion remains adequate in the core; a local
+transport treatment or a transport-derived response is then appropriate.  A
+free surface likewise has two distinct aspects: salt-to-gas material change for
+neutronics and a fluid-interface condition for thermal hydraulics.  Calling the
+surface ``vacuum'' in both solvers hides that distinction.
+
+Internal material interfaces normally enforce angular-flux continuity in
+transport or scalar-flux and normal-current continuity in diffusion, subject to
+the approximations of homogenisation.  Discontinuity factors deliberately
+modify the homogenised interface representation to recover a reference
+heterogeneous solution.  At a global/local interface, prescribed incident flux,
+partial currents or a response matrix may instead be iterated until both
+subdomains are consistent.
+
+\section{Delayed-neutron and decay-heat precursor circulation}
+\label{sec:msr_precursors}
+
+\subsection{Stationary transport in the fuel salt}
+
+Equation~\eqref{eq:stationary_precursor} is the defining addition for
+liquid-fuelled MSR neutronics.  In a well-resolved laminar flow, molecular
+diffusion of a dissolved precursor is often small relative to advection.  In a
+RANS or porous-medium model, $D_{C,i}$ can include an effective turbulent or
+dispersive contribution.  If density varies significantly, a conservative
+mass- or molar-fraction form should be used so that the discretisation preserves
+precursor inventory.  Wall conditions are normally impermeable, with zero
+normal diffusive flux; deposition or gas transfer requires an explicit sink and
+corresponding surface or phase model.
+
+The advective equation requires data only on inflow characteristics.  Imposing
+a Dirichlet concentration independently at an outflow overconstrains the pure
+advection limit and can create non-physical boundary layers when diffusion is
+small.  A convective/natural outflow and a stated backflow treatment are more
+appropriate.  Numerical diffusion must be assessed because it changes where
+delayed neutrons are born even when the integrated precursor balance closes.
+
+Decay-heat precursors obey analogous advection--decay equations,
+\begin{equation}
+    \div(\mathbf u H_j)
+    -\div(D_{H,j}\boldsymbol\nabla H_j)
+    +\lambda^{H}_j H_j
+    = y^H_j\,\dot f,
+    \qquad
+    q'''_{\mathrm{dec}}=\sum_j E^H_j\lambda^H_j H_j,
+    \label{eq:decay_heat_precursor}
+\end{equation}
+where $\dot f$ is a fission-rate density.  Delayed-neutron transport changes
+reactivity and kinetics parameters; decay-heat transport changes the location
+of heat deposition, including heat deposited in pipes, pumps and heat
+exchangers.  The two precursor sets should not be collapsed into a single
+effective lifetime unless that approximation has been qualified for the
+response of interest.
+
+\subsection{Core-only precursor closures}
+\label{subsec:core_only_precursors}
+
+If the precursor domain is cut at the core inlet and outlet, the missing loop
+must be represented by one of the following closures:
+
+\begin{enumerate}
+    \item \textbf{Zero precursor inlet.}  Setting $C_i=0$ at the inlet assumes
+          that every precursor leaving the core is removed or decays without return.
+          This is a clear limiting case, not a neutral boundary condition.
+
+    \item \textbf{Plug-flow delay.}  For a single unmixed external transit time
+          $\tau_{\mathrm{ext}}$, a steady mapping is
+          \begin{equation}
+              C_{i,\mathrm{in}}(\mathbf x)
+              =C_{i,\mathrm{out}}(\mathcal M\mathbf x)
+              \exp(-\lambda_i\tau_{\mathrm{ext}}),
+              \label{eq:plug_flow_return}
+          \end{equation}
+          where $\mathcal M$ maps an outlet location to its returning inlet location.
+          A scalar average discards non-uniformity; a face-to-face map preserves it.
+
+    \item \textbf{Residence-time distribution.}  Mixing, parallel branches and
+          recirculation can be represented by a kernel,
+          \begin{equation}
+              C_{i,\mathrm{in}}(\mathbf x)
+              =\int_{\Gamma_{\mathrm{out}}}\!\int_0^\infty
+              K(\mathbf x,\mathbf x',\tau),
+              e^{-\lambda_i\tau}C_{i,\mathrm{out}}(\mathbf x')
+              \,\mathrm d\tau\,\mathrm d\Gamma'.
+              \label{eq:rtd_return}
+          \end{equation}
+          The kernel must conserve carrier flow and include any removal efficiency.
+
+    \item \textbf{Lumped or one-dimensional external network.}  Pipes, pump,
+          plenums and heat exchanger are connected as well-mixed volumes or advective
+          segments.  Their precursor equations are solved simultaneously with the
+          spatial core, giving different survival factors for each delayed group and
+          each branch.
+\end{enumerate}
+
+A fixed inlet concentration unrelated to the calculated outlet is generally
+not a closed stationary reactor model.  It may be useful for a controlled
+parametric study, but it imports an unstated external source or sink.  Likewise,
+using the total loop residence time in Eq.~\eqref{eq:plug_flow_return} while the
+core calculation already contains part of that residence time double counts
+decay.
+
+Multiple primary loops require a connectivity and mixing matrix.  At a junction
+the returning concentration is mass-flow weighted,
+\begin{equation}
+    C_{i,\mathrm{mix}}
+    =\frac{\sum_b \dot m_b C_{i,b}}{\sum_b\dot m_b},
+    \label{eq:precursor_mixing}
+\end{equation}
+unless phase partition, deposition or chemical removal supplies additional
+terms.  A symmetry-sector neutron model can still be coupled to an asymmetric
+loop network, but then the precursor source projected back to the sector is an
+approximation that must be declared.
+
+\subsection{Whole-loop precursor model}
+
+In a whole-loop model, Eq.~\eqref{eq:stationary_precursor} is solved throughout
+the connected fuel volume.  Its fission-production term is zero outside
+neutronically active regions, while decay and advection continue everywhere.
+The salt and precursor fields are continuous through ordinary component
+interfaces; a pump provides hydraulic head, not a reset of precursor
+concentration.  Heat exchangers alter temperature and therefore velocity,
+density and residence time.  Separators or processing equipment introduce
+species-specific sink and return terms.
+
+There is no physical inlet or outlet in a closed primary loop.  Numerical cuts
+through the loop use paired periodic/conservative mapping conditions.  A
+pressure datum is required to remove the null space of an incompressible flow
+solution, but that datum is not a hydraulic boundary open to the environment.
+At branches, component interfaces and volume changes, both salt mass and each
+precursor inventory should balance.
+
+Solving neutron transport through the entire loop is a separate choice.  It is
+warranted if fissile salt outside the nominal core sees enough flux to fission,
+if a short optical path permits significant neutron streaming, or if external
+shielding and heating are target responses.  Otherwise, a core/reflector
+neutron domain coupled to a complete precursor and hydraulic loop avoids a
+large transport domain without discarding the principal recirculation effect.
+This mixed-domain strategy is common in modern MSR multiphysics development
+\cite{Cammi2011,Fiorina2014,Aufiero2014OpenFOAM,Lindsay2018,Tiberga2020DG}.
+
+\section{Stationary thermal-hydraulic models}
+\label{sec:msr_th}
+
+\subsection{Conservation equations and heat sources}
+
+For a single-phase fluid, the stationary conservation equations may be written
+schematically as
+\begin{align}
+    \div(\rho\mathbf u) & =0,
+    \label{eq:mass}                                                 \\
+    \div(\rho\mathbf u\otimes\mathbf u)
+                        & =-\boldsymbol\nabla p+\div\boldsymbol\tau
+    +\rho\mathbf g+\mathbf f_{\mathrm{por}} ,
+    \label{eq:momentum}                                             \\
+    \div(\rho\mathbf u h)
+                        & =\div(k_f\boldsymbol\nabla T)
+    +q'''_{\mathrm{fis}}+q'''_{\mathrm{dec}}+q'''_{\gamma}
+    +q'''_{\mathrm{other}} .
+    \label{eq:energy}
+\end{align}
+Here $\mathbf f_{\mathrm{por}}$ denotes optional porous resistance.  Viscous
+work, pressure work and compressibility terms can be retained where required.
+For most nominal low-Mach forced-circulation studies, incompressible or
+low-Mach variable-property equations are sufficient.  Compressible models are
+needed for pressure-wave phenomena, which are ordinarily transient rather than
+stationary.
+
+Salt density, viscosity, heat capacity, conductivity and, where relevant,
+thermal expansion should be represented over the actual temperature and
+composition range.  Candidate coolant-property assessments such as
+Ref.~\cite{Williams2006} are useful starting points, but measurement pedigree
+and uncertainty must be retained.  The Boussinesq approximation is suitable
+only when density changes are small except in buoyancy; a fully variable-density
+low-Mach form is preferable when thermal expansion materially alters mass
+distribution, natural circulation or neutronic density feedback.  Standard
+nuclear-system thermal-hydraulic balances and closure practice are reviewed in
+Ref.~\cite{TodreasKazimi2011}.
+
+Solid structures obey
+\begin{equation}
+    -\div(k_s\boldsymbol\nabla T_s)=q'''_s,
+    \label{eq:solid_conduction}
+\end{equation}
+with temperature and normal heat-flux continuity at a resolved fluid--solid
+interface.  In liquid-fuelled systems, fission energy is deposited mainly in
+the salt but gamma and neutron heating can be significant in graphite,
+reflectors, vessel and shields.  In solid-fuel salt-cooled systems, most power
+originates in the fuel and reaches the salt by conduction.  Assigning all
+recoverable fission energy to the fluid may therefore preserve total power
+while producing the wrong local temperatures.
+
+\subsection{Thermal-hydraulic hierarchy}
+\label{subsec:th_hierarchy}
+
+The principal stationary thermal-hydraulic levels are:
+
+\begin{description}
+    \item[Lumped-parameter (0-D) balances.]  Components are well-mixed control
+          volumes connected by mass and energy flows.  These models are fast and
+          appropriate for plant heat balances, average feedback and control studies,
+          but not local temperature or pressure loss.
+
+    \item[One-dimensional channels and system networks.]  Pipes, heat-exchanger
+          legs and core channels use area-averaged mass, momentum and energy equations
+          with friction and heat-transfer correlations.  They are normally the best
+          representation of long external loops.  A radial solid-conduction model can
+          be coupled to each axial fluid channel.
+
+    \item[Subchannel models.]  Parallel channels exchange mass, momentum and
+          enthalpy through empirical or mechanistic cross-flow closures.  This level is
+          natural for plate, pin-like or channelised salt-cooled cores.
+
+    \item[Porous-medium models.]  Detailed channels, graphite blocks or pebble
+          beds are volume averaged.  Darcy--Forchheimer resistance and effective heat
+          transfer are calibrated to the unresolved geometry.  Local thermal
+          equilibrium uses one temperature; local thermal non-equilibrium uses separate
+          solid and fluid energy equations and is preferable when their temperatures
+          differ materially.
+
+    \item[Two-dimensional CFD.]  An $r$--$z$ RANS model can resolve radial--axial
+          recirculation in an axisymmetric vessel at modest cost.  A planar model can
+          represent a repeated channel or a selected cut, but its out-of-plane momentum
+          and mixing are model assumptions.
+
+    \item[Three-dimensional RANS CFD.]  This is the workhorse for inlet jets,
+          outlet mixing, asymmetric recirculation, buoyancy and conjugate heat transfer.
+          It gives a time-averaged field and depends on wall treatment and turbulence
+          closure, commonly $k$--$\varepsilon$, $k$--$\omega$ shear-stress transport or
+          a Reynolds-stress model \cite{Pope2000,Versteeg2007}.
+
+    \item[Scale-resolving CFD.]  Unsteady RANS, large-eddy simulation and, at much
+          higher cost, direct numerical simulation resolve progressively more turbulent
+          scales.  Their statistically stationary means can support a stationary
+          reactor calculation, but the simulations themselves are time dependent.
+          They are justified for mixing, thermal striping and closure development, not
+          merely because they are higher order.
+
+    \item[Hybrid and reduced-order models.]  Three-dimensional CFD is
+          retained for the core, plena or heat exchanger while pipes and ancillary
+          components use 0-D/1-D equations.  System codes such as SAM and multiphysics
+          frameworks based on OpenFOAM or MOOSE provide examples of the enabling
+          architectures \cite{Hu2021SAM,Weller1998,Gaston2009,Fiorina2015GeNFoam}.
+\end{description}
+
+For most whole-reactor stationary studies, resolving the entire primary loop
+with uniform three-dimensional CFD is not the optimal use of computational
+effort.  A three-dimensional core and mixing plena coupled to a one-dimensional
+loop generally retains the important multidimensional physics and gives the
+correct residence-time and pressure/energy balances.  A full 3-D loop becomes
+useful when component mixing, maldistribution or external natural-circulation
+paths are themselves target quantities.  Dedicated MSR thermal-hydraulic
+phenomena assessments provide a basis for making this judgement
+\cite{Bajorek2018}.
+
+\subsection{Thermal-hydraulic boundary conditions}
+\label{subsec:th_bc}
+
+Table~\ref{tab:th_bc} lists common choices and the physical systems they imply.
+The inlet/outlet conditions of a core-only model are truncation closures.  They
+must ultimately be supplied by a loop calculation, an experiment or a stated
+design operating point.
+
+\begin{longtable}{@{}p{0.18\textwidth}p{0.31\textwidth}p{0.41\textwidth}@{}}
+    \caption{Stationary thermal-hydraulic boundaries and component closures.}
+    \label{tab:th_bc}                                                                                                                  \\
+    \toprule
+    Boundary & Common mathematical closure                                                      & Physical interpretation and cautions \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Boundary & Common mathematical closure                                                      & Physical interpretation and cautions \\
+    \midrule
+    \endhead
+    Core inlet
+             & Prescribed mass flow or velocity profile and temperature/enthalpy;
+    alternatively total pressure and total temperature
+             & Represents an externally imposed loop state.  Turbulence quantities,
+    species and precursor concentrations must also be supplied consistently.                                                           \\
+    Core outlet
+             & Static pressure plus advective/zero-gradient conditions; or specified
+    mass flow paired with a pressure datum elsewhere
+             & Backflow treatment matters in recirculating plena.  Independently fixing
+    both pressure and flow can overconstrain an incompressible problem.                                                                \\
+    Closed-loop numerical cut
+             & Conservative periodic mapping of mass, enthalpy, species and precursors;
+    pressure includes a pump jump or periodic pressure gradient
+             & No physical inlet or outlet.  Global mass and energy balances must close.                                               \\
+    Impermeable wall
+             & No penetration and usually no slip; wall functions or resolved viscous sublayer
+             & Slip is defensible only for a deliberate inviscid or symmetry idealisation.                                             \\
+    Thermal wall
+             & Adiabatic, fixed temperature, fixed heat flux, convective Robin condition,
+    radiative exchange or conjugate solid conduction
+             & Choice represents insulation, a heat sink or a resolved structure.  An
+    adiabatic external vessel is not appropriate if vessel heat loss is a response.                                                    \\
+    Symmetry plane
+             & Zero normal velocity and zero normal gradients of scalar fields; appropriate
+    tensor symmetry for momentum
+             & Valid only when geometry, forcing, buoyancy direction and loop connections
+    possess the same symmetry.                                                                                                         \\
+    Periodic sector
+             & Rotational/translational mapping of velocity, pressure correction,
+    temperature and species
+             & Appropriate for repeated modules; swirl direction and vector rotation must
+    be mapped correctly.                                                                                                               \\
+    Pump
+             & Prescribed pressure rise, head--flow curve, momentum source or resolved impeller
+             & A fixed flow rate suppresses pump--system interaction; a curve permits the
+    stationary operating point to emerge.                                                                                              \\
+    Heat exchanger
+             & Prescribed heat sink, overall $UA$ model, 1-D two-stream model, porous source
+    or resolved conjugate exchanger
+             & The selected closure controls outlet temperature and loop residence time;
+    distributed decay heat should be deposited in the correct component.                                                               \\
+    Free surface/cover gas
+             & Fixed or deformable interface, stress balance, heat/mass transfer and
+    possibly volume-of-fluid or level-set formulation
+             & It is not simply a pressure outlet if gas entrainment, volatilisation,
+    surface deformation or neutronic void worth matters.                                                                               \\
+    Porous interface
+             & Pressure-loss jump, Darcy--Forchheimer region and heat-transfer closure
+             & Coefficients must be matched to geometry, Reynolds number and salt properties.                                          \\
+    \bottomrule
+\end{longtable}
+
+\subsection{Additional stationary physics}
+
+Several phenomena require extensions beyond a single-phase, fixed-geometry
+model:
+
+\begin{itemize}
+    \item \textbf{Freezing and solidification.}  Enthalpy, apparent-heat-capacity,
+          enthalpy--porosity or sharp-interface Stefan models can determine a
+          stationary frozen layer or plug.  Initiation, melting and drain events
+          are intrinsically transient.  A frozen fuel region no longer advects
+          precursors, although they continue to decay.  Freeze-valve modelling
+          illustrates the coupled phase-change problem \cite{Tiberga2019Freeze}.
+
+    \item \textbf{Gas bubbles and fission-gas removal.}  Homogeneous-equilibrium,
+          Euler--Euler, volume-of-fluid or Lagrangian bubble models represent
+          increasing levels of phase detail.  Bubbles modify density, moderation,
+          compressibility and heat transfer; gas stripping changes xenon and
+          precursor inventories.  Historical MSRE xenon analysis demonstrates
+          that cover-gas and bubble processes can be reactor-physics effects, not
+          merely chemistry details \cite{Engel1971Xenon}.
+
+    \item \textbf{Thermal expansion and deformation.}  Mesh motion or a structural
+          model is required when vessel, graphite or fuel-volume expansion changes
+          leakage or flow area.  If only material density is changed while total
+          salt mass and free-surface level are held inconsistently, the calculated
+          reactivity coefficient mixes incompatible constraints.
+
+    \item \textbf{Natural circulation.}  Buoyancy, elevation, distributed losses
+          and heat sinks must be retained throughout the loop.  A core-only model
+          with imposed flow cannot predict the natural-circulation flow rate.
+\end{itemize}
+
+\section{Composition, depletion and online processing}
+\label{sec:msr_depletion}
+
+Stationary reactor physics is often calculated at a fixed composition, but an
+MSR operating point may be created by continuous feed, removal, gas stripping
+and decay.  A general nuclide balance is
+\begin{equation}
+    \frac{\partial N_j}{\partial t}
+    +\div(\mathbf u N_j)
+    -\div(D_j\boldsymbol\nabla N_j)
+    =P_j(\boldsymbol\phi,\mathbf N)
+    -L_j(\boldsymbol\phi,\mathbf N)
+    +F_j-R_j,
+    \label{eq:nuclide_balance}
+\end{equation}
+where $F_j$ and $R_j$ represent feed and removal.  A true equilibrium model sets
+the time derivative to zero.  A quasi-static burnup calculation instead solves
+a succession of stationary flux and thermal-hydraulic states while retaining
+the time derivative in the inventory update.
+
+The corresponding model hierarchy is:
+
+\begin{enumerate}
+    \item frozen beginning-, middle- or end-of-life composition;
+    \item a well-mixed single inventory with batch or continuous processing;
+    \item multiple well-mixed core, loop, blanket and processing volumes with
+          transfer delays;
+    \item spatial depletion zones transported along prescribed flow paths; and
+    \item a full advection--diffusion--reaction field coupled to neutronics,
+          chemistry and phase partition.
+\end{enumerate}
+
+The well-mixed approximation is strongest when circulation and turbulent
+mixing are fast relative to nuclide production/removal times.  It becomes weak
+for short-lived poisons, wall-deposited noble metals, poorly mixed blankets,
+gas-phase species and components with selective removal.  Online reprocessing
+calculations must state efficiencies, throughputs, delays, feed control and the
+chemical form of returned material; otherwise an identical equilibrium
+$k_{\mathrm{eff}}$ can conceal very different inventories
+\cite{Betzler2017,Rykhlevskii2019}.  Salt thermophysical properties and nuclear
+data should be updated with the composition when its evolution is large enough
+to affect them.
+
+\section{Multiphysics coupling strategies}
+\label{sec:msr_coupling}
+
+The stationary coupling graph contains four primary transfers:
+
+\begin{itemize}
+    \item neutronics supplies fission, gamma and neutron-heating distributions;
+    \item thermal hydraulics supplies salt and solid temperatures, density, void
+          fraction and, when needed, deformed geometry;
+    \item the velocity and mixing fields transport delayed-neutron, decay-heat and
+          species concentrations; and
+    \item depletion and chemistry supply nuclide densities and material properties.
+\end{itemize}
+
+One-way coupling is sufficient when feedback on the source field is demonstrably
+small.  A partitioned Picard iteration alternates solvers until powers,
+temperatures, densities and precursor fields converge.  Under-relaxation,
+Anderson acceleration or quasi-Newton coupling may be necessary for strong
+temperature or density feedback.  A tightly coupled or monolithic Newton method
+can improve robustness and expose a consistent Jacobian, but requires compatible
+discretisations and more intrusive implementation.  Frameworks used in MSR
+work span dedicated finite-element applications, OpenFOAM-based solvers and
+Monte-Carlo/CFD couplings \cite{Cammi2011,Hu2017,Lindsay2018,Fiorina2015GeNFoam}.
+
+Different meshes and domains require a conservative transfer operator.  Power
+mapping should preserve total fission energy while retaining the local shape;
+density and temperature mapping should not generate unphysical extrema; and
+precursor mapping must preserve inventory and carrier mass flux.  A converged
+residual in each individual code is insufficient if the inter-code iteration
+still changes the coupled response.  At minimum, report convergence of
+$k_{\mathrm{eff}}$, total power normalisation, peak and average temperatures,
+mass flow, pressure balance, precursor inventory and the change between coupling
+iterations.
+
+Two consistency errors deserve explicit checks.  First, thermal expansion must
+respect the chosen mechanical constraint and salt-mass inventory.  Second,
+density feedback must be applied once: either through number densities used to
+construct macroscopic cross sections or through an explicitly defined
+cross-section rescaling, not both.  The same accounting principle applies to
+recoverable fission, gamma and decay energy: every component must be included,
+but no component should be deposited twice.
+
+\section{Verification, validation and uncertainty}
+\label{sec:msr_vvuq}
+
+The stationary solution is credible only together with evidence for the model
+and its implementation.  This is especially important for proposed fast MSRs,
+for which integral operating data are limited; code-to-code exercises such as
+the EVOL/MARS neutronic benchmark and the MSFR multiphysics benchmark therefore
+test consistency but do not by themselves constitute experimental validation
+\cite{Brovchenko2019,Tiberga2020Benchmark}.  The MSRE offers valuable validation
+for circulating-fuel effects, but extrapolation to other spectra, salts,
+geometries and power densities remains model dependent
+\cite{Haubenreich1964,Kophazi2009}.
+
+\subsection{Verification tests}
+
+A graded verification programme should include:
+
+\begin{itemize}
+    \item analytic or manufactured solutions for diffusion/transport,
+          advection--decay, conjugate conduction and coupled feedback;
+    \item mesh, energy-group, angular-quadrature and Monte Carlo population/source
+          convergence studies;
+    \item comparison of core-only delay closures against an explicit loop for
+          simple plug-flow and mixed-volume cases;
+    \item exact global balances of neutron production/loss, salt mass, species and
+          precursor inventory, and deposited/removed energy;
+    \item sensitivity to spatial mapping and coupling tolerance; and
+    \item regression tests for reference states and limiting cases, such as
+          $\mathbf u=0$, $\lambda_i\rightarrow0$, zero albedo and unit albedo.
+\end{itemize}
+
+The zero-flow limit should recover fixed-fuel precursor equilibrium.  A pure
+plug-flow loop should reproduce the exponential survival factor.  Removing an
+explicit reflector should approach a vacuum-boundary result as its density is
+reduced, whereas making it optically thick should not be expected to equal a
+specular mirror unless the physical problem actually becomes symmetric.
+Published verification work on Moltres and discontinuous-Galerkin MSR solvers
+provides examples of such systematic tests \cite{Park2022,Tiberga2020DG}.
+
+\subsection{Validation and uncertainty propagation}
+
+Validation quantities should be closer to observables than code-internal
+fields: critical configurations, control worths, flux ratios, temperature and
+pressure distributions, flow rates, residence-time distributions, heat-transfer
+coefficients, xenon response and delayed-neutron effects.  Separate-effects
+data can validate salt properties, heat transfer, turbulence and component
+pressure loss even when an integral reactor experiment is unavailable.
+
+Important uncertainty sources include evaluated nuclear data and their
+covariances; salt composition and thermophysical properties; manufacturing and
+graphite tolerances; thermal-scattering data; turbulence and porous closures;
+flow split and residence-time distribution; processing efficiencies; and the
+boundary response used for truncated reflectors or loops.  Sampling,
+perturbation/sensitivity methods and surrogate models can propagate these
+uncertainties.  Model-form alternatives---for example explicit reflector versus
+calibrated albedo, or plug flow versus mixed loop---should be treated as discrete
+uncertainties rather than hidden in numerical error bars.
+
+High-fidelity coupled calculations are increasingly feasible and valuable as
+reference solutions \cite{Dalinger2025}.  They do not eliminate validation or
+uncertainty: a detailed mesh can still reproduce an uncertain inlet condition,
+turbulence model or nuclear-data evaluation very precisely.
+
+\section{A reproducible model-selection procedure}
+\label{sec:msr_workflow}
+
+The following procedure turns the taxonomy into a defensible thesis method.
+
+\begin{enumerate}
+    \item \textbf{Define the response and tolerance.}  State whether the result is
+          $k_{\mathrm{eff}}$, a local peak, a coefficient, an adjoint-weighted
+          kinetics parameter, a loop temperature or an equilibrium inventory.
+
+    \item \textbf{Classify the reactor.}  Record liquid or solid fuel; spectrum;
+          moderator and heterogeneity; core/blanket arrangement; loop topology;
+          control state; processing; free surface; and forced or natural circulation.
+
+    \item \textbf{Choose separate domains for each equation.}  Specify the
+          cross-section cell, neutron domain, hydraulic domain, precursor domain,
+          solid-conduction domain and depletion zones.  Do not use ``2-D model'' or
+          ``full model'' without naming the physics to which the description applies.
+
+    \item \textbf{Describe every artificial boundary.}  For neutron transport,
+          identify vacuum, reflection, periodicity, albedo/response or explicit
+          material.  For flow and heat, identify inlet/outlet data, walls, pumps,
+          heat exchangers and closed-loop cuts.  For precursors and species,
+          identify inflow, return mapping, mixing, decay and removal.
+
+    \item \textbf{Prepare state-consistent nuclear and material data.}  Document
+          energy groups, weighting spectrum, homogenisation, temperatures,
+          densities, composition, thermal scattering and correction factors.
+
+    \item \textbf{Select coupling strength and conservation rules.}  Define what
+          is transferred, how meshes are mapped, which quantities are conserved,
+          the iteration order and the stopping criteria.
+
+    \item \textbf{Build a hierarchy.}  Use a low-order model for breadth, a
+          medium-order model for coupled design calculations, and selected
+          continuous-energy/CFD calculations or experiments as references.
+
+    \item \textbf{Demonstrate adequacy.}  Report discretisation and statistical
+          convergence, global balances, benchmark comparisons, sensitivity to
+          domain/boundary choices and uncertainty in the requested response.
+\end{enumerate}
+
+Table~\ref{tab:domain_closure_matrix} is a compact audit matrix for the most
+common liquid-fuelled stationary studies.
+
+\begin{longtable}{@{}p{0.18\textwidth}p{0.25\textwidth}p{0.25\textwidth}p{0.22\textwidth}@{}}
+    \caption{Domain and closure combinations for liquid-fuelled MSR studies.}
+    \label{tab:domain_closure_matrix}                                                                                                                                           \\
+    \toprule
+    Study & Neutron domain                                                                                                          & Precursor/flow domain & Essential closure \\
+    \midrule
+    \endfirsthead
+    \toprule
+    Study & Neutron domain                                                                                                          & Precursor/flow domain & Essential closure \\
+    \midrule
+    \endhead
+    Cell cross sections
+          & Infinite cell or supercell
+          & Usually none or prescribed state
+          & Periodic/reflective cell environment, leakage correction and representative temperatures/composition                                                                \\
+    Symmetric core criticality
+          & Half, quarter, sector, or $r$--$z$ core plus reflector
+          & Prescribed or symmetry-compatible fields
+          & Demonstrate that flow, ports, controls and feedback share the assumed symmetry                                                                                      \\
+    Core-only coupled steady state
+          & 2-D/3-D core plus selected reflector
+          & Core CFD or porous model
+          & Inlet flow/temperature, outlet pressure and explicit precursor-return model                                                                                         \\
+    Core plus 1-D loop
+          & Core/reflector only in most cases
+          & 3-D core plus 0-D/1-D components
+          & Conservative coupling at ports, pump curve, heat-exchanger model and branch mixing                                                                                  \\
+    Whole primary circuit
+          & Core/reflector, or loop too if external fission/streaming matters
+          & Closed full circuit
+          & Periodic continuity at numerical cuts, pressure datum, pump head, heat rejection and complete precursor/species balance                                             \\
+    Full-plant operating point
+          & Reduced core model or response surface
+          & System network with selected CFD components
+          & Secondary-side boundary conditions, control laws and calibrated core response                                                                                       \\
+    \bottomrule
+\end{longtable}
+
+\section{Concluding synthesis}
+\label{sec:msr_conclusions}
+
+The central choice in a stationary MSR model is not whether to use one, two or
+three spatial dimensions.  It is where each physical balance is closed.  A
+one-dimensional cell may be sufficient to generate a particular cross section,
+but only for the spectrum, leakage and environment it represents.  A 2-D
+half-core is valid only when the complete coupled state shares its symmetry.  A
+3-D core can still be incomplete if precursor return is prescribed
+inconsistently.  Conversely, the complete fuel-salt loop need not be included in
+the neutron domain when it is neutronically inactive; it can be represented in
+the hydraulic and precursor domains alone.
+
+Reflector, albedo, void and vacuum conditions express different physics.  An
+explicit reflector is a material, a calibrated albedo is its reduced response,
+a reflective boundary is an exact mirror, a void is a transport region, and a
+vacuum boundary permits no return.  The same discipline applies to the
+hydraulics: a closed loop has no physical inlet or outlet, whereas a core-only
+domain requires externally supplied inlet/outlet and precursor-return closures.
+
+The most efficient general-purpose stationary hierarchy is therefore often a
+continuous-energy cell or full-core reference for nuclear data and criticality; a
+multigroup three-dimensional core for coupled power; a three-dimensional RANS
+or porous-medium core thermal-hydraulic model; and a zero-/one-dimensional
+external-loop network carrying enthalpy, delayed-neutron precursors,
+decay-heat precursors and selected species.  Higher or lower fidelity is then
+chosen in response to a named observable.  This response-based, equation-by-
+equation definition of domains and boundaries is what makes an MSR model
+reproducible, auditable and suitable for extrapolation.
