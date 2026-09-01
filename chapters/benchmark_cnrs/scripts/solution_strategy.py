@@ -105,8 +105,7 @@ def parse_args():
         default=True,
         help=(
             "render text through an external LaTeX installation "
-            "(default: enabled; use --no-usetex for Matplotlib mathtext, "
-            "which does not support package commands such as \\pqty)"
+            "(default: enabled; use --no-usetex for Matplotlib mathtext)"
         ),
     )
     return parser.parse_args()
@@ -588,7 +587,7 @@ def draw_workflow_panel(ax, font_scale):
         4.90,
         1.20,
         "Neutronics initialisation",
-        r"Solve for $\pqty{\phi,c,k_{\mathrm{eff}}}^0$",
+        r"Solve for $\left(\phi,c,k_{\mathrm{eff}}\right)^0$",
         facecolor=NEUTRONICS_FILL,
         font_scale=font_scale,
     )
@@ -599,7 +598,7 @@ def draw_workflow_panel(ax, font_scale):
         4.90,
         1.10,
         "First flow initialisation",
-        r"Solve Stokes for $\pqty{u^{\mathrm{S}},p^{\mathrm{S}}}$",
+        r"Solve Stokes for $\left(u^{\mathrm{S}},p^{\mathrm{S}}\right)$",
         facecolor=FLOW_FILL,
         font_scale=font_scale,
     )
@@ -610,7 +609,7 @@ def draw_workflow_panel(ax, font_scale):
         5.30,
         1.20,
         "Second flow initialisation",
-        r"Iteratively solve Navier-Stokes for $\pqty{u,p}^0$",
+        r"Iteratively solve Navier-Stokes for $\left(u,p\right)^0$",
         facecolor=FLOW_FILL,
         font_scale=font_scale,
     )
@@ -648,7 +647,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         9.2,
         11.9,
-        r"$\pqty{u^{\mathrm{S}},p^{\mathrm{S}}}$",
+        r"$\left(u^{\mathrm{S}},p^{\mathrm{S}}\right)$",
         font_scale=font_scale,
         ha="left",
     )
@@ -661,7 +660,7 @@ def draw_workflow_panel(ax, font_scale):
         4.80,
         1.15,
         "Temperature initialisation",
-        r"$T^0$",
+        r"Solve energy balance for $T^0$",
         facecolor=ENERGY_FILL,
         font_scale=font_scale,
     )
@@ -702,7 +701,7 @@ def draw_workflow_panel(ax, font_scale):
         4.80,
         0.95,
         "Initial uncoupled state",
-        r"$\pqty{\phi,c,k_{\mathrm{eff}},u,p,T}^0$",
+        r"$\left(\phi,c,k_{\mathrm{eff}},u,p,T\right)^0$",
         facecolor=NEUTRAL_FILL,
         font_scale=font_scale,
     )
@@ -735,7 +734,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         2.55,
         9.55,
-        r"$\pqty{\phi,c,k_{\mathrm{eff}}}^0$",
+        r"$\left(\phi,c,k_{\mathrm{eff}}\right)^0$",
         font_scale=font_scale,
         ha="right",
     )
@@ -759,7 +758,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         9.35,
         7.82,
-        r"$\pqty{u,p}^0$",
+        r"$\left(u,p\right)^0$",
         font_scale=font_scale,
     )
 
@@ -797,7 +796,7 @@ def draw_workflow_panel(ax, font_scale):
         4.00,
         1.00,
         "Neutronics",
-        r"$(\phi,c,k_{\mathrm{eff}})^{n+1}$",
+        r"Solve for $(\phi,c,k_{\mathrm{eff}})^{n+1}$",
         facecolor=NEUTRONICS_FILL,
         font_scale=font_scale,
     )
@@ -808,7 +807,7 @@ def draw_workflow_panel(ax, font_scale):
         4.00,
         1.00,
         "Thermal hydraulics",
-        r"$(u,p,T)^{n+1}$",
+        r"Solve for $(u,p,T)^{n+1}$",
         facecolor=THERMAL_HYDRAULICS_FILL,
         font_scale=font_scale,
     )
@@ -846,7 +845,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         6.2,
         6.45,
-        r"$\pqty{T,u}^0$",
+        r"$\left(T,u\right)^0$",
         font_scale=font_scale,
         ha="left",
     )
@@ -855,7 +854,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         6.2,
         4.72,
-        r"$\pqty{p_{\mathrm{fis}}^{n+1},u^n,T^n}$",
+        r"$\left(p_{\mathrm{fis}}^{n+1},u^n,T^n\right)$",
         font_scale=font_scale,
         ha="left",
     )
@@ -912,7 +911,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         8.15,
         5.9,
-        r"$\pqty{T,u}^n$",
+        r"$\left(T,u\right)^n$",
         font_scale=font_scale,
         ha="left",
     )
@@ -920,7 +919,7 @@ def draw_workflow_panel(ax, font_scale):
         ax,
         11.05,
         3.80,
-        r"$n\mathrel{:=}n+1$",
+        r"$n\leftarrow n+1$",
         font_scale=font_scale,
         ha="right",
     )

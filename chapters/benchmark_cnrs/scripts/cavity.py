@@ -3,6 +3,7 @@ from pathlib import Path as FilePath
 
 import matplotlib as mpl
 import matplotlib.pyplot as plt
+from matplotlib.collections import LineCollection
 from matplotlib.patches import Rectangle, FancyArrowPatch, PathPatch
 from matplotlib.path import Path
 
@@ -239,4 +240,45 @@ plt.savefig(
     REPO_ROOT / "figures" / "benchmark" / "benchmark_cavity.pdf",
     bbox_inches="tight",
     # pad_inches=0.04,
+)
+
+# Representative view of the structured mesh used by the cavity solvers.
+# ``pymedit.square`` numbers the four vertices of each cell from the
+# lower-left corner and creates the triangles (lower-left, lower-right,
+# upper-right) and (lower-left, upper-right, upper-left).  Thus every cell is
+# split along the lower-left--upper-right diagonal.  Eight cells per side keep
+# that construction legible; the calculations use 100 cells per side.
+n_mesh = 8
+spacing = L / n_mesh
+segments = []
+for i in range(n_mesh + 1):
+    coordinate = i * spacing
+    segments.extend(
+        [
+            ((coordinate, 0.0), (coordinate, L)),
+            ((0.0, coordinate), (L, coordinate)),
+        ]
+    )
+for i in range(n_mesh):
+    for j in range(n_mesh):
+        segments.append(
+            (
+                (i * spacing, j * spacing),
+                ((i + 1) * spacing, (j + 1) * spacing),
+            )
+        )
+
+fig_mesh, ax_mesh = plt.subplots(figsize=(4.8, 4.8))
+ax_mesh.add_collection(LineCollection(segments, colors="black", linewidths=0.55))
+ax_mesh.set_xlim(0.0, L)
+ax_mesh.set_ylim(0.0, L)
+ax_mesh.set_aspect("equal", adjustable="box")
+ax_mesh.set_xlabel(r"$x_1$", fontsize=axis_label_fontsize)
+ax_mesh.set_ylabel(r"$x_2$", fontsize=axis_label_fontsize)
+ax_mesh.set_xticks([0.0, L])
+ax_mesh.set_yticks([0.0, L])
+ax_mesh.tick_params(direction="out", length=3, width=0.8, labelsize=tick_fontsize)
+fig_mesh.savefig(
+    REPO_ROOT / "figures" / "benchmark" / "benchmark_mesh.pdf",
+    bbox_inches="tight",
 )

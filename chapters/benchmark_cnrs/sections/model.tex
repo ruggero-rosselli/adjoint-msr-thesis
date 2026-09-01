@@ -3,27 +3,26 @@
 Let us first introduce a ``template'' model of an \ac{MSR} core coupling stationary neutronics and thermal hydraulics equations, which can then be adapted to different configurations.
 
 \subsection{Neutronics model}
-Usually, the stationary neutronics problem takes the form of a generalised eigenvalue problem, where the eigenvalue is the effective multiplication factor $\keff$ and the eigenvector is the neutron flux distribution.
-To solve this problem, we use for simplicity the multigroup diffusion approximation. This approximation is limited to sufficiently diffusive media and loses accuracy near strong material interfaces, but is retained here because it strikes a useful balance between accuracy, computational cost and ease of implementation for the homogeneous liquid-fuel configurations represented by the template model. More heterogeneous configurations may instead require transport corrections or a higher-order neutron transport model.
+As in the one-dimensional model of \cref{sec:nse-1D_MSR_model}, the stationary neutronics problem takes the form of a generalised eigenvalue problem, where the eigenvalue is the effective multiplication factor $\keff$ and the eigenvector is the neutron flux distribution.
+The spatial dependence of the neutron flux is modelled, for simplicity, using the multigroup diffusion approximation. This approximation is limited to sufficiently diffusive media and loses accuracy near strong material interfaces, but is retained here because it strikes a useful balance between accuracy, computational cost and ease of implementation for the homogeneous liquid-fuel configurations represented by the template model. More heterogeneous configurations may instead require transport corrections or a higher-order neutron transport model.
 
 Another peculiarity of \acp{MSR} is the behaviour of \acp{DNP}. In fact, before they decay emitting a delayed neutron, \acp{DNP} diffuse in and are displaced by the molten salt. Hence, delayed neutrons are in general emitted at a different location relative to where the \acp{DNP} were initially produced. To correctly calculate the delayed neutron source distribution, and hence the reactivity, we need to solve for the \ac{DNP} concentrations, too.
 Overall, then, the neutronics problem is a single generalised eigenvalue problem that includes both the neutron and \ac{DNP} balance equations, which are coupled through the \ac{DNP} source term $\mathcal{F}_d \phi$ (neutron $\to$ fission $\to$ \ac{DNP}) and delayed neutron source term $\mathcal{S}_d c$ (\ac{DNP} $\to$ decay $\to$ neutron). The \ac{DNP} balance equations, in turn, depend on the salt flow.
-Furthermore, the neutronics depend on the material properties, notably the density and temperature of the molten salt, which affect the macroscopic cross-sections and diffusion coefficients.
-% To close the feedback from thermal hydraulics to neutronics, the material coefficients must be related to the salt state.
-In this model, we adopt a simple density-based law and neglect any additional explicit temperature dependence of the nuclear data (Doppler effect). The salt density is calculated from its temperature using the linear expansion law
+Furthermore, the neutronics depend on the material properties, notably the density and temperature of the molten salt, through the macroscopic cross-sections and diffusion coefficients. Macroscopic cross-sections can be seen as the product of the microscopic cross-sections and the number densities of the medium nuclides. The magnitude of Doppler feedback due to the explicit temperature dependence of the microscopic cross-sections depends on the exact type of fast reactor considered, notably through the fuel composition and neutron spectrum \cite{Tsvetkov2012ReactivityEffects}.
+In the simple feedback model used here, consistently with the benchmark specification \cite{Tiberga2020}, the microscopic cross-sections are held constant and temperature acts only through thermal expansion. The resulting density change modifies the number densities, and hence the macroscopic cross-sections and diffusion coefficients. Denoting by $\rho$ the constant salt density at the reference temperature $T_\text{ref}$, we introduce the temperature-dependent ``virtual'' density
 \begin{equation}\label{eq:density-temperature}
-    \rho = \rho_\text{ref} \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}},
+    \tilde{\rho}\pqty{T} = \rho \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}},
 \end{equation}
 which in turn induces a linear dependency of the cross-sections on the temperature:
 \begin{equation}\label{eq:xs-temperature}
-    \Sigma_r^g = \Sigma_{r,\text{ref}}^g \frac{\rho\pqty{T}}{\rho_\text{ref}} = \Sigma_{r,\text{ref}}^g \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}} \quad \forall r \in \Bqty{t, s, f}, \forall g \in \bb{1, G}.
+    \Sigma_r^g = \Sigma_{r,\text{ref}}^g \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}} \quad \forall r \in \Bqty{t, s, f}, \forall g \in \bb{1, G}.
 \end{equation}
-where $\alpha_V$ is the thermal expansion coefficient of the molten salt, and $\rho_\text{ref}$ and $\Sigma_\text{ref}$ are the density and cross-sections at a reference temperature $T_\text{ref}$.
+where $\alpha_V$ is the thermal expansion coefficient of the molten salt and $\Sigma_\text{ref}$ denotes the cross-sections at $T_\text{ref}$.
 The diffusion coefficients, on the other hand, depend on the temperature as
 \begin{equation}\label{eq:diff-temperature}
     D^g = D_\text{ref}^g \pqty{1 - \alpha_V\pqty{T - T_\text{ref}}}^{-1} \quad \forall g \in \bb{1, G}.
 \end{equation}
-This modelling choice is not intrinsic to this template, as more detailed feedback laws can also be used, for example, to account for the temperature dependence of the cross-sections.
+This simple feedback law is readily generalisable. For example, a more detailed law could account for the explicit temperature dependence of the microscopic cross-sections.
 
 The neutronics problem equations are then formally the same as \cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors} from \cref{chap:msr1D}; however, we rewrite them here for convenience:
 \begin{equation}\label{eq:freefem-neutron-diffusion}
@@ -49,7 +48,7 @@ where
 \end{equation}
 and $\kappa^g$ is the energy released per fission in group $g$.
 Several boundary conditions are possible for this relatively complex, compound problem, depending on the system simulated. For the moment, we leave them unspecified.
-The combined problem can be written compactly as
+Using the block operators $A$ and $F$ introduced in \cref{eq:1D_MSR_matrix_form}, the combined problem can be written compactly as
 \begin{equation}\label{eq:freefem-eig}
     A \pqty{\phi, c} = \frac{1}{\keff} F \pqty{\phi, c}.
 \end{equation}
@@ -67,33 +66,25 @@ where
 \begin{equation*}
     \sigma\pqty{\mu; u,p} = \mu\symgrad{u} - p\Id
 \end{equation*}
-is the Cauchy stress tensor, $\mu$ is the dynamic viscosity, $\rho$ is the density and $f$ is the body force.
+is the Cauchy stress tensor, $\mu$ is the dynamic viscosity, $\rho$ is the constant reference density introduced above and $f$ is the body force.
 
-Treating the flow as incompressible may at first seem incompatible with modelling buoyancy, since natural convection is driven precisely by density differences. When these differences remain small relative to a reference density, we may use the Boussinesq approximation. In short, it consists in keeping a constant density everywhere except in the gravitational force term \cite{GrayGiorgini1976}. Accordingly, $\rho$ in the equations above and in their numerical implementation denotes a prescribed constant density.
+Treating the flow as incompressible may at first seem incompatible with modelling buoyancy, since natural convection is driven precisely by density differences. When these differences remain small relative to a reference density, we may use the Boussinesq approximation. In short, it consists in keeping a constant density everywhere except in the gravitational force term \cite{GrayGiorgini1976}. This approximation requires $\alpha_V\Delta T\ll 1$ over the temperature range $\Delta T$ of interest and assumes that variations of the other fluid properties can be neglected.
 
-For the buoyancy force only, introduce the linearised density
-\begin{equation*}
-    \rho_\mathrm{b}\pqty{T}
-    = \rho\pqty{1-\alpha_V\pqty{T-T_\text{ref}}}.
-\end{equation*}
-The corresponding gravitational force decomposes as
-\begin{equation*}
-    \rho_\mathrm{b}\pqty{T}g
-    = \rho g-\rho g\alpha_V\pqty{T-T_\text{ref}}.
-\end{equation*}
-The constant contribution $\rho g$ represents the hydrostatic load and can be absorbed into the pressure. The remaining temperature-dependent contribution is therefore introduced through
+We further assume that the neutronics and thermal-hydraulics models share the same reference density and temperature. The Boussinesq approximation can then use the virtual density $\tilde{\rho}$ already defined in \cref{eq:density-temperature}. Assuming that gravity is the only body force and substituting this law, the body force in the momentum equation is therefore
 \begin{equation}
-    f \mapsto f - \rho g \alpha_V \pqty{T - T_\text{ref}},
+    f\pqty{T}
+    = \rho g\pqty{1-\alpha_V\pqty{T-T_\text{ref}}},
 \end{equation}
-where $g$ is the oriented, vector-valued gravitational acceleration. The approximation requires the relative density variation to remain small, in particular $\alpha_V\Delta T\ll 1$ over the temperature range $\Delta T$ of interest, and also assumes that variations of the other fluid properties can be neglected. For simplicity, the reference temperature $T_\text{ref}$ is taken to be the same as in the neutronic feedback law \cref{eq:density-temperature}.
+where $g$ is the oriented, vector-valued gravitational acceleration; its constant contribution generates the hydrostatic part of the pressure.
 In general, mixed boundary conditions are imposed.
 
 These equations are paired with an enthalpy balance equation, which in the incompressible case reduces to a diffusion-convection equation for the temperature $T$:
-\begin{equation}
+\begin{equation}\label{eq:freefem-energy-balance}
     -\div\pqty{k\grad{T}} + \rho c_p \pqty{u\cdot\nabla}T = p_\text{fis} - s \quad \text{in } \Omega,
 \end{equation}
 where $k$ is the thermal conductivity and $c_p$ is the specific heat capacity.
-In general, the heat sink $s$ may depend on position and temperature. One possible model for power transfer to a heat exchanger is the linear volumetric sink
+The coefficients $\rho$, $k$ and $c_p$ are taken as constants in this model.
+In general, the heat sink $s$ may depend on position and temperature. Generalising the heat-exchanger term used for the one-dimensional model in \cref{eq:energy_conservation}, one possible model for power transfer is the linear volumetric sink
 \begin{equation}\label{eq:volumetric-heat-sink}
     s\pqty{x,T} = \gamma\pqty{x}\pqty{T - T_\text{HX}},
 \end{equation}
@@ -101,7 +92,7 @@ where $\gamma$ is the volumetric heat transfer coefficient, which may vanish out
 
 
 \subsection{Multiphysics coupling}
-Taken together, the preceding equations define three interacting physics blocks. The geometry and material layout are essential inputs to all three, while the strengths of the couplings between them are markedly asymmetric. The power distribution predicted by the neutronics model is governed primarily by this common problem definition; in comparison, its feedback dependence on temperature through the macroscopic cross-sections and diffusion coefficients is weaker, and the velocity affects it still less through \ac{DNP} transport. Conversely, the temperature depends strongly on both the fission power source and heat advection by the velocity field, while the velocity depends strongly on temperature through buoyancy. The momentum equation is additionally nonlinear in the velocity itself, although \cref{fig:msr-core-coupling-hierarchy} shows only exchanges between distinct physics blocks.
+Taken together, the preceding equations define three interacting physics blocks: the neutronics block, comprising the neutron and \ac{DNP} balance equations; the fluid-mechanics block, comprising the momentum and mass-conservation equations; and the energy block, comprising the temperature equation. The geometry and material layout are essential inputs to all three, while the strengths of the couplings between them are markedly asymmetric. The power distribution predicted by the neutronics model is governed primarily by this common problem definition; in comparison, its feedback dependence on temperature through the macroscopic cross-sections and diffusion coefficients is weaker, and the velocity affects it still less through \ac{DNP} transport. Conversely, the temperature depends strongly on both the fission power source and heat advection by the velocity field, while the velocity depends strongly on temperature through buoyancy. The momentum equation is additionally nonlinear in the velocity itself, although \cref{fig:msr-core-coupling-hierarchy} shows only exchanges between distinct physics blocks.
 
 \begin{figure}[htbp]
     \centering

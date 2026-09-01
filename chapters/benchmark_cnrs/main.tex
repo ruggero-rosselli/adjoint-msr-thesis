@@ -2,7 +2,7 @@
 \label{chap:freefem-model}
 \graphicspath{{figures/benchmark/}}
 
-We now wish to extend the previous work on adjoint methods to 2D and 3D settings while retaining as much generality as possible. For this purpose, as in \cref{chap:msr1D}, we first need to choose a representative model of an \ac{MSR} and a numerical platform on which to solve it. At this stage of the multiphysics adjoint development, the platform must also be sufficiently flexible for rapid prototyping and testing.
+We now wish to extend the previous work on adjoint methods to 2D and 3D settings while retaining as much generality as possible. For this purpose, as in \cref{chap:msr1D}, we first need to choose a representative model of an \ac{MSR} and a numerical platform on which to solve it. At this stage of the multiphysics adjoint development, the platform must also be sufficiently flexible for rapid prototyping and testing. The present chapter is restricted to the solution and verification of this direct problem; the corresponding coupled adjoint problem is developed in \cref{chap:fully-coupled}.
 Accordingly, \cref{sec:freefem-physical-model} first introduces a generic stationary \ac{MSR} core model coupling neutronics and thermal hydraulics, and \cref{sec:freefem-numerical-implementation} presents the corresponding template solver in FreeFEM. The model and solver are then specialised to the stationary CNRS lid-driven cavity benchmark in \cref{sec:cnrs-benchmark}, where the exact weak formulation and its FreeFEM implementation are given before the results are discussed in \cref{sec:cnrs-freefem-results}.
 
 \minitoc
