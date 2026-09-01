@@ -167,4 +167,6 @@ The calculated initial fields are then used to start the outer Picard iteration,
     }
     \label{fig:msr-core-solution-workflow}
 \end{figure}
+
+Convergence of the outer Picard iteration is monitored from the changes in all the neutronics and thermal hydraulics variables between successive iterates. Relative $L^2$ updates are used for the spatial fields, and iteration stops when every monitored quantity falls below a user-defined threshold. For instance, in the CNRS benchmark case considered in the next sections, a fully coupled calculation requires about ten outer iterations to converge using a threshold of \num{e-8}.
 \FloatBarrier
