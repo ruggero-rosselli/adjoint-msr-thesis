@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -126,10 +127,45 @@ def build_pdf(root_document: str | Path = DEFAULT_ROOT_DOCUMENT) -> Path:
     return output_pdf
 
 
-def extract_head_tree(git: str, destination: Path, archive_path: Path) -> None:
+def resolve_revision(git: str, revision: str) -> str:
+    revision = revision.strip()
+    if not revision:
+        raise BuildError("The latexdiff baseline cannot be empty")
+
+    result = run(
+        [
+            git,
+            "-C",
+            str(REPOSITORY_ROOT),
+            "rev-parse",
+            "--verify",
+            "--end-of-options",
+            f"{revision}^{{commit}}",
+        ],
+        capture_output=True,
+    )
+    return result.stdout.strip()
+
+
+def revision_suffix(revision: str) -> str:
+    suffix = re.sub(r"[^A-Za-z0-9._-]+", "-", revision.strip())
+    suffix = suffix.strip(".-_")
+    return suffix or "baseline"
+
+
+def extract_revision_tree(
+    git: str, revision: str, destination: Path, archive_path: Path
+) -> None:
     with archive_path.open("wb") as archive_stream:
         run(
-            [git, "-C", str(REPOSITORY_ROOT), "archive", "--format=tar", "HEAD"],
+            [
+                git,
+                "-C",
+                str(REPOSITORY_ROOT),
+                "archive",
+                "--format=tar",
+                revision,
+            ],
             stdout=archive_stream,
         )
 
@@ -155,33 +191,33 @@ def flatten_document(latexpand: str, root_relative: Path, cwd: Path, output: Pat
         )
 
 
-def build_latexdiff(root_document: str | Path = DEFAULT_ROOT_DOCUMENT) -> Path:
+def build_latexdiff(
+    root_document: str | Path = DEFAULT_ROOT_DOCUMENT, baseline: str = "HEAD"
+) -> Path:
     root_document = resolve_root_document(root_document)
     git = required_command("GIT", "git")
     latexmk = required_command("LATEXMK", "latexmk")
     latexdiff = required_command("LATEXDIFF", "latexdiff")
     latexpand = required_command("LATEXPAND", "latexpand")
 
-    run(
-        [git, "-C", str(REPOSITORY_ROOT), "rev-parse", "--verify", "HEAD"],
-        capture_output=True,
-    )
+    baseline_commit = resolve_revision(git, baseline)
+    baseline_name = revision_suffix(baseline)
     root_relative = root_document.relative_to(REPOSITORY_ROOT)
     root_stem = root_document.stem
     diff_directory = REPOSITORY_ROOT / "build" / "latexdiff"
-    diff_tex = diff_directory / f"{root_stem}-diffHEAD.tex"
-    diff_pdf = REPOSITORY_ROOT / f"{root_stem}-diffHEAD.pdf"
+    diff_tex = diff_directory / f"{root_stem}-diff{baseline_name}.tex"
+    diff_pdf = REPOSITORY_ROOT / f"{root_stem}-diff{baseline_name}.pdf"
     diff_directory.mkdir(parents=True, exist_ok=True)
 
     with tempfile.TemporaryDirectory(prefix="thesis-latexdiff-") as temporary:
         temporary_root = Path(temporary)
-        head_tree = temporary_root / "HEAD"
-        archive_path = temporary_root / "HEAD.tar"
-        old_flat = temporary_root / f"{root_stem}-HEAD-flat.tex"
+        baseline_tree = temporary_root / "baseline"
+        archive_path = temporary_root / "baseline.tar"
+        old_flat = temporary_root / f"{root_stem}-baseline-flat.tex"
         new_flat = temporary_root / f"{root_stem}-working-flat.tex"
 
-        extract_head_tree(git, head_tree, archive_path)
-        flatten_document(latexpand, root_relative, head_tree, old_flat)
+        extract_revision_tree(git, baseline_commit, baseline_tree, archive_path)
+        flatten_document(latexpand, root_relative, baseline_tree, old_flat)
         flatten_document(latexpand, root_relative, REPOSITORY_ROOT, new_flat)
 
         with diff_tex.open("wb") as diff_stream:
@@ -192,7 +228,7 @@ def build_latexdiff(root_document: str | Path = DEFAULT_ROOT_DOCUMENT) -> Path:
                     "--math-markup=off",
                     "--graphics-markup=new-only",
                     "--disable-citation-markup",
-                    "--label=HEAD",
+                    f"--label={baseline}",
                     "--label=working tree",
                     str(old_flat),
                     str(new_flat),
@@ -237,9 +273,14 @@ def build_parser() -> argparse.ArgumentParser:
     pdf_parser.add_argument("--root", default=str(DEFAULT_ROOT_DOCUMENT))
 
     diff_parser = subparsers.add_parser(
-        "latexdiff", help="compare HEAD with the current working tree"
+        "latexdiff", help="compare a committed baseline with the working tree"
     )
     diff_parser.add_argument("--root", default=str(DEFAULT_ROOT_DOCUMENT))
+    diff_parser.add_argument(
+        "--baseline",
+        default="HEAD",
+        help="Git commit, branch, or tag to compare against (default: HEAD)",
+    )
     return parser
 
 
@@ -249,7 +290,7 @@ def main() -> int:
         if args.command == "pdf":
             output = build_pdf(args.root)
         elif args.command == "latexdiff":
-            output = build_latexdiff(args.root)
+            output = build_latexdiff(args.root, args.baseline)
         else:
             raise BuildError(f"Unknown build command: {args.command}")
     except BuildError as error:
