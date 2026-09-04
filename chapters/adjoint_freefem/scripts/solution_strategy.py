@@ -33,7 +33,6 @@ LATIN_MODERN_FONT_FILES = (
 NEUTRONICS_FILL = "#e9f0f6"
 THERMAL_HYDRAULICS_FILL = "#eaf1e7"
 CONSTRAINT_FILL = "#f1ede5"
-POSTPROCESS_FILL = "#f6e9e7"
 NEUTRAL_FILL = "#f2f2f2"
 PANEL_FILL = "#fbfbfb"
 PANEL_EDGE = "#a8a8a8"
@@ -193,13 +192,13 @@ def box(
     return Node(patch, (centre_x, y + height / 2))
 
 
-def diamond(ax, centre, text, font_scale):
+def diamond(ax, centre, half_width, half_height, text, font_scale):
     cx, cy = centre
     vertices = [
-        (cx, cy + 0.45),
-        (cx + 1.35, cy),
-        (cx, cy - 0.45),
-        (cx - 1.35, cy),
+        (cx, cy + half_height),
+        (cx + half_width, cy),
+        (cx, cy - half_height),
+        (cx - half_width, cy),
     ]
     patch = Polygon(
         vertices,
@@ -240,11 +239,24 @@ def arrow(ax, start, end, *, patch_a=None, patch_b=None, arrowstyle="->"):
     return result
 
 
-def arrow_between(ax, source, target):
+def arrow_between(
+    ax,
+    source,
+    target,
+    *,
+    start_offset=(0.0, 0.0),
+    end_offset=(0.0, 0.0),
+):
     return arrow(
         ax,
-        source.centre,
-        target.centre,
+        (
+            source.centre[0] + start_offset[0],
+            source.centre[1] + start_offset[1],
+        ),
+        (
+            target.centre[0] + end_offset[0],
+            target.centre[1] + end_offset[1],
+        ),
         patch_a=source.patch,
         patch_b=target.patch,
     )
@@ -263,122 +275,201 @@ def label(ax, x, y, text, font_scale, *, ha="left"):
 
 
 def draw_workflow(ax, font_scale):
-    panel(ax, 0.15, 10.55, 11.70, 4.55, "Initialisation", font_scale)
-
+    # Shared inputs, placed above the initialisation panel as in the direct
+    # solution-strategy figure.
     direct = box(
         ax,
-        2.15,
-        13.72,
-        7.70,
-        0.88,
-        "Fixed direct solution and problem data",
-        r"Mesh and parameters; $y=(k_{\mathrm{eff}},\varphi,u,p,T,p_{\mathrm{fis}})$",
+        2.25,
+        15.65,
+        7.50,
+        0.95,
+        "Problem data and converged direct solution",
+        r"Mesh and coefficients; $(k_{\mathrm{eff}},\varphi,u,T,p_{\mathrm{fis}})$",
         facecolor=NEUTRAL_FILL,
         font_scale=font_scale,
         square=True,
     )
+
+    panel(ax, 0.15, 10.55, 11.70, 4.80, "Initialisation", font_scale)
+
     eigenmode = box(
         ax,
-        3.10,
-        12.15,
-        5.80,
-        1.00,
-        "Adjoint neutronics eigenmode",
-        r"ARPACK shift--invert: $(\phi^*,c^*)^0$",
+        0.40,
+        13.05,
+        5.25,
+        1.15,
+        "Adjoint neutronics initialisation",
+        r"Shifted eigenproblem ($\sigma=1$): $(\phi_0^*,c_0^*)$",
         facecolor=NEUTRONICS_FILL,
         font_scale=font_scale,
     )
-    initial = box(
+    normalise_initial = box(
         ax,
-        3.10,
-        10.75,
-        5.80,
-        0.90,
-        "Initial neutronics adjoint",
-        r"$f(\varphi,\varphi^*)=-1$, $P^{*,0}=0$",
-        facecolor=NEUTRONICS_FILL,
+        0.55,
+        10.90,
+        4.95,
+        1.10,
+        "Response normalisation",
+        r"Scale $(\phi_0^*,c_0^*)$ so that $f(\varphi,\varphi^*)=-1$",
+        facecolor=CONSTRAINT_FILL,
+        font_scale=font_scale,
+    )
+    zero_initial = box(
+        ax,
+        6.50,
+        12.25,
+        5.00,
+        1.10,
+        "Other adjoint variables",
+        r"$(u^*,p^*,T^*)^0=0,\qquad P^{*,0}=0$",
+        facecolor=THERMAL_HYDRAULICS_FILL,
+        font_scale=font_scale,
+    )
+    initial_state = box(
+        ax,
+        3.50,
+        9.25,
+        5.00,
+        0.95,
+        "Initial adjoint state",
+        r"$(\phi^*,c^*,u^*,p^*,T^*,P^*)^0$",
+        facecolor=NEUTRAL_FILL,
         font_scale=font_scale,
         square=True,
+        linewidth=1.25,
     )
-    arrow_between(ax, direct, eigenmode)
-    arrow_between(ax, eigenmode, initial)
+
+    arrow_between(
+        ax,
+        direct,
+        eigenmode,
+        start_offset=(-2.00, -0.18),
+        end_offset=(-0.85, 0.25),
+    )
+    label(ax, 3.60, 14.75, r"fixed $u,T$", font_scale)
+    arrow_between(
+        ax,
+        direct,
+        zero_initial,
+        start_offset=(1.35, -0.18),
+        end_offset=(-0.75, 0.25),
+    )
+    arrow_between(ax, eigenmode, normalise_initial)
+    label(ax, 3.25, 12.42, r"$(\phi_0^*,c_0^*)$", font_scale)
+    arrow_between(
+        ax,
+        normalise_initial,
+        initial_state,
+        start_offset=(0.75, -0.20),
+        end_offset=(-0.75, 0.20),
+    )
+    arrow_between(
+        ax,
+        zero_initial,
+        initial_state,
+        start_offset=(-0.75, -0.20),
+        end_offset=(0.75, 0.20),
+    )
 
     panel(
         ax,
         0.15,
-        1.62,
+        1.20,
         11.70,
-        8.48,
-        r"Block Gauss--Seidel iteration ($m=0,1,\ldots$)",
+        7.70,
+        "Block Gauss--Seidel iteration",
         font_scale,
         dashed=True,
     )
+    label(ax, 11.40, 8.60, r"$n=0,1,\ldots$", font_scale, ha="right")
 
     thermal_hydraulics = box(
         ax,
         3.30,
-        8.68,
+        7.45,
         5.40,
-        0.90,
+        0.85,
         "Thermal-hydraulics adjoint",
-        r"$(u^*,p^*,T^*)^{m+1}$",
+        r"Solve for $(u^*,p^*,T^*)^{n+1}$",
         facecolor=THERMAL_HYDRAULICS_FILL,
         font_scale=font_scale,
     )
     power = box(
         ax,
         3.30,
-        7.42,
+        6.20,
         5.40,
-        0.90,
+        0.85,
         "Power multiplier update",
-        r"$P^{*,m+1}=\int_\Omega T^{*,m+1}p_{\mathrm{fis}}/P_{\mathrm{fis}}\,\mathrm{d}x$",
+        r"$P^{*,n+1}=\int_\Omega T^{*,n+1}p_{\mathrm{fis}}/P_{\mathrm{fis}}\,\mathrm{d}x$",
         facecolor=CONSTRAINT_FILL,
         font_scale=font_scale,
     )
     flux = box(
         ax,
         3.30,
-        6.16,
+        4.95,
         5.40,
-        0.90,
+        0.85,
         "Adjoint flux solve",
-        r"$\phi^{*,m+1}$",
+        r"Solve for $\phi^{*,n+1}$",
         facecolor=NEUTRONICS_FILL,
         font_scale=font_scale,
     )
     precursors = box(
         ax,
         3.30,
-        4.90,
+        3.70,
         5.40,
-        0.90,
+        0.85,
         "Adjoint precursor solve",
-        r"$c^{*,m+1}$",
+        r"Solve for $c^{*,n+1}$",
         facecolor=NEUTRONICS_FILL,
         font_scale=font_scale,
     )
     normalise = box(
         ax,
         3.30,
-        3.64,
+        2.45,
         5.40,
-        0.90,
-        "Neutronics normalisation",
-        r"Rescale $(\phi^*,c^*)^{m+1}$ so that $f(\varphi,\varphi^*)=-1$",
+        0.85,
+        "Response normalisation",
+        r"Rescale $(\phi^*,c^*)^{n+1}$ so that $f(\varphi,\varphi^*)=-1$",
         facecolor=CONSTRAINT_FILL,
         font_scale=font_scale,
     )
-    convergence = diamond(ax, (6.00, 2.52), "Converged?", font_scale)
+    convergence = diamond(
+        ax,
+        (6.00, 1.77),
+        1.45,
+        0.36,
+        "Converged?",
+        font_scale,
+    )
+    converged_state = box(
+        ax,
+        3.50,
+        -0.10,
+        5.00,
+        0.75,
+        "Converged adjoint state",
+        r"$(\phi^*,c^*,u^*,p^*,T^*,P^*)$",
+        facecolor=NEUTRAL_FILL,
+        font_scale=font_scale,
+        square=True,
+        linewidth=1.25,
+    )
 
-    arrow_between(ax, initial, thermal_hydraulics)
+    arrow_between(ax, initial_state, thermal_hydraulics)
     arrow_between(ax, thermal_hydraulics, power)
     arrow_between(ax, power, flux)
     arrow_between(ax, flux, precursors)
     arrow_between(ax, precursors, normalise)
     arrow_between(ax, normalise, convergence)
+    arrow_between(ax, convergence, converged_state)
+    label(ax, 6.40, 0.96, "yes", font_scale)
 
-    return_x = 10.25
+    return_x = 9.90
     arrow(
         ax,
         convergence.centre,
@@ -398,32 +489,8 @@ def draw_workflow(ax, font_scale):
         thermal_hydraulics.centre,
         patch_b=thermal_hydraulics.patch,
     )
-    label(ax, 7.55, 2.82, "no", font_scale)
-    label(ax, 10.85, 5.70, r"$m:=m+1$", font_scale, ha="right")
-
-    sensitivity = box(
-        ax,
-        2.70,
-        0.12,
-        6.60,
-        0.92,
-        "Sensitivity post-processing",
-        r"$\mathrm{d}\mathcal{J}/\mathrm{d}q=\partial_qJ+\partial_q\mathcal{R}(y;z^*)$ $\longrightarrow$ CSV",
-        facecolor=POSTPROCESS_FILL,
-        font_scale=font_scale,
-        square=True,
-        linewidth=1.25,
-    )
-    arrow_between(ax, convergence, sensitivity)
-    label(ax, 6.18, 1.35, "yes", font_scale)
-
-    label(
-        ax,
-        0.48,
-        8.92,
-        "Fixed: $y$\nCurrent: $(\\phi^*,c^*,P^*)^m$",
-        font_scale,
-    )
+    label(ax, 7.75, 1.97, "no", font_scale)
+    label(ax, 10.15, 4.75, r"$n\leftarrow n+1$", font_scale)
 
 
 def save_figure(fig, output_path):
@@ -439,10 +506,10 @@ def save_figure(fig, output_path):
 
 def main(output_path, font_scale, use_tex):
     configure_matplotlib(font_scale, use_tex)
-    figure_height = FIGURE_WIDTH_IN * 15.3 / 12.0
+    figure_height = FIGURE_WIDTH_IN * 17.10 / 12.0
     fig, ax = plt.subplots(figsize=(FIGURE_WIDTH_IN, figure_height))
     ax.set_xlim(0.0, 12.0)
-    ax.set_ylim(0.0, 15.3)
+    ax.set_ylim(-0.35, 16.75)
     ax.set_aspect("equal", adjustable="box")
     ax.set_axis_off()
     draw_workflow(ax, font_scale)
