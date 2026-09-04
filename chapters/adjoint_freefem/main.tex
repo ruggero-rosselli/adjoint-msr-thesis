@@ -1,25 +1,23 @@
 \chapter[Fully Coupled MSR Sensitivity Framework]{Adjoint Sensitivity Analysis Framework for the Fully Coupled Stationary Neutronics--Thermal Hydraulics Molten Salt Reactor Problem}
 \label{chap:fully-coupled}
 
-The lid-driven cavity benchmark study presented in \cref{chap:freefem-model} serves here as a verification step for the direct multiphysics model. Building on that validated formulation, this chapter develops its associated adjoint system and the resulting sensitivity analysis procedure.
+Building on the verified formulation and solution of the direct problem in \cref{chap:freefem-model}, this chapter develops its associated adjoint system and the resulting sensitivity analysis procedure.
 
 \section{Response Function and Lagrangian}\label{sec:fully-coupled-direct}
-The coupled direct residual $\mathcal{R}$, including its trial and test spaces,
-boundary conditions and power normalisation, was established in
-\cref{sec:freefem-direct-variational}. We now make its dependence on a design
-parameter $\alpha$ explicit and write the direct state as
+The coupled direct problem, including its trial and test spaces, boundary conditions and power normalisation, was established in \cref{sec:freefem-direct-variational}. We now make its dependence on a design parameter $\alpha$ explicit and write the direct state as
 \begin{equation}
-    y_\alpha
-    \coloneqq
-    \pqty{\keff\pqty{\alpha},\varphi_\alpha,u_\alpha,p_\alpha,
-    \tau_\alpha,T_\alpha}
-    \in
-    \mathbb{R}^+\times\mathcal{V}_\varphi\times W\times Q\times\Lambda
-    \times H^1\pqty{\Omega}.
+    \begin{aligned}
+        y_\alpha
+         & \coloneqq
+        \pqty{\keff\pqty{\alpha},\varphi_\alpha,u_\alpha,p_\alpha,
+        \tau_\alpha,T_\alpha}
+        \\
+         & \in
+        \mathbb{R}^+\times H^1\pqty{\Omega}^{G+N}
+        \times W\times Q\times\Lambda\times H^1\pqty{\Omega}.
+    \end{aligned}
 \end{equation}
-As in \cref{chap:msr1D}, we first consider a response depending only on the
-effective multiplication factor. Its unreduced and reduced forms are
-respectively
+As in \cref{chap:msr1D}, we first consider a response depending only on the effective multiplication factor. Its unreduced and reduced forms are respectively
 \begin{equation}
     J\pqty{\alpha;y}=j\pqty{\keff},
     \qquad
@@ -28,46 +26,42 @@ respectively
     J\pqty{\alpha;y_\alpha}
     =j\pqty{\keff\pqty{\alpha}}.
 \end{equation}
-Introduce the multiplier tuple
+We introduce the multiplier (or adjoint) tuple
 \begin{equation}
-    z^*
+    y^*
     \coloneqq
     \pqty{\varphi^*,u^*,p^*,\tau^*,T^*,P^*}
     \in
-    \mathcal{V}_\varphi\times W\times Q\times\Lambda
-    \times H^1\pqty{\Omega}\times\mathbb{R},
+    H^1\pqty{\Omega}^{G+N}\times W\times Q\times\Lambda
+    \times H^1\pqty{\Omega}\times\mathbb{R}.
 \end{equation}
-where $\tau^*$ is associated with the weak velocity constraint and $P^*$ with
-the prescribed-power constraint. The Lagrangian is
+It should be noted that it does not correspond exactly to a componentwise adjoint of the direct tuple $y$, notably due to the asymmetry between the eigenvalue $\keff$ and the adjoint scalar $P^*$, which is associated with the prescribed-power constraint.
+For practicality, we collect the constraint terms in the residual
+\begin{align}
+    \mathcal{R}\pqty{\alpha;y;y^*}
+     & \coloneqq
+    a\pqty{\varphi,\varphi^*}
+    -\frac{1}{\keff}f\pqty{\varphi,\varphi^*}
+    \notag\\
+     & \quad
+    +ns\pqty{u,p,\tau;u^*,p^*,\tau^*}
+    +\theta\pqty{T;T^*}
+    +P^*\pqty{\int_\Omega p_\text{fis}\dd{x}-P_\text{fis}}.
+    \label{eq:fully-coupled-residual}
+\end{align}
+The Lagrangian is then
 \begin{equation}
-    \Lagr\pqty{\alpha;y,z^*}
+    \Lagr\pqty{\alpha;y,y^*}
     \coloneqq
     j\pqty{\keff}
-    +\mathcal{R}\pqty{\alpha;y;z^*}.
+    +\mathcal{R}\pqty{\alpha;y;y^*}.
     \label{eq:fully-coupled-lagrangian}
 \end{equation}
-Stationarity with respect to $z^*$ recovers the direct problem
-\cref{prob:fully-coupled-direct}. The adjoint equations follow from
-stationarity with respect to every component of $y$. As in Chapter~5, the
-dependence of each form on fields belonging to the other physics blocks is
-left implicit in its arguments; all coefficients and coupling fields below
-are evaluated at the fixed direct solution $y_\alpha$.
+Stationarity with respect to $y^*$ recovers the direct \cref{prob:fully-coupled-direct}. The adjoint equations follow from stationarity with respect to every component of $y$. As in \cref{chap:freefem-model}, the dependence of each form (e.g., $a$, $f$) on fields belonging to the other physics blocks (e.g., $u$, $T$) is left implicit in its arguments; all coefficients and coupling fields below are evaluated at the fixed direct solution $y_\alpha$.
 
-\section{Adjoint Problem}\label{sec:fully-coupled-adjoint}
-The direct boundary reaction $\tau$ appears in the Lagrangian only through
-the pairing with $u^*$. Stationarity with respect to $\tau$ therefore gives
-\begin{equation}
-    \int_{\partial\Omega}\tau'\cdot u^*\dd{s}=0
-    \qquad\forall\tau'\in\Lambda,
-\end{equation}
-and hence $u^*\in V$, i.e. the adjoint velocity has a homogeneous trace on the
-cavity boundary. The core adjoint problem may consequently be tested with
-$u'\in V$ and contains no boundary term involving $\tau^*$, exactly as in
-\cref{prob:navier_stokes_adjoint_weak}.
-
-Write $\varphi^*=\pqty{\phi^*,c^*}$ and
-$\varphi'=\pqty{\phi',c'}$. The following definition collects the remaining
-state-stationarity equations.
+\section{Adjoint sensitivity procedure}\label{sec:fully-coupled-adjoint}
+% Write $\varphi^*=\pqty{\phi^*,c^*}$ and $\varphi'=\pqty{\phi',c'}$.
+Following the generic adjoint definition and the construction used in \cref{def:adjoint_problem}, we write the adjoint problem directly through stationarity of the Lagrangian.
 
 \begin{definition}[Fully coupled adjoint problem]
 \label{prob:fully-coupled-adjoint}
@@ -75,25 +69,32 @@ For a fixed direct solution $y_\alpha$, find
 \begin{equation*}
     \pqty{\varphi^*,u^*,p^*,T^*,P^*}
     \in
-    \mathcal{V}_\varphi\times V\times Q
+    H^1\pqty{\Omega}^{G+N}\times V\times Q
     \times H^1\pqty{\Omega}\times\mathbb{R}
 \end{equation*}
-such that, for every
-\begin{equation*}
-    \pqty{\varphi',u',p',T'}
-    \in
-    \mathcal{V}_\varphi\times V\times Q\times H^1\pqty{\Omega},
-\end{equation*}
+such that
+\begin{equation}
+    \begin{gathered}
+        \sprod{\pdv{\Lagr}{\pqty{\keff,\varphi,u,p,T}}}{\pqty{\keff',\varphi',u',p',T'}}=0,\\
+        \forall\pqty{\keff',\varphi',u',p',T'}
+        \in \mathbb{R}\times H^1\pqty{\Omega}^{G+N}\times V\times Q\times H^1\pqty{\Omega},
+    \end{gathered}
+    \label{eq:fully-coupled-lagrangian-adjoint}
+\end{equation}
+where the primed quantities specify arbitrary directions of differentiation.
+\end{definition}
+
+Expanding \cref{eq:fully-coupled-lagrangian-adjoint} gives
 \begin{align}
     a^*\pqty{\varphi^*,\varphi'}
     -\frac{1}{\keff}f^*\pqty{\varphi^*,\varphi'}
-     & =s_\mathcal{N}\pqty{\varphi'},
+     & =s_{\varphi}\pqty{\varphi'},
     \label{eq:fully-coupled-adjoint-neutronics}\\
     ns^*\pqty{u^*,p^*;u',p'}
-     & =s_\mathcal{NS}\pqty{u'},
+     & =s_{u,p}\pqty{u'},
     \label{eq:fully-coupled-adjoint-hydraulics}\\
     \theta^*\pqty{T^*,T'}
-     & =s_\mathcal{T}\pqty{T'},
+     & =s_{T}\pqty{T'},
     \label{eq:fully-coupled-adjoint-thermal}\\
     \frac{1}{\keff^2}f\pqty{\varphi,\varphi^*}
      & =-j'\pqty{\keff}.
@@ -158,39 +159,39 @@ The adjoint forms are
         -\rho c_p\pqty{u\cdot\grad T^*}T'
         +\gamma T^*T'
     }
-    \dd{x}.
+    \dd{x},
     \label{eq:fully-coupled-adjoint-form-theta}
 \end{align}
-The coupling source functionals are
+while their coupling source terms are
 \begin{align}
-    s_\mathcal{N}\pqty{\varphi'}
+    s_{\varphi}\pqty{\varphi'}
      & \coloneqq
-    -\pdv{\theta}{\varphi}\pqty{T;T^*}\pqty{\varphi'}
-    -\pdv{\pi}{\varphi}\pqty{\varphi;P^*}\pqty{\varphi'}
+    -\sprod{\pdv{\theta}{\varphi}\pqty{T;T^*}}{\varphi'}
+    -\sprod{\pdv{\pi}{\varphi}\pqty{\varphi;P^*}}{\varphi'}
     \notag\\
      & =
     \int_\Omega\sum_{g=1}^{G}
     \pqty{\kappa\Sigma_f}^g\phi'_g\pqty{T^*-P^*}\dd{x},
     \label{eq:fully-coupled-adjoint-source-n}\\
-    s_\mathcal{NS}\pqty{u'}
+    s_{u,p}\pqty{u'}
      & \coloneqq
-    -\pdv{a}{u}\pqty{\varphi,\varphi^*}\pqty{u'}
-    -\pdv{\theta}{u}\pqty{T;T^*}\pqty{u'}
+    -\sprod{\pdv{a}{u}\pqty{\varphi,\varphi^*}}{u'}
+    -\sprod{\pdv{\theta}{u}\pqty{T;T^*}}{u'}
     \notag\\
      & =
     -\int_\Omega\sum_{i=1}^{N}
     \pqty{u'\cdot\grad c_i}c_i^*\dd{x}
     -\int_\Omega\rho c_p\pqty{u'\cdot\grad T}T^*\dd{x},
     \label{eq:fully-coupled-adjoint-source-ns}\\
-    s_\mathcal{T}\pqty{T'}
+    s_{T}\pqty{T'}
      & \coloneqq
-    -\pdv{a}{T}\pqty{\varphi,\varphi^*}\pqty{T'}
-    +\frac{1}{\keff}\pdv{f}{T}\pqty{\varphi,\varphi^*}\pqty{T'}
-    -\pdv{ns_\Omega}{T}\pqty{u,p;u^*,p^*}\pqty{T'}
+    -\sprod{\pdv{a}{T}\pqty{\varphi,\varphi^*}}{T'}
+    +\frac{1}{\keff}\sprod{\pdv{f}{T}\pqty{\varphi,\varphi^*}}{T'}
+    -\sprod{\pdv{ns_\Omega}{T}\pqty{u,p;u^*,p^*}}{T'}
     \notag\\
      & \quad
     +\int_\Omega
-    \pdv{p_\text{fis}}{T}\pqty{T'}\pqty{T^*-P^*}\dd{x}.
+    \pdv{p_\text{fis}}{T}T'\pqty{T^*-P^*}\dd{x}.
     \label{eq:fully-coupled-adjoint-source-t}
 \end{align}
 Finally, the compatibility condition for the adjoint neutronics equation gives
@@ -199,16 +200,29 @@ Finally, the compatibility condition for the adjoint neutronics equation gives
     =\int_\Omega T^*\frac{p_\text{fis}}{P_\text{fis}}\dd{x}.
     \label{eq:fully-coupled-adjoint-power}
 \end{equation}
-\end{definition}
 
-The multiplier $\tau^*$ is therefore not an unknown of
-\cref{prob:fully-coupled-adjoint}. If a boundary reaction is required, for
-example to differentiate imposed velocity data, it can be recovered afterward
-from the boundary part of the stationarity condition using variations
-$u'\in W$, as in \cref{prob:navier_stokes_adjoint_weak}. The adjoint velocity
-already satisfies the homogeneous Dirichlet condition through $u^*\in V$;
-the remaining natural adjoint boundary conditions are the no-incoming-flux
-Robin condition for each $\phi_g^*$ and homogeneous Neumann conditions for
-$c^*$ and $T^*$.
+The boundary variables can be treated separately. The direct boundary reaction $\tau$ appears in the Lagrangian only through its pairing with $u^*$, so stationarity with respect to $\tau$ gives
+\begin{equation}
+    \int_{\partial\Omega}\tau'\cdot u^*\dd{s}=0
+    \qquad\forall\tau'\in\Lambda.
+\end{equation}
+Consequently, $u^*\in V=H^1_0\pqty{\Omega}^2$, and the adjoint problem can be tested with $u'\in V$ without retaining $\tau^*$ among the unknowns of \cref{prob:fully-coupled-adjoint}. Since the response has no explicit dependence on the velocity and the coupling terms are volumetric, the general boundary relation in \cref{eq:navier_stokes:lambda} reduces here to
+\begin{equation}
+    \tau^*
+    =\pqty{p^*\Id-\mu\symgrad{u^*}}\cdot n
+    \quad\text{on }\partial\Omega.
+    \label{eq:fully-coupled-adjoint-boundary-reaction}
+\end{equation}
+Thus, $\tau^*$ can be recovered after solving for $u^*$ and $p^*$; it is required in the sensitivity only when the parameter affects the imposed velocity data.
+
+The remaining natural adjoint boundary conditions are the no-incoming-flux Robin condition for each $\phi_g^*$ and homogeneous Neumann conditions for $c^*$ and $T^*$.
+
+Once the direct and adjoint problems have been solved, the general adjoint sensitivity result of \cref{eq:adjoint_cost_sensitivity_infinite_dim} gives
+\begin{equation}
+    \mathcal{J}'\pqty{\alpha}
+    =\pdv{\Lagr}{\alpha}\pqty{\alpha;y_\alpha,y^*}.
+    \label{eq:fully-coupled-adjoint-sensitivity}
+\end{equation}
+Thus, the sensitivity is obtained by differentiating only the explicit dependence of the Lagrangian on $\alpha$, with all state and adjoint variables fixed at their respective solutions.
 
 \input{chapters/adjoint_freefem/sections/implementation}
