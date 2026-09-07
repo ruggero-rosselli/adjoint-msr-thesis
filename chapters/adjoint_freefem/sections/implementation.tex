@@ -51,17 +51,12 @@ The adjoint problem is linear by construction, but its physics blocks are couple
      & =S_d^*\phi^{*,n+1}.
     \label{eq:freefem-adjoint-split-precursors}
 \end{align}
-Heuristically, the adjoint prompt block in \cref{eq:freefem-adjoint-split-flux} is one total delayed neutron fraction $\sum_i\beta_i$ away from the singularity given by the complete operator eigenvalue $\keff$. Hence, it is invertible.
-% However, it is still possible that other eigenvalues in the prompt and complete operators spectra coincide. This unlikely case can be ascertained by computing a few eigenvalues of the two operators, and if matches are found
-% The adjoint prompt block in \cref{eq:freefem-adjoint-split-flux} is nonsingular because it omits the delayed-neutron feedback that closes the critical system. Heuristically, it is about one total delayed-neutron fraction, $\sum_i\beta_i$, away from singularity\footnote{It is, however, possible that the adjoint prompt block is still singular in the unlucky chance that one of its eigenvalues matches a higher eigenvalue of the complete problem. This possibility can be }. While it is in theory possible for the adjoint prompt block to also be singular
-% although precursor transport and neutron-importance effects prevent this from being an exact spectral distance.
-% This improves the numerical robustness of the individual linear solves and,
-% Since the explicit coupling is weighted by the delayed fractions, the resulting iteration also converges rapidly for the present benchmark.
+The prompt flux operator in \cref{eq:freefem-adjoint-split-flux} is invertible. In fact, it can be proven that it is exactly a total effective delayed neutron fraction away from singularity (proof WIP).
+% Under the usual positivity and irreducibility assumptions for the neutronics eigenproblem, the prompt flux operator in \cref{eq:freefem-adjoint-split-flux} is nonsingular. Its proof, the exact interpretation of the prompt-to-total eigenvalue separation as a finite effective delayed-neutron fraction, and its numerical verification for the present discretisation are given in \cref{sec:appendix_prompt_block_invertibility}.
 
-This splitting constitutes an improvement over the shifted compound scheme used for the one-dimensional problem in \cref{eq:1D_MSR_adjoint_neutronic_subiterations}: it requires no auxiliary shift in the source-adjoint solve (or, rather, a pseudo-shift $\xi=\sum_i\beta_i$ is applied) and replaces the large, composite system by two smaller systems, reducing the matrix sizes and memory requirements. This scheme is also more suitable for implementation within industrial partitioned solver architectures.
-% Once converged and normalised, the iteration recovers the original coupled adjoint equations.
+This splitting constitutes an improvement over the shifted compound scheme used for the one-dimensional problem in \cref{eq:1D_MSR_adjoint_neutronic_subiterations}: it requires no auxiliary shift in the source-adjoint solve and replaces the large, composite system by two smaller systems, reducing the matrix sizes and memory requirements. This scheme is also more suitable for implementation within industrial partitioned solver architectures.
 
-The implementation therefore mirrors the partitioned strategy of the direct solver and applies a block Gauss--Seidel iteration. At outer iteration $n$, it performs the following sequence:
+The implementation therefore follows the partitioned strategy of the direct solver. In practice, it solves the linear adjoint system with a block Gauss--Seidel iteration. At iteration $n$, it performs the following sequence:
 \begin{enumerate}
     \item solve jointly for $(u^{*,n+1},p^{*,n+1},T^{*,n+1})$ using the current neutronics adjoints and power multiplier;
     \item update the scalar power multiplier using \cref{eq:fully-coupled-adjoint-power};
@@ -88,12 +83,11 @@ For the reactivity response, \cref{eq:fully-coupled-adjoint-keff} requires
 \end{equation}
 The function \texttt{normalisation()} returns $-f\pqty{\varphi,\varphi^*}$, after which both components of $\varphi^*$ are divided by this value. The condition in \cref{eq:freefem-adjoint-normalisation} is imposed before the first coupled iteration and again after every neutronics update.
 
-The three block matrices depend only on the fixed direct state and can be reused between iterations. Their linear systems are treated with the sparse direct solver. The homogeneous trace of $u^*$ derived in \cref{sec:fully-coupled-adjoint} is imposed algebraically with \texttt{on(1,2,3,4,...)}. As in the direct Newton correction, the discrete pressure null space is regularised through
+The three block matrices depend only on the fixed direct state and can be reused between iterations. Their linear systems are again solved with MUMPS. The homogeneous trace of $u^*$ derived in \cref{sec:fully-coupled-adjoint} is imposed algebraically with the \texttt{on(...)} command. As in the direct Newton correction, the discrete pressure null space is regularised through
 \begin{equation*}
     -\epsilon_p\int_\Omega p'p^*\dd{x},
-    \qquad \epsilon_p=10^{-10},
+    \qquad \epsilon_p=10^{-10}.
 \end{equation*}
-rather than by constructing an explicitly zero-mean pressure space.
 
 % Convergence is measured from the Euclidean norm of the relative $L^2$ changes of the six flux adjoints, eight precursor adjoints, two velocity components, pressure and temperature:
 % \begin{equation}
@@ -113,7 +107,7 @@ The complete initialisation and block iteration are summarised in \cref{fig:free
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/adjoint_freefem/solution_strategy.pdf}
-    \caption[Solution workflow for the coupled adjoint calculation]{Initialisation and block Gauss--Seidel iteration used for the coupled stationary adjoint calculation. The converged direct solution is held fixed throughout.}
+    \caption[Solution workflow for the coupled adjoint calculation]{Initialisation and block Gauss--Seidel iteration used for the coupled stationary adjoint calculation.}
     \label{fig:freefem-adjoint-solution-workflow}
 \end{figure}
 \FloatBarrier
