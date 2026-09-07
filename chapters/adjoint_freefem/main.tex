@@ -201,7 +201,7 @@ Finally, the compatibility condition for the adjoint neutronics equation gives
     \label{eq:fully-coupled-adjoint-power}
 \end{equation}
 
-The boundary variables can be treated separately. The direct boundary reaction $\tau$ appears in the Lagrangian only through its pairing with $u^*$, so stationarity with respect to $\tau$ gives
+For simplicity, the boundary variables are treated separately. The direct boundary reaction $\tau$ appears in the Lagrangian only through its pairing with $u^*$, so stationarity with respect to $\tau$ gives
 \begin{equation}
     \int_{\partial\Omega}\tau'\cdot u^*\dd{s}=0
     \qquad\forall\tau'\in\Lambda.
@@ -226,3 +226,4 @@ Once the direct and adjoint problems have been solved, the general adjoint sensi
 Thus, the sensitivity is obtained by differentiating only the explicit dependence of the Lagrangian on $\alpha$, with all state and adjoint variables fixed at their respective solutions.
 
 \input{chapters/adjoint_freefem/sections/implementation}
+\input{chapters/adjoint_freefem/sections/results}
