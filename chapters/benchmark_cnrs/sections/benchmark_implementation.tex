@@ -1,67 +1,41 @@
 \subsection{FreeFEM implementation of the benchmark problem}
 \label{subsec:cnrs-freefem-implementation}
 
-The problem data and boundary conditions introduced in
-\cref{subsec:cnrs-geometry} instantiate the template solver of
-\cref{sec:freefem-numerical-implementation}. The six neutron fluxes, eight
-\ac{DNP} concentrations and temperature are discretised with \texttt{P1}
-elements, while the velocity and pressure use the \texttt{P2}--\texttt{P1}
-Taylor--Hood pair. The neutron Robin term in
-\cref{eq:fully-coupled-form-a} is assembled with \texttt{int1d}; the
-impermeable precursor and adiabatic thermal conditions are natural boundary
-conditions and require no additional terms. The mesh and the specific
-\ac{SUPG} parameter used for the calculations are given in
-\cref{subsec:cnrs-results-settings}.
+The problem data and boundary conditions introduced in \cref{subsec:cnrs-geometry} instantiate the template solver of \cref{sec:freefem-numerical-implementation}. The six neutron fluxes, eight \ac{DNP} concentrations and temperature are discretised with \texttt{P1} elements, while the velocity and pressure use the \texttt{P2}--\texttt{P1} Taylor--Hood pair. The neutron Robin term in \cref{eq:fully-coupled-form-a} is assembled with \texttt{int1d}; the impermeable precursor and adiabatic thermal conditions are natural boundary conditions and require no additional terms. The mesh and the specific \ac{SUPG} parameter used for the calculations are given in \cref{subsec:cnrs-results-settings}.
 
-The implementation of the thermal-hydraulics block differs slightly from the
-continuous saddle-point statement in two respects. The latter contains the
-boundary reaction $\tau$ and imposes the velocity trace weakly through
-\cref{eq:fully-coupled-form-ns}, whereas the current FreeFEM code eliminates
-this additional unknown and imposes the prescribed trace algebraically with
-\texttt{on}. Likewise, the continuous pressure space is
-$Q=L^2_0\pqty{\Omega}$, but the discrete Newton correction system is made
-nonsingular by adding a small pressure term to its Jacobian. Since no
-corresponding term is added to the nonlinear residual, this selects a pressure
-correction without perturbing the converged incompressibility equation.
+The implementation of the thermal-hydraulics block differs slightly from the continuous saddle-point statement in two respects. The latter contains the boundary reaction $\tau$ and imposes the velocity trace weakly through \cref{eq:fully-coupled-form-ns}, whereas the current FreeFEM code eliminates this additional unknown and imposes the prescribed trace algebraically with \texttt{on}. Likewise, the continuous pressure space is $Q=L^2_0\pqty{\Omega}$, but the discrete Newton correction system is made nonsingular by adding a small pressure term to its Jacobian. Since no corresponding term is added to the nonlinear residual, this selects a pressure correction without perturbing the converged incompressibility equation.
 
-To state the implemented Newton problem precisely, let
-$y^m=\pqty{u^m,p^m,T^m}$ denote the current thermal-hydraulics iterate and
-$\delta y=\pqty{\delta u,\delta p,\delta T}$ the correction used in the code.
-With the fission power frozen at the value supplied by the current outer
-iteration, denote by $ns_\Omega$ the volume part of
-\cref{eq:fully-coupled-form-ns}, before its boundary-multiplier terms, and
-define the residual assembled in FreeFEM by
+To state the implemented Newton problem precisely, we denote the current thermal-hydraulics iterate by $\pqty{u^m,p^m,T^m}$ and its correction by $\pqty{\delta u,\delta p,\delta T}$, with $u^{m+1}=u^m-\delta u$, $p^{m+1}=p^m-\delta p$ and $T^{m+1}=T^m-\delta T$. With the fission power frozen at the value given by the current outer iteration, we denote by $ns^\text{FF}$ the momentum and mass residual obtained from \cref{eq:fully-coupled-form-ns} by replacing the boundary-multiplier equations with \texttt{on}, and define the residual assembled in FreeFEM by
 \begin{equation}
-    \mathcal{R}_\mathcal{TH}^\text{FF}\pqty{y;u',p',T'}
+    \mathcal{R}_\mathcal{TH}\pqty{u,p,T;u',p',T'}
     \coloneqq
-    ns_\Omega\pqty{u,p;u',p'}
+    ns^\text{FF}\pqty{u,p;u',p'}
     +\theta\pqty{T;T'}.
+    \label{eq:freefem-th-residual}
 \end{equation}
-The regularised Jacobian used in the implementation is
+In the following equations, the residual and its derivative are evaluated at the current iterate, for the discrete test functions $\pqty{u',p',T'}$, and the derivative is understood to include the small pressure regularisation described above. A first-order Taylor expansion gives
+\begin{equation*}
+    0
+    =\mathcal{R}_\mathcal{TH}\pqty{u^{m+1},p^{m+1},T^{m+1};u',p',T'}
+    \simeq
+    \mathcal{R}_\mathcal{TH}
+    -\sprod{
+        \pdv{\mathcal{R}_\mathcal{TH}}{\pqty{u,p,T}}
+    }{\pqty{\delta u,\delta p,\delta T}}.
+\end{equation*}
+The FreeFEM problem therefore solves
 \begin{equation}
-    \widehat{D}_y\mathcal{R}_\mathcal{TH}^\text{FF}\pqty{y}
-    \pqty{\delta y;u',p',T'}
-    \coloneqq
-    D_y\mathcal{R}_\mathcal{TH}^\text{FF}\pqty{y}
-    \pqty{\delta y;u',p',T'}
-    -\epsilon_p\int_\Omega\delta p\,p'\dd{x}.
-    \label{eq:freefem-th-regularised-jacobian}
-\end{equation}
-The FreeFEM problem solves
-\begin{equation}
-    \widehat{D}_y\mathcal{R}_\mathcal{TH}^\text{FF}\pqty{y^m}
-    \pqty{\delta y;u',p',T'}
-    =
-    \mathcal{R}_\mathcal{TH}^\text{FF}\pqty{y^m;u',p',T'},
+    \sprod{
+        \pdv{\mathcal{R}_\mathcal{TH}}{\pqty{u,p,T}}
+    }{\pqty{\delta u,\delta p,\delta T}}
+    =\mathcal{R}_\mathcal{TH},
     \label{eq:freefem-th-newton-correction}
 \end{equation}
-for the discrete test functions, after the boundary rows have been modified by
-\texttt{on}, and then applies $y^{m+1}=y^m-\delta y$. Apart from the pressure
-regularisation isolated in \cref{eq:freefem-th-regularised-jacobian}, the
-derivative of the momentum and mass block is
+after the boundary rows have been modified by \texttt{on}. Before pressure regularisation, the derivative of the momentum and mass block is
 \begin{align}
-    D ns_\Omega\pqty{u,p}
-    \pqty{\delta u,\delta p,\delta T;u',p'}
+    \sprod{
+        \pdv{ns}{\pqty{u,p,T}}
+    }{\pqty{\delta u,\delta p,\delta T}}
      & =
     \int_\Omega
     \pqty{
@@ -71,7 +45,7 @@ derivative of the momentum and mass block is
     }
     \dd{x}
     \notag\\
-     & \quad
+     &
     +\int_\Omega
     \rho
     \pqty{
@@ -81,84 +55,37 @@ derivative of the momentum and mass block is
     \cdot u'
     \dd{x}
     \notag\\
-     & \quad
+     &
     +\int_\Omega
     \rho\alpha_V\delta T\,g\cdot u'
     \dd{x}.
     \label{eq:freefem-linearised-navier-stokes}
 \end{align}
-The first two terms on the second line of
-\cref{eq:freefem-linearised-navier-stokes} are the two contributions produced
-by differentiating the nonlinear momentum convection. The last line is the
-temperature derivative of the Boussinesq force. In the two-dimensional code,
-$g$ is represented by its positive magnitude and gravity is directed along
-$-e_2$, so this contribution is assembled as
-$-\rho\alpha_V g\,\delta T\,u'_2$. With $p_\text{fis}$ frozen, the derivative
-of the energy block is
+The first two terms on the second line of \cref{eq:freefem-linearised-navier-stokes} are the two contributions produced by differentiating the nonlinear momentum convection. The last line is the temperature derivative of the Boussinesq force. With $p_\text{fis}$ frozen, the derivative of the energy block is
 \begin{align}
-    D\theta\pqty{T}
-    \pqty{\delta u,\delta T;T'}
+    \sprod{
+        \pdv{\theta}{\pqty{u,T}}
+    }{\pqty{\delta u,\delta T}}
      & =
     \int_\Omega
-    \pqty{
-        k\grad{\delta T}\cdot\grad{T'}
-        +\rho c_p
         \pqty{
-            \pqty{\delta u\cdot\grad T}
-            +\pqty{u\cdot\grad\delta T}
-        }T'
-        +\gamma\pqty{x}\delta T\,T'
-    }
-    \dd{x}.
+            k\grad{\delta T}\cdot\grad{T'}
+            +\rho c_p
+            \pqty{
+                \pqty{\delta u\cdot\grad T}
+                +\pqty{u\cdot\grad\delta T}
+            }T'
+        }
+    \dd{x}
+    \notag\\
+     & \quad
+    +\int_\Omega\gamma\pqty{x}\delta T\,T'\dd{x}.
     \label{eq:freefem-linearised-energy}
 \end{align}
-The code divides both the energy residual and
-\cref{eq:freefem-linearised-energy} by the constant volumetric heat capacity
-$\rho c_p$; this scaling gives the same Newton correction as the unnormalised
-form displayed here.
 
-When temperature \ac{SUPG} is active, the stabilising term in
-\cref{eq:freefem-supg-residual} is also differentiated. Denote that term by
-$S_h\pqty{z,u;v_h}$. During a thermal-hydraulics Newton step, the dependence of
-$\tau_K$ on $u$ is frozen, so its implemented directional derivative is
-\begin{align}
-    D S_h\pqty{z,u}\pqty{\delta z,\delta u;v_h}
-     & =
-    \sum_{K\in\mathcal{T}_h}\int_K\tau_K
-    \Bigl[
-        \pqty{
-            \mathcal{L}\delta z
-            +\delta u\cdot\grad z
-            -Dq\pqty{\delta z,\delta u}
-        }
-        u\cdot\grad v_h
-    \notag\\
-     & \hspace{8em}
-        +\pqty{\mathcal{L}z-q}
-        \delta u\cdot\grad v_h
-    \Bigr]
-    \dd{x}.
-    \label{eq:freefem-linearised-supg}
-\end{align}
-For the temperature block, the fission-power source is frozen during the inner
-Newton solve, so $Dq\pqty{\delta T,\delta u}=0$. The two occurrences of
-$\delta u$ in \cref{eq:freefem-linearised-supg} respectively differentiate
-the advective operator in the strong residual and the streamline perturbation
-of the test function.
+When temperature \ac{SUPG} is active, the stabilising contribution in \cref{eq:freefem-supg-residual} is included in the Newton linearisation. Its dependence on temperature and velocity is differentiated, while $\tau_K$ is held fixed during each Newton step. The fission-power source is also frozen during the inner solve and therefore contributes no derivative.
 
-Equations
-\cref{eq:freefem-linearised-navier-stokes,eq:freefem-linearised-energy,eq:freefem-linearised-supg}
-therefore describe the implemented monolithic thermal-hydraulics Jacobian.
-This is not the complete Jacobian of the coupled residual in
-\cref{eq:fully-coupled-residual}: the off-diagonal
-neutronics--thermal-hydraulics derivatives are not assembled, but are resolved
-through the outer partitioned iteration of
-\cref{sec:freefem-solution-strategy}.
+Equations \cref{eq:freefem-linearised-navier-stokes,eq:freefem-linearised-energy}, supplemented by this \ac{SUPG} derivative when active, therefore describe the implemented monolithic thermal-hydraulics Jacobian.
+% This is not the complete Jacobian of the coupled problem in \cref{prob:fully-coupled-direct}: the off-diagonal neutronics--thermal-hydraulics derivatives are not assembled, but are resolved through the outer partitioned iteration of \cref{sec:freefem-solution-strategy}.
 
-Finally, the \texttt{on} term is applied to the velocity increments with the
-default large-penalty value of \texttt{tgv}. The initial velocity must
-therefore satisfy \cref{eq:cnrs-velocity-boundary}, while homogeneous boundary
-values for $\delta u$ preserve that trace under the Newton updates. This is a
-different discrete enforcement mechanism from the boundary multiplier in the
-continuous weak formulation, but both impose the same prescribed velocity
-trace.
+Finally, the \texttt{on} term is applied to the velocity increments with the default large-penalty value of \texttt{tgv}. The initial velocity must therefore satisfy \cref{eq:cnrs-velocity-boundary}, while homogeneous boundary values for $\delta u$ preserve that trace under the Newton updates. This is a different discrete enforcement mechanism from the boundary multiplier in the continuous weak formulation, but both impose the same prescribed velocity trace.
