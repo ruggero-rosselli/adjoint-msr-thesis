@@ -1,0 +1,37 @@
+% Build with pdflatex into build/figures/background, then copy the PDF here.
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[
+    font=\large,
+    component/.style={draw, line width=0.8pt, align=center,
+        minimum width=2.5cm, minimum height=1.5cm, fill=black!3},
+    circuit/.style={line width=1.1pt, rounded corners=4pt},
+    flow/.style={-{Stealth[length=2.7mm]}, line width=1.1pt}
+]
+    \node[component] (core) at (0,0) {Core\\[-1pt]\small Fission heat};
+    \node[component] (hx) at (7,0) {Heat\\exchanger};
+    \node[draw, circle, line width=0.8pt, minimum size=0.9cm,
+        fill=black!3] (pump) at (3.5,-2) {};
+    \node[below=3pt] at (pump.south) {Pump};
+
+    \draw[circuit] (core.north) -- (0,1.65) -- (7,1.65) -- (hx.north);
+    \draw[flow] (2.8,1.65) -- (4.2,1.65);
+    \node[above=4pt] at (3.5,1.65) {Heated fuel salt};
+
+    \draw[circuit] (hx.south) -- (7,-2) -- (pump.east);
+    \draw[flow] (6.1,-2) -- (5.1,-2);
+    \draw[circuit] (pump.west) -- (0,-2) -- (core.south);
+    \draw[flow] (2.4,-2) -- (1.4,-2);
+    \draw[flow] (3.75,-2) -- (3.25,-2);
+    \node[below=4pt] at (5.8,-2) {Cooled fuel salt};
+
+    \draw[dashed, -{Stealth[length=2.7mm]}, line width=0.9pt]
+        (hx.east) -- (10,0);
+    \node[align=center, anchor=west] at (10.1,0)
+        {Heat to\\secondary circuit};
+\end{tikzpicture}
+\end{document}
