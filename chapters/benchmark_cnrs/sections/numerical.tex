@@ -66,15 +66,15 @@ The weak residuals of the momentum, continuity and energy balances are combined 
 \begin{minted}{freefem}
 problem LinNS([dUx, dUy, dp, dT], [Uhx, Uhy, ph, Tp])
     = int2d(Th)(jacobian terms)
-    - int2d(Th)(residual terms)
+    + int2d(Th)(residual terms)
     + on( ... )
     ;
 
 LinNS;
-Ux[] -= dUx[];
-Uy[] -= dUy[];
-p[]  -= dp[];
-T[]  -= dT[];
+Ux[] += dUx[];
+Uy[] += dUy[];
+p[]  += dp[];
+T[]  += dT[];
 \end{minted}
 The Jacobian contains the derivatives of the momentum convection term, the temperature convection term and the Boussinesq buoyancy source; these derivatives are derived by hand and implemented explicitly in the variational form. The \texttt{on} term is applied to the velocity increments and, with the default value of \texttt{tgv}, modifies their boundary degrees of freedom by a large penalty. The initial velocity must therefore satisfy the prescribed boundary data, while homogeneous boundary values for $\delta u$ preserve them under the Newton updates. The exact residual and linearisation used for the cavity benchmark are given in \cref{subsec:cnrs-freefem-implementation}.
 Convergence is monitored from the relative norms of the velocity, pressure and temperature increments. For the representative $100\times100$, \texttt{P1}--\ac{SUPG} calculation discussed below, the initial Navier--Stokes solve converges in four Newton iterations with a tolerance of $10^{-6}$, while the final coupled thermal-hydraulics solve requires one Newton iteration to reach a tolerance of $10^{-8}$. When a more robust initialisation is required, an optional coefficient-ramping procedure is applied during the first thermal-hydraulics solve. At Newton iteration $\ell\leq10$, gravity and viscosity are set to $g_\ell=\frac{\ell}{10}g$ and $\mu_\ell=\frac{10}{\ell}\mu$, respectively; their target values are retained thereafter. This gradually introduces buoyancy while removing the additional viscous damping and is distinct from the \ac{SUPG} stabilisation described below.
@@ -167,5 +167,5 @@ The calculated initial fields are then used to start the outer Picard iteration,
     \label{fig:msr-core-solution-workflow}
 \end{figure}
 
-Convergence of the outer Picard iteration is monitored from the changes in all the neutronics and thermal hydraulics variables between successive iterates. Relative $L^2$ updates are used for the spatial fields, and iteration stops when every monitored quantity falls below a user-defined threshold. For instance, in the CNRS benchmark case considered in the next sections, a fully coupled calculation requires about ten outer iterations to converge using a threshold of \num{e-8}.
+Convergence of the outer Picard iteration is monitored from the changes in all the neutronics and thermal hydraulics variables between successive iterates. Relative $L^2$ updates are used for the spatial fields, and iteration stops when every monitored quantity falls below a user-defined threshold. For instance, in the CNRS benchmark case considered in the next sections, a coupled calculation requires about ten outer iterations to converge using a threshold of \num{e-8}.
 \FloatBarrier

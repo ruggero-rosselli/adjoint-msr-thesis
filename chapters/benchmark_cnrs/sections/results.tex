@@ -14,9 +14,9 @@ For a profile quantity $q$ sampled at $N$ common positions along a cut, the rela
 \end{equation}
 Thus, each discrepancy is normalised by the discrete $L^2$ norm of the corresponding comparison-code profile.
 
-The symbol $\rho$ is used for both salt density and reactivity, with the intended meaning distinguished by context. In this section, reactivity is defined as
+Reactivity is defined as
 \begin{equation}\label{eq:cnrs-reactivity}
-    \rho=1-\frac{1}{\keff}.
+    \varrho=1-\frac{1}{\keff}.
 \end{equation}
 Reactivities and reactivity changes are reported in \si{pcm} (\num{E-5}).
 
@@ -151,7 +151,7 @@ The P1--\ac{SUPG} activity discrepancies reported in \cref{tab:cnrs-profile-disc
     \label{fig:cnrs-step-11-profiles}
 \end{figure}
 
-Precursor circulation produces a P1--\ac{SUPG} FreeFEM reactivity change $\eval{\Delta\rho}^{1.1}_{0.2}=\SI{-59.6}{\pcm}$, as reported in \cref{tab:cnrs-reactivities}, compared with values between \SI{-60.7}{\pcm} and \SI{-63.0}{\pcm} for the other codes. The smaller magnitude of the FreeFEM effect is consistent with the remaining differences in the precursor distribution.
+Precursor circulation produces a P1--\ac{SUPG} FreeFEM reactivity change $\eval{\Delta\varrho}^{1.1}_{0.2}=\SI{-59.6}{\pcm}$, as reported in \cref{tab:cnrs-reactivities}, compared with values between \SI{-60.7}{\pcm} and \SI{-63.0}{\pcm} for the other codes. The smaller magnitude of the FreeFEM effect is consistent with the remaining differences in the precursor distribution.
 \FloatBarrier
 
 \subsubsection{Step 1.2: temperature feedback at fixed velocity}
@@ -173,7 +173,7 @@ The fission-rate change $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}$ is shown in \cr
     \label{fig:cnrs-step-12-fission-rate-change}
 \end{figure}
 
-The P1--\ac{SUPG} FreeFEM calculation gives $\eval{\Delta\rho}^{1.2}_{1.1}=\SI{-1144.8}{\pcm}$ in \cref{tab:cnrs-reactivities}. This integral quantity is practically unchanged from the P2 calculation reported previously. The updated value differs by \SI{3.2}{\pcm} from CEA-diff and by only \SI{0.4}{\pcm} from TUD-S$_2$. The much greater magnitude of this change than the approximately \SI{60}{\pcm} precursor-circulation effect confirms that temperature feedback is the dominant mechanism for this problem.
+The P1--\ac{SUPG} FreeFEM calculation gives $\eval{\Delta\varrho}^{1.2}_{1.1}=\SI{-1144.8}{\pcm}$ in \cref{tab:cnrs-reactivities}. This integral quantity is practically unchanged from the P2 calculation reported previously. The updated value differs by \SI{3.2}{\pcm} from CEA-diff and by only \SI{0.4}{\pcm} from TUD-S$_2$. The much greater magnitude of this change than the approximately \SI{60}{\pcm} precursor-circulation effect confirms that temperature feedback is the dominant mechanism for this problem.
 
 \begin{figure}[htbp]
     \centering
@@ -204,7 +204,7 @@ The P1 calculation fares worse than the P2 calculation against almost all codes 
     \label{fig:cnrs-step-13-velocity-profiles}
 \end{figure}
 
-The P1--\ac{SUPG} FreeFEM calculation gives $\eval{\Delta\rho}^{1.3}_{0.2}=\SI{-1205.3}{\pcm}$ in \cref{tab:cnrs-reactivities}, within \SI{0.9}{\pcm} of CEA-diff and practically unchanged from the previous P2 calculation.
+The P1--\ac{SUPG} FreeFEM calculation gives $\eval{\Delta\varrho}^{1.3}_{0.2}=\SI{-1205.3}{\pcm}$ in \cref{tab:cnrs-reactivities}, within \SI{0.9}{\pcm} of CEA-diff and practically unchanged from the previous P2 calculation.
 
 Across all codes, the Step~1.3 reactivity changes in \cref{tab:cnrs-reactivities} span \SI{-1227.0}{\pcm} to \SI{-1183.8}{\pcm}. The P1--\ac{SUPG} profile discrepancies for Steps~0.2--1.3 are collected in \cref{tab:cnrs-profile-discrepancies}; its cell colours provide the retained qualitative comparison with the P2 results.
 
@@ -232,7 +232,7 @@ Across all codes, the Step~1.3 reactivity changes in \cref{tab:cnrs-reactivities
 \input{chapters/benchmark_cnrs/tables/profile_discrepancies}
 \FloatBarrier
 
-\subsubsection{Step 1.4: fully coupled parameter sweep}
+\subsubsection{Step 1.4: coupled parameter sweep}
 Beyond the benchmark-point values collected in \cref{tab:cnrs-reactivities}, Step~1.4 provides an additional check of the P1--\ac{SUPG} FreeFEM reactivity changes over a 30-point parameter sweep. The complete FreeFEM grid is reported in \cref{tab:cnrs-step-14-reactivity-sweep}. The FreeFEM sweep is compared in \cref{fig:cnrs-step-14-reactivity} with CEA-diff, which shows the closest reactivity agreement at the preceding benchmark steps, and with TUD S$_6$, which shows the closest overall agreement for the reported profiles.
 
 \input{chapters/benchmark_cnrs/tables/step14_reactivity_sweep}

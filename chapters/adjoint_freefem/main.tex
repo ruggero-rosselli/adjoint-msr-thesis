@@ -1,4 +1,4 @@
-\chapter[Fully Coupled MSR Sensitivity Framework]{Adjoint Sensitivity Analysis Framework for the Fully Coupled Stationary Neutronics--Thermal Hydraulics Molten Salt Reactor Problem}
+\chapter{Adjoint of the MSR Model in FreeFEM}
 \label{chap:fully-coupled}
 
 Building on the verified formulation and solution of the direct problem in \cref{chap:freefem-model}, this chapter develops its associated adjoint system and the resulting sensitivity analysis procedure.
@@ -6,7 +6,7 @@ Building on the verified formulation and solution of the direct problem in \cref
 \minitoc
 
 \section{Response Function and Lagrangian}\label{sec:fully-coupled-direct}
-The coupled direct problem, including its trial and test spaces, boundary conditions and power normalisation, was established in \cref{sec:freefem-direct-variational}. We now make its dependence on a design parameter $\alpha$ explicit and write the direct state as
+The coupled direct problem, including its trial and test spaces, boundary conditions and power normalisation, was established in weak form in \cref{sec:freefem-direct-variational}. We now make its dependence on a design parameter $\alpha$ explicit and write the direct state as
 \begin{equation}
     \begin{aligned}
         y_\alpha
@@ -19,6 +19,7 @@ The coupled direct problem, including its trial and test spaces, boundary condit
         \times W\times Q\times\Lambda\times H^1\pqty{\Omega}.
     \end{aligned}
 \end{equation}
+Here, $W$, $Q$ and $\Lambda$ are the cavity velocity, pressure and boundary-multiplier spaces defined in \cref{eq:cnrs-fluid-spaces}; the homogeneous velocity space $V$ is defined in \cref{eq:navier_stokes:function_spaces}.
 As in \cref{chap:msr1D}, we first consider a response depending only on the effective multiplication factor. Its unreduced and reduced forms are respectively
 \begin{equation}
     J\pqty{\alpha;y}=j\pqty{\keff},
@@ -37,12 +38,12 @@ We introduce the multiplier (or adjoint) tuple
     H^1\pqty{\Omega}^{G+N}\times W\times Q\times\Lambda
     \times H^1\pqty{\Omega}\times\mathbb{R}.
 \end{equation}
-It should be noted that it does not correspond exactly to a componentwise adjoint of the direct tuple $y$, notably due to the asymmetry between the eigenvalue $\keff$ and the adjoint scalar $P^*$, which is associated with the prescribed-power constraint.
-For practicality, we collect the constraint terms in the residual
+The multiplier tuple does not correspond exactly to a componentwise adjoint of the direct tuple $y$. In particular, the eigenvalue $\keff$ has no adjoint counterpart, whereas the scalar $P^*$ is the multiplier associated with the prescribed-power constraint.
+For practicality, we collect in a single weak residual the neutronics, fluid and thermal equations, together with the scalar power constraint multiplied by $P^*$:
 \begin{align}
     \mathcal{R}\pqty{\alpha;y;y^*}
      & \coloneqq
-    a\pqty{\varphi,\varphi^*}
+    a_R\pqty{\varphi,\varphi^*}
     -\frac{1}{\keff}f\pqty{\varphi,\varphi^*}
     \notag\\
      & \quad
@@ -51,7 +52,7 @@ For practicality, we collect the constraint terms in the residual
     +P^*\pqty{\int_\Omega p_\text{fis}\dd{x}-P_\text{fis}}.
     \label{eq:fully-coupled-residual}
 \end{align}
-The Lagrangian is then
+This residual vanishes for every admissible multiplier tuple if and only if the direct problem is satisfied. The Lagrangian is then obtained by adding it to the response:
 \begin{equation}
     \Lagr\pqty{\alpha;y,y^*}
     \coloneqq
@@ -59,13 +60,18 @@ The Lagrangian is then
     +\mathcal{R}\pqty{\alpha;y;y^*}.
     \label{eq:fully-coupled-lagrangian}
 \end{equation}
-Stationarity with respect to $y^*$ recovers the direct \cref{prob:fully-coupled-direct}. The adjoint equations follow from stationarity with respect to every component of $y$. As in \cref{chap:freefem-model}, the dependence of each form (e.g., $a$, $f$) on fields belonging to the other physics blocks (e.g., $u$, $T$) is left implicit in its arguments; all coefficients and coupling fields below are evaluated at the fixed direct solution $y_\alpha$.
+Stationarity with respect to $y^*$ recovers the direct \cref{prob:fully-coupled-direct}. The adjoint equations follow from stationarity with respect to every component of $y$.
+\begin{remark}
+As in \cref{chap:freefem-model}, the dependence of each form (e.g., $a_R$, $f$) on fields belonging to the other physics blocks (e.g., $u$, $T$) is left implicit in its arguments. All coefficients and coupling fields below are evaluated at the fixed direct solution $y_\alpha$.
+\end{remark}
 
 \section{Adjoint sensitivity procedure}\label{sec:fully-coupled-adjoint}
 % Write $\varphi^*=\pqty{\phi^*,c^*}$ and $\varphi'=\pqty{\phi',c'}$.
 Following the generic adjoint definition and the construction used in \cref{def:adjoint_problem}, we write the adjoint problem directly through stationarity of the Lagrangian.
 
-\begin{definition}[Fully coupled adjoint problem]
+The boundary multiplier introduces an additional adjoint variable $\tau^*$. Since it can be recovered from the bulk adjoint solution, we omit it from the compact problem below and explain its treatment immediately afterwards.
+
+\begin{definition}[Adjoint problem]
 \label{prob:fully-coupled-adjoint}
 For a fixed direct solution $y_\alpha$, find
 \begin{equation*}
@@ -86,9 +92,23 @@ such that
 where the primed quantities specify arbitrary directions of differentiation.
 \end{definition}
 
+Indeed, stationarity with respect to the direct boundary multiplier gives
+\begin{equation}
+    \int_{\partial\Omega}\tau'\cdot u^*\dd{s}=0
+    \qquad\forall\tau'\in\Lambda,
+\end{equation}
+and therefore imposes $u^*\in V=H^1_0\pqty{\Omega}^2$. Variations in $W$ with a nonzero boundary trace then yield the complementary equation for $\tau^*$. Since the response has no explicit dependence on the velocity and the coupling terms are volumetric, the general boundary relation in \cref{eq:navier_stokes:lambda} reduces to
+\begin{equation}
+    \tau^*
+    =\pqty{p^*\Id-\mu\symgrad{u^*}}\cdot n
+    \quad\text{on }\partial\Omega.
+    \label{eq:fully-coupled-adjoint-boundary-reaction}
+\end{equation}
+Thus, $\tau^*$ is recovered after solving for $u^*$ and $p^*$ and is needed in the sensitivity only when the parameter affects the imposed velocity data.
+
 Expanding \cref{eq:fully-coupled-lagrangian-adjoint} gives
 \begin{align}
-    a^*\pqty{\varphi^*,\varphi'}
+    a_R^*\pqty{\varphi^*,\varphi'}
     -\frac{1}{\keff}f^*\pqty{\varphi^*,\varphi'}
      & =s_{\varphi}\pqty{\varphi'},
     \label{eq:fully-coupled-adjoint-neutronics}\\
@@ -104,7 +124,7 @@ Expanding \cref{eq:fully-coupled-lagrangian-adjoint} gives
 \end{align}
 The adjoint forms are
 \begin{align}
-    a^*\pqty{\varphi^*,\varphi'}
+    a_R^*\pqty{\varphi^*,\varphi'}
      & \coloneqq
     \int_{\partial\Omega}
     \sum_{g=1}^{G}\frac{1}{2}\phi_g^*\phi'_g\dd{s}
@@ -177,7 +197,7 @@ while their coupling source terms are
     \label{eq:fully-coupled-adjoint-source-n}\\
     s_{u,p}\pqty{u'}
      & \coloneqq
-    -\sprod{\pdv{a}{u}\pqty{\varphi,\varphi^*}}{u'}
+    -\sprod{\pdv{a_R}{u}\pqty{\varphi,\varphi^*}}{u'}
     -\sprod{\pdv{\theta}{u}\pqty{T;T^*}}{u'}
     \notag\\
      & =
@@ -187,9 +207,9 @@ while their coupling source terms are
     \label{eq:fully-coupled-adjoint-source-ns}\\
     s_{T}\pqty{T'}
      & \coloneqq
-    -\sprod{\pdv{a}{T}\pqty{\varphi,\varphi^*}}{T'}
+    -\sprod{\pdv{a_R}{T}\pqty{\varphi,\varphi^*}}{T'}
     +\frac{1}{\keff}\sprod{\pdv{f}{T}\pqty{\varphi,\varphi^*}}{T'}
-    -\sprod{\pdv{ns_\Omega}{T}\pqty{u,p;u^*,p^*}}{T'}
+    -\sprod{\pdv{ns}{T}\pqty{u,p;u^*,p^*}}{T'}
     \notag\\
      & \quad
     +\int_\Omega
@@ -203,21 +223,69 @@ Finally, the compatibility condition for the adjoint neutronics equation gives
     \label{eq:fully-coupled-adjoint-power}
 \end{equation}
 
-For simplicity, the boundary variables are treated separately. The direct boundary reaction $\tau$ appears in the Lagrangian only through its pairing with $u^*$, so stationarity with respect to $\tau$ gives
+For readability, the strong form corresponding to the weak adjoint problem is also given here. We introduce the adjoint stress $\varsigma^*=\mu\symgrad{u^*}-p^*\Id$. For $g\in\bb{1,G}$ and $i\in\bb{1,N}$, the bulk equations are
+\begin{subequations}
+\label{eq:fully-coupled-adjoint-strong}
+\begin{multline}
+    -\div\pqty{D^g\grad\phi_g^*}
+    +\Sigma_t^g\phi_g^*
+    -\sum_{h=1}^{G}\Sigma_{s,0}^{g\to h}\phi_h^*
+    \\
+    -\frac{\pqty{\nu\Sigma_f}^g}{\keff}
+    \pqty{1-\sum_{i=1}^{N}\beta_i}
+    \sum_{h=1}^{G}\chi_p^h\phi_h^*
+    =\pqty{\kappa\Sigma_f}^g\pqty{T^*-P^*}
+    +\frac{\pqty{\nu\Sigma_f}^g}{\keff}
+    \sum_{i=1}^{N}\beta_i c_i^*.
+    \label{eq:fully-coupled-adjoint-strong-flux}
+\end{multline}
+\begin{align}
+    -\div\pqty{D\grad c_i^*}
+    -u\cdot\grad c_i^*
+    +\lambda_i c_i^*
+    &=\lambda_i\sum_{g=1}^{G}\chi_d^g\phi_g^*,
+    \label{eq:fully-coupled-adjoint-strong-precursor}\\
+    -\div\varsigma^*
+    +\rho\pqty{\grad u}^{\mathsf T}u^*
+    -\rho\pqty{u\cdot\grad}u^*
+    &=-\sum_{i=1}^{N}c_i^*\grad c_i-\rho c_pT^*\grad T,
+    \label{eq:fully-coupled-adjoint-strong-momentum}\\
+    \div u^*&=0,
+    \label{eq:fully-coupled-adjoint-strong-continuity}
+\end{align}
 \begin{equation}
-    \int_{\partial\Omega}\tau'\cdot u^*\dd{s}=0
-    \qquad\forall\tau'\in\Lambda.
+    -\div\pqty{k\grad T^*}
+    -\rho c_pu\cdot\grad T^*
+    +\gamma T^*
+    =s_T.
+    \label{eq:fully-coupled-adjoint-strong-thermal}
 \end{equation}
-Consequently, $u^*\in V=H^1_0\pqty{\Omega}^2$, and the adjoint problem can be tested with $u'\in V$ without retaining $\tau^*$ among the unknowns of \cref{prob:fully-coupled-adjoint}. Since the response has no explicit dependence on the velocity and the coupling terms are volumetric, the general boundary relation in \cref{eq:navier_stokes:lambda} reduces here to
-\begin{equation}
-    \tau^*
-    =\pqty{p^*\Id-\mu\symgrad{u^*}}\cdot n
-    \quad\text{on }\partial\Omega.
-    \label{eq:fully-coupled-adjoint-boundary-reaction}
-\end{equation}
-Thus, $\tau^*$ can be recovered after solving for $u^*$ and $p^*$; it is required in the sensitivity only when the parameter affects the imposed velocity data.
-
-The remaining natural adjoint boundary conditions are the no-incoming-flux Robin condition for each $\phi_g^*$ and homogeneous Neumann conditions for $c^*$ and $T^*$.
+\end{subequations}
+Here, slightly informally, the strong thermal source is obtained from its weak counterpart by suppressing the test function and its pairing:
+\begin{multline}
+    s_T
+    =-\pdv{a_R}{T}\pqty{\varphi,\varphi^*}
+    +\frac{1}{\keff}\pdv{f}{T}\pqty{\varphi,\varphi^*}
+    -\pdv{ns}{T}\pqty{u,p;u^*,p^*}
+    \\
+    +\pdv{p_\text{fis}}{T}\pqty{T^*-P^*}.
+\end{multline}
+They are completed by \cref{eq:fully-coupled-adjoint-keff,eq:fully-coupled-adjoint-power} and by
+\begin{align}
+    D^g\pdv{\phi_g^*}{n}+\frac{1}{2}\phi_g^*&=0,
+    & g&\in\bb{1,G},
+    & \text{on }\partial\Omega,\\
+    D\pdv{c_i^*}{n}&=0,
+    & i&\in\bb{1,N},
+    & \text{on }\partial\Omega,\\
+    u^*&=0,
+    &&
+    & \text{on }\partial\Omega,\\
+    k\pdv{T^*}{n}&=0,
+    &&
+    & \text{on }\partial\Omega.
+\end{align}
+This strong form is provided for interpretation; the FreeFEM solver uses the weak formulation above.
 
 Once the direct and adjoint problems have been solved, the general adjoint sensitivity result of \cref{eq:adjoint_cost_sensitivity_infinite_dim} gives
 \begin{equation}

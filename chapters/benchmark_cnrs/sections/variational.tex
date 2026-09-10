@@ -4,9 +4,9 @@
 Building on the abstract variational framework and Sobolev spaces introduced in \cref{sec:variational_formulations}, we now formulate the coupled cavity problem. This formulation serves both as the basis of the FreeFEM discretisation described in the following subsection and as the direct problem from which the adjoint is constructed in \cref{chap:fully-coupled}. Its neutronics block is the multidimensional counterpart of the one-dimensional formulation in \cref{eq:1D_MSR_variational}, while its thermal-hydraulics block uses the weak Navier--Stokes problem with a boundary Lagrange multiplier established in \cref{prob:navier_stokes_weak}.
 
 As in \cref{chap:msr1D}, we let $\varphi=\pqty{\phi,c} \in H^1\pqty{\Omega}^{G+N}$ and $\varphi'=\pqty{\phi',c'} \in H^1\pqty{\Omega}^{G+N}$ denote the compound neutronics state and test function.
-The volume contributions to the neutronics forms are those of \cref{eq:1D_MSR_variational_bilinear_forms_absorption,eq:1D_MSR_variational_bilinear_forms_fission}, with the multidimensional velocity $u$ and with the temperature-dependent coefficients of \cref{eq:density-temperature,eq:xs-temperature,eq:diff-temperature}. We denote these volume contributions by $a_\Omega\pqty{\varphi,\varphi'}$ and $f\pqty{\varphi,\varphi'}$.
+Except for its boundary conditions, the neutronics weak formulation is the same as in \cref{chap:msr1D}: its forms $a\pqty{\varphi,\varphi'}$ and $f\pqty{\varphi,\varphi'}$ are those of \cref{eq:1D_MSR_variational_bilinear_forms_absorption,eq:1D_MSR_variational_bilinear_forms_fission}, with the multidimensional velocity $u$ and the temperature-dependent coefficients of \cref{eq:density-temperature,eq:xs-temperature,eq:diff-temperature}.
 % Here and below, dependencies on fields belonging to the other physics blocks are left implicit in the form notation.
-The only additional neutronics term specific to the cavity is the Robin contribution. For each energy group, integration by parts of the diffusion term and \cref{eq:cnrs-neutron-vacuum} give
+The impermeability condition in \cref{eq:cnrs-dnp-impermeable} is homogeneous Neumann and therefore produces no boundary contribution. The neutron vacuum condition, however, changes the diffusion term. For each energy group, integration by parts and \cref{eq:cnrs-neutron-vacuum} give
 \begin{align*}
     -\int_\Omega \div{\pqty{D^g\grad{\phi_g}}}\phi'_g\dd{x}
      & =
@@ -16,19 +16,19 @@ The only additional neutronics term specific to the cavity is the Robin contribu
      & =
     \underbrace{
         \int_\Omega D^g\grad{\phi_g}\cdot\grad{\phi'_g}\dd{x}
-    }_{\text{included in }a_\Omega}
+    }_{\text{included in }a}
     +\int_{\partial\Omega}\frac{1}{2}\phi_g\phi'_g\dd{s}.
 \end{align*}
 Hence,
 \begin{equation}
-    a\pqty{\varphi,\varphi'}
+    a_R\pqty{\varphi,\varphi'}
     \coloneqq
-    a_\Omega\pqty{\varphi,\varphi'}
+    a\pqty{\varphi,\varphi'}
     +\int_{\partial\Omega}
     \sum_{g=1}^{G}\frac{1}{2}\phi_g\phi'_g\dd{s}.
     \label{eq:fully-coupled-form-a}
 \end{equation}
-The impermeability condition in \cref{eq:cnrs-dnp-impermeable} is a homogeneous Neumann condition and therefore contributes no boundary term to the precursor part of $a$.
+Thus, only the final Robin term is new compared with the forms in \cref{eq:1D_MSR_variational_bilinear_forms_absorption,eq:1D_MSR_variational_bilinear_forms_fission}.
 
 For the fluid equations, we use the spaces already given by \cref{eq:navier_stokes:function_spaces}, with $d=2$ and $\Gamma_D=\partial\Omega$:
 \begin{equation}
@@ -80,8 +80,10 @@ The thermal balance has exactly the same weak structure as its one-dimensional c
 Likewise, the homogeneous adiabatic condition in \cref{eq:cnrs-adiabatic-boundary} contributes no boundary term to $\theta$.
 % In particular, the dependence of $p_\text{fis}$ on $\phi$ and $T$ through the macroscopic fission cross-sections remains understood from \cref{eq:xs-temperature}.
 
+Contrary to the usual convention of separating the operator and source terms, $ns$ and $\theta$ are defined here as complete residual forms, including their source terms.
+
 The complete direct problem is therefore:
-\begin{problem}[Fully coupled stationary cavity problem]
+\begin{problem}[Coupled stationary cavity problem]
 \label{prob:fully-coupled-direct}
 We seek
 \begin{equation*}
@@ -94,7 +96,7 @@ We seek
 \end{equation*}
 such that
 \begin{align}
-    a\pqty{\varphi,\varphi'}
+    a_R\pqty{\varphi,\varphi'}
      & =\frac{1}{\keff}f\pqty{\varphi,\varphi'},
     & \forall\varphi' & \in H^1\pqty{\Omega}^{G+N},
     \label{eq:fully-coupled-direct-neutronics}\\

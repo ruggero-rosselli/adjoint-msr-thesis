@@ -1,11 +1,11 @@
 \subsection{FreeFEM implementation of the benchmark problem}
 \label{subsec:cnrs-freefem-implementation}
 
-The problem data and boundary conditions introduced in \cref{subsec:cnrs-geometry} instantiate the template solver of \cref{sec:freefem-numerical-implementation}. The six neutron fluxes, eight \ac{DNP} concentrations and temperature are discretised with \texttt{P1} elements, while the velocity and pressure use the \texttt{P2}--\texttt{P1} Taylor--Hood pair. The neutron Robin term in \cref{eq:fully-coupled-form-a} is assembled with \texttt{int1d}; the impermeable precursor and adiabatic thermal conditions are natural boundary conditions and require no additional terms. The mesh and the specific \ac{SUPG} parameter used for the calculations are given in \cref{subsec:cnrs-results-settings}.
+The problem data and boundary conditions introduced in \cref{subsec:cnrs-geometry} instantiate the template solver of \cref{sec:freefem-numerical-implementation}. The six neutron fluxes, eight \ac{DNP} concentrations and temperature are discretised with \texttt{P1} elements, while the velocity and pressure use the \texttt{P2}--\texttt{P1} Taylor--Hood pair. The neutron Robin term in \cref{eq:fully-coupled-form-a} is assembled with \texttt{int1d}, while the homogeneous Neumann conditions for the precursors and temperature yield no boundary terms. The mesh and the specific \ac{SUPG} parameter used for the calculations are given in \cref{subsec:cnrs-results-settings}.
 
-The implementation of the thermal-hydraulics block differs slightly from the continuous saddle-point statement in two respects. The latter contains the boundary reaction $\tau$ and imposes the velocity trace weakly through \cref{eq:fully-coupled-form-ns}, whereas the current FreeFEM code eliminates this additional unknown and imposes the prescribed trace algebraically with \texttt{on}. Likewise, the continuous pressure space is $Q=L^2_0\pqty{\Omega}$, but the discrete Newton correction system is made nonsingular by adding a small pressure term to its Jacobian. Since no corresponding term is added to the nonlinear residual, this selects a pressure correction without perturbing the converged incompressibility equation.
+The implementation of the thermal-hydraulics block differs slightly from the continuous saddle-point statement of \cref{app:stokes_saddle_point} in two respects. The latter contains the boundary reaction $\tau$ and imposes the velocity trace weakly through \cref{eq:fully-coupled-form-ns}, whereas the current FreeFEM code eliminates this additional unknown and imposes the prescribed trace algebraically with the \texttt{on} operator described in \cref{sec:freefem-numerical-implementation}. Likewise, the continuous pressure space is $Q=L^2_0\pqty{\Omega}$, but the discrete Newton correction system is made nonsingular by adding a small pressure term to its Jacobian. Since no corresponding term is added to the nonlinear residual, this selects a pressure correction without perturbing the converged incompressibility equation.
 
-To state the implemented Newton problem precisely, we denote the current thermal-hydraulics iterate by $\pqty{u^m,p^m,T^m}$ and its correction by $\pqty{\delta u,\delta p,\delta T}$, with $u^{m+1}=u^m-\delta u$, $p^{m+1}=p^m-\delta p$ and $T^{m+1}=T^m-\delta T$. With the fission power frozen at the value given by the current outer iteration, we denote by $ns^\text{FF}$ the momentum and mass residual obtained from \cref{eq:fully-coupled-form-ns} by replacing the boundary-multiplier equations with \texttt{on}, and define the residual assembled in FreeFEM by
+To state the implemented Newton problem precisely, we denote the current thermal-hydraulics iterate by $\pqty{u^m,p^m,T^m}$ and its correction by $\pqty{\delta u,\delta p,\delta T}$, with $u^{m+1}=u^m+\delta u$, $p^{m+1}=p^m+\delta p$ and $T^{m+1}=T^m+\delta T$. With the fission power frozen at the value given by the current outer iteration, we denote by $ns^\text{FF}$ the momentum and mass residual obtained from \cref{eq:fully-coupled-form-ns} by replacing the boundary-multiplier equations with \texttt{on}, and define the residual assembled in FreeFEM by
 \begin{equation}
     \mathcal{R}_\mathcal{TH}\pqty{u,p,T;u',p',T'}
     \coloneqq
@@ -19,7 +19,7 @@ In the following equations, the residual and its derivative are evaluated at the
     =\mathcal{R}_\mathcal{TH}\pqty{u^{m+1},p^{m+1},T^{m+1};u',p',T'}
     \simeq
     \mathcal{R}_\mathcal{TH}
-    -\sprod{
+    +\sprod{
         \pdv{\mathcal{R}_\mathcal{TH}}{\pqty{u,p,T}}
     }{\pqty{\delta u,\delta p,\delta T}}.
 \end{equation*}
@@ -28,7 +28,7 @@ The FreeFEM problem therefore solves
     \sprod{
         \pdv{\mathcal{R}_\mathcal{TH}}{\pqty{u,p,T}}
     }{\pqty{\delta u,\delta p,\delta T}}
-    =\mathcal{R}_\mathcal{TH},
+    =-\mathcal{R}_\mathcal{TH},
     \label{eq:freefem-th-newton-correction}
 \end{equation}
 after the boundary rows have been modified by \texttt{on}. Before pressure regularisation, the derivative of the momentum and mass block is
