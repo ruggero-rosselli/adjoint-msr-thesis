@@ -1,0 +1,29 @@
+\subsection{Contemporary Design Choices}
+\label{subsec:background-msr-designs}
+
+Contemporary developers pursue several combinations of spectrum and fuel arrangement. \Cref{tab:background-msr-designs} compares selected concepts through the features that determine the neutron and fluid domains. Alongside the fast-spectrum projects of NAAREA and Stellaria, it includes Thorizon's cartridge concept, Moltex's \ac{SSR-W} and Terrestrial Energy's \ac{IMSR}. Their differences help delimit the reactor class considered here.
+
+\begin{table}[tbp]
+    \centering
+    \caption{Selected contemporary liquid-fuel \acs*{MSR} concepts. Features are those described in the cited design accounts.}
+    \label{tab:background-msr-designs}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}X@{}}
+        \toprule
+        Concept and developer & Spectrum & Fuel and core features \\
+        \midrule
+        XAMR (NAAREA) & Fast & Liquid fuel based on chloride salts~\cite{NAAREA2025FuelCycle}. \\
+        \addlinespace
+        Stellarium (Stellaria) & Fast & Chloride liquid fuel with circulation driven by natural convection~\cite{StellariaConcept}. \\
+        \addlinespace
+        Thorizon One (Thorizon) & Fast & Core assembled from fuel-containing cartridges~\cite{DeGroot2026Thorizon}. \\
+        \addlinespace
+        \acs*{SSR-W} (Moltex) & Fast & Molten fuel confined to pins grouped into assemblies, with a separate coolant salt~\cite{OSullivan2024SSRW}. \\
+        \addlinespace
+        \acs*{IMSR} (Terrestrial Energy) & Thermal & Fluoride fuel salt in a graphite-moderated core with integral heat exchangers~\cite[p.~73]{IAEA2023MSR}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+The comparison shows why spectrum and architecture must be specified separately. Fuel confined to pins does not pass through the coolant circuit, while a cartridge core divides the fuel into separate modules. Their heat-transfer interfaces and species-transport domains consequently differ from those of a common open fuel cavity. Conversely, graphite-moderated circulating-fuel reactors retain the transport of radioactive species even though their spectrum is thermal. The modelling choices developed below follow the connected, homogeneous fuel domain of the \ac{MSFR}; they are not implied by the \ac{MSR} designation alone.

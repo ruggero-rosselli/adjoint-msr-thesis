@@ -1,21 +1,9 @@
-\section{Molten Salt Reactors: Context and Scope}
+\section{Molten Salt Reactor Concepts and Scope}
 \label{sec:background-context}
 
-In a liquid-fuel \ac{MSR}, the nuclear fuel is dissolved in a salt mixture that is liquid at operating temperature. In the circulating configuration considered here, this \emph{fuel salt} passes through the core, where nuclear fission releases heat, and then through a heat exchanger, where heat is transferred to a separate coolant circuit, as shown schematically in \cref{fig:background-fuel-circuit}. The cooled fuel then returns to the core. In this type of reactor, then, the circulating molten salt is both the medium in which the fission heat is generated and the medium that carries it away. This distinguishes the systems studied in this thesis from reactors in which molten salt cools a solid fuel \cite[p.~38]{IAEA2023MSR}.
+The reactor configuration that motivates this thesis has a large, homogeneous core filled with circulating liquid fuel. Its reference example is the \ac{MSFR}, in which the fuel salt carries heat from an open core cavity towards heat exchangers. This arrangement determines which physical fields a model must describe and how they interact. To establish that connection, we first locate it among the different \ac{MSR} concepts, considering their neutron spectra and the paths available to the fuel.
 
-\begin{figure}[!t]
-    \centering
-    \includegraphics[width=\linewidth]{gif_msr.png}
-    \caption{Schematic of a liquid-fuel \acs*{MSR} and possible uses of its heat. Reproduced from \cite{GIFMSROverview}.}
-    \label{fig:background-fuel-circuit}
-\end{figure}
-
-Liquid-fuel reactors can operate with different neutron spectra, that is, different distributions of neutron energies in the core. Thermal-spectrum concepts use a moderator, such as graphite, to slow the neutrons. Fast-spectrum concepts, including the \ac{MSFR}, deliberately use ``hard'' neutron spectra, avoiding thermalisation. Both families have been investigated within the broader development of \acp{MSR}~\cite[pp.~88--89]{KrepelRagusa2024}. Their description rests on the same physical balances, with material data and approximations suited to each configuration.
-
-The first reactor experiments with circulating fuel salt were carried out at \ac{ORNL}. The \ac{ARE} operated in 1954 as part of the United States aircraft nuclear propulsion programme \cite{Bettis1957}. The subsequent graphite-moderated \ac{MSRE} reached criticality in 1965 and operated until 1969 \cite[pp.~6--7]{IAEA2023MSR}. Its operation provided practical experience in circulating hot radioactive salt, controlling its chemistry and maintaining fuel-circuit components \cite{Haubenreich1970}. These experiments established that a circulating-fuel reactor could be operated, while leaving questions of scale, materials lifetime and the behaviour of other reactor configurations to further investigation.
-
-Renewed interest in \acp{MSR} is motivated partly by the prospect of high-temperature operation at low pressure, with applications in electricity generation and industrial heat. Liquid fuel also offers possibilities for refuelling and removing selected fission products during operation. These prospects have supported international research programmes, including those of the \ac{GIF}~\cite{GIFMSROverview}.
-
-Circulating fuel also brings engineering constraints. Radioactive material throughout the fuel circuit can require remote maintenance. Gaseous and volatile fission products need dedicated management, while salt chemistry must be controlled to limit corrosion. The \ac{GIF} research programme therefore combines work on salt properties, materials and components with experiments to assess reactor behaviour~\cite[pp.~19--20]{GIF2024AnnualReport}.
-
-Among these objectives, the 2024 annual report explicitly calls for the ``development of improved neutronic and thermal-hydraulic models and tools''~\cite[p.~20]{GIF2024AnnualReport}. It places this objective alongside measurements of salt properties and experiments for assessing safety performance. Model development thus depends both on the equations used to describe the reactor and on the data and experiments available to support them. For the models studied here, a central consequence of circulation is that flow carries both heat and radioactive fission products through the circuit. The locations at which these products decay then depend on their transport, while temperature changes affect the neutron balance~\cite[p.~144]{KrepelRagusa2024}. Describing these interactions first requires the equations governing neutron behaviour, fluid motion and heat transfer. The following section introduces these physical building blocks before we assemble them into models of a circulating-fuel reactor.
+\input{chapters/background/sections/context/architectures}
+\input{chapters/background/sections/context/fast_spectrum}
+\input{chapters/background/sections/context/designs}
+\input{chapters/background/sections/context/modelling_scope}

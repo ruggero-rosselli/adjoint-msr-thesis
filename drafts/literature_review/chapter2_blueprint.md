@@ -1,127 +1,258 @@
 # Chapter 2: physical foundations and sensitivity analysis of molten salt reactors
 
-Narrative skeleton for discussion, 8 September 2026. The section titles, lengths
-and allocation of material are working choices. This document and the accompanying
-sample are outside the active manuscript.
+Revised narrative skeleton, 10 September 2026, following Cyril's feedback and
+our discussion. The working budget remains about 25 pages. The previous plan,
+the first reactor-physics draft and the editorial samples are preserved in
+commit `b9d2222`.
 
 ## Reading progression and scope
 
-The chapter introduces a liquid-fuel reactor, develops the equations needed to
-describe it, explains the consequences of coupling those equations, and motivates
-the calculation of sensitivities. Literature supports this progression and then
-provides the basis for a focused comparison with previous coupled-adjoint work.
+Start from the reactor architecture considered in the thesis: a homogeneous,
+circulating liquid-fuel core, with the MSFR as the reference concept. Explain
+its fast-spectrum motivation and distinguish it from moderated or subdivided
+cores. This comparison motivates spatial flow, heat and precursor equations.
+Introduce these coupled equations directly, then compare practical models and
+the sensitivity methods used to analyse their responses.
 
 The provisional reader is comfortable with engineering mathematics and PDEs but
-has limited reactor-physics knowledge. Explain physical quantities before using
-them in equations. Introduce the meaning and usefulness of an adjoint here;
-Chapter 3 develops its mathematical construction.
+has limited reactor-physics knowledge. Explain flux, reaction rates, neutron
+energy and delayed emission before relying on them. Reuss and Bird remain the
+textbook foundations; circulating fuel determines the order of presentation.
 
-Chapter 1 states the motivation, objectives, contributions and manuscript
-organisation. Chapter 2 develops the physical foundations and the detailed
-literature comparison behind those statements. Its closing section synthesises
-the resulting model and method choices.
-
-The working budget is about **25 pages**, including equations and figures and
-excluding the bibliography. Treat this as a way to balance the material, with a
-few pages of flexibility after drafting.
+Chapter 1 owns the broad motivation, objectives, contributions and manuscript
+organisation. Chapter 2 establishes the physical and bibliographic basis for
+those statements. Its closing section draws the model and method choices
+supported by that evidence.
 
 | Section | Purpose in the argument | Working length |
 | --- | --- | ---: |
-| 2.1 Molten salt reactors: context and scope | Give the reader a reactor and a reason to study it | 1.5 pages |
-| 2.2 Reactor-physics building blocks | Establish the physical balances, approximations and operating conditions | 7 pages |
-| 2.3 Coupled models of liquid-fuel reactors | Explain what fuel circulation changes and which models answer which questions | 8 pages |
+| 2.1 Molten salt reactor concepts and scope | Identify the relevant architecture and spectrum through comparison with other designs | 4 pages |
+| 2.2 Coupled physics of circulating-fuel reactors | Introduce quantities, governing equations, feedback and calculation constraints together | 10 pages |
+| 2.3 Modelling approaches and verification | Compare practical models, their applications and supporting evidence | 3 pages |
 | 2.4 Sensitivity methods and their applications | Define the sensitivity problem, compare methods and examine the relevant literature | 7.5 pages |
-| 2.5 Model and methodological choices | Draw the modelling and sensitivity-method conclusions from the chapter | 0.5 page |
+| 2.5 Model and methodological choices | Draw the modelling and sensitivity-method conclusions | 0.5 page |
 
-The three main parts remain reactor physics, MSR modelling and sensitivity
-analysis. Sections 2.1 and 2.5 provide their opening and closing context.
+Lengths include equations, tables and figures, and exclude the bibliography.
+The old Section 2.2 and the physical part of the old Section 2.3 are merged into
+the new Section 2.2. The remaining model comparison becomes a shorter Section 2.3.
+
+The real reactor motivates a three-dimensional formulation. The demonstrated
+problems in this thesis remain a one-dimensional loop and a two-dimensional
+cavity. Neither the general equations nor the sensitivity framework is claimed
+to apply only to the MSFR, or to fast-spectrum reactors.
 
 ## Detailed narrative skeleton
 
-### 2.1 Molten salt reactors: context and scope
+### 2.1 Molten salt reactor concepts and scope
 
-**Reader outcome:** understand the liquid-fuel configuration considered in the
-thesis and why both neutron production and heat transport must be modelled.
+**Reader outcome:** know which reactor class motivates the thesis, why its
+spectrum and architecture are chosen, and why its description requires spatial
+neutron, flow, heat and precursor fields.
 
-Open with a simple description of fuel salt passing through a fission region and
-a heat-removal region. Distinguish liquid-fuel MSRs from reactors with solid fuel
-cooled by salt. Introduce thermal and fast spectra only to locate the MSFR within
-this family; their physical meaning is developed in Section 2.2.
+#### 2.1.1 Fuel arrangement and neutron spectrum
 
-Use a short historical passage to connect the ARE in 1954 and the MSRE's nuclear
-operation in 1965–1969 to later development. Describe their role as experimental
-experience, without treating them as validation of every subsequent MSR concept.
-ORNL's [reactor history](https://www.ornl.gov/ornls-thirteen-nuclear-reactors) and
-[MSRE account](https://www.ornl.gov/blog/time-warp-molten-salt-reactor-experiment-alvin-weinbergs-magnum-opus)
-support this brief chronology.
+Distinguish liquid-fuel reactors from solid-fuel reactors cooled by salt. Within
+liquid-fuel designs, distinguish a core filled by salt from one containing a
+moderator lattice or fuel-containing structures. Introduce thermal and fast
+spectra qualitatively through neutron slowing down.
 
-Explain the motivations for renewed interest through selected features relevant
-to the physical model: high-temperature operation, low operating pressure and
-the fuel-cycle possibilities of particular concepts. Pair these with the need
-to establish material behaviour, salt properties and coupled reactor behaviour.
-Use a dated [GIF overview](https://www.gen-4.org/gif/upload/docs/application/pdf/2024-07/gif_2023_annual_report_2024-07-10_14-51-25_876.pdf)
-and the existing `Serp2014` review as starting sources. Keep broader energy-policy
-arguments in Chapter 1 and avoid a catalogue of current companies.
+Use history to explain these differences. ARE (1954) used a beryllium-oxide
+moderator and fuel tubes; MSRE (1965–1969) used graphite. The Chinese TMSR-LF1
+is also graphite-moderated and designed for 2 MW(th), as described in IAEA
+TRS-489, p. 89. Name this reactor explicitly rather than using an ambiguous
+reference to the latest Chinese project. Retain the experimental significance
+of ARE/MSRE in a short passage; their operation does not validate a homogeneous
+fast core.
 
-**Visual:** a simple conceptual core–pump–heat-exchanger loop, with the salt path
-and heat-removal path identified. Reuse it when discussing precursor circulation.
+**Source roles:** `Bettis1957` and `Haubenreich1970` for the historical experiments;
+`IAEA2023MSR`, especially pp. 6–7, 38 and 89, and `KrepelRagusa2024`, pp. 88–89,
+for architecture and spectrum. Energy-policy motivations belong in Chapter 1.
 
-**Transition:** the features just introduced can be described through neutron,
-mass, momentum and energy balances. Establish those balances before specialising
-them to circulating fuel.
+#### 2.1.2 Fast-spectrum homogeneous cores
 
-### 2.2 Reactor-physics building blocks
+Explain the fuel-cycle motivation through neutron economy: fission competes with
+capture, and their relative probabilities depend on neutron energy and nuclide.
+Connect fast spectra to plutonium/actinide recycling and to possible breeding
+cycles. Define breeding briefly. Do not imply that all fast MSRs breed, that
+thermal MSRs cannot breed in the thorium cycle, or that fluorides and chlorides
+have equivalent spectra or fuel-cycle performance.
+
+Explain the architectural consequence of dispensing with an internal moderator:
+a connected active volume occupied by the fuel salt. Here homogeneous refers
+to the core's material arrangement, not uniform velocity, temperature or flux.
+Discuss the MSFR as the reference example, with its central fuel cavity and
+surrounding heat-extraction circuit. The reactor concept motivates the thesis's
+model problems; the thesis is not a complete simulation or optimisation of this
+power reactor.
+
+**Source roles:** `KrepelRagusa2024`, Sections 4.1.4–4.1.5 (particularly pp. 122–123),
+for neutron economy and fuel-cycle qualifications; `IAEA2023MSR`, pp. 269–270,
+for the reference MSFR architecture.
+
+**Visual:** use an actual MSFR core/circuit schematic with provenance. IAEA
+TRS-489, Fig. 107, p. 270, identifies the fuel cavity, pumps and heat exchangers.
+The existing GIF figure about the reactor and uses of its heat remains available
+for the introduction; it need not carry the architectural explanation here.
+
+#### 2.1.3 Contemporary design choices
+
+Use one compact comparison table rather than a succession of company profiles.
+Compare spectrum, fuel arrangement and the consequence for modelling. Include
+representative designs from contemporary developers:
+
+- NAAREA XAMR and Stellaria Stellarium: fast-spectrum liquid-fuel concepts;
+- Thorizon One: a fast-spectrum cartridge core;
+- Moltex SSR-W: a fast-spectrum reactor with fuel salt confined to pins;
+- Terrestrial Energy IMSR: a graphite-moderated thermal-spectrum reactor.
+
+The table must make clear that fast spectrum does not imply an open,
+homogeneous core, and that liquid fuel does not necessarily circulate through
+a common primary fuel circuit. Attribute design descriptions to their sources;
+do not reproduce advertised deployment dates or unsupported performance claims.
+Keep commercial scale distinct from the large MSFR reference concept.
+
+**Source checks, 10 September 2026:**
+
+| Source | Use in the comparison |
+| --- | --- |
+| [NAAREA fuel-cycle description, 17 April 2025](https://www.naarea.fr/en/molten-salt-fuel-cycle) | Fast-spectrum liquid fuel and chloride fuel-cycle development |
+| [Stellaria concept description](https://www.stellaria.fr/en/offre/) | Chloride liquid-fuel concept with natural convection; no numerical performance claims from this page |
+| [Thorizon FR26 contribution, May 2026](https://conferences.iaea.org/event/436/contributions/41090/) | Abstract identifies Thorizon One as fast-spectrum with a cartridge core; full paper not inspected |
+| [Moltex presentation, 4 October 2024](https://www.moltexenergy.com/wp-content/uploads/Moltex-G4SR-Wasteburning-performance-of-the-Moltex-SSR-W%E2%80%8B.pdf) | Slide 5 specifies fast spectrum and fuel salt confined to pins |
+| `IAEA2023MSR`, p. 73 | IMSR fluoride fuel, thermal spectrum and graphite moderator |
+
+#### 2.1.4 Consequences for the physical model
+
+Explain why a core-scale cavity permits cross-stream circulation, recirculation
+and mixing that an imposed one-dimensional channel velocity cannot resolve.
+Heat is generated in the moving liquid, and the same flow redistributes delayed
+neutron and decay-heat precursors. Local temperature then changes nuclear data.
+These dependencies motivate spatial mass, momentum, energy and species balances.
+
+State three distinctions explicitly:
+
+- the reactor is three-dimensional, while the thesis uses 1D and 2D model problems;
+- channel/system models are useful reductions of conservation laws, including
+  for external circuits, not an intrinsically incorrect alternative;
+- Navier–Stokes is the momentum balance, while unresolved turbulent momentum,
+  heat and species transport additionally require closures.
+
+Retain the GIF annual-report request for improved neutronic and thermal-hydraulic
+models and tools (`GIF2024AnnualReport`, printed p. 20 / PDF page 22) as support
+for this concrete modelling need. Use `KrepelRagusa2024`, pp. 144–145, for the
+coupling and the connection between architecture and spatial modelling.
+
+**Transition:** derive the circulating-fuel balances, defining each quantity as
+it becomes necessary. There is no intervening standalone solid-fuel primer.
+
+### 2.2 Coupled physics of circulating-fuel reactors
 
 #### 2.2.1 Neutron balance and the diffusion approximation — about 2 pages
 
-**Reader outcome:** recognise the terms of the multigroup diffusion equations
-and understand the approximation behind the neutron current.
+Introduce neutron population, scalar flux, microscopic/macroscopic cross-sections,
+reaction rates, absorption, scattering, fission and leakage. Develop the neutron
+balance and explain the diffusion closure and its limitations. Introduce energy
+groups and the roles of prompt and delayed sources.
 
-Develop the explanation in this order: neutron population and scalar flux;
-microscopic and macroscopic cross-sections; reaction rates; scattering, capture
-and fission; leakage. Introduce neutron energy and the distinction between fast
-and thermal spectra where they become necessary to explain cross-sections.
+Use Reuss, especially Chapters 2–5 and 10. Reuse the existing `neutronics.tex`
+explanations. Diffusion is an approximation to neutron transport, not a
+consequence of the salt being liquid or the core being homogeneous. Detailed
+transport expansions and group-constant production procedures remain references.
 
-Start from a neutron balance and introduce the diffusion closure
+#### 2.2.2 Delayed-neutron precursor transport — about 2 pages
+
+Introduce production, decay and transport together:
 
 \[
-\boldsymbol{J}_g=-D^g\nabla\phi_g.
+\partial_t c_i+\nabla\cdot(u c_i)
+-\nabla\cdot(D_c\nabla c_i)+\lambda_i c_i
+=\beta_i\mathcal Q_f(\phi).
 \]
 
-Explain what information about neutron direction is being approximated. Present
-the multigroup balance after the reader understands the single-group terms.
-Include prompt fission and the delayed source, with precursor production and
-decay explained physically. For this first presentation, the fuel is stationary.
+Define the effective-group concentration convention so that `lambda_i c_i` is
+a neutron emission rate density. Distinguish species diffusivity from neutron
+diffusion coefficients, and molecular diffusion from an effective mixing closure.
+Explain precursor return through the fuel circuit and the role of residence time
+relative to decay time. A core-only calculation needs justified inlet data or a
+model of the external circuit; setting inlet precursors to zero is an assumption.
 
-Discuss the conditions favouring diffusion and its limitations near boundaries,
-strong heterogeneities and weakly scattering regions. Introduce the physical
-meaning of vacuum, reflection and interface conditions. Detailed transport
-expansions and group-constant production procedures can be referenced.
+Explain why transport changes both the number and spatial distribution of
+neutrons emitted in the core. Introduce the role of neutron importance
+qualitatively, without deriving the adjoint-weighted delayed fraction here.
+Use `Aufiero2014BetaEff` for that link and `KrepelRagusa2024` for the balances.
 
-**Source role:** `reuss_neutron_2008` supplies the textbook foundation; select
-precise chapters/pages when drafting the equations. Higher-order transport and
-Monte Carlo reappear as model choices in Section 2.3.3.
+Present the **immobile-fuel limit here**, by suppressing both advection and
+species diffusion/mixing. The precursor balance then becomes local production
+and decay. In a stationary state, production and decay balance locally and the
+decay constants disappear from the neutron source. With circulating fuel, that
+local cancellation generally does not hold.
 
-**Transition:** a population balance also describes time evolution; different
-calculation questions lead to different stationary formulations.
+This is a limit of the neutron–precursor model. Recovering a complete solid-fuel
+reactor also requires solid heat conduction and a separate coolant domain.
 
-#### 2.2.2 Time dependence, criticality and power — about 1.5 pages
+#### 2.2.3 Mass and momentum conservation — about 1.5 pages
 
-**Reader outcome:** distinguish a transient balance, a stationary fixed-source
-calculation, a criticality eigenproblem and a power-normalised coupled state.
+Introduce mass conservation, the fluid velocity and pressure, and Newtonian
+stress. Explain the assumptions leading to incompressible Navier–Stokes and the
+physical meanings of inertia, pressure, viscosity and body force. Discuss basic
+velocity/traction conditions and the pressure reference briefly.
 
-Write the time-dependent diffusion and precursor balances. Explain why delayed
-neutrons enter even when the thesis ultimately studies stationary states. Then
-set the time derivatives to zero and distinguish the externally driven and
-source-free cases.
+Use `Bird2007TransportPhenomena`, Chapters 1 and 3; reuse the corresponding
+parts of `thermal_hydraulics.tex`. Steady flow retains convective inertia; the
+Stokes limit requires an additional approximation. The variational machinery
+and pressure-gauge implementation remain in the later chapters.
 
-Introduce the multiplication factor through the scaling of fission production,
-rather than attributing its appearance solely to setting time derivatives to
-zero. At fixed material conditions, a nonzero physical source-free stationary
-population requires criticality. The eigenproblem measures that balance for a
-given configuration. Introduce reactivity alongside its interpretation.
+#### 2.2.4 Heat generation, transport and delayed release — about 1.5 pages
 
-The compact equations retained for later use are
+Derive the temperature balance from energy conservation, under explicit
+constant-property and negligible pressure-work/viscous-heating assumptions:
+
+\[
+\rho c_p(\partial_t T+u\cdot\nabla T)
+-\nabla\cdot(k\nabla T)=q_{\mathrm{heat}}-s.
+\]
+
+Distinguish energy attributed to fission from heat deposited locally. Introduce
+transported decay-heat groups using the Chapter 4 energy-inventory convention:
+
+\[
+\partial_t d_i+\nabla\cdot(u d_i)-\nabla\cdot(D_h\nabla d_i)
++\lambda_i^h d_i=\beta_i^h p_{\mathrm{fis}},
+\qquad
+q_{\mathrm{heat}}=(1-\textstyle\sum_i\beta_i^h)p_{\mathrm{fis}}
++\textstyle\sum_i\lambda_i^h d_i.
+\]
+
+Explain the group convention and units rather than presenting all decay chains.
+Describe thermal boundary data and a simplified volumetric heat exchanger. State
+that Chapter 4 retains delayed heat transport, while the cavity models identify
+the heat source with local fission power.
+
+Use Bird, Chapters 9 and 11, and `KrepelRagusa2024`. Cite specific coupled-MSR
+implementations where they support a modelling choice; inspect their relevant
+passages before drafting rather than accumulating references.
+
+#### 2.2.5 Temperature feedback and closure assumptions — about 1 page
+
+Develop the dependencies between neutron flux, fission power, temperature,
+velocity and precursor distributions. Separate nuclear-data temperature effects
+from material-density effects. Explain the Boussinesq approximation and its
+small relative-density-change condition. The density-only nuclear feedback used
+in the cavity benchmark is a further modelling choice, not a consequence of
+Boussinesq.
+
+Use Reynolds and thermal Péclet numbers to interpret the dominant mechanisms.
+Explain the extra fluxes in averaged turbulent balances without presenting a
+catalogue of turbulence models. Reuse `feedback.tex`, supported by Reuss,
+Chapter 13, and Bird, Chapters 5, 11 and 13.
+
+#### 2.2.6 Stationary calculations, criticality and power — about 2 pages
+
+Distinguish physical transient equations, stationary fixed-source calculations,
+a criticality eigenproblem and a power-normalised coupled state. A nonzero,
+source-free physical stationary neutron population requires criticality.
+The eigenproblem introduces a separate scaling of fission production to assess
+a given configuration:
 
 \[
 A\varphi=\frac{1}{k_{\mathrm{eff}}}F\varphi,
@@ -129,235 +260,68 @@ A\varphi=\frac{1}{k_{\mathrm{eff}}}F\varphi,
 \int_\Omega p_{\mathrm{fis}}\,\mathrm{d}x=P_{\mathrm{fis}}.
 \]
 
-Explain the initially arbitrary eigenvector amplitude and its conversion to an
-absolute power distribution. With thermal feedback, this amplitude affects the
-temperature and hence the neutron problem. Reserve normalisation multipliers
-and adjoint solvability for Chapters 3 and 4.
+Here the state includes fluxes and precursors. Scale both prompt fission and
+precursor production consistently by `1/k_eff`, following the later chapters.
+Do not insert this scaling into the original physical transient balance.
 
-**Source role:** Reuss for criticality; [Perkó et al. (2013)](https://www.janleenkloosterman.nl/papers/perko1301.pdf)
-for the distinction between constraints in coupled criticality calculations.
+Explain reactivity, eigenvector amplitude and power normalisation. With feedback,
+prescribed power helps determine the coupled state and does not impose
+`k_eff = 1`. Allowing power or a control parameter to adjust defines another
+perturbation problem. Reuse the conceptual distinctions in `criticality.tex`,
+but construct the circulating-fuel eigenproblem directly. Use Reuss and
+`Perko2013`; leave adjoint normalisation multipliers and solvability to Chapters
+3 and 4.
 
-**Transition:** the absolute power distribution provides the source for the
-thermal balance.
+### 2.3 Modelling approaches and verification
 
-#### 2.2.3 Mass, momentum and energy conservation — about 2 pages
+#### 2.3.1 Models chosen for a calculation — about 1 page
 
-**Reader outcome:** understand what determines velocity, pressure and temperature,
-and what assumptions lead to the equations used later.
+Compare models through the question being asked and the quantities required:
+criticality and power distribution; precursor redistribution; flow and local
+temperature; transients; fuel-cycle evolution. Separate spatial dimension,
+physical closures and the extent of the represented fuel circuit.
 
-Introduce conservation of mass, Newtonian stress and momentum conservation.
-Explain inertia, pressure, viscosity and body forces before writing the
-incompressible Navier–Stokes system. Derive the temperature equation from an
-energy balance under the stated constant-property assumptions. Give heat
-advection, conduction, volumetric generation and removal equal explanatory
-attention.
+Use a small comparison of documented deterministic implementations rather than
+a code catalogue. `Aufiero2014OpenFOAM` and `Greiner2023` are candidates; inspect
+the relevant passages before drafting. Locate transport and Monte Carlo methods
+in this comparison without reproducing their derivations. The 1D loop and 2D
+cavity are controlled reductions with different calculated and prescribed fields.
 
-The equation set to explain is
+#### 2.3.2 Verification and supporting evidence — about 1 page
 
-\[
-\begin{aligned}
-\nabla\cdot u&=0,\\
-\rho\bigl(\partial_tu+(u\cdot\nabla)u\bigr)-\nabla\cdot\sigma&=f,
-\qquad \sigma=-pI+\mu(\nabla u+\nabla u^\top),\\
-\rho c_p\bigl(\partial_tT+u\cdot\nabla T\bigr)
--\nabla\cdot(k_{\mathrm{th}}\nabla T)&=q_{\mathrm{heat}}-s.
-\end{aligned}
-\]
+Distinguish equation/implementation verification, numerical convergence,
+code-to-code comparison and experimental validation. Introduce staged coupling
+and the purpose of the CNRS cavity benchmark; reserve its geometry, parameters,
+weak form and results for Chapter 5. Use the actual benchmark paper
+(`Tiberga2020` in `references.bib`, DOI `10.1016/j.anucene.2020.107428`).
+The existing citation-key conflict is recorded below.
 
-Here `k_th` distinguishes thermal conductivity from the multiplication factor
-during the introduction. Resolve the final notation against the manuscript's
-notation table before integration.
+Experimental information exists for particular MSR configurations and
+observables. Its transfer to a different architecture needs justification;
+avoid blanket claims that there are no MSR experiments or validation data.
 
-Explain imposed flow, no-slip walls, pressure/traction boundaries and thermal
-boundary data. Connect a volumetric heat-removal term to a simplified heat
-exchanger. Briefly identify the Stokes limit as preparation for Chapter 3.
+#### 2.3.3 From a design objective to a sensitivity problem — about 1 page
 
-**Depth:** a compact physical derivation, with a standard fluid/heat-transfer
-reference selected before drafting. Weak forms, functional spaces, boundary
-multipliers and pressure-gauge implementation belong to the later chapters.
+Use geometric optimisation of a reactor core as the engineering bridge. Define
+a response, admissible geometry changes and constraints, then explain why
+objective and constraint derivatives are needed to choose a design change.
 
-**Transition:** solving these balances requires closure assumptions, and their
-coefficients can depend on the temperature being calculated.
-
-#### 2.2.4 Approximations and thermal feedback — about 1.5 pages
-
-**Reader outcome:** recognise that the coupled problem is determined by its
-closures and feedback laws as well as by its conservation equations.
-
-Explain incompressibility and the Boussinesq approximation, including the small
-density-variation condition and the density retained in buoyancy. Use Reynolds
-and thermal Péclet numbers to interpret the balance of terms. Explain briefly
-why turbulent flow introduces additional closures; distinguish real-reactor
-flow conditions from the laminar benchmark used in the thesis.
-
-Separate temperature effects on microscopic cross-sections from density effects
-on macroscopic cross-sections. Introduce the feedback loop from neutron flux to
-heat generation, temperature and nuclear data. Its sign and strength depend on
-the configuration and feedback law.
-
-**Source role:** `GrayGiorgini1976` for Boussinesq assumptions; Reuss for nuclear
-feedback. The density-only benchmark law is introduced as a later specialisation,
-not as the only temperature-feedback mechanism in an MSR.
-
-**Transition:** liquid fuel introduces an additional connection because flow
-transports the material that produces delayed neutrons and delayed heat.
-
-### 2.3 Coupled models of liquid-fuel reactors
-
-#### 2.3.1 Precursor transport in the fuel circuit — about 2 pages
-
-**Reader outcome:** understand why precursor concentrations become spatial state
-variables and why the external circuit can matter to a core calculation.
-
-Return to the loop schematic. Follow a precursor from production to transport
-and decay. Extend the earlier balance to
-
-\[
-\partial_t c_i+\nabla\cdot(u c_i)
--\nabla\cdot(D_c\nabla c_i)+\lambda_i c_i=S_i.
-\]
-
-Define the concentration convention and distinguish molecular diffusion from
-effective mixing. Explain core departure, decay in the external circuit and
-return of surviving precursors. Setting the time derivative to zero leaves
-advection and decay present.
-
-Compare a complete loop with a core-only domain closed by an inlet/return model.
-Use the residence time relative to the decay time to interpret the competition.
-Explain that the importance of the emission location matters as well as the
-number of decays. Introduce effective delayed-neutron fraction only to that
-depth; a full derivation would interrupt the progression.
-
-**Source role:** [Aufiero et al. (2014)](https://www.sciencedirect.com/science/article/abs/pii/S0306454913005458)
-for circulation and spatial importance; key `Aufiero2014BetaEff`.
-
-**Equation consistency:** when specialising this balance to the thesis's
-stationary eigenproblem, scale both prompt production and precursor production
-consistently by the eigenvalue. The time-dependent physical balance has no
-artificial multiplication-factor scaling.
-
-**Transition:** radioactive material also transports part of the energy released
-after fission.
-
-#### 2.3.2 Heat generation and coupled feedback — about 1.5 pages
-
-**Reader outcome:** distinguish the location of fission from the location of heat
-release and understand the main dependencies in the coupled state.
-
-Introduce decay-heat groups and their transport using the same balance structure.
-Distinguish fission power from the local deposited heat represented by the model:
-
-\[
-q_{\mathrm{heat}}
-=\left(1-\sum_i\beta_i^h\right)p_{\mathrm{fis}}
-+\sum_i\lambda_i^h d_i.
-\]
-
-State the local-deposition and effective-group assumptions behind this expression.
-Connect neutron flux to precursor and heat production, flow to their transport,
-temperature to nuclear data, and buoyancy to flow. Explain feedback with a
-physical example before using block-operator notation.
-
-**Visual:** one coupling diagram showing dependencies, with the symbols already
-introduced. Choose the location of the explanatory diagram during integration
-to avoid repeating the diagrams currently in Chapters 4 and 5.
-
-**Source role:** `Fiorina2014Transient` for coupled spatial modelling and
-`Jeong2020` for an example retaining delayed-neutron and decay-heat groups.
-Explicitly distinguish Chapter 4's transported decay heat from Chapters 5–6's
-fission-heating benchmark model.
-
-**Transition:** the appropriate set of equations and domain depend on the
-quantity being calculated.
-
-#### 2.3.3 Models selected for a calculation — about 1.5 pages
-
-**Reader outcome:** connect model choices to a target response and recognise the
-position of the thesis's stationary deterministic models.
-
-Use a compact comparison organised by calculation purpose:
-
-| Calculation | Model ingredients to discuss | Main reason to increase detail |
-| --- | --- | --- |
-| Criticality and power distribution | Multigroup diffusion; transport/Monte Carlo alternatives; nuclear data | Leakage, heterogeneity and spatial reaction rates |
-| Circulation effects and kinetics parameters | Spatial precursor transport and circuit closure; reduced residence-time models | Production and decay locations, mixing and precursor return |
-| Temperature and flow distribution | Energy balance with prescribed flow, system models or spatial fluid mechanics | Mixing, buoyancy and local temperature structure |
-| Transient response | Time-dependent neutronics/kinetics and thermal hydraulics | Time scales and evolving feedback |
-| Composition and fuel evolution | Depletion with feed/removal where applicable | Changing inventories and cross-sections |
-
-Treat dimension, physical domain and retained physics as separate choices.
-Illustrate the central coupled diffusion/thermal-hydraulics class with one or
-two implementations, then mention higher-order alternatives where they address
-a specific limitation. The existing `Aufiero2014OpenFOAM` and `Greiner2023`
-entries are candidates for that focused comparison; their relevant passages
-still need inspection before prose is drafted.
-
-**Boundary:** transient safety, depletion, processing chemistry and plant-scale
-analysis locate the thesis's scope. They do not require their own equation
-catalogues here.
-
-**Transition:** a model must be assessed before its parameter dependence can be
-interpreted with confidence.
-
-#### 2.3.4 Verification and evidence for coupled models — about 1 page
-
-**Reader outcome:** distinguish equation/implementation verification, code
-comparisons and experimental validation.
-
-Explain the value of successively enabling physical couplings and comparing
-well-defined responses. Introduce the purpose of the CNRS cavity benchmark
-without reproducing its geometry, parameters, weak form or results. These belong
-to Chapter 5. Separate numerical convergence from agreement between models and
-from agreement with measurements.
-
-**Source role:** [Tiberga et al. (2020), benchmark paper](https://research.tudelft.nl/en/publications/results-from-a-multi-physics-numerical-benchmark-for-codes-dedica/),
-DOI `10.1016/j.anucene.2020.107428`. The local citation-key conflict is recorded
-below. Do not carry forward older blanket claims that MSRs have no experimental
-data; identify the configuration and observable for which evidence is available.
-
-**Transition:** after establishing a credible calculation for a design, consider
-the derivatives needed to improve that design.
-
-#### 2.3.5 From a reactor-design objective to a sensitivity problem — about 2 pages
-
-**Reader outcome:** understand why the sensitivity of a coupled response requires
-all of the state changes induced by an input variation.
-
-**Revised example direction:** geometric optimisation of a reactor core. Start
-from an engineering objective, define a response and the admissible design
-changes, and show why the next optimisation step needs response and constraint
-derivatives with respect to geometry.
-
-Use the existing Chapter 3 reference,
+Keep the documented EDF R&D connection through
 [Schmitt et al. (2014)](https://sna-and-mc-2013-proceedings.edpsciences.org/articles/snamc/abs/2014/01/snamc2013_02206/snamc2013_02206.html),
-key `schmitt_shape_2014`, as the documented industrial-research anchor. It includes
-EDF R&D and optimises a sodium-cooled core's shape using a sodium-reactivity
-response, with criticality and power-distribution requirements. The imposed
-sodium-density perturbation defines the response being assessed; geometry is
-the design variable. A published demonstration does not establish routine
-industrial deployment.
+key `schmitt_shape_2014`: shape optimisation of a sodium-cooled reactor with a
+sodium-reactivity response and criticality/power-distribution requirements.
+Geometry is the design variable; the sodium-density perturbation defines the
+response. A research demonstration is not evidence of routine industrial use.
 
-Introduce one geometric parameter, such as a dimension or interface position,
-before extending the idea to a displacement field with many degrees of freedom.
-Explain that the derivative includes the resulting change in the reactor state.
-The large number of possible shape changes then motivates the adjoint cost
-argument. Treat objective and constraint derivatives together.
+Move from one geometric parameter to a displacement field with many degrees of
+freedom. Explain why geometry can change neutron leakage, flow, heat transport
+and precursor distribution in an MSR. All these induced state changes enter the
+response derivative. Chapter 4's core-length derivative is a demonstrated link;
+the cavity studies are not an industrial shape-optimisation campaign.
 
-Connect this design task to the additional coupling in an MSR: changing geometry
-can alter neutron leakage, flow, heat transport and precursor redistribution.
-This is the motivation for coupled geometric sensitivities, not a claim that
-the thesis performs complete industrial shape optimisation. Chapter 4's
-core-length derivative supplies a concrete link to a demonstrated calculation.
-Chapters 5–6 establish and assess the spatial coupled model and adjoint; their
-cavity results are not a reactor-shape optimisation campaign.
-
-The [existing circulation sample](chapter2_transition_sample.tex) is retained
-as a prose-style reference while this replacement is developed. Its subject is
-no longer the preferred central example. Preserve its definition of the
-response, reference state and fixed conditions when drafting the new example.
-
-**Transition:** generalise from the design example to the purposes,
-scope and computational methods of sensitivity analysis.
+The old circulation sample remains an archived prose-style example. It is not
+the preferred central application and should not be inserted into the new plan.
+Defer changes to Chapter 3's existing example until the agreed later editing pass.
 
 ### 2.4 Sensitivity methods and their applications
 
@@ -535,14 +499,14 @@ The sample cites three existing entries in `bibliography/references.bib`:
 The operational scenario and its local derivative are an illustrative
 construction. They are not reported pump-test results from these papers.
 
-Further reference work belongs with the corresponding section drafts: select
-precise textbook passages for the balances; select a standard thermal-hydraulics
-source; inspect the proposed model examples; read Jeong's full derivation; and
+Further reference work belongs with the corresponding section drafts: retain
+the selected Reuss and Bird textbook passages; inspect the proposed model
+examples; read Jeong's full derivation; and
 complete the recent literature comparison before fixing the contribution claims.
 This is a targeted foundation for drafting, not a completed systematic search.
 
-Before manuscript integration, reconcile the following existing bibliography
-issues:
+The following pre-existing bibliography issues remain a separate integration
+task; do not silently change their meaning while drafting Section 2.1:
 
 - Both active databases define `Tiberga2020`, but the entries describe different
   papers. The benchmark is DOI `10.1016/j.anucene.2020.107428` in `references.bib`;
@@ -564,7 +528,8 @@ this isolated preview.
 ### Reviewing the sample
 
 The existing sample was written for the first version of Section 2.3.5, after
-the precursor and thermal balances. Following the discussion of 8 September,
+the precursor and thermal balances. In the revised plan the engineering bridge
+is Section 2.3.3. Following the discussion of 8 September,
 geometric optimisation is the preferred replacement example. The circulation
 passage remains available to judge prose style; its PDF has not been rewritten
 to present the new example.
@@ -582,3 +547,23 @@ The preview PDF is written to `chapter2_sample_preview.pdf` at the repository
 root; auxiliary files remain under `build/latex/`. The wrapper uses the thesis's
 12-point book layout, margins, fonts and alphabetical BibLaTeX style. It sets
 the sample's proposed section number without including it in `main.tex`.
+
+
+## Draft status and next integration pass
+
+Section 2.1 follows this plan in `chapters/background/sections/context.tex` and
+its subsection files. The original reactor-physics draft remains versioned in
+`chapters/background/sections/reactor_physics/`, with its chapter input disabled
+until it is reorganised into the coupled Section 2.2 described above.
+
+| Existing material | Destination in the new physics section |
+| --- | --- |
+| `neutronics.tex` | 2.2.1, retaining definitions and diffusion assumptions |
+| DNP introduction in `criticality.tex` | 2.2.1–2.2.2, introducing transport immediately |
+| Criticality/power discussion in `criticality.tex` | 2.2.6, formulated for circulating fuel |
+| `thermal_hydraulics.tex` | 2.2.3–2.2.4, with delayed heat added |
+| `feedback.tex` | 2.2.5, keeping the distinction between fluid and nuclear-data approximations |
+
+The checkpoint records unfinished material deliberately. Generated sample PDFs
+are ignored; the sample LaTeX sources remain reproducible and versioned. Chapter
+6 appendix work is outside this Chapter 2 checkpoint and revision.

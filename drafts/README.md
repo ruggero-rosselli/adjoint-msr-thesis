@@ -11,8 +11,10 @@ manuscript sources without review.
 
 The current Chapter 2 planning material is in
 [`literature_review/chapter2_blueprint.md`](literature_review/chapter2_blueprint.md).
-It includes a detailed narrative skeleton and links to a single sample passage
-and its standalone LaTeX preview. The build command is documented in the blueprint.
+It follows the 10 September discussion of reactor architecture and circulating-fuel
+physics, and links to the earlier sample passage and its standalone LaTeX preview.
+The initial plan and physics draft are preserved in commit `b9d2222`. The sample
+build command is documented in the blueprint.
 
 The archived `msr_models.bib` duplicates some keys from the active bibliography and
 must not be loaded alongside it without reconciliation. The alternative `msrs.tex`
