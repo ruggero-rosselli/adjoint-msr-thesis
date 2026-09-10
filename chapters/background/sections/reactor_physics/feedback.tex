@@ -1,0 +1,37 @@
+\subsection{Approximations and Thermal Feedback}
+\label{subsec:background-feedback}
+
+The conservation equations describe which quantities must balance. Their coefficients and constitutive laws determine the relative importance of the different mechanisms. For a characteristic velocity $U$ and length $L$, the Reynolds and thermal P\'eclet numbers are
+\begin{equation}\label{eq:background-dimensionless-numbers}
+    \Rey=\frac{\rho UL}{\mu},
+    \qquad
+    \mathrm{Pe}_T=\frac{\rho c_pUL}{k}.
+\end{equation}
+The Reynolds number compares convective inertia with viscous stresses. Small values support the Stokes approximation for a steady flow. The thermal P\'eclet number compares heat advection with conduction: a large value indicates that fluid motion carries heat over the scale $L$ faster than conduction can redistribute it. Conduction can nevertheless remain important across thin thermal layers, where the relevant length scale is much smaller~\cite[chs.~3, 11]{Bird2007TransportPhenomena}.
+
+These numbers also help distinguish a benchmark from the reactor conditions it represents. At sufficiently large Reynolds numbers, flows can develop turbulent fluctuations, although the transition depends on geometry and forcing. The instantaneous conservation equations still apply, but equations for averaged fields contain additional momentum and heat fluxes associated with those fluctuations. These terms require closure models if the fluctuations are not resolved~\cite[chs.~5, 13]{Bird2007TransportPhenomena}. The laminar cavity calculations used later provide a controlled setting for studying the coupled equations and their sensitivities. Applying the same approach to a turbulent reactor flow also requires accounting for the chosen turbulence and mixing models.
+
+Temperature can influence the velocity through buoyancy. Retaining this effect requires care because the constant-density equations would otherwise produce no buoyancy force associated with temperature differences. Let $\rho$ be the density at a reference temperature $T_\mathrm{ref}$. To first order at fixed pressure, the density change is represented by
+\begin{equation}\label{eq:background-linear-density}
+    \widetilde{\rho}(T)
+    =\rho\pqty{1-\alpha_V(T-T_\mathrm{ref})},
+    \qquad
+    \alpha_V=-\frac{1}{\rho}\eval{\pdv{\widetilde{\rho}}{T}}_\mathrm{ref},
+\end{equation}
+where $\alpha_V$ is the volumetric thermal expansion coefficient. In the Boussinesq approximation, the reference density is retained in mass conservation, inertia and heat storage, while $\widetilde{\rho}$ is retained in the gravitational force. This requires small relative density changes, $\alpha_V\Delta T\ll1$, over the temperature range of interest, together with negligible changes in the other fluid properties and negligible compressibility effects~\cite[ch.~11]{Bird2007TransportPhenomena}.
+
+If gravity is the only body force, its contribution is
+\begin{equation}\label{eq:background-buoyancy}
+    f(T)=\rho g-\rho\alpha_V(T-T_\mathrm{ref})g,
+\end{equation}
+where $g$ is the gravitational acceleration vector. The first term generates a hydrostatic pressure contribution. For $\alpha_V>0$, once that contribution is absorbed into the pressure, the remaining force points opposite to gravity where the fluid is hotter, and hence lighter, than the reference state. The temperature equation and momentum equation are then coupled in both directions: velocity advects heat, while temperature drives buoyancy.
+
+Temperature also changes the neutron balance. Two mechanisms can be distinguished in the macroscopic cross-section at neutron energy $E$,
+\begin{equation}\label{eq:background-temperature-cross-sections}
+    \Sigma_r(E,T)=\sum_a N_a(T)\sigma_{r,a}(E,T).
+\end{equation}
+Thermal expansion changes the nuclide number densities $N_a$. At fixed composition, their relative change follows that of the material density. Independently, thermal motion of the target nuclei changes the effective microscopic cross-sections, notably by Doppler broadening of resonances. These mechanisms affect neutron absorption, scattering and fission differently. Their combined effect on reactivity depends on the composition and neutron spectrum~\cite[ch.~13]{reuss_neutron_2008}.
+
+In a multigroup calculation, this feedback is represented through the temperature dependence of the group constants and diffusion coefficients. The density-only feedback law used in the cavity benchmark holds the microscopic data fixed and changes the macroscopic coefficients through an expansion law. It is a particular model of thermal feedback. The Boussinesq approximation for fluid motion does not by itself prescribe this nuclear-data model: the density retained in the fluid balances and the data supplied to the neutron equations are separate modelling choices that must be made consistently.
+
+The resulting feedback follows a complete path through the equations: the neutron flux sets the fission power; the heat balance determines temperature using that source and the velocity field; and the temperature modifies the coefficients of the neutron problem. Thus, even with stationary equations, the coupled state generally depends nonlinearly on the prescribed power and material properties. In circulating-fuel \acp{MSR}, flow also transports the \acp{DNP} and the radioactive species responsible for delayed heat release. This additional dependence on velocity is the next ingredient needed to assemble the liquid-fuel models~\cite[p.~144]{KrepelRagusa2024}.

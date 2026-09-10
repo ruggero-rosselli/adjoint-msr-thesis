@@ -1,0 +1,26 @@
+% Standalone editorial preview. Build from the repository root:
+% python tools/thesis_build.py pdf --root drafts/literature_review/chapter2_sample_preview.tex
+\documentclass[12pt,a4paper,twoside,openright]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{csquotes}
+\usepackage{hyperref}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+% All sample citations are defined here. Avoid the existing duplicate keys
+% and the conflicting Tiberga2020 entry in the second active database.
+\addbibresource{bibliography/references.bib}
+
+\begin{document}
+\pagestyle{plain}
+\setcounter{chapter}{2}
+\setcounter{section}{3}
+\setcounter{subsection}{4}
+\input{drafts/literature_review/chapter2_transition_sample}
+\clearpage
+\printbibliography[heading=bibintoc,title={References cited in the sample}]
+\end{document}

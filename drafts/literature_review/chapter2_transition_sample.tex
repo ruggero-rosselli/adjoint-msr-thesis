@@ -1,0 +1,88 @@
+% Proposed Chapter 2, Section 2.3.5. This excerpt assumes that precursor
+% transport and the thermal balance have already been introduced.
+% Standalone review: chapter2_sample_preview.tex.
+\subsection{From fuel circulation to a sensitivity problem}
+\label{subsec:ch02-circulation-sensitivity-sample}
+
+Consider a liquid-fuel reactor in which the salt circulates through the core
+and an external heat exchanger. An operator changes the pump speed, modifying
+the rate at which fuel passes through these regions. Such a change affects
+both the transport of heat and the distribution of delayed-neutron precursors.
+A reactor-physics calculation can help assess the resulting change in
+reactivity and the compensation needed to maintain critical operation. To
+isolate the effect of circulation, let us take the fuel mass flow rate
+$\dot m$ as the input to a loop model. Relating this input to pump speed would
+additionally require a hydraulic description of the pump and circuit.
+
+For the delayed-neutron source, the relevant competition is between transport
+and decay. A precursor produced in the core may decay there, leave the core
+and decay in the external circuit, or survive long enough to return. Changing
+the flow rate modifies the time available for each of these processes. It
+also changes the distribution of decays within the core, where neutrons
+emitted at different positions do not contribute equally to the chain
+reaction. Consequently, counting the precursors that leave the core is
+insufficient to determine the neutronic effect of circulation: their return
+and the importance of the neutron emission locations also matter
+\cite{Aufiero2014BetaEff}.
+
+The same flow change also affects heat transport. Even at a specified total
+fission power, the temperature distribution can change as the salt carries
+heat through the circuit. These temperature changes modify the nuclear data
+through the feedback laws of the model. Changes in the neutron
+flux then modify the spatial distribution of fission power, even though its
+integral is prescribed. The calculation must therefore determine the neutron,
+precursor and temperature fields together
+\cite{Fiorina2014Transient}. The net reactivity effect depends on the circuit,
+heat-removal conditions and feedback laws; its sign cannot be inferred from
+the change in flow rate alone.
+
+Before assigning a sensitivity to this operating change, we must specify what
+is held fixed. For the present example, consider a reference critical state
+and keep the geometry, fuel composition, control settings, heat-exchanger
+model and total fission power unchanged. For each nearby value of $\dot m$,
+solve the stationary coupled equations with the neutron flux normalised to
+that power, allowing the multiplication factor to vary. These solutions form
+a family of power-normalised criticality calculations. A member for which
+$k_{\mathrm{eff}}\ne 1$ indicates a reactivity imbalance; it is not a
+self-sustaining, source-free operating state at the prescribed power.
+Allowing the power to adjust, or changing a control parameter to restore
+criticality, would define different perturbation problems
+\cite{Perko2013}.
+
+We can now define the response of this calculation as
+\begin{equation}
+    \mathcal J(\dot m)
+    = 1-\frac{1}{k_{\mathrm{eff}}(\dot m)},
+    \label{eq:ch02-circulation-response-sample}
+\end{equation}
+where $k_{\mathrm{eff}}(\dot m)$ is obtained after solving for all the coupled
+fields under the stated conditions. If this response is differentiable near
+the reference flow rate $\dot m_0$, a sufficiently small variation satisfies
+\begin{equation}
+    \mathcal J(\dot m_0+\Delta\dot m)-\mathcal J(\dot m_0)
+    \simeq
+    \left.\frac{\mathrm d\mathcal J}{\mathrm d\dot m}
+    \right|_{\dot m_0}\Delta\dot m.
+    \label{eq:ch02-circulation-linearisation-sample}
+\end{equation}
+The derivative is the local sensitivity of the reactivity to the mass flow
+rate. It includes the changes in the precursor, temperature and neutron
+fields induced by the flow variation. A calculation that held temperature
+fixed would measure a different sensitivity, even if the same flow-rate
+perturbation were applied.
+
+At the reference critical state, this derivative estimates the reactivity
+imbalance caused by a small circulation change. Determining an actual control
+adjustment additionally requires the response to that control parameter,
+with the same coupling and operating constraints accounted for. The
+stationary comparison also gives no information about the time evolution
+during the pump adjustment. Its purpose is to describe the local dependence
+of the specified reactor response on an operating input.
+
+The same reasoning applies when the input is a design dimension or an
+uncertain material property. In each case, a useful sensitivity has a defined
+response, a reference state and specified conditions for the perturbation.
+The remaining task is computational: obtaining the derivative while
+accounting for all the affected equations. Finite differences, direct
+sensitivity equations and adjoint methods provide different ways to perform
+that calculation.

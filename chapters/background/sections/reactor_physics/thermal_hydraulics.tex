@@ -1,0 +1,53 @@
+\subsection{Mass, Momentum and Energy Conservation}
+\label{subsec:background-conservation-laws}
+
+The \ac{TH} description determines how the heat source changes the temperature and how the fluid carries that heat through the reactor. We treat the liquid as a continuum, described by its density $\rho$, velocity $u$, pressure $p$ and temperature $T$. The equations below concern a single liquid phase; they do not include boiling, solidification or a separate gas phase.
+
+For a fixed control volume $V$, conservation of mass equates the increase of mass inside $V$ to the net inflow through its boundary. In the absence of a mass source,
+\begin{equation}\label{eq:background-mass-balance}
+    \dv{}{t}\int_V\rho\dd{x}
+    =-\int_{\partial V}\rho u\cdot n\dd{s}
+    \quad\Longrightarrow\quad
+    \pdv{\rho}{t}+\div(\rho u)=0.
+\end{equation}
+For any field carried by the fluid, the derivative following a fluid particle is $D_t=\partial_t+u\cdot\grad$. Mass conservation can therefore also be written $D_t\rho+\rho\div u=0$. An incompressible fluid retains its density along particle trajectories, giving $\div u=0$. We first use a uniform constant density; the treatment of small temperature-induced density differences is discussed below.
+
+Momentum changes under the action of surface stresses and body forces. The Cauchy stress tensor $\sigma$ gives the traction $\sigma n$ acting on a surface with unit normal $n$. For an incompressible Newtonian fluid, the viscous stress is proportional to the symmetric velocity gradient:
+\begin{equation}\label{eq:background-newtonian-stress}
+    \sigma=-p\Id+\mu\pqty{\grad u+(\grad u)^\top},
+\end{equation}
+where $\mu$ is the dynamic viscosity. The pressure provides the isotropic part of the stress, while the viscous term resists deformation. Applying the momentum balance to a fluid volume yields the incompressible Navier--Stokes equations~\cite[chs.~1, 3]{Bird2007TransportPhenomena}:
+\begin{equation}\label{eq:background-navier-stokes}
+    \begin{aligned}
+        \rho\pqty{\pdv{u}{t}+(u\cdot\grad)u}-\div\sigma&=f, \\
+        \div u&=0,
+    \end{aligned}
+\end{equation}
+with $f$ the body force per unit volume. The two acceleration terms distinguish a change at a fixed location from the change experienced by a particle travelling through a spatially varying velocity field. For constant viscosity, the stress divergence reduces the momentum equation to $\rho D_tu-\mu\Delta u+\grad p=f$.
+
+Velocity and traction data specify how the fluid interacts with the boundary. A stationary solid wall imposes $u=0$ through the no-slip condition; a moving wall or an inlet may impose a nonzero velocity $u_D$. On another part of the boundary, one may prescribe a traction $\sigma n=h$. The velocity data must be consistent with mass conservation: the total volumetric inflow and outflow balance for an incompressible fluid. Pressure adjusts to enforce this constraint. If velocity is prescribed on the whole boundary, pressure is determined only up to an additive constant, fixed by choosing a reference.
+
+The energy balance uses the same control-volume argument. Heat enters with the flowing liquid and by conduction, and may also be generated or removed within the volume. For constant $\rho$ and specific heat capacity $c_p$, neglecting viscous heating and pressure work, the balance is
+\begin{equation}\label{eq:background-integral-heat-balance}
+    \begin{aligned}
+        \dv{}{t}\int_V\rho c_pT\dd{x}
+        ={}&-\int_{\partial V}\rho c_pT u\cdot n\dd{s}
+            -\int_{\partial V}\mathbf{q}\cdot n\dd{s} \\
+           &+\int_V(q_\mathrm{heat}-s)\dd{x},
+    \end{aligned}
+\end{equation}
+where $\mathbf{q}$ is the conductive heat flux, $q_\mathrm{heat}$ is the volumetric heat source and $s$ is a volumetric heat-removal term. Fourier's law gives $\mathbf{q}=-k\grad T$, with $k$ the thermal conductivity. Applying the divergence theorem and using $\div u=0$ gives the temperature equation~\cite[chs.~9, 11]{Bird2007TransportPhenomena}:
+\begin{equation}\label{eq:background-temperature-equation}
+    \rho c_p\pqty{\pdv{T}{t}+u\cdot\grad T}
+    -\div(k\grad T)
+    =q_\mathrm{heat}-s.
+\end{equation}
+The terms describe heat storage, advection by the flow, conduction, and the net volumetric supply of heat. Here $k$ has units of \si{\watt\per\metre\per\kelvin}, whereas $q_\mathrm{heat}$ and $s$ have units of \si{\watt\per\cubic\metre}. The heat source is supplied by the neutronics and, where retained, the decay-heat model. More general thermodynamic conditions require an enthalpy balance with the appropriate property laws.
+
+Thermal boundary conditions may specify a temperature, a normal heat flux, or heat exchange with an adjoining medium. An insulated wall has $\mathbf{q}\cdot n=0$. A simplified heat exchanger can instead be represented inside the computational domain by
+\begin{equation}\label{eq:background-volumetric-sink}
+    s(x,T)=\gamma(x)\pqty{T-T_\mathrm{HX}},
+\end{equation}
+where $T_\mathrm{HX}$ is a prescribed coolant temperature and $\gamma$ is a volumetric heat-transfer coefficient, with units of \si{\watt\per\cubic\metre\per\kelvin}. Taking $\gamma=0$ outside the cooling region confines heat exchange to that region. This model specifies heat transfer without resolving the exchanger walls and coolant flow, as in the simplified reactor models of the subsequent chapters.
+
+For a steady flow, $\partial_tu$ and $\partial_tT$ vanish, but the advective terms remain. A fluid particle can still accelerate or change temperature as it moves through a stationary field. The stationary Stokes problem used in \cref{subsec:stokes} makes the additional approximation of neglecting convective inertia, reducing the momentum balance to $-\div\sigma=f$. Its applicability depends on the relative magnitudes of inertia and viscosity, which we now examine.
