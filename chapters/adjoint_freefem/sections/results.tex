@@ -24,40 +24,19 @@ The sign follows from the chosen Lagrangian convention, $\Lagr=J+\mathcal{R}$. U
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.32\linewidth]{figures/adjoint_freefem/fields/phistar_1.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/adjoint_freefem/fields/phistar_2.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/adjoint_freefem/fields/phistar_3.pdf}
-    \par\smallskip
-    \includegraphics[width=0.32\linewidth]{figures/adjoint_freefem/fields/phistar_4.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/adjoint_freefem/fields/phistar_5.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/adjoint_freefem/fields/phistar_6.pdf}
-    \caption[Adjoint neutron-flux fields]{Adjoint neutron-flux fields $\phi_g^*$, ordered from group 1 to group 6 from left to right and top to bottom. Each panel uses its own colour scale.}
+    \includegraphics[width=0.9\linewidth]{figures/adjoint_freefem/fields/neutron_fluxes.pdf}
+    \caption[Adjoint neutron-flux fields]{Adjoint neutron-flux fields $\phi_g^*$ for groups 1--6.}
     \label{fig:freefem-adjoint-fluxes}
 \end{figure}
 
-The precursor adjoints in \cref{fig:freefem-adjoint-precursors-long,fig:freefem-adjoint-precursors-short} reflect the reversed velocity appearing in \cref{eq:fully-coupled-adjoint-form-a}. The longer-lived groups exhibit a flow dependent structure, whereas the fields become increasingly localised towards the cavity centre as the decay constant increases.
+The precursor adjoints in \cref{fig:freefem-adjoint-precursors} reflect the reversed velocity appearing in \cref{eq:fully-coupled-adjoint-form-a}. The longer-lived groups exhibit a flow dependent structure, whereas the fields become increasingly localised towards the cavity centre as the decay constant increases.
 Similarly to the adjoint fluxes, the precursor adjoints are negative, indicating that the addition of a single precursor anywhere in the domain increases the reactivity.
 
 \begin{figure}[p]
     \centering
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_1.pdf}\hfill
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_2.pdf}
-    \par\smallskip
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_3.pdf}\hfill
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_4.pdf}
-    \caption[Adjoint precursor fields for groups 1--4]{Adjoint precursor fields $c_i^*$ for the four longest-lived precursor groups, ordered from group 1 to group 4 from left to right and top to bottom. Each panel uses its own colour scale.}
-    \label{fig:freefem-adjoint-precursors-long}
-\end{figure}
-
-\begin{figure}[p]
-    \centering
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_5.pdf}\hfill
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_6.pdf}
-    \par\smallskip
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_7.pdf}\hfill
-    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/fields/cstar_8.pdf}
-    \caption[Adjoint precursor fields for groups 5--8]{Adjoint precursor fields $c_i^*$ for the four shortest-lived precursor groups, ordered from group 5 to group 8 from left to right and top to bottom. Each panel uses its own colour scale.}
-    \label{fig:freefem-adjoint-precursors-short}
+    \includegraphics[width=0.9\linewidth]{figures/adjoint_freefem/fields/precursors.pdf}
+    \caption[Adjoint precursor fields]{Adjoint precursor fields $c_i^*$ for groups 1--8.}
+    \label{fig:freefem-adjoint-precursors}
 \end{figure}
 
 The thermal-hydraulic adjoints are reported in \cref{fig:freefem-adjoint-velocity,fig:freefem-adjoint-thermal-hydraulic-fields}. The velocity and pressure adjoints show complex patterns. The adjoint velocity, in particular, exhibits more vortices than the direct velocity.
