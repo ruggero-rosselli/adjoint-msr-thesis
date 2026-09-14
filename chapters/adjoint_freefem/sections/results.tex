@@ -6,7 +6,7 @@ The adjoint calculation is performed for the highest lid velocity, highest power
 \subsection{Coupled convergence}
 \label{subsec:freefem-adjoint-convergence-results}
 
-The convergence of the coupled adjoint iteration is shown in \cref{fig:freefem-adjoint-convergence}. The updates of $P^*$ and $T^*$ are superposed because $P^*$ is recovered algebraically from the power-compatibility condition once $T^*$ is known. As for the direct problem, the coupled adjoint problem converges in about 10 iterations. However, while the direct problem includes neutronics and thermal hydraulics sub-iterations at each outer Picard iteration, the adjoint problem only assembles and factorises the smaller (for neutronics) matrices once. As a result, starting from the second adjoint iteration, the solves are faster. Globally, for this implementation, the adjoint calculation is considerably faster than the direct calculation. (performance comarison is WIP)
+The convergence of the coupled adjoint iteration is shown in \cref{fig:freefem-adjoint-convergence}. The updates of $P^*$ and $T^*$ are superposed because $P^*$ is recovered algebraically from the power-compatibility condition once $T^*$ is known. As for the direct problem, the coupled adjoint problem converges in about 10 iterations. However, while the direct problem includes neutronics and thermal hydraulics sub-iterations at each outer Picard iteration, the adjoint problem only assembles and factorises the smaller (for neutronics) matrices once. As a result, starting from the second adjoint iteration, the solves are faster.
 
 \begin{figure}[htbp]
     \centering
@@ -131,21 +131,16 @@ The adjoint sensitivities are assessed using the forward finite difference intro
     \caption[Adjoint and finite-difference delayed-neutron sensitivities]{Adjoint and forward finite-difference sensitivities for the precursor decay constants (left) and delayed-neutron fractions (right). Mean/maximum relative discrepancies: precursor decay constants, \SI{2.34}{\percent}/\SI{9.13}{\percent}; delayed-neutron fractions, \SI{0.309}{\percent}/\SI{2.16}{\percent}.}
     \label{fig:freefem-adjoint-fd-delayed}
 \end{figure}
-% \FloatBarrier
-
 \Cref{tab:freefem-adjoint-fd-scalars} shows a broad tendency for the relative discrepancy to increase as the magnitude of the scaled sensitivity $\abs{\partial\varrho/\partial\alpha\cdot\alpha}$ decreases. Apart from the lid velocity, the largest relative discrepancies are therefore obtained for $\mathrm{Pr}$ and $\mathrm{Sc}$, to which the model is almost insensitive.
 
 The sensitivity to $u_\mathrm{lid}$ is the main exception to this trend. The boundary integral in \cref{eq:freefem-lid-velocity-sensitivity} is particularly sensitive to the upper corners, where the imposed velocity jumps from $u_\mathrm{lid}e_1$ on the lid to zero on the side walls. Such discontinuous lid data are known to produce corner singularities and to degrade local numerical accuracy \cite{Botella1998}. The same sensitivity was also tested for an uncoupled lid-driven Navier--Stokes problem on $100\times100$, $200\times200$ and $300\times300$ meshes, and a discrepancy persisted at every resolution. This persistence under mesh refinement supports the corner singularity as the explanation for the approximately \SI{5}{\percent} discrepancy, rather than the coupled adjoint implementation or convergence of the direct and adjoint solves.
 
 We also note that the scaled sensitivities $\partial\varrho/\partial\alpha\cdot\alpha$ for the two parameters $P_\mathrm{fis}$ and $\alpha_V$ are equal.
-% The equal scaled sensitivities obtained for $P_\mathrm{fis}$ and $\alpha_V$ are also physically plausible.
 Heuristically, the temperature rise scales with the prescribed power, while the density feedback depends on the product $\alpha_V\pqty{T-T_\mathrm{ref}}$; the reactivity therefore depends predominantly on the combined scale $\alpha_VP_\mathrm{fis}$, leading to very close scaled sensitivities.
 
 Finally, the order of \SI{1}{\percent} discrepancy previously obtained for the analogous thermal expansion coefficient in the one-dimensional calculation of \cref{tab:sens_various} was traced to an implementation error in the derivative of the finite-volume diffusion operator.
 The diffusion coefficients at cell faces are obtained through nonlinear harmonic averaging, whose derivative was not accounted for correctly when assembling the parameter derivative.
 In fact, once this term is corrected, the discrepancy between the adjoint and finite-difference sensitivities becomes negligible.
-% Consequently, the uncorrected $\alpha_T$ row currently retained in \cref{tab:sens_various} should not be interpreted as an accuracy limitation of the adjoint method.
-\\(edit of chapter 4 WIP)\\
 Instead, the present FreeFEM formulation can simply evaluate the corresponding derivative directly from the weak diffusion form and therefore does not encounter this particular difficulty. The implementation of this particular calculation in the FreeFEM post-processing script looks like
 \begin{minted}{freefem}
 real drhodalphav = int2d(Th)(

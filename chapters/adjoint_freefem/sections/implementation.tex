@@ -52,8 +52,7 @@ The adjoint problem is linear by construction, but its physics blocks are couple
      & =S_d^*\phi^{*,n+1}.
     \label{eq:freefem-adjoint-split-precursors}
 \end{align}
-The prompt flux operator in \cref{eq:freefem-adjoint-split-flux} is invertible. In fact, it can be proven that it is exactly a total effective delayed neutron fraction away from singularity (proof WIP).
-% Under the usual positivity and irreducibility assumptions for the neutronics eigenproblem, the prompt flux operator in \cref{eq:freefem-adjoint-split-flux} is nonsingular. Its proof, the exact interpretation of the prompt-to-total eigenvalue separation as a finite effective delayed-neutron fraction, and its numerical verification for the present discretisation are given in \cref{sec:appendix_prompt_block_invertibility}.
+The prompt flux operator in \cref{eq:freefem-adjoint-split-flux} is invertible.
 
 Compared with the shifted compound scheme used for the one-dimensional problem in \cref{eq:1D_MSR_adjoint_neutronic_subiterations}, this splitting offers several practical advantages: it requires no auxiliary shift in the source-adjoint solve and replaces the large composite system by two smaller systems, reducing the matrix sizes and memory requirements. Its block iterations are also consistent with the partitioned multiphysics organisation described above.
 
@@ -90,19 +89,6 @@ The three block matrices depend only on the fixed direct state and can be reused
     -\epsilon_p\int_\Omega p'p^*\dd{x},
     \qquad \epsilon_p=10^{-10}.
 \end{equation*}
-
-% Convergence is measured from the Euclidean norm of the relative $L^2$ changes of the six flux adjoints, eight precursor adjoints, two velocity components, pressure and temperature:
-% \begin{equation}
-%     \varepsilon_\mathrm{adj}^{n}
-%     \coloneqq
-%     \bqty{
-%         \sum_{w^*\in\mathcal{W}^*}
-%         \frac{\norm{w^{*,n}-w^{*,n-1}}_{L^2\pqty{\Omega}}^2}
-%              {\norm{w^{*,n}}_{L^2\pqty{\Omega}}^2}
-%     }^{1/2},
-%     \label{eq:freefem-adjoint-convergence}
-% \end{equation}
-% where $\mathcal{W}^*$ denotes these 18 field components. The update of the scalar multiplier $P^*$ is monitored separately. The present driver stops when $\varepsilon_\mathrm{adj}^{n}<10^{-8}$, with a maximum of ten iterations.
 
 The complete initialisation and block iteration are summarised in \cref{fig:freefem-adjoint-solution-workflow}.
 

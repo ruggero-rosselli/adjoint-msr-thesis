@@ -28,23 +28,8 @@
 \usepackage{minted}
 \usepackage{csquotes}
 \usepackage[backend=biber,style=alphabetic]{biblatex}
-% \definecolor{codebackground}{RGB}{248,248,248}
-% \definecolor{codeframe}{RGB}{210,210,210}
-% \setminted[freefem]{
-%     style=friendly,
-%     fontsize=\footnotesize,
-%     bgcolor=codebackground,
-%     frame=single,
-%     rulecolor=\color{codeframe},
-%     framesep=2mm,
-%     breaklines,
-%     breakanywhere,
-%     tabsize=4,
-%     autogobble
-% }
 \usepackage{mathrsfs}
 \usepackage{pdfpages}
-% \usepackage{etoc}
 \usepackage{minitoc}
 \dominitoc
 
@@ -53,7 +38,6 @@
 \setcounter{tocdepth}{3}    % show subsubsections in table of contents
 
 \geometry{margin=2.5cm}
-% \onehalfspacing
 \addbibresource{bibliography/references.bib}
 \addbibresource{bibliography/msr1D.bib}
 
@@ -84,16 +68,10 @@
 \DeclareAcronym{ODE}{short=ODE,long=Ordinary Differential Equation}
 \DeclareAcronym{PDE}{short=PDE,long=Partial Differential Equation}
 
-% \DeclarePairedDelimiter{\p}{(}{)}
-% \DeclarePairedDelimiter{\br}{[}{]}
-% \DeclarePairedDelimiter{\cubra}{\{}{\}}
 \DeclarePairedDelimiter{\an}{\langle}{\rangle}
 \renewcommand{\a}[1]{\an*{#1}}
-% \renewcommand{\b}[1]{\br*{#1}}
-% \newcommand{\cb}[1]{\cubra*{#1}}
 \newcommand{\bb}[1]{\left\llbracket #1 \right\rrbracket}
 \newcommand{\sprod}[2]{\a{#1,#2}}
-% \newcommand{\transp}{\mathsf{T}}
 \newcommand{\transp}{\top}
 \newcommand{\Id}{\mathds{1}}
 \newcommand{\symgrad}[1]{\pqty{\nabla{#1} + \nabla^\top{#1}}}
@@ -165,18 +143,11 @@
 \newcolumntype{F}{S[round-mode=places, round-precision=3]}
 \newcolumntype{P}{S[round-mode=figures, round-precision=2]}
 
-% \title{PhD Thesis Title}
-% \author{Your Name}
-% \date{\today}
-
 \begin{document}
 
 \frontmatter
 
 \includepdf{Modele_these_IP_Paris/1ere.pdf}
-% \input{frontmatter/titlepage}
-% \input{frontmatter/abstract}
-% \input{frontmatter/acknowledgements}
 
 \tableofcontents
 
@@ -196,16 +167,11 @@
 
 \mainmatter
 
-% \input{chapters/01_introduction}
-% \input{chapters/02_literature_review}
-\setcounter{chapter}{1}
-\input{chapters/background/main}
+\setcounter{chapter}{2}
 \input{chapters/optimisation/main}
 \input{chapters/msr1D/main}
 \input{chapters/benchmark_cnrs/main}
 \input{chapters/adjoint_freefem/main}
-% \input{chapters/05_discussion}
-% \input{chapters/06_conclusion}
 
 \appendix
 \crefalias{chapter}{appendix}
