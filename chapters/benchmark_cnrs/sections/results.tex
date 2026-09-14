@@ -265,36 +265,61 @@ The direct solution at $u_\text{lid}=\SI{0.5}{\metre\per\second}$ and $P_\text{f
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\linewidth]{figures/benchmark/14/direct/neutron_fluxes.pdf}
+    \includegraphics[width=\linewidth]{figures/benchmark/14/direct/neutron_fluxes.pdf}
     \caption[Reference direct neutron fluxes]{Direct neutron fluxes at the reference parameter point.}
     \label{fig:cnrs-reference-fluxes}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.9\linewidth]{figures/benchmark/14/direct/precursors.pdf}
+    \includegraphics[width=\linewidth]{figures/benchmark/14/direct/precursors.pdf}
     \caption[Reference direct precursor concentrations]{Direct \ac{DNP} concentrations at the reference parameter point.}
     \label{fig:cnrs-reference-precursors}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/streamlines.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/Ux.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/Uy.pdf}
-
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/p.pdf}\hspace{0.03\linewidth}
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/T.pdf}
-    \caption[Reference direct thermal-hydraulic fields]{Direct thermal-hydraulic fields. Top: velocity streamlines, $u_1$ and $u_2$; bottom: pressure and temperature.}
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/streamlines.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/p.pdf}
+    \end{minipage}
+    \par\smallskip
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/Ux.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/Uy.pdf}
+    \end{minipage}
+    \caption[Reference direct thermal-hydraulic fields]{Direct thermal-hydraulic fields: velocity magnitude and streamlines, pressure, $u_1$ and $u_2$.}
     \label{fig:cnrs-reference-thermal-hydraulics}
 \end{figure}
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/power.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/delta_power_02.pdf}\hfill
-    \includegraphics[width=0.32\linewidth]{figures/benchmark/14/direct/DNP_activity.pdf}
-    \caption[Reference direct power and precursor activity]{Direct fission-power density (left), its change relative to Step~0.2 (centre), and total \ac{DNP} activity density (right).}
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/T.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/DNP_activity.pdf}
+    \end{minipage}
+    \par\smallskip
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/power.pdf}
+    \end{minipage}\hfill
+    \begin{minipage}[t]{0.49\linewidth}
+        \centering
+        \includegraphics[width=\linewidth]{figures/benchmark/14/direct/delta_power_02.pdf}
+    \end{minipage}
+    \caption[Reference direct scalar and source fields]{Direct temperature, total \ac{DNP} activity density, fission-power density and fission-power change relative to Step~0.2.}
     \label{fig:cnrs-reference-sources}
 \end{figure}
 \FloatBarrier
