@@ -1,0 +1,149 @@
+\section[Prompt-block invertibility]{Prompt-block invertibility and effective delayed-neutron fraction}
+\label{sec:appendix_prompt_block_invertibility}
+
+This section establishes the invertibility of the prompt adjoint operator used in \cref{eq:freefem-adjoint-split-flux} and relates its spectral separation from the complete problem to an effective delayed-neutron fraction. Here, this separation is distinct from the numerical shift $\sigma$ used by the ARPACK shift--invert solver.
+
+Let $A_n=L-H$. At a fixed velocity and temperature, the complete direct neutronics eigenproblem can be written as
+\begin{equation}
+    \begin{bmatrix}
+        A_n & -S_d \\
+        0   & U
+    \end{bmatrix}
+    \begin{bmatrix}
+        \phi \\
+        c
+    \end{bmatrix}
+    =\frac{1}{k}
+    \begin{bmatrix}
+        F_p & 0 \\
+        F_d & 0
+    \end{bmatrix}
+    \begin{bmatrix}
+        \phi \\
+        c
+    \end{bmatrix}.
+    \label{eq:appendix_complete_neutronics_pencil}
+\end{equation}
+The precursor equation gives $c=k^{-1}U^{-1}F_d\phi$. Eliminating $c$ therefore yields the complete flux-only pencil
+\begin{equation}
+    A_n\phi
+    =\frac{1}{k}\pqty{F_p+D_\mathrm{eff}}\phi,
+    \qquad
+    D_\mathrm{eff}\coloneqq S_dU^{-1}F_d,
+    \label{eq:appendix_complete_flux_pencil}
+\end{equation}
+whereas the prompt-only pencil is
+\begin{equation}
+    A_n\phi_p=\frac{1}{k_p}F_p\phi_p.
+    \label{eq:appendix_prompt_flux_pencil}
+\end{equation}
+The corresponding propagation operators are
+\begin{equation}
+    \mathscr{K}
+    =A_n^{-1}\pqty{F_p+D_\mathrm{eff}},
+    \qquad
+    \mathscr{K}_p=A_n^{-1}F_p.
+    \label{eq:appendix_neutronics_propagation_operators}
+\end{equation}
+
+The adjoint prompt block
+\begin{equation}
+    M_p^*=A_n^*-\frac{1}{\keff}F_p^*
+\end{equation}
+is singular exactly when a prompt eigenvalue equals $\keff$. Under the usual positivity and irreducibility assumptions for the neutronics eigenproblem, consistent with \cref{lem:krein_rutman}, $A_n^{-1}D_\mathrm{eff}$ is nonnegative and nonzero. Strict monotonicity of the spectral radius then gives
+\begin{equation}
+    \abs{k_{p,j}}
+    \leq r\pqty{\mathscr{K}_p}
+    <r\pqty{\mathscr{K}}
+    =\keff
+    \qquad\forall k_{p,j}\in\operatorname{spec}\pqty{\mathscr{K}_p}.
+    \label{eq:appendix_prompt_spectrum_bound}
+\end{equation}
+Thus, no prompt eigenmode, including a higher or complex mode, can coincide with $\keff$. Since the prompt adjoint pencil is the exact algebraic transpose of the direct one, $M_p^*$ is nonsingular.
+
+The fundamental prompt-to-total separation also admits an exact interpretation. Define the effective total production operator
+\begin{equation}
+    F_t\coloneqq F_p+D_\mathrm{eff},
+\end{equation}
+and let the total adjoint eigenmode and prompt direct eigenmode satisfy
+\begin{equation}
+    F_t^*\phi^*=kA_n^*\phi^*,
+    \qquad
+    F_p\phi_p=k_pA_n\phi_p.
+    \label{eq:appendix_cross_eigenmodes}
+\end{equation}
+Pairing both production operators applied to $\phi_p$ with $\phi^*$ gives
+\begin{equation}
+    \sprod{\phi^*}{F_t\phi_p}
+    =k\sprod{\phi^*}{A_n\phi_p},
+    \qquad
+    \sprod{\phi^*}{F_p\phi_p}
+    =k_p\sprod{\phi^*}{A_n\phi_p}.
+\end{equation}
+Subtracting these identities and dividing by the total-production pairing proves
+\begin{equation}
+    \boxed{
+        \beta_\mathrm{eff}^\mathrm{fin}
+        \coloneqq
+        \frac{\sprod{\phi^*}{D_\mathrm{eff}\phi_p}}
+             {\sprod{\phi^*}{F_t\phi_p}}
+        =1-\frac{k_p}{k}
+    }.
+    \label{eq:appendix_finite_beta_effective}
+\end{equation}
+Thus, the finite prompt-to-total eigenvalue separation is exactly an adjoint-weighted effective delayed-neutron fraction; no small-delayed-fraction approximation is required. Normalisation by the prompt production instead gives the equally exact relation
+\begin{equation}
+    \frac{\sprod{\phi^*}{D_\mathrm{eff}\phi_p}}
+         {\sprod{\phi^*}{F_p\phi_p}}
+    =\frac{k}{k_p}-1.
+    \label{eq:appendix_delayed_to_prompt_ratio}
+\end{equation}
+
+The finite quantity in \cref{eq:appendix_finite_beta_effective} is distinct from the local, or differential, effective delayed-neutron fraction. Scaling the delayed production according to $F_t\pqty{\eta}=F_p+\eta D_\mathrm{eff}$ gives
+\begin{equation}
+    \beta_\mathrm{eff}^\mathrm{loc}
+    \coloneqq
+    \left.\dv{\log k\pqty{\eta}}{\eta}\right|_{\eta=1}
+    =\frac{\sprod{\phi^*}{D_\mathrm{eff}\phi}}
+           {\sprod{\phi^*}{F_t\phi}}.
+    \label{eq:appendix_local_beta_effective}
+\end{equation}
+The two definitions differ because suppressing the delayed branch changes the direct eigenmode from $\phi$ to $\phi_p$.
+
+For the $100\times100$ P1 discretisation used in this work, with \ac{SUPG} stabilisation of the precursor transport, eight modes were computed for each pencil using ARPACK shift--invert about $k=1$ with a tolerance of $10^{-12}$. The complete and prompt direct spectra nearest the shift are reported in \cref{tab:appendix_neutronics_spectra}.
+\begin{table}[htbp]
+    \centering
+    \caption{Complete and prompt-only eigenvalues nearest $k=1$ for the $100\times100$ P1 discretisation.}
+    \label{tab:appendix_neutronics_spectra}
+    \begin{tabular}{rcc}
+        \toprule
+        Mode & Complete flux--precursor $k$ & Prompt-only $k_p$ \\
+        \midrule
+        1 & $0.992785386893$ & $0.986755388699$ \\
+        2 & $0.855620125254$ & $0.850620498301$ \\
+        3 & $0.852863263138$ & $0.850357789348$ \\
+        4 & $0.744008074216$ & $0.741291452827$ \\
+        5 & $0.679787007913$ & $0.677190768539$ \\
+        6 & $0.678108953819$ & $0.676017053642$ \\
+        7 & $0.600365329460+0.000304007893\,\mathrm{i}$ & $0.598978039240$ \\
+        8 & $0.600365329460-0.000304007893\,\mathrm{i}$ & $0.598394236157$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+The nearest prompt eigenvalue is therefore the fundamental one. The relevant delayed fractions and inverse-eigenvalue separation are
+\begin{align}
+    \sum_i\beta_i
+     & =6.882528000\times10^{-3}, \\
+    \beta_\mathrm{eff}^\mathrm{fin}
+     =1-\frac{k_p}{\keff}
+     & =6.073818444\times10^{-3}, \\
+    \beta_\mathrm{eff}^\mathrm{loc}
+     & =6.076136512\times10^{-3}, \\
+    \frac{\abs{1/k_p-1/\keff}}{1/\keff}
+     =\frac{\keff}{k_p}-1
+     & =6.110935155\times10^{-3}.
+    \label{eq:appendix_spectral_separation_values}
+\end{align}
+In particular, $\beta_\mathrm{eff}^\mathrm{fin}=0.882498\sum_i\beta_i$. A centred finite-difference calculation of \cref{eq:appendix_local_beta_effective}, using $\eta=1\pm10^{-3}$, gives $6.076135829\times10^{-3}$ and agrees with the adjoint contraction to a relative difference of $1.12\times10^{-7}$.
+
+For an exact algebraic transpose, the direct and adjoint pencils have identical spectra. The prompt spectra computed here agree to a maximum absolute difference of $1.78\times10^{-15}$. The complete coupled spectra instead differ by at most $3.32\times10^{-7}$ in $k$, because the \ac{SUPG} adjoint precursor forms are assembled as formal adjoint equations rather than as the literal transpose of the stabilised direct matrix. This distinction does not affect the prompt-block conclusion: the prompt-only pencil contains no precursor \ac{SUPG} block and is nonsingular by \cref{eq:appendix_prompt_spectrum_bound}.
