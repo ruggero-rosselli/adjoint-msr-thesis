@@ -33,3 +33,26 @@ Diffusion becomes less reliable where the angular distribution is strongly aniso
 Boundary conditions describe the exchange of neutrons with the surroundings. A reflecting boundary has zero normal current, $\mathbf{J}\cdot n=0$, where $n$ is the outward unit normal. At a vacuum boundary, no neutrons enter from outside, but neutrons may leave. Diffusion represents this condition approximately, for instance by a Robin condition relating flux and current, or by setting the flux to zero at an extrapolated boundary outside the material. A homogeneous Dirichlet condition on the chosen computational boundary is a further idealisation used in the mathematical examples of \cref{sec:opti_neutronics}. At an ordinary material interface without a surface source, the diffusion model imposes continuity of the flux and of the normal current~\cite[ch.~5]{reuss_neutron_2008}.
 
 To retain energy dependence, we divide the neutron energies into $G$ groups and integrate the energy-dependent flux over each interval. This gives the group fluxes $\phi_g$, $g=1,\ldots,G$. Each group has its own diffusion coefficient $D^g$, macroscopic cross-sections and representative inverse speed $1/v^g$. Scattering now transfers neutrons between groups as well as changing their directions. The group constants represent averages over the energy distribution within each interval; their preparation is therefore part of the model, and they depend on the spectrum used to form these averages~\cite[ch.~10]{reuss_neutron_2008}.
+
+To specify the fission source, we must also distinguish prompt and delayed neutrons. Most are emitted promptly; a smaller fraction appears after the radioactive decay of certain fission products, the \acp{DNP}. This delay gives the neutron population a dependence on its earlier history and strongly affects reactor kinetics~\cite[ch.~4]{reuss_neutron_2008}. We represent the precursors by $N$ effective groups with decay constants $\lambda_i$ and concentrations $c_i$, defined so that $\lambda_i c_i$ is the delayed neutron emission rate per unit volume. The fraction of fission neutrons assigned to group $i$ is $\beta_i$, and $\beta=\sum_i\beta_i$. These are production fractions, before accounting for transport or the effectiveness of the emitted neutrons.
+
+Writing $\phi=(\phi_g)_{g=1,\ldots,G}$, the total fission-neutron production rate is
+\begin{equation}\label{eq:background-fission-neutron-production}
+    \mathcal{Q}_f(\phi)
+    =\sum_{g=1}^{G}(\nu\Sigma_f)^g\phi_g,
+\end{equation}
+where $\nu^g$ is the mean neutron yield per fission. Let $\chi_p^g$ and $\chi_d^g$ be the fractions of prompt and delayed neutrons emitted into group $g$, each spectrum summing to unity. As in the later models, we use a common delayed spectrum and take $\beta_i$ to be independent of the energy group inducing fission. The multigroup balance then reads
+\begin{equation}\label{eq:background-time-dependent-diffusion}
+    \begin{aligned}
+        \frac{1}{v^g}\pdv{\phi_g}{t}
+        -\div\pqty{D^g\grad\phi_g}
+        +\Sigma_t^g\phi_g
+        & =\sum_{g'=1}^{G}\Sigma_{s,0}^{g'\to g}\phi_{g'}
+        +(1-\beta)\chi_p^g\mathcal{Q}_f(\phi)\\
+        &\quad+\chi_d^g\sum_{i=1}^{N}\lambda_i c_i+S_g,
+        \qquad g=1,\ldots,G.
+    \end{aligned}
+\end{equation}
+Here $\Sigma_t^g$ is the total macroscopic cross-section, $\Sigma_{s,0}^{g'\to g}$ is the zeroth angular moment of scattering from group $g'$ into group $g$, and $S_g$ is an external neutron source. Including $g'=g$ in the scattering sum restores the neutrons that remain in their original group after a collision. The left-hand side therefore counts time variation and losses, while the right-hand side accounts for scattering transfers and neutron production~\cite[ch.~10]{reuss_neutron_2008}.
+
+This balance applies to liquid as well as solid fuel. In the approximation used here, the neutrons are not advected with the liquid: their speeds are much greater than the salt velocity. Fuel motion enters through the material state and through the distribution of \acp{DNP}, whose balance we now require.

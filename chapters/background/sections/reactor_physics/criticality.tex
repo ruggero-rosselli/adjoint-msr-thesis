@@ -1,62 +1,57 @@
-\subsection{Time Dependence, Criticality and Power}
+\subsection{Stationary Calculations, Criticality and Power}
 \label{subsec:background-criticality}
 
-Most fission neutrons are emitted promptly. A smaller fraction is emitted following the radioactive decay of certain fission products, the \acp{DNP}. Their contribution depends on the earlier fission history because these products accumulate and decay over time. Although the delayed fraction is small, the associated delay has a major influence on how quickly the neutron population responds to a change in reactor conditions~\cite[ch.~4]{reuss_neutron_2008}.
+The time-dependent balances describe the evolution from specified initial conditions. A stationary calculation asks a different question: which fields can remain constant under the imposed operating conditions? Setting the time derivatives to zero retains precursor transport, heat advection and convective inertia. It does not, by itself, turn the neutron equations into an eigenvalue problem.
 
-We represent the \acp{DNP} by $N$ effective groups with decay constants $\lambda_i$ and concentrations $c_i$. The concentration convention is such that $\lambda_i c_i$ is the delayed neutron emission rate per unit volume from group $i$. Let $\beta_i$ be the fraction of all fission neutrons assigned to this group, and let $\beta=\sum_i\beta_i$. As in the models used later, we take these fractions to be independent of the neutron energy group inducing fission and use a common delayed neutron spectrum. The quantities $\chi_p^g$ and $\chi_d^g$ are the fractions of prompt and delayed neutrons, respectively, emitted into energy group $g$, with $\sum_g\chi_p^g=\sum_g\chi_d^g=1$.
-
-Writing $\phi=(\phi_g)_{g=1,\ldots,G}$ and denoting the total fission-neutron production rate by
-\begin{equation}\label{eq:background-fission-neutron-production}
-    \mathcal{Q}_f(\phi)
-    = \sum_{g=1}^{G}(\nu\Sigma_f)^g\phi_g,
-\end{equation}
-the time-dependent multigroup diffusion equations are
-\begin{equation}\label{eq:background-time-dependent-diffusion}
-    \begin{aligned}
-        \frac{1}{v^g}\pdv{\phi_g}{t}
-        -\div\pqty{D^g\grad\phi_g}
-        +\Sigma_t^g\phi_g
-        & = \sum_{g'=1}^{G}\Sigma_{s,0}^{g'\to g}\phi_{g'}
-        +(1-\beta)\chi_p^g\mathcal{Q}_f(\phi) \\
-        & \quad +\chi_d^g\sum_{i=1}^{N}\lambda_i c_i+S_g,
-        \qquad g=1,\ldots,G.
-    \end{aligned}
-\end{equation}
-Here $\nu^g$ is the mean number of neutrons produced per fission, $S_g$ is an external source, and $\Sigma_{s,0}^{g'\to g}$ is the angle-integrated scattering cross-section from group $g'$ into group $g$. The total cross-section $\Sigma_t^g$ counts all collisions that remove the incident neutron from its original state. The scattering sum includes $g'=g$, restoring neutrons that remain in the same energy group after scattering. For the stationary fuel considered here, precursor production and decay satisfy
-\begin{equation}\label{eq:background-stationary-fuel-precursors}
-    \pdv{c_i}{t}+\lambda_i c_i
-    =\beta_i\mathcal{Q}_f(\phi),
-    \qquad i=1,\ldots,N.
-\end{equation}
-Together with boundary conditions and initial values for $\phi$ and $c$, these equations describe the evolution of the neutron population~\cite[chs.~4, 10]{reuss_neutron_2008}.
-
-For a stationary state, the time derivatives vanish and $\lambda_i c_i=\beta_i\mathcal{Q}_f(\phi)$. The decay constants determine the precursor inventory but disappear from the stationary neutron source, since each group's production is balanced locally by decay. Eliminating the delayed source gives the total fission spectrum $\chi^g=(1-\beta)\chi_p^g+\beta\chi_d^g$. At fixed material conditions, define the loss-and-transfer operator $A$ and the fission-production operator $F$ by
+To make that distinction precise, first hold the temperature and velocity fixed. Collect the neutron fluxes and \ac{DNP} concentrations in $\varphi=(\phi,c)$, and define the stationary operators
 \begin{equation}\label{eq:background-neutron-operators}
     \begin{aligned}
-        (A\phi)_g
+        ((L-H)\phi)_g
         &=-\div\pqty{D^g\grad\phi_g}
           +\Sigma_t^g\phi_g
-          -\sum_{g'=1}^{G}\Sigma_{s,0}^{g'\to g}\phi_{g'}, \\
-        (F\phi)_g&=\chi^g\mathcal{Q}_f(\phi).
+          -\sum_{g'=1}^{G}\Sigma_{s,0}^{g'\to g}\phi_{g'},\\
+        (S_dc)_g&=\chi_d^g\sum_{i=1}^{N}\lambda_i c_i,\\
+        (F_p\phi)_g&=(1-\beta)\chi_p^g\mathcal{Q}_f(\phi),
+        \qquad (F_d\phi)_i=\beta_i\mathcal{Q}_f(\phi),\\
+        (Bc)_i&=-\div\pqty{D_c\grad c_i}
+                  +u\cdot\grad c_i+\lambda_i c_i.
     \end{aligned}
 \end{equation}
-The stationary balance is $(A-F)\phi=S$. In a subcritical system, an imposed source can sustain a nonzero stationary flux, whose amplitude is determined by that source. Without an external source, a sustained nonzero stationary population requires fission production to balance absorption and leakage: the reactor must be critical.
+Thus, $L-H$ describes neutron losses and scattering transfers, $S_d$ the delayed neutron source, $B$ precursor transport and decay, and $F_p$ and $F_d$ production by fission. Boundary conditions are included in the operator domains. For the eigenproblem below they are homogeneous, including periodic conditions when the complete loop is represented.
 
-To measure how a given configuration differs from this balance, we introduce the effective multiplication factor $\keff$ through the generalised eigenvalue problem
-\begin{equation}\label{eq:background-criticality-eigenproblem}
-    A\phi=\frac{1}{\keff}F\phi,
-    \qquad \phi\neq 0.
-\end{equation}
-The relevant solution is the fundamental mode with a nonnegative flux. In this mode, $\keff$ measures neutron multiplication from one fission generation to the next: values below, equal to and above unity correspond to subcritical, critical and supercritical configurations. The factor $1/\keff$ scales fission production to obtain a stationary balance for the specified material state~\cite[chs.~6, 10]{reuss_neutron_2008}. If precursor concentrations are retained in the eigenvector, the same scaling must also be applied to their fission source, giving $\lambda_i c_i=\beta_i\mathcal{Q}_f(\phi)/\keff$ for stationary fuel. Thus, the eigenproblem is a separate calculation introduced to assess criticality; it does not arise solely from removing the time derivatives.
-
-The associated reactivity is $\varrho=1-1/\keff$. Reactivity is dimensionless and is often reported in \si{\pcm}, with $\SI{1}{\pcm}=10^{-5}$. Its sign indicates whether the reactor is above or below criticality, while the time-dependent equations determine the actual evolution of the population.
-
-At fixed coefficients, multiplying an eigenvector by a constant gives another eigenvector. A power condition fixes this otherwise arbitrary amplitude. Following the convention used in the subsequent models, let
-\begin{equation}\label{eq:background-power-normalisation}
-    p_\mathrm{fis}(\phi)=\sum_{g=1}^{G}(\kappa\Sigma_f)^g\phi_g,
+Writing
+\begin{equation}\label{eq:background-coupled-neutron-operators}
+    A(T,u)=
+    \begin{bmatrix}
+        L-H&-S_d\\
+        0&B
+    \end{bmatrix},
     \qquad
-    \int_\Omega p_\mathrm{fis}(\phi)\dd{x}=P_\mathrm{fis},
+    F(T)=
+    \begin{bmatrix}
+        F_p&0\\
+        F_d&0
+    \end{bmatrix},
 \end{equation}
-where $\kappa^g$ is the recoverable energy attributed to a fission in group $g$, and $P_\mathrm{fis}$ is the prescribed total fission power. In a coupled calculation, the resulting heat source changes the temperature and therefore the neutron coefficients. Specifying power then helps determine the coupled state, rather than merely setting the scale of a previously calculated flux. It does not enforce $\keff=1$; a physical critical configuration may require adjustment of a further quantity, such as fuel composition or a control parameter.
+the physical stationary balance is $(A-F)\varphi=(S,0)$, with $S=(S_g)_{g=1,\ldots,G}$. In a subcritical configuration, an imposed neutron source can sustain a nonzero population and fixes its amplitude. Without such a source, a sustained nonzero stationary population requires a critical balance between production and losses.
 
-Finally, $p_\mathrm{fis}$ attributes energy to the location and time of fission. The heat actually deposited can differ because some energy is carried by radiation and some is released later by radioactive decay. A local deposition model identifies the heat source with $p_\mathrm{fis}$; a model that resolves delayed release must account for the corresponding radioactive inventory. This distinction will matter when that inventory moves with the fuel~\cite[pp.~144, 151--153]{KrepelRagusa2024}.
+To assess a configuration that need not satisfy that balance, the criticality calculation introduces the effective multiplication factor $\keff$:
+\begin{equation}\label{eq:background-criticality-eigenproblem}
+    A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi,
+    \qquad \varphi\neq0.
+\end{equation}
+The relevant solution is the fundamental mode with nonnegative fluxes and precursor concentrations. The factor $1/\keff$ rescales fission production to obtain a stationary balance: $\keff<1$, $\keff=1$ and $\keff>1$ correspond to subcritical, critical and supercritical configurations, respectively~\cite[chs.~6, 10]{reuss_neutron_2008}. Because the eigenvector includes precursors, this scaling acts on both prompt neutron production and precursor production. Their decay source $S_dc$ is not multiplied by $1/\keff$ again. This is the convention used in \cref{chap:msr1D,chap:freefem-model}.
+
+For immobile fuel, the second block row gives $\lambda_i c_i=\beta_i\mathcal{Q}_f(\phi)/\keff$. Substituting this relation into the neutron balance recovers the usual flux-only eigenproblem with the combined prompt and delayed fission spectrum. With circulating fuel, the precursor transport operator must instead be retained.
+
+The distinction from the physical transient is consequential. Neither \cref{eq:background-time-dependent-diffusion} nor \cref{eq:background-precursor-transport} contains this artificial scaling. A computed eigenmode at $\keff\neq1$ characterises the specified material and flow state; it is not a source-free physical steady operating state with unmodified fission production. The associated reactivity is $\varrho=1-1/\keff$, often expressed in \si{\pcm}, with $\SI{1}{\pcm}=10^{-5}$. Its sign locates the state relative to criticality, while the transient equations determine the subsequent evolution.
+
+At fixed temperature and velocity, the eigenvector has an arbitrary amplitude. We fix it by prescribing the total fission power:
+\begin{equation}\label{eq:background-power-normalisation}
+    \int_\Omega p_\mathrm{fis}(\phi)\dd{x}=P_\mathrm{fis}.
+\end{equation}
+When thermal feedback is restored, changing this amplitude changes the heat source, temperature and possibly velocity, which in turn change $A$ and $F$. The power condition therefore helps determine the coupled state. The unknowns are now $\keff$, $\phi$, $c$, $T$, $u$ and $p$, together with $d$ when delayed heat is retained. The decay-heat source remains tied to $p_\mathrm{fis}$ as defined in \cref{eq:background-fission-power-density}, following the power convention of the subsequent chapters.
+
+Prescribing power does not also impose $\keff=1$. Finding a critical operating point at a specified power may require adjustment of a further quantity, such as fuel composition or a control parameter. Conversely, one may constrain criticality and allow power to adjust through feedback. These choices define different families of coupled states and therefore different sensitivities, even for the same reactor equations~\cite{Perko2013}.
+
+We now have the balances and constraints needed for the models used in this thesis. Their practical content still depends on how the geometry, nuclear data, mixing and external circuit are represented. These modelling choices, and the calculations against which they can be assessed, provide the next step.

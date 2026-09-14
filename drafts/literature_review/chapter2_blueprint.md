@@ -560,21 +560,47 @@ root; auxiliary files remain under `build/latex/`. The wrapper uses the thesis's
 the sample's proposed section number without including it in `main.tex`.
 
 
-## Draft status and next integration pass
+## Draft status and next integration pass — 15 September 2026
 
-Section 2.1 follows this plan in `chapters/background/sections/context.tex` and
-its subsection files. The original reactor-physics draft remains versioned in
-`chapters/background/sections/reactor_physics/`, with its chapter input disabled
-until it is reorganised into the coupled Section 2.2 described above.
+Sections 2.1 and 2.2 are integrated into `chapters/background/main.tex`.
+Section 2.1 uses `sections/context.tex` and its subsection files. Section 2.2
+reworks the original physics draft into the circulating-fuel formulation, using
+`sections/reactor_physics.tex` and the following files:
 
-| Existing material | Destination in the new physics section |
+| File in `sections/reactor_physics/` | Role in Section 2.2 |
 | --- | --- |
-| `neutronics.tex` | 2.2.1, retaining definitions and diffusion assumptions |
-| DNP introduction in `criticality.tex` | 2.2.1–2.2.2, introducing transport immediately |
-| Criticality/power discussion in `criticality.tex` | 2.2.6, formulated for circulating fuel |
-| `thermal_hydraulics.tex` | 2.2.3–2.2.4, with delayed heat added |
-| `feedback.tex` | 2.2.5, keeping the distinction between fluid and nuclear-data approximations |
+| `neutronics.tex` | 2.2.1, physical time-dependent multigroup balance and diffusion assumptions |
+| `precursors.tex` | 2.2.2, transport, residence time, circuit return and immobile-fuel limit |
+| `thermal_hydraulics.tex` | 2.2.3, mass and momentum balances |
+| `heat.tex` | 2.2.4, fission power, heat balance and transported decay-heat inventories |
+| `feedback.tex` | 2.2.5, fluid closures and nuclear-data feedback |
+| `criticality.tex` | 2.2.6, compound eigenproblem and prescribed-power coupled state |
 
-The checkpoint records unfinished material deliberately. Generated sample PDFs
-are ignored; the sample LaTeX sources remain reproducible and versioned. Chapter
-6 appendix work is outside this Chapter 2 checkpoint and revision.
+The transient balances contain no artificial multiplication-factor scaling.
+The stationary eigenproblem scales both prompt production and DNP production;
+decay heat follows the fission-power convention of Chapter 4. Setting both
+velocity and species diffusivity to zero recovers immobile precursor balances.
+The nuclear-data feedback model remains distinct from the Boussinesq fluid model.
+
+Source checks for the additional physics passages:
+
+- `KrepelRagusa2024`, pp. 151–156: general balances and omitted phase/chemistry
+  terms, checked in the supplied PDF.
+- `Aufiero2014BetaEff`: precursor mixing and spatial neutron importance,
+  checked against the publisher text and the institutional manuscript.
+- `Fiorina2014Transient`, Section 3.2: transported decay-heat groups, checked
+  in the institutional manuscript. Its power-density group variable differs
+  from the energy-inventory convention used here and in Chapter 4.
+- `Perko2013`: coupled criticality and the distinction between prescribed-power
+  and critical operating-state constraints.
+
+The next drafting pass is Section 2.3, on modelling choices and evidence.
+Generated previews and build artifacts remain ignored; the manuscript sources,
+figures and extraction records are versioned.
+
+Validation on 15 September 2026: the full manuscript builds with
+`python tools/thesis_build.py pdf`. Section 2.2 occupies printed pages 6–15,
+with 24 numbered equations; all its pages and the added figures were rendered
+and inspected. Citations and cross-references resolve. The baseline's nine
+overfull-box warnings and seventeen Biber warnings are unchanged, with no
+overfull boxes in the new physics section.

@@ -1,4 +1,4 @@
-\subsection{Approximations and Thermal Feedback}
+\subsection{Temperature Feedback and Closure Assumptions}
 \label{subsec:background-feedback}
 
 The conservation equations describe which quantities must balance. Their coefficients and constitutive laws determine the relative importance of the different mechanisms. For a characteristic velocity $U$ and length $L$, the Reynolds and thermal P\'eclet numbers are
@@ -34,4 +34,4 @@ Thermal expansion changes the nuclide number densities $N_a$. At fixed compositi
 
 In a multigroup calculation, this feedback is represented through the temperature dependence of the group constants and diffusion coefficients. The density-only feedback law used in the cavity benchmark holds the microscopic data fixed and changes the macroscopic coefficients through an expansion law. It is a particular model of thermal feedback. The Boussinesq approximation for fluid motion does not by itself prescribe this nuclear-data model: the density retained in the fluid balances and the data supplied to the neutron equations are separate modelling choices that must be made consistently.
 
-The resulting feedback follows a complete path through the equations: the neutron flux sets the fission power; the heat balance determines temperature using that source and the velocity field; and the temperature modifies the coefficients of the neutron problem. Thus, even with stationary equations, the coupled state generally depends nonlinearly on the prescribed power and material properties. In circulating-fuel \acp{MSR}, flow also transports the \acp{DNP} and the radioactive species responsible for delayed heat release. This additional dependence on velocity is the next ingredient needed to assemble the liquid-fuel models~\cite[p.~144]{KrepelRagusa2024}.
+The feedback now follows two paths. Through temperature, fission heating changes the neutron coefficients and can drive buoyancy. Through precursor transport, velocity changes the delayed neutron source and the location of delayed heat release. A stationary solution must satisfy these dependencies together, so the coupled problem remains nonlinear even when all time derivatives vanish~\cite[p.~144]{KrepelRagusa2024}.
