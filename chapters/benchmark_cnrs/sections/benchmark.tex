@@ -22,7 +22,6 @@ This gives a Reynolds number $\Rey=40$ for the reference (laminar) flow. Results
 The neutronics problem uses six energy groups and eight \ac{DNP} groups. A void boundary condition for the neutron fluxes is imposed on $\partial\Omega$, which in the diffusion approximation becomes the Robin boundary condition (\cite{reuss_neutron_2008})
 \begin{equation}\label{eq:cnrs-neutron-vacuum}
     J_g^- = \frac{1}{4}\phi_g + \frac{D^g}{2}\pdv{\phi_g}{n} = 0 \quad \forall g\in\bb{1,6},
-    % \qquad \text{on } \partial\Omega,
 \end{equation}
 where $J_g^-$ is the incoming neutron current for group $g$ and $n$ is the outward normal to the boundary. \Cref{eq:cnrs-neutron-vacuum} is imposed exactly in FreeFEM, via the \texttt{int1d} operator. The reference imposed fission power is $P_\text{fis}=\SI{1}{\giga\watt}$.
 The impermeability of the cavity walls imposed for the \ac{DNP} balance equations reads

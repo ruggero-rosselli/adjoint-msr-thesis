@@ -107,15 +107,3 @@ The coupling between the neutronics and the thermal hydraulics is two-way, as su
 \end{figure}
 
 Taken together, the coupled state equations and the power normalisation form a particular case of (nonlinear) affine eigenvalue problem \cite{Blondel2005}. This structure arises more generally in coupled neutronics--thermal-hydraulics calculations \cite{Greiner2023}. After spatial discretisation, this observation connects the present model to the finite-dimensional theory of normalised nonnegative affine eigenvalue problems developed by \cite{Blondel2005}, which provides sufficient conditions for the existence and uniqueness of a normalised nonnegative eigenpair. The hypotheses of those finite-dimensional results are not verified here, so this connection is not an existence theorem for the continuous coupled PDE model; it nevertheless provides a possible theoretical route for studying existence of solutions to its finite-dimensional discretisations.
-
-% To model the ``active'' and inactive regions of the circuit, the fission cross sections $\pqty{\Sigma_f^g}_{g=1,\dots,G}$ are set to zero outside the core region $\bqty{x_\text{in}, x_\text{out}}$.
-% Similarly, to model the heat exchanger, the coefficient $H$ in \Cref{eq:energy_conservation} is set to zero outside the heat exchanger region $\bqty{x^\text{HX}_\text{in}, x^\text{HX}_\text{out}}$.
-% The total cross sections $\pqty{\Sigma_t^g}_{g=1,\dots,G}$ are calculated as the sum of the fission, capture and scattering cross sections:
-% \begin{equation}\label{eq:sigma_t}
-%   \Sigma_t^g\pqty{x} = \Sigma_f^g\pqty{x} + \Sigma_{s,0}^{g\to g}\pqty{x} + \Sigma_c^g\pqty{x}.
-% \end{equation}
-% \Cref{eq:sigma_t} holds almost everywhere in $\Omega$, and $\Sigma_t^g\pqty{x}$ are hence discontinuous at the extremities of the core region due to the discontinuity of the fission cross sections. Likewise, the diffusion coefficients are calculated using the rod approximation as
-% \begin{equation}
-%   D^g\pqty{x} = \frac{1}{\Sigma_t^g\pqty{x}},
-% \end{equation}
-% so that they are also discontinuous.

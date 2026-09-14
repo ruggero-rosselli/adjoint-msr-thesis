@@ -48,7 +48,6 @@ Indeed, if $Fx=\keff Ax$, then
     \pqty{F-\sigma A}^{-1}Ax = \frac{1}{\keff-\sigma}x.
 \end{equation*}
 Hence, \texttt{which="LM"} selects the largest-magnitude eigenvalue of the transformed problem, which corresponds to the physical eigenvalue $\keff$ closest to $\sigma$. Passing \texttt{sigma} to \texttt{EigenValue} does not shift the operator again, but rather enables the interface to recover and return $\keff$ from the transformed eigenvalue. Typically, one eigenpair is requested and $\sigma=1$ targets the mode nearest criticality.
-% This assumes that the desired fundamental mode is the physical mode closest to unity, rather than requesting the largest physical eigenvalue directly.
 The eigenvector is then normalised such that the total fission power is equal to a given value $P_\text{fis}$.
 
 \subsection{Thermal hydraulics solver}\label{subsec:thermal_hydraulics_solver}

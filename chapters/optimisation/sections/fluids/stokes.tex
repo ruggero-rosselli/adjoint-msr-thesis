@@ -35,8 +35,6 @@ Let us now introduce a functional
 \begin{equation}\label{eq:stokes_functional}
     \mathcal{J}\pqty{u_D}
     = J\pqty{u, p}
-    % = J\pqty{\tilde{u} + \tilde{u}_D, p}
-    % = \int_{\Omega} j\pqty{\tilde{u} + \tilde{u}_D, p} \dd{x},
     = \int_\Omega j\pqty{u, p} \dd{x},
 \end{equation}
 where $\pqty{u, p}$ represents the solution of the Stokes problem and depends on the lid velocity $u_D$. We also assume that the integrand $j$ is differentiable with respect to its arguments and that the mapping $u_D \mapsto \pqty{u, p}$ is differentiable at the considered value of $u_D$. The goal is to compute the sensitivity $\mathcal{J}'\pqty{u_D}$ of the functional with respect to the lid velocity.
@@ -259,7 +257,6 @@ We introduce the appropriate spaces necessary for this formulation:
     \Lambda = H^{-1/2}\pqty{\partial\Omega}^2,
 \end{equation}
 where the space $\Lambda$ is the dual space of the trace space $H^{1/2}\pqty{\partial\Omega}^2$.
-% Boundary integrals involving elements of $\Lambda$ are understood in the trace sense.
 It is not necessary here to recall the precise construction of the spaces $H^{1/2}\pqty{\partial\Omega}$ and $H^{-1/2}\pqty{\partial\Omega}$ (see, for instance, \cite{lions_magenes_1968_1970}). For the present purpose, they may be understood as the natural spaces of boundary quantities with enough regularity for the following weak boundary terms to be well-defined.
 
 \begin{problem}[Boundary-multiplier Stokes problem]\label{prob:stokes_boundary_lm}
@@ -276,7 +273,6 @@ Find $\pqty{u,p,\tau}\in W\times Q\times\Lambda$ such that, for all $\pqty{u',p'
 \end{align}
 where an additional term containing the new variable $\tau\in\Lambda$ appears in \cref{eq:stokes_boundary_lm1} associated to the Dirichlet boundary condition \cref{eq:stokes_bc1}, which is now enforced weakly through \cref{eq:stokes_boundary_lm3}.
 More details on this formulation can be found in \cref{app:stokes_saddle_point}.
-% where the additional variable $\tau\in\Lambda$ is the boundary reaction associated to the virtual boundary traction required to enforce the prescribed velocity). More details on this formulations can be found in \cref{app:stokes_saddle_point}.
 \end{problem}
 
 The corresponding Lagrangian is

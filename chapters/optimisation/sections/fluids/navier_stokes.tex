@@ -46,7 +46,6 @@ Let us define the following function spaces:
     \Lambda \equiv H^{-1/2}\pqty{\Gamma_D}^d.
 \end{equation}
 The space $\Lambda$ is the dual space of the trace space $H^{1/2}\pqty{\Gamma_D}^d$.
-% Hence, boundary integrals involving elements of $\Lambda$ are understood in the trace sense.
 For the pressure, we set
 \begin{equation}
     Q =
@@ -194,13 +193,6 @@ Then, for the second linearised convective term, assuming $\rho$ is constant and
         \int_{\Omega} \rho\pqty{u\cdot\nabla}v\cdot\delta u \dd{x}.
     \end{aligned}
 \end{equation}
-% where we have used an implicit summation over repeated indices $i,j$.
-% The other convective contribution can be written as
-% \begin{equation}
-%     \int_{\Omega} \rho\pqty{\delta u\cdot\nabla}u\cdot v \dd{x}
-%     =
-%     \int_{\Omega} \rho\pqty{v\cdot\nabla^\transp}u\cdot\delta u \dd{x}.
-% \end{equation}
 Using \cref{eq:double_dot_symmetry,eq:triple_product_1,eq:triple_product_2}, we can rewrite \cref{eq:navier_stokes:dLdu} as
 \begin{equation}\label{eq:navier_stokes:dLdu_rewritten}
     \begin{aligned}
@@ -260,7 +252,6 @@ Integrating by parts the terms involving $\nabla{\delta u}$ in \cref{eq:navier_s
         \dd{s}.
     \end{aligned}
 \end{equation}
-% The boundary terms on $\Gamma_D$ are understood in $\Lambda$, i.e. as boundary functionals acting on the trace of $\delta u$.
 
 To write the pressure equation compactly, we introduce the projection
 \begin{equation}
@@ -306,7 +297,6 @@ Moreover, the boundary part of \cref{eq:navier_stokes:adjoint_v_strong} determin
     - \varsigma\cdot n
     \quad \text{on } \Gamma_D.
 \end{equation}
-% This equality is understood in $\Lambda$.
 The multiplier $\lambda$ is therefore the boundary sensitivity associated with the imposed Dirichlet velocity, with the sign convention used in \cref{eq:navier_stokes:lagrangian}.
 
 Finally, once the state and adjoint variables are known, the sensitivity with respect to any optimisation variable $\alpha$ is obtained by differentiating the Lagrangian with respect to $\alpha$ only, as in \cref{eq:adjoint_cost_sensitivity_infinite_dim}:
@@ -332,7 +322,6 @@ We now give a few examples of design variables $\alpha$ and of the corresponding
         \mathcal{J}'\pqty{u_D} = \pdv{\Lagr}{u_D} = -\lambda \quad \text{on } \Gamma_D,
     \end{equation}
     where $\lambda$ is given by \cref{eq:navier_stokes:lambda}.
-    % Once again, this result is not surprising, as the Lagrange multiplier $\lambda$ is indeed the sensitivity of the objective function to the boundary condition level $u_D$.
 \end{example}
 
 \begin{example}[Neumann boundary source]\label{ex:navier_stokes_neumann_source}
