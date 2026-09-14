@@ -100,7 +100,7 @@ Use one compact comparison table rather than a succession of company profiles.
 Compare spectrum, fuel arrangement and the consequence for modelling. Include
 representative designs from contemporary developers:
 
-- NAAREA XAMR and Stellaria Stellarium: fast-spectrum liquid-fuel concepts;
+- Stellaria Stellarium: a fast-spectrum liquid-fuel concept;
 - Thorizon One: a fast-spectrum cartridge core;
 - Moltex SSR-W: a fast-spectrum reactor with fuel salt confined to pins;
 - Terrestrial Energy IMSR: a graphite-moderated thermal-spectrum reactor.
@@ -115,11 +115,22 @@ Keep commercial scale distinct from the large MSFR reference concept.
 
 | Source | Use in the comparison |
 | --- | --- |
-| [NAAREA fuel-cycle description, 17 April 2025](https://www.naarea.fr/en/molten-salt-fuel-cycle) | Fast-spectrum liquid fuel and chloride fuel-cycle development |
 | [Stellaria concept description](https://www.stellaria.fr/en/offre/) | Chloride liquid-fuel concept with natural convection; no numerical performance claims from this page |
 | [Thorizon FR26 contribution, May 2026](https://conferences.iaea.org/event/436/contributions/41090/) | Abstract identifies Thorizon One as fast-spectrum with a cartridge core; full paper not inspected |
 | [Moltex presentation, 4 October 2024](https://www.moltexenergy.com/wp-content/uploads/Moltex-G4SR-Wasteburning-performance-of-the-Moltex-SSR-W%E2%80%8B.pdf) | Slide 5 specifies fast spectrum and fuel salt confined to pins |
 | `IAEA2023MSR`, p. 73 | IMSR fluoride fuel, thermal spectrum and graphite moderator |
+
+**Revision, 15 September 2026:** remove NAAREA from this selection of contemporary
+developers. The [Versailles court decision of 30 June 2026](https://justice.pappers.fr/decision/965c0095afbe49ce011800428279c9d251ef9ced)
+records insolvency proceedings and a plan to transfer the assets and activities.
+This editorial removal makes no claim that the reactor concept was technically
+disproved or that its intellectual property ceased to exist.
+
+**Additional visuals:** IAEA TRS-489, Fig. 6, p. 48, shows the graphite-channel
+architecture of the 1971 MSBR concept. Moltex's 2024 presentation, slide 5,
+shows the SSR-W pin assemblies and separate coolant system. These complement
+the MSFR cavity schematic; captions and adjacent prose explain the distinction.
+Extraction records are versioned with the images in `figures/background/`.
 
 #### 2.1.4 Consequences for the physical model
 

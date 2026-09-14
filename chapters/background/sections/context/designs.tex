@@ -1,7 +1,7 @@
 \subsection{Contemporary Design Choices}
 \label{subsec:background-msr-designs}
 
-Contemporary developers pursue several combinations of spectrum and fuel arrangement. \Cref{tab:background-msr-designs} compares selected concepts through the features that determine the neutron and fluid domains. Alongside the fast-spectrum projects of NAAREA and Stellaria, it includes Thorizon's cartridge concept, Moltex's \ac{SSR-W} and Terrestrial Energy's \ac{IMSR}. Their differences help delimit the reactor class considered here.
+Contemporary developers pursue several combinations of spectrum and fuel arrangement. \Cref{tab:background-msr-designs} compares Stellaria's Stellarium, Thorizon's cartridge concept, Moltex's \ac{SSR-W} and Terrestrial Energy's \ac{IMSR} through the features that determine the neutron and fluid domains. Their differences help delimit the reactor class considered here.
 
 \begin{table}[tbp]
     \centering
@@ -13,8 +13,6 @@ Contemporary developers pursue several combinations of spectrum and fuel arrange
         \toprule
         Concept and developer & Spectrum & Fuel and core features \\
         \midrule
-        XAMR (NAAREA) & Fast & Liquid fuel based on chloride salts~\cite{NAAREA2025FuelCycle}. \\
-        \addlinespace
         Stellarium (Stellaria) & Fast & Chloride liquid fuel with circulation driven by natural convection~\cite{StellariaConcept}. \\
         \addlinespace
         Thorizon One (Thorizon) & Fast & Core assembled from fuel-containing cartridges~\cite{DeGroot2026Thorizon}. \\
@@ -26,4 +24,11 @@ Contemporary developers pursue several combinations of spectrum and fuel arrange
     \end{tabularx}
 \end{table}
 
-The comparison shows why spectrum and architecture must be specified separately. Fuel confined to pins does not pass through the coolant circuit, while a cartridge core divides the fuel into separate modules. Their heat-transfer interfaces and species-transport domains consequently differ from those of a common open fuel cavity. Conversely, graphite-moderated circulating-fuel reactors retain the transport of radioactive species even though their spectrum is thermal. The modelling choices developed below follow the connected, homogeneous fuel domain of the \ac{MSFR}; they are not implied by the \ac{MSR} designation alone.
+The comparison shows why spectrum and architecture must be specified separately. In the \ac{SSR-W}, illustrated in \cref{fig:background-ssrw-pins}, fuel confined to pins does not pass through the coolant circuit. A cartridge core likewise divides the fuel into separate modules. Their heat-transfer interfaces and species-transport domains consequently differ from those of a common open fuel cavity. Conversely, graphite-moderated circulating-fuel reactors retain the transport of radioactive species even though their spectrum is thermal. The modelling choices developed below follow the connected, homogeneous fuel domain of the \ac{MSFR}; they are not implied by the \ac{MSR} designation alone.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{ssrw_moltex.png}
+    \caption{\acs*{SSR-W} arrangement, with molten fuel held in pin assemblies submerged in a separate coolant salt. The coolant circuit therefore transports heat without carrying the fuel inventory through the external equipment. Reproduced from O'Sullivan~\cite[slide~5]{OSullivan2024SSRW}. \textcopyright~2024 Moltex Energy.}
+    \label{fig:background-ssrw-pins}
+\end{figure}
