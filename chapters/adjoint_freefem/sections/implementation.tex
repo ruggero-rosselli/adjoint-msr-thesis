@@ -65,7 +65,7 @@ The implementation therefore follows the partitioned strategy of the direct solv
     \item solve the eight adjoint precursor equations using the updated flux adjoints;
     \item normalise the compound neutronics adjoint and test convergence.
 \end{enumerate}
-Convergence is monitored from the combined relative $L^2$ updates of the adjoint fields, together with the relative update of $P^*$ and the residuals of the eigenvalue-stationarity and power-compatibility conditions. Since $P^*$ is calculated algebraically from $T^*$, their updates closely follow one another. The iteration stops when the resulting stopping measure falls below $10^{-8}$.
+Convergence is monitored from the combined relative $L^2$ updates of the adjoint fields and the relative update of the scalar multiplier $P^*$. The normalisation and power-compatibility conditions are imposed at every iteration, respectively by rescaling the neutronics adjoint and by updating $P^*$. The iteration stops when the combined relative update falls below $10^{-8}$.
 In FreeFEM, the central part of this sequence is implemented as
 \begin{minted}{freefem}
 AdjointTH;
@@ -114,28 +114,9 @@ The complete initialisation and block iteration are summarised in \cref{fig:free
 \end{figure}
 \FloatBarrier
 
-\subsection{Stabilisation and discrete interpretation}
+\subsection{Continuous and discrete adjoints}
 \label{subsec:freefem-adjoint-stabilisation}
 
-Two routes may be followed for a stabilised adjoint: derive the continuous weak adjoint and then discretise it, or differentiate the complete discrete residual and transpose its Jacobian. Following the variational construction of \cref{sec:adjoint_operators}, the present solver adopts the first route. The adjoint precursor and temperature equations retain the \ac{SUPG} stabilisation used for the direct transported scalars. All direct fields and coefficient-dependent quantities are fixed throughout the adjoint solve; in particular, the transport and streamline directions are assembled with the reversed converged velocity, while each $\tau_K$ is evaluated from the converged direct state and then held fixed.
-% Thus, for the unstabilised terms, the implementation is the finite-element realisation of \cref{prob:fully-coupled-adjoint}; for the stabilised terms, it is a separately assembled, optimise-then-discretise adjoint. It should not yet be identified with the exact algebraic transpose of the complete stabilised direct matrix.
+Following the variational construction of \cref{sec:adjoint_operators}, and as for the one-dimensional problem of \cref{sec:nse-lagrangian_formulation}, the adjoint equations are first derived at the continuous level and then discretised. This distinction requires particular attention here because the discretisation additionally introduces \ac{SUPG} stabilisation. In this continuous-adjoint approach, the adjoint precursor and temperature equations are stabilised after their derivation, using streamline directions based on the reversed velocity $-u$. A discrete-adjoint approach would instead differentiate the complete stabilised discrete residual and transpose its Jacobian. All direct fields and coefficient-dependent quantities are fixed throughout the adjoint solve; in particular, each $\tau_K$ is evaluated from the converged direct state and then held fixed.
 
 The calculation of the adjoint sensitivities follows the same continuous route. A postprocessor evaluates derivatives of the continuous residual but does not include the explicit parameter derivatives of the \ac{SUPG} contributions.
-% They should therefore be interpreted as approximate continuous-adjoint sensitivities, not as exact derivatives of the stabilised discrete residual.
-By contrast, a discrete adjoint method would require transposing the assembled stabilised direct operators and differentiating every explicit parameter occurrence in the discrete residual.
-% An exact discrete-adjoint interpretation would require transposing the assembled stabilised direct operators and differentiating every explicit parameter occurrence in the discrete residual.
-% Its numerical consequences must consequently be assessed through finite-difference comparisons before the sensitivities are interpreted quantitatively.
-
-% \subsection{Sensitivity post-processing}
-% \label{subsec:freefem-adjoint-sensitivities}
-
-% Once the direct and adjoint states have converged, the derivative with respect to a scalar model parameter $\alpha$ is evaluated without another field solve using \cref{eq:fully-coupled-adjoint-sensitivity}.
-% \begin{equation}
-%     \dv{\mathcal{J}}{\alpha}
-%     =\pdv{J}{\alpha}
-%     +\pdv{\mathcal{R}}{\alpha}\pqty{y;y^*}.
-%     \label{eq:freefem-adjoint-sensitivity}
-% \end{equation}
-% The dedicated FreeFEM postprocessor substitutes the stored direct and adjoint fields into these integrals. It currently covers the prescribed power and lid speed; the thermal-hydraulic parameters $\alpha_V$, $\gamma$, $\rho$, $\nu$, $c_p$, $\Pr$, $\mathrm{Sc}$ and $g$; the group-wise diffusion, total, scattering and fission cross-sections; the neutron yields and prompt and delayed spectra; the precursor decay constants and fractions; and the group-wise fission energies. The exported quantities are dimensional derivatives of reactivity, rather than relative sensitivities or values in pcm. Scalars, vectors and matrices are flattened by the Python driver into the columns \texttt{parameter}, \texttt{index} and \texttt{sensitivity} of a CSV file.
-
-% The present source-adjoint and sensitivity programs use a common mesh for all physics fields. The Python interface accepts distinct thermal-hydraulics and neutronics meshes, but the FreeFEM programs currently replace the former by the latter; consequently, identical meshes and coefficient orderings are a requirement of this implementation.

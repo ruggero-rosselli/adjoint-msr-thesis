@@ -12,7 +12,7 @@ The coupled direct problem, including its trial and test spaces, boundary condit
         y_\alpha
          & \coloneqq
         \pqty{\keff\pqty{\alpha},\varphi_\alpha,u_\alpha,p_\alpha,
-        \tau_\alpha,T_\alpha}
+            \tau_\alpha,T_\alpha}
         \\
          & \in
         \mathbb{R}^+\times H^1\pqty{\Omega}^{G+N}
@@ -45,7 +45,7 @@ For practicality, we collect in a single weak residual the neutronics, fluid and
      & \coloneqq
     a_R\pqty{\varphi,\varphi^*}
     -\frac{1}{\keff}f\pqty{\varphi,\varphi^*}
-    \notag\\
+    \notag       \\
      & \quad
     +ns\pqty{u,p,\tau;u^*,p^*,\tau^*}
     +\theta\pqty{T;T^*}
@@ -62,7 +62,7 @@ This residual vanishes for every admissible multiplier tuple if and only if the 
 \end{equation}
 Stationarity with respect to $y^*$ recovers the direct \cref{prob:fully-coupled-direct}. The adjoint equations follow from stationarity with respect to every component of $y$.
 \begin{remark}
-As in \cref{chap:freefem-model}, the dependence of each form (e.g., $a_R$, $f$) on fields belonging to the other physics blocks (e.g., $u$, $T$) is left implicit in its arguments. All coefficients and coupling fields below are evaluated at the fixed direct solution $y_\alpha$.
+    As in \cref{chap:freefem-model}, the dependence of each form (e.g., $a_R$, $f$) on fields belonging to the other physics blocks (e.g., $u$, $T$) is left implicit in its arguments. All coefficients and coupling fields below are evaluated at the fixed direct solution $y_\alpha$.
 \end{remark}
 
 \section{Adjoint sensitivity procedure}\label{sec:fully-coupled-adjoint}
@@ -72,32 +72,36 @@ Following the generic adjoint definition and the construction used in \cref{def:
 The boundary multiplier introduces an additional adjoint variable $\tau^*$. Since it can be recovered from the bulk adjoint solution, we omit it from the compact problem below and explain its treatment immediately afterwards.
 
 \begin{definition}[Adjoint problem]
-\label{prob:fully-coupled-adjoint}
-For a fixed direct solution $y_\alpha$, find
-\begin{equation*}
-    \pqty{\varphi^*,u^*,p^*,T^*,P^*}
-    \in
-    H^1\pqty{\Omega}^{G+N}\times V\times Q
-    \times H^1\pqty{\Omega}\times\mathbb{R}
-\end{equation*}
-such that
-\begin{equation}
-    \begin{gathered}
-        \sprod{\pdv{\Lagr}{\pqty{\keff,\varphi,u,p,T}}}{\pqty{\keff',\varphi',u',p',T'}}=0,\\
-        \forall\pqty{\keff',\varphi',u',p',T'}
-        \in \mathbb{R}\times H^1\pqty{\Omega}^{G+N}\times V\times Q\times H^1\pqty{\Omega},
-    \end{gathered}
-    \label{eq:fully-coupled-lagrangian-adjoint}
-\end{equation}
-where the primed quantities specify arbitrary directions of differentiation.
+    \label{prob:fully-coupled-adjoint}
+    For a fixed direct solution $y_\alpha$, find
+    \begin{equation*}
+        \pqty{\varphi^*,u^*,p^*,T^*,P^*}
+        \in
+        H^1\pqty{\Omega}^{G+N}\times V\times Q
+        \times H^1\pqty{\Omega}\times\mathbb{R}
+    \end{equation*}
+    such that
+    \begin{equation}
+        \begin{gathered}
+            \sprod{\pdv{\Lagr}{\pqty{\keff,\varphi,u,p,T}}}{\pqty{\keff',\varphi',u',p',T'}}=0,\\
+            \forall\pqty{\keff',\varphi',u',p',T'}
+            \in \mathbb{R}\times H^1\pqty{\Omega}^{G+N}\times V\times Q\times H^1\pqty{\Omega},
+        \end{gathered}
+        \label{eq:fully-coupled-lagrangian-adjoint}
+    \end{equation}
+    where the primed quantities specify arbitrary directions of differentiation.
 \end{definition}
+
+\begin{remark}
+    No analytical existence or uniqueness result is established here for the adjoint problem given by \cref{prob:fully-coupled-adjoint}.
+\end{remark}
 
 Indeed, stationarity with respect to the direct boundary multiplier gives
 \begin{equation}
     \int_{\partial\Omega}\tau'\cdot u^*\dd{s}=0
     \qquad\forall\tau'\in\Lambda,
 \end{equation}
-and therefore imposes $u^*\in V=H^1_0\pqty{\Omega}^2$. Variations in $W$ with a nonzero boundary trace then yield the complementary equation for $\tau^*$. Since the response has no explicit dependence on the velocity and the coupling terms are volumetric, the general boundary relation in \cref{eq:navier_stokes:lambda} reduces to
+and therefore implies that $u^*$ has a null trace on the boundary, or $u^*\in V=H^1_0\pqty{\Omega}^2$. As in \cref{sec:navier_stokes:strong_adjoint}, we can then determine $\tau^*$ using more general variations in $W$ (i.e. with a nonzero boundary trace). Since the response has no explicit dependence on the velocity and the coupling terms are volumetric, the general boundary relation in \cref{eq:navier_stokes:lambda} reduces to
 \begin{equation}
     \tau^*
     =\pqty{p^*\Id-\mu\symgrad{u^*}}\cdot n
@@ -111,13 +115,13 @@ Expanding \cref{eq:fully-coupled-lagrangian-adjoint} gives
     a_R^*\pqty{\varphi^*,\varphi'}
     -\frac{1}{\keff}f^*\pqty{\varphi^*,\varphi'}
      & =s_{\varphi}\pqty{\varphi'},
-    \label{eq:fully-coupled-adjoint-neutronics}\\
+    \label{eq:fully-coupled-adjoint-neutronics} \\
     ns^*\pqty{u^*,p^*;u',p'}
      & =s_{u,p}\pqty{u'},
-    \label{eq:fully-coupled-adjoint-hydraulics}\\
+    \label{eq:fully-coupled-adjoint-hydraulics} \\
     \theta^*\pqty{T^*,T'}
      & =s_{T}\pqty{T'},
-    \label{eq:fully-coupled-adjoint-thermal}\\
+    \label{eq:fully-coupled-adjoint-thermal}    \\
     \frac{1}{\keff^2}f\pqty{\varphi,\varphi^*}
      & =-j'\pqty{\keff}.
     \label{eq:fully-coupled-adjoint-keff}
@@ -128,7 +132,7 @@ The adjoint forms are
      & \coloneqq
     \int_{\partial\Omega}
     \sum_{g=1}^{G}\frac{1}{2}\phi_g^*\phi'_g\dd{s}
-    \notag\\
+    \notag                                        \\
      & \quad
     +\int_\Omega\sum_{g=1}^{G}
     \pqty{
@@ -137,7 +141,7 @@ The adjoint forms are
         -\sum_{g'=1}^{G}\Sigma_{s,0}^{g\to g'}\phi_{g'}^*\phi'_g
     }
     \dd{x}
-    \notag\\
+    \notag                                        \\
      & \quad
     +\int_\Omega\sum_{i=1}^{N}
     \pqty{
@@ -147,7 +151,7 @@ The adjoint forms are
         \pqty{c_i^*-\sum_{g=1}^{G}\chi_d^g\phi_g^*}
     }
     \dd{x},
-    \label{eq:fully-coupled-adjoint-form-a}\\
+    \label{eq:fully-coupled-adjoint-form-a}       \\
     f^*\pqty{\varphi^*,\varphi'}
      & \coloneqq
     \int_\Omega
@@ -160,19 +164,19 @@ The adjoint forms are
         \sum_{g'=1}^{G}\pqty{\nu\Sigma_f}^{g'}\phi'_{g'}
     }
     \dd{x},
-    \label{eq:fully-coupled-adjoint-form-fission}\\
+    \label{eq:fully-coupled-adjoint-form-fission} \\
     ns^*\pqty{u^*,p^*;u',p'}
      & \coloneqq
     \int_\Omega
     \rho\pqty{u'\cdot\grad}u\cdot u^*\dd{x}
     +\int_\Omega
     \rho\pqty{u\cdot\grad}u'\cdot u^*\dd{x}
-    \notag\\
+    \notag                                        \\
      & \quad
     -\int_\Omega
     \pqty{p'\Id-\mu\symgrad{u'}}:\grad{u^*}\dd{x}
     -\int_\Omega p^*\div{u'}\dd{x},
-    \label{eq:fully-coupled-adjoint-form-ns}\\
+    \label{eq:fully-coupled-adjoint-form-ns}      \\
     \theta^*\pqty{T^*,T'}
      & \coloneqq
     \int_\Omega
@@ -190,27 +194,27 @@ while their coupling source terms are
      & \coloneqq
     -\sprod{\pdv{\theta}{\varphi}\pqty{T;T^*}}{\varphi'}
     -\sprod{\pdv{\pi}{\varphi}\pqty{\varphi;P^*}}{\varphi'}
-    \notag\\
+    \notag                                     \\
      & =
     \int_\Omega\sum_{g=1}^{G}
     \pqty{\kappa\Sigma_f}^g\phi'_g\pqty{T^*-P^*}\dd{x},
-    \label{eq:fully-coupled-adjoint-source-n}\\
+    \label{eq:fully-coupled-adjoint-source-n}  \\
     s_{u,p}\pqty{u'}
      & \coloneqq
     -\sprod{\pdv{a_R}{u}\pqty{\varphi,\varphi^*}}{u'}
     -\sprod{\pdv{\theta}{u}\pqty{T;T^*}}{u'}
-    \notag\\
+    \notag                                     \\
      & =
     -\int_\Omega\sum_{i=1}^{N}
     \pqty{u'\cdot\grad c_i}c_i^*\dd{x}
     -\int_\Omega\rho c_p\pqty{u'\cdot\grad T}T^*\dd{x},
-    \label{eq:fully-coupled-adjoint-source-ns}\\
+    \label{eq:fully-coupled-adjoint-source-ns} \\
     s_{T}\pqty{T'}
      & \coloneqq
     -\sprod{\pdv{a_R}{T}\pqty{\varphi,\varphi^*}}{T'}
     +\frac{1}{\keff}\sprod{\pdv{f}{T}\pqty{\varphi,\varphi^*}}{T'}
     -\sprod{\pdv{ns}{T}\pqty{u,p;u^*,p^*}}{T'}
-    \notag\\
+    \notag                                     \\
      & \quad
     +\int_\Omega
     \pdv{p_\text{fis}}{T}T'\pqty{T^*-P^*}\dd{x}.
@@ -223,67 +227,66 @@ Finally, the compatibility condition for the adjoint neutronics equation gives
     \label{eq:fully-coupled-adjoint-power}
 \end{equation}
 
-For readability, the strong form corresponding to the weak adjoint problem is also given here. We introduce the adjoint stress $\varsigma^*=\mu\symgrad{u^*}-p^*\Id$. For $g\in\bb{1,G}$ and $i\in\bb{1,N}$, the bulk equations are
+For readability, the strong form corresponding to the weak adjoint problem is also given here. We introduce the adjoint stress $\sigma^*=\mu\symgrad{u^*}-p^*\Id$. For $g\in\bb{1,G}$ and $i\in\bb{1,N}$, the bulk equations are
 \begin{subequations}
-\label{eq:fully-coupled-adjoint-strong}
-\begin{multline}
-    -\div\pqty{D^g\grad\phi_g^*}
-    +\Sigma_t^g\phi_g^*
-    -\sum_{h=1}^{G}\Sigma_{s,0}^{g\to h}\phi_h^*
-    \\
-    -\frac{\pqty{\nu\Sigma_f}^g}{\keff}
-    \pqty{1-\sum_{i=1}^{N}\beta_i}
-    \sum_{h=1}^{G}\chi_p^h\phi_h^*
-    =\pqty{\kappa\Sigma_f}^g\pqty{T^*-P^*}
-    +\frac{\pqty{\nu\Sigma_f}^g}{\keff}
-    \sum_{i=1}^{N}\beta_i c_i^*.
-    \label{eq:fully-coupled-adjoint-strong-flux}
-\end{multline}
-\begin{align}
-    -\div\pqty{D\grad c_i^*}
-    -u\cdot\grad c_i^*
-    +\lambda_i c_i^*
-    &=\lambda_i\sum_{g=1}^{G}\chi_d^g\phi_g^*,
-    \label{eq:fully-coupled-adjoint-strong-precursor}\\
-    -\div\varsigma^*
-    +\rho\pqty{\grad u}^{\mathsf T}u^*
-    -\rho\pqty{u\cdot\grad}u^*
-    &=-\sum_{i=1}^{N}c_i^*\grad c_i-\rho c_pT^*\grad T,
-    \label{eq:fully-coupled-adjoint-strong-momentum}\\
-    \div u^*&=0,
-    \label{eq:fully-coupled-adjoint-strong-continuity}
-\end{align}
-\begin{equation}
-    -\div\pqty{k\grad T^*}
-    -\rho c_pu\cdot\grad T^*
-    +\gamma T^*
-    =s_T.
-    \label{eq:fully-coupled-adjoint-strong-thermal}
-\end{equation}
+    \label{eq:fully-coupled-adjoint-strong}
+    \begin{multline}
+        -\div\pqty{D^g\grad\phi_g^*}
+        +\Sigma_t^g\phi_g^*
+        -\sum_{h=1}^{G}\Sigma_{s,0}^{g\to h}\phi_h^*
+        \\
+        -\frac{\pqty{\nu\Sigma_f}^g}{\keff}
+        \pqty{1-\sum_{i=1}^{N}\beta_i}
+        \sum_{h=1}^{G}\chi_p^h\phi_h^*
+        =\pqty{\kappa\Sigma_f}^g\pqty{T^*-P^*}
+        +\frac{\pqty{\nu\Sigma_f}^g}{\keff}
+        \sum_{i=1}^{N}\beta_i c_i^*.
+        \label{eq:fully-coupled-adjoint-strong-flux}
+    \end{multline}
+    \begin{align}
+        -\div\pqty{D\grad c_i^*}
+        -u\cdot\grad c_i^*
+        +\lambda_i c_i^*
+                 & =\lambda_i\sum_{g=1}^{G}\chi_d^g\phi_g^*,
+        \label{eq:fully-coupled-adjoint-strong-precursor}             \\
+        -\div\sigma^*
+        +\rho\pqty{\grad u}^{\mathsf T}u^*
+        -\rho\pqty{u\cdot\grad}u^*
+                 & =-\sum_{i=1}^{N}c_i^*\grad c_i-\rho c_pT^*\grad T,
+        \label{eq:fully-coupled-adjoint-strong-momentum}              \\
+        \div u^* & =0,
+        \label{eq:fully-coupled-adjoint-strong-continuity}
+    \end{align}
+    \begin{equation}
+        -\div\pqty{k\grad T^*}
+        -\rho c_pu\cdot\grad T^*
+        +\gamma T^*
+        =s_T.
+        \label{eq:fully-coupled-adjoint-strong-thermal}
+    \end{equation}
 \end{subequations}
 Here, slightly informally, the strong thermal source is obtained from its weak counterpart by suppressing the test function and its pairing:
-\begin{multline}
+\begin{equation}
     s_T
     =-\pdv{a_R}{T}\pqty{\varphi,\varphi^*}
     +\frac{1}{\keff}\pdv{f}{T}\pqty{\varphi,\varphi^*}
     -\pdv{ns}{T}\pqty{u,p;u^*,p^*}
-    \\
     +\pdv{p_\text{fis}}{T}\pqty{T^*-P^*}.
-\end{multline}
+\end{equation}
 They are completed by \cref{eq:fully-coupled-adjoint-keff,eq:fully-coupled-adjoint-power} and by
 \begin{align}
-    D^g\pdv{\phi_g^*}{n}+\frac{1}{2}\phi_g^*&=0,
-    & g&\in\bb{1,G},
-    & \text{on }\partial\Omega,\\
-    D\pdv{c_i^*}{n}&=0,
-    & i&\in\bb{1,N},
-    & \text{on }\partial\Omega,\\
-    u^*&=0,
-    &&
-    & \text{on }\partial\Omega,\\
-    k\pdv{T^*}{n}&=0,
-    &&
-    & \text{on }\partial\Omega.
+    D^g\pdv{\phi_g^*}{n}+\frac{1}{2}\phi_g^* & =0,
+                                             & g                         & \in\bb{1,G},
+                                             & \text{on }\partial\Omega,                \\
+    D\pdv{c_i^*}{n}                          & =0,
+                                             & i                         & \in\bb{1,N},
+                                             & \text{on }\partial\Omega,                \\
+    u^*                                      & =0,
+                                             &                           &
+                                             & \text{on }\partial\Omega,                \\
+    k\pdv{T^*}{n}                            & =0,
+                                             &                           &
+                                             & \text{on }\partial\Omega.
 \end{align}
 This strong form is provided for interpretation; the FreeFEM solver uses the weak formulation above.
 
