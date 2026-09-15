@@ -1,16 +1,17 @@
 # Chapter 2: physical foundations and sensitivity analysis of molten salt reactors
 
-Revised narrative skeleton, 10 September 2026, following Cyril's feedback and
+Revised narrative skeleton, 15 September 2026, following Cyril's feedback and
 our discussion. The working budget remains about 25 pages. The previous plan,
 the first reactor-physics draft and the editorial samples are preserved in
 commit `b9d2222`.
 
 ## Reading progression and scope
 
-Start from the reactor architecture considered in the thesis: a homogeneous,
-circulating liquid-fuel core, with the MSFR as the reference concept. Explain
-its fast-spectrum motivation and distinguish it from moderated or subdivided
-cores. This comparison motivates spatial flow, heat and precursor equations.
+Start with the early experiments and breeder studies, then compare a reasoned
+selection of contemporary concepts. Narrow this comparison to the homogeneous,
+circulating liquid-fuel core considered in the thesis, with the MSFR as the
+reference concept. Explain its spectrum and fuel circuit together. This
+progression motivates spatial flow, heat and precursor equations.
 Introduce these coupled equations directly, then compare practical models and
 the sensitivity methods used to analyse their responses.
 
@@ -49,69 +50,52 @@ to apply only to the MSFR, or to fast-spectrum reactors.
 spectrum and architecture are chosen, and why its description requires spatial
 neutron, flow, heat and precursor fields.
 
-#### 2.1.1 Fuel arrangement and neutron spectrum
+The section opening contains the general definitions of liquid fuel, neutron
+spectrum and moderation. Preserve the reviewed explanatory prose while keeping
+these definitions outside the historical subsection.
 
-Distinguish liquid-fuel reactors from solid-fuel reactors cooled by salt. Within
-liquid-fuel designs, distinguish a core filled by salt from one containing a
-moderator lattice or fuel-containing structures. Introduce thermal and fast
-spectra qualitatively through neutron slowing down.
+#### 2.1.1 Historical perspective
 
-Use history to explain these differences. ARE (1954) used a beryllium-oxide
-moderator and fuel tubes; MSRE (1965–1969) used graphite. The Chinese TMSR-LF1
-is also graphite-moderated and designed for 2 MW(th), as described in IAEA
-TRS-489, p. 89. Name this reactor explicitly rather than using an ambiguous
-reference to the latest Chinese project. Retain the experimental significance
-of ARE/MSRE in a short passage; their operation does not validate a homogeneous
-fast core.
+Follow the ARE (1954) and MSRE (1965–1969) with the single-fluid MSBR design
+documented in 1971. Preserve the reviewed account of the experiments, their
+moderators and operating experience. Distinguish the proposed breeder power
+reactor from the experimental reactors. Explain breeding briefly where it first
+appears. TMSR-LF1 belongs in the contemporary subsection.
 
-**Source roles:** `Bettis1957` and `Haubenreich1970` for the historical experiments;
-`IAEA2023MSR`, especially pp. 6–7, 38 and 89, and `KrepelRagusa2024`, pp. 88–89,
-for architecture and spectrum. Energy-policy motivations belong in Chapter 1.
+**Source roles:** `Bettis1957` and `Haubenreich1970` for the experiments;
+`Robertson1971MSBR` for the specific 1971 design study and `IAEA2023MSR`, p. 48,
+for the MSBR zoning and influence on later concepts. Energy-policy motivations
+remain in Chapter 1.
 
-#### 2.1.2 Fast-spectrum homogeneous cores
+**Visual:** the MSBR schematic illustrates fuel passages through graphite. Its
+two zones are described from the report, not claimed to be identifiable in the
+schematic.
 
-Explain the fuel-cycle motivation through neutron economy: fission competes with
-capture, and their relative probabilities depend on neutron energy and nuclide.
-Connect fast spectra to plutonium/actinide recycling and to possible breeding
-cycles. Define breeding briefly. Do not imply that all fast MSRs breed, that
-thermal MSRs cannot breed in the thorium cycle, or that fluorides and chlorides
-have equivalent spectra or fuel-cycle performance.
+#### 2.1.2 Contemporary reactor concepts
 
-Explain the architectural consequence of dispensing with an internal moderator:
-a connected active volume occupied by the fuel salt. Here homogeneous refers
-to the core's material arrangement, not uniform velocity, temperature or flux.
-Discuss the MSFR as the reference example, with its central fuel cavity and
-surrounding heat-extraction circuit. The reactor concept motivates the thesis's
-model problems; the thesis is not a complete simulation or optimisation of this
-power reactor.
+Begin with TMSR-LF1 as a modern experimental continuation of the moderated
+circulating-fuel family. Preserve the distinction between its thorium-conversion
+experiments and the MSRE's operation with externally supplied uranium-233.
+Use `IAEA2023MSR`, pp. 88–90, and `SINAP2025ThoriumConversion` for the design
+and reported October 2024 thorium loading / November 2025 conversion announcement.
 
-**Source roles:** `KrepelRagusa2024`, Sections 4.1.4–4.1.5 (particularly pp. 122–123),
-for neutron economy and fuel-cycle qualifications; `IAEA2023MSR`, pp. 269–270,
-for the reference MSFR architecture.
+Compare seven power-reactor concepts in a compact table, then develop the
+comparisons in connected prose. Selection follows architectural coverage,
+relevance to the thesis and available technical evidence:
 
-**Visual:** use an actual MSFR core/circuit schematic with provenance. IAEA
-TRS-489, Fig. 107, p. 270, identifies the fuel cavity, pumps and heat exchangers.
-The existing GIF figure about the reactor and uses of its heat remains available
-for the introduction; it need not carry the architectural explanation here.
+- IMSR and Saltfoss seaMSR-100: contemporary thermal-spectrum proposals;
+- Moltex SSR-W and Thorizon One: fuel confined to pins or cartridges;
+- TerraPower MCFR and CEA–Orano ARAMIS-P: circulating chloride fuel, with
+  different fuel-cycle and development objectives;
+- Stellaria Stellarium: a chloride-fuel proposal using natural convection.
 
-#### 2.1.3 Contemporary design choices
+Keep the level of detail proportional to the source. The descriptions establish
+that spectrum, fuel confinement and circulation are separate choices; a fast
+spectrum does not imply a common open fuel cavity. Use the Moltex figure to
+explain the distinction between fuel and coolant domains. Close by narrowing
+to the open homogeneous core discussed next.
 
-Use one compact comparison table rather than a succession of company profiles.
-Compare spectrum, fuel arrangement and the consequence for modelling. Include
-representative designs from contemporary developers:
-
-- Stellaria Stellarium: a fast-spectrum liquid-fuel concept;
-- Thorizon One: a fast-spectrum cartridge core;
-- Moltex SSR-W: a fast-spectrum reactor with fuel salt confined to pins;
-- Terrestrial Energy IMSR: a graphite-moderated thermal-spectrum reactor.
-
-The table must make clear that fast spectrum does not imply an open,
-homogeneous core, and that liquid fuel does not necessarily circulate through
-a common primary fuel circuit. Attribute design descriptions to their sources;
-do not reproduce advertised deployment dates or unsupported performance claims.
-Keep commercial scale distinct from the large MSFR reference concept.
-
-**Source checks, 10 September 2026:**
+**Source checks, updated 15 September 2026:**
 
 | Source | Use in the comparison |
 | --- | --- |
@@ -119,6 +103,13 @@ Keep commercial scale distinct from the large MSFR reference concept.
 | [Thorizon FR26 contribution, May 2026](https://conferences.iaea.org/event/436/contributions/41090/) | Abstract identifies Thorizon One as fast-spectrum with a cartridge core; full paper not inspected |
 | [Moltex presentation, 4 October 2024](https://www.moltexenergy.com/wp-content/uploads/Moltex-G4SR-Wasteburning-performance-of-the-Moltex-SSR-W%E2%80%8B.pdf) | Slide 5 specifies fast spectrum and fuel salt confined to pins |
 | `IAEA2023MSR`, p. 73 | IMSR fluoride fuel, thermal spectrum and graphite moderator |
+| [TerraPower 2024 technology overview](https://www.terrapower.com/downloads/TP_MCFR_Technology.pdf) | MCFR chloride fuel/coolant and the purpose of the associated MCRE; no claimed deployment date or demonstrated performance |
+| [Pascal et al., 2026](https://doi.org/10.1016/j.nucengdes.2025.114681) | Publisher abstract and highlights support the ARAMIS-P plutonium-conversion objective, 300 MW(th) design and six loops; full paper not inspected |
+| [Saltfoss current reactor description](https://www.saltfoss.com/reactor) | seaMSR-100 thermal spectrum, low-enriched uranium in fluoride salt and floating deployment; do not transfer internal-layout details from older CMSR descriptions without checking |
+
+The [ARAMIS-P multiphysics study](https://doi.org/10.1016/j.nucengdes.2025.114565)
+is a candidate for the later modelling comparison; its full text still needs to
+be reviewed for that use.
 
 **Revision, 15 September 2026:** remove NAAREA from this selection of contemporary
 developers. The [Versailles court decision of 30 June 2026](https://justice.pappers.fr/decision/965c0095afbe49ce011800428279c9d251ef9ced)
@@ -126,11 +117,29 @@ records insolvency proceedings and a plan to transfer the assets and activities.
 This editorial removal makes no claim that the reactor concept was technically
 disproved or that its intellectual property ceased to exist.
 
-**Additional visuals:** IAEA TRS-489, Fig. 6, p. 48, shows the graphite-channel
-architecture of the 1971 MSBR concept. Moltex's 2024 presentation, slide 5,
-shows the SSR-W pin assemblies and separate coolant system. These complement
-the MSFR cavity schematic; captions and adjacent prose explain the distinction.
-Extraction records are versioned with the images in `figures/background/`.
+#### 2.1.3 The MSFR reference configuration
+
+Introduce the chosen homogeneous core first: a connected active volume occupied
+by fuel salt, without a moderator lattice or fuel assemblies dividing it into
+channels. Homogeneous describes the material arrangement, not uniform velocity,
+temperature or flux.
+
+Keep the spectrum and fuel-cycle motivation to one focused paragraph. Connect
+the reference MSFR's thorium–uranium breeding objective to its moderator-free
+fluoride fuel, then relate harder spectra to the plutonium-cycle interests of
+the preceding chloride concepts. Retain the distinction between fluoride and
+chloride spectra and the possibility of thermal breeding without developing a
+separate account of protactinium extraction or fuel processing.
+
+Describe the reference MSFR's 3 GW(th) design, central cavity and surrounding
+pumps and heat exchangers. End with the physical significance of the connected
+fuel circuit and the flow allowed by an open cavity.
+
+**Source roles:** `KrepelRagusa2024`, pp. 88–89 and 122–123, for material
+arrangement, spectra and fuel-cycle motivation; `IAEA2023MSR`, pp. 269–270,
+for the reference MSFR. The MSFR schematic is Fig. 107, p. 270, in that report.
+All figure extraction records remain in `figures/background/`. The existing GIF
+figure about the reactor and uses of its heat remains available for Chapter 1.
 
 #### 2.1.4 Consequences for the physical model
 

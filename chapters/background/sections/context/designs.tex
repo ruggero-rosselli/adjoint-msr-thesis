@@ -1,30 +1,40 @@
-\subsection{Contemporary Design Choices}
+\subsection{Contemporary Reactor Concepts}
 \label{subsec:background-msr-designs}
 
-Contemporary developers pursue several combinations of spectrum and fuel arrangement. \Cref{tab:background-msr-designs} compares Stellaria's Stellarium, Thorizon's cartridge concept, Moltex's \ac{SSR-W} and Terrestrial Energy's \ac{IMSR} through the features that determine the neutron and fluid domains. Their differences help delimit the reactor class considered here.
+More recently, the Chinese TMSR-LF1 experimental reactor, designed for \SI{2}{\mega\watt} of thermal power, adopted the same broad arrangement as the \ac{MSRE}, with fluoride fuel salt circulating through passages in a graphite moderator~\cite[pp.~88--90]{IAEA2023MSR}. While the \ac{MSRE} demonstrated operation with uranium-235 and subsequently with externally supplied uranium-233~\cite{Haubenreich1970}, TMSR-LF1 also investigates the conversion of thorium into uranium-233 within the fuel salt. Thorium was added in October 2024, and the Shanghai Institute of Applied Physics reported this conversion in November 2025~\cite{SINAP2025ThoriumConversion}.
+
+Contemporary power-reactor proposals extend this range of fuel arrangements. The concepts in \cref{tab:background-msr-designs} are selected to compare neutron spectra, fuel confinement and circulation, since these features determine the neutron and fluid domains that a physical model must describe.
 
 \begin{table}[tbp]
     \centering
-    \caption{Selected contemporary liquid-fuel \acs*{MSR} concepts. Features are those described in the cited design accounts.}
+    \caption{Selected contemporary liquid-fuel \acs*{MSR} power-reactor concepts, grouped by spectrum and fuel arrangement. Features are those described in the cited design accounts.}
     \label{tab:background-msr-designs}
     \small
     \renewcommand{\arraystretch}{1.15}
-    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}X@{}}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}X@{}}
         \toprule
         Concept and developer & Spectrum & Fuel and core features \\
         \midrule
-        Stellarium (Stellaria) & Fast & Chloride liquid fuel with circulation driven by natural convection~\cite{StellariaConcept}. \\
+        \acs*{IMSR} (Terrestrial Energy) & Thermal & Fluoride fuel salt in a graphite-moderated core with integral heat exchangers~\cite[p.~73]{IAEA2023MSR}. \\
         \addlinespace
-        Thorizon One (Thorizon) & Fast & Core assembled from fuel-containing cartridges~\cite{DeGroot2026Thorizon}. \\
+        seaMSR-100 (Saltfoss) & Thermal & Fluoride liquid fuel containing low-enriched uranium; proposed for floating power plants~\cite{SaltfossReactor}. \\
         \addlinespace
         \acs*{SSR-W} (Moltex) & Fast & Molten fuel confined to pins grouped into assemblies, with a separate coolant salt~\cite{OSullivan2024SSRW}. \\
         \addlinespace
-        \acs*{IMSR} (Terrestrial Energy) & Thermal & Fluoride fuel salt in a graphite-moderated core with integral heat exchangers~\cite[p.~73]{IAEA2023MSR}. \\
+        Thorizon One (Thorizon) & Fast & Core assembled from fuel-containing cartridges~\cite{DeGroot2026Thorizon}. \\
+        \addlinespace
+        \acs*{MCFR} (TerraPower) & Fast & Chloride salt serves as both fuel and coolant~\cite{TerraPower2024MCFR}. \\
+        \addlinespace
+        ARAMIS-P (\acs*{CEA}--Orano) & Fast & Plutonium-bearing chloride fuel; six loops with pumps and heat exchangers~\cite{Pascal2026ARAMIS}. \\
+        \addlinespace
+        Stellarium (Stellaria) & Fast & Chloride liquid fuel with circulation driven by natural convection~\cite{StellariaConcept}. \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-The comparison shows why spectrum and architecture must be specified separately. In the \ac{SSR-W}, illustrated in \cref{fig:background-ssrw-pins}, fuel confined to pins does not pass through the coolant circuit. A cartridge core likewise divides the fuel into separate modules. Their heat-transfer interfaces and species-transport domains consequently differ from those of a common open fuel cavity. Conversely, graphite-moderated circulating-fuel reactors retain the transport of radioactive species even though their spectrum is thermal. The modelling choices developed below follow the connected, homogeneous fuel domain of the \ac{MSFR}; they are not implied by the \ac{MSR} designation alone.
+Thermal-spectrum designs continue to be studied for power production. Terrestrial Energy's \ac{IMSR} combines a graphite-moderated core with heat exchangers inside the reactor vessel~\cite[p.~73]{IAEA2023MSR}. Saltfoss's seaMSR-100 also uses a thermal spectrum, with low-enriched uranium dissolved in a fluoride salt, and is intended for deployment on a floating power platform~\cite{SaltfossReactor}.
+
+Fast-spectrum designs can instead confine the liquid fuel within assemblies. In Moltex's \ac{SSR-W}, illustrated in \cref{fig:background-ssrw-pins}, fuel salt remains inside pins while a separate coolant salt removes the heat~\cite{OSullivan2024SSRW}. Thorizon One divides the fuel inventory among cartridges~\cite{DeGroot2026Thorizon}. These arrangements introduce solid boundaries between fuel-containing regions, so the transport of heat and radioactive species cannot be represented as circulation through a single open fuel cavity.
 
 \begin{figure}[tbp]
     \centering
@@ -32,3 +42,9 @@ The comparison shows why spectrum and architecture must be specified separately.
     \caption{\acs*{SSR-W} arrangement, with molten fuel held in pin assemblies submerged in a separate coolant salt. The coolant circuit therefore transports heat without carrying the fuel inventory through the external equipment. Reproduced from O'Sullivan~\cite[slide~5]{OSullivan2024SSRW}. \textcopyright~2024 Moltex Energy.}
     \label{fig:background-ssrw-pins}
 \end{figure}
+
+Other fast concepts circulate the fuel salt itself to remove heat. TerraPower's \ac{MCFR} uses a chloride salt as both fuel and coolant; its development programme includes the \ac{MCRE}, intended to provide operating data for fast-spectrum salt reactors~\cite{TerraPower2024MCFR}. The ARAMIS-P concept developed by the \ac{CEA} and Orano has the more specific objective of converting plutonium within a fuel-reprocessing programme. Its \SI{300}{\mega\watt} thermal design uses a chloride fuel salt and six loops containing pumps and heat exchangers~\cite{Pascal2026ARAMIS}. These examples connect the choice of a fast spectrum to different fuel-cycle objectives while retaining transport of the fuel through the heat-removal circuit.
+
+The mechanism driving this circulation is another design choice. Stellaria describes its Stellarium concept as a fast chloride-fuel reactor operating by natural convection~\cite{StellariaConcept}. In this arrangement, buoyancy provides the driving force for fuel circulation, linking the flow to the temperature distribution.
+
+The comparison therefore separates the neutron spectrum from the paths available to the fuel. The configuration considered next combines a fast spectrum with a common, open fuel cavity.
