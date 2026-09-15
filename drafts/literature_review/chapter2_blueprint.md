@@ -149,21 +149,19 @@ Heat is generated in the moving liquid, and the same flow redistributes delayed
 neutron and decay-heat precursors. Local temperature then changes nuclear data.
 These dependencies motivate spatial mass, momentum, energy and species balances.
 
-State three distinctions explicitly:
-
-- the reactor is three-dimensional, while the thesis uses 1D and 2D model problems;
-- channel/system models are useful reductions of conservation laws, including
-  for external circuits, not an intrinsically incorrect alternative;
-- Navier–Stokes is the momentum balance, while unresolved turbulent momentum,
-  heat and species transport additionally require closures.
+Keep this subsection focused on the physical couplings. Constitutive assumptions,
+turbulence closures and dimensional reductions belong with the governing equations
+and the later comparison of modelling approaches. Avoid repeating the spatial-flow
+argument or previewing the thesis's 1D and 2D examples here.
 
 Retain the GIF annual-report request for improved neutronic and thermal-hydraulic
 models and tools (`GIF2024AnnualReport`, printed p. 20 / PDF page 22) as support
 for this concrete modelling need. Use `KrepelRagusa2024`, pp. 144–145, for the
 coupling and the connection between architecture and spatial modelling.
 
-**Transition:** derive the circulating-fuel balances, defining each quantity as
-it becomes necessary. There is no intervening standalone solid-fuel primer.
+End with the GIF statement, without a further preview of the equations or later
+chapters. Section 2.2 introduces the circulating-fuel balances directly, defining
+each quantity as it becomes necessary; there is no intervening solid-fuel primer.
 
 ### 2.2 Coupled physics of circulating-fuel reactors
 
