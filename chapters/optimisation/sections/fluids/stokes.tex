@@ -1,11 +1,11 @@
 \subsection{The Stokes Problem}\label{subsec:stokes}
 
-The Stokes problem is a simplification of the Navier-Stokes equations for low Reynolds number flows ($\Rey \ll 1$). In a lid-driven square cavity, it is given by the following equations:
+We take the stationary Stokes limit described in \cref{subsec:background-conservation-laws}, with no body force, and use a dimensionless form with unit viscous coefficient. In a lid-driven square cavity, the state equations are
 \begin{align}
     -\Delta{u} + \nabla{p} & = 0 \quad \text{in } \Omega, \label{eq:stokes1} \\
     -\div\pqty{u}          & = 0 \quad \text{in } \Omega, \label{eq:stokes2}
 \end{align}
-where $\Omega = \bqty{0, 1} \times \bqty{0, 1}$ is the unit square and $u = \pqty{u_x, u_y}$ is the velocity field.
+where $\Omega = \bqty{0, 1} \times \bqty{0, 1}$ is the unit square, $u = \pqty{u_x, u_y}$ is the velocity field and $p$ is the pressure.
 The Dirichlet boundary conditions are
 \begin{equation}\label{eq:stokes_bc1}
     u =
@@ -22,7 +22,7 @@ A schematic of the problem geometry is shown in \cref{fig:cavity}.
     \caption{Lid-driven cavity problem.}
     \label{fig:cavity}
 \end{figure}
-The pressure is defined up to an additive constant, which may be fixed, for instance, by imposing a zero-mean condition:
+We fix the pressure reference by imposing
 \begin{equation}\label{eq:stokes_bc2}
     \int_\Omega p \dd{x} = 0.
 \end{equation}

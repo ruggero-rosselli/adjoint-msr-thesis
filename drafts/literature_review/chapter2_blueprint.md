@@ -165,6 +165,19 @@ each quantity as it becomes necessary; there is no intervening solid-fuel primer
 
 ### 2.2 Coupled physics of circulating-fuel reactors
 
+**Revision, 16 September 2026: division of material across Chapters 2--5.**
+Chapter 2 owns the physical explanations, constitutive laws, density feedback,
+precursor and heat transport, criticality convention and general coupling diagram.
+Chapters 3--5 refer back to these foundations and retain the equations, notation
+reminders and assumptions needed for their own derivations. Chapter 3 states the
+source, criticality, Stokes and Navier--Stokes sensitivity problems; Chapter 4
+specialises the balances to a periodic loop with prescribed velocity and transported
+decay heat; Chapter 5 selects the stationary core equations, density-only feedback
+and local fission heating before specifying the cavity benchmark. Model-specific
+data, boundary conditions, numerical methods and adjoint derivations remain in
+their application chapters. The shared density-feedback laws and core coupling
+figure have been moved from Chapter 5 into Section 2.2.5.
+
 #### 2.2.1 Neutron balance and the diffusion approximation — about 2 pages
 
 Introduce neutron population, scalar flux, microscopic/macroscopic cross-sections,

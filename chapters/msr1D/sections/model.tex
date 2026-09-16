@@ -1,6 +1,6 @@
 \section{1D MSR Model}\label{sec:nse-1D_MSR_model}
 
-A simplified 1D model for the neutronics--thermal hydraulics coupled \ac{MSR} is proposed in this section.
+We specialise the circulating-fuel balances of \cref{sec:background-reactor-physics} to a stationary, one-dimensional loop with prescribed circulation velocity. The model retains multigroup neutron diffusion, \ac{DNP} and \ac{DHP} transport, and temperature feedback. The equations below specify the periodic problem and the operators used in the adjoint derivation.
 We represent the closed fuel salt circuit of length $\ell_\text{tot}$ by the periodic 1D domain
 \begin{equation}\label{eq:1D_MSR_domain}
   \Omega = \bqty{0,\ell_\text{tot}} \subset \mathbb{R},
@@ -15,7 +15,7 @@ whose endpoints are identified through periodic boundary conditions. A schematic
 Throughout this chapter, we retain the multidimensional notations $\grad$ and $\div$. On the 1D loop defined in \cref{eq:1D_MSR_domain}, they simply denote differentiation with respect to the curvilinear abscissa $x$ along the loop, with the usual scalar and vector interpretations.
 
 \subsection{Neutronics model}
-Using multigroup neutron diffusion theory, we introduce a set of $G$ equations for the neutron fluxes $\phi = \pqty{\phi_g}_{g=1,\dots,G}$ in $\Omega$, where $G$ is the number of energy groups:
+With $\phi=(\phi_g)_{g=1,\dots,G}$ the $G$ group fluxes and $c=(c_i)_{i=1,\dots,N}$ the $N$ \ac{DNP} concentrations, we use the criticality convention of \cref{subsec:background-criticality}. The stationary neutron balance is
 \begin{equation}\label{eq:1D_MSR_neutron_diffusion}
   \begin{aligned}
     \underbrace{- \div\pqty{D^g\grad{\phi_g}} + \Sigma_t^g \phi_g}_{\coloneqq L\phi} & =
@@ -25,79 +25,45 @@ Using multigroup neutron diffusion theory, we introduce a set of $G$ equations f
      \qquad \text{in }\Omega,\quad \forall g \in \bb{1, G},
   \end{aligned}
 \end{equation}
-where, for each energy group $g$, $D^g$ is the diffusion coefficient and $\Sigma_t^g$ is the macroscopic total cross section. The $P_0$ approximation is chosen in the present model: $\Sigma_{s,0}^{g'\to g}$ denotes the zeroth Legendre moment of the macroscopic scattering cross section from group $g'$ to group $g$. More generally, transport-corrected diffusion models may also involve the first Legendre moment of the scattering cross section; no such correction is retained here. Finally, $\chi_p^g$ is the prompt fission spectrum, $\chi_d^g$ is the delayed neutron spectrum, $\nu^g$ is the average number of neutrons produced per fission and $\Sigma_f^g$ is the macroscopic fission cross section.
-\Cref{eq:1D_MSR_neutron_diffusion} also includes the source term $S_dc$ due to the decay of $N$ groups of \acp{DNP}. Their concentrations are denoted $c = \pqty{c_i}_{i=1,\dots,N}$, while for each group $i$ the associated delayed neutron fractions and decay constants are denoted $\beta_i$ and $\lambda_i$, respectively. In $\Omega$, the $N$ \ac{DNP} balance equations are then
+The notation follows \cref{subsec:background-neutron-balance}: $D^g$ is the neutron diffusion coefficient, $\Sigma_t^g$ and $\Sigma_f^g$ are the total and fission cross-sections, $\Sigma_{s,0}^{g'\to g}$ is the scattering transfer coefficient, and $\nu^g$, $\chi_p^g$ and $\chi_d^g$ specify the fission yield and emission spectra. We retain the $P_0$ scattering approximation without a first-moment transport correction. The delayed fractions $\beta_i$ and decay constants $\lambda_i$ also enter the stationary precursor balances:
 \begin{equation}\label{eq:1D_MSR_delayed_neutron_precursors}
   \underbrace{-\div\pqty{D\grad{c_i}} + u\cdot\grad{c_i} + \lambda_i c_i}_{\coloneqq Bc} = \underbrace{\beta_i \sum_{g=1}^{G} \frac{\pqty{\nu\Sigma_f}^g}{\keff} \phi_g}_{\coloneqq \frac{1}{\keff}F_d\phi}
   \qquad \text{in }\Omega,\quad \forall i \in \llbracket 1, N \rrbracket,
 \end{equation}
-where $D$ is a common effective diffusivity for all transported precursor species\footnote{For the \ac{MSFR}, for instance, molecular diffusivities of the precursor species are expected to be small compared with turbulent diffusivity and are therefore neglected \cite{Aufiero2014BetaEff}; accordingly, $D$ represents turbulent mixing, rather than a species-dependent molecular coefficient.} and $u$ is the velocity of the liquid fuel.
-Incompressibility of the fuel salt is also assumed in $\Omega$ $\pqty{\div u = 0}$.
-Since we consider the whole fuel salt circuit, \Cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors} are completed by periodic boundary conditions for all variables.
-The cross sections and diffusion coefficients above are taken as functions of the salt temperature $T$.
-Together, \Cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors} with their periodic boundary conditions constitute the stationary (critical) neutronics problem, which is solved as a generalized eigenvalue problem for the fundamental eigenvalue $\keff$ and composed eigenvector $\varphi$:
-\begin{align}\label{eq:1D_MSR_matrix_form}
-  \underbrace{\begin{bmatrix}
-      L - H & -S_d \\
-      0     & B
-    \end{bmatrix}}_{\coloneqq A}
-  \underbrace{\begin{bmatrix}
-      \phi \\
-      c
-    \end{bmatrix}}_{\coloneqq \varphi}
-  = \frac{1}{\keff}
-  \underbrace{\begin{bmatrix}
-      F_p & 0 \\
-      F_d & 0
-    \end{bmatrix}}_{\coloneqq F}
-  \underbrace{\begin{bmatrix}
-      \phi \\
-      c
-    \end{bmatrix}}_{\varphi}
-  .
-\end{align}
-We suppose that \Cref{eq:1D_MSR_matrix_form} admits a unique fundamental eigenvalue $\keff$ and associated eigenvector $\varphi$, defined up to a multiplicative constant and also periodic in $\Omega$.
-We then impose a normalisation condition to fix this constant. To do so, let us first define the local fission power density $p_\text{fis}$ in $\Omega$:
+Here $D$ denotes the effective precursor diffusivity $D_c$ of \cref{subsec:background-precursor-transport}, and $u$ is the prescribed incompressible salt velocity. All fields are periodic on the loop, and the nuclear coefficients depend on the local temperature $T$. With the block operators $A$ and $F$ defined in \cref{eq:background-coupled-neutron-operators}, the combined problem reads
+\begin{equation}\label{eq:1D_MSR_matrix_form}
+  A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi,
+  \qquad \varphi=(\phi,c).
+\end{equation}
+At fixed $T$ and $u$, we assume a unique fundamental eigenvalue and an eigenvector defined up to a multiplicative constant. We use the fission-power normalisation of \cref{eq:background-power-normalisation}, recalling
 \begin{equation}\label{eq:local_fission_power_density}
   p_\text{fis}\pqty{\phi} = \sum_{g=1}^{G} \pqty{\kappa\Sigma_f}^g \phi_g,
 \end{equation}
-where, for each $g\in\bb{1,G}$, $\kappa^g$ is the energy released per fission in group $g$. This then allows us to impose the total fission power $P_\text{fis}$ in the system:
+where $\kappa^g$ is the recoverable energy per fission. The prescribed total fission power $P_\text{fis}$ fixes the amplitude through
 \begin{equation}\label{eq:1D_MSR_power_constraint}
   \int_{\Omega} p_\text{fis}\pqty{\phi}\pqty{x} \dd{x} \equiv P_\text{fis}.
 \end{equation}
 
 \subsection{Decay heat model}
-In practice, a part of the fission power is actually temporarily ``stored'' by radioactive species called \acp{DHP}, which then release it later upon their radioactive decay. Since these species are transported by the fuel salt, $N_h$ balance equations are added for the decay heat concentrations $d = \pqty{d_i}_{i=1,\dots,N_h}$ of \ac{DHP} groups in $\Omega$:
+We retain the transported energy inventories $d=(d_i)_{i=1,\dots,N_h}$ defined in \cref{subsec:background-heat-transport}, taking $D_h=D_c=D$. The stationary form of \cref{eq:background-decay-heat-transport} defines the operators $B_h$ and $F_h$ needed below:
 \begin{equation}\label{eq:decay_heat_balance}
   \underbrace{-\div\pqty{D\grad{d_i}} + u\cdot\grad{d_i} + \lambda^h_i d_i}_{\coloneqq B_hd} = \underbrace{\beta^h_i p_\text{fis}\pqty{\phi}}_{\coloneqq F_h\phi}
   \qquad \text{in }\Omega,\quad \forall i \in \bb{1,N_h},
 \end{equation}
-where we recall that $D$ is the common effective diffusivity defined above, whereas $\lambda^h_i$ is the decay constant of the $i$-th \ac{DHP} group and $\beta^h_i$ is the fraction of fission power released by the $i$-th \ac{DHP} group; $d$ is also periodic in $\Omega$.
-The actual local power density is then
+Here $\lambda_i^h$ and $\beta_i^h$ are the decay constant and energy fraction of group $i$, respectively; $d_i$ has units of \si{\joule\per\cubic\metre} and is periodic on the loop. In this chapter, we denote the heat source $q_\mathrm{heat}$ of \cref{eq:background-heat-source} by $p$:
 \begin{equation}\label{eq:local_power_density}
   p\pqty{x} = \pqty{1-\sum_{i=1}^{N_h}\beta^h_i}p_\text{fis}\pqty{\phi}\pqty{x} + \sum_{i=1}^{N_h} \lambda^h_i d_i\pqty{x}.
 \end{equation}
 
 \subsection{Thermal hydraulics model}
-A constant section 1D model is used for the thermal hydraulics. On the 1D domain $\Omega$ defined in \cref{eq:1D_MSR_domain}, incompressibility reads $\div u = \dv{u}{x} = 0$ and therefore the velocity $u$ is constant along the whole circuit.
-Since the pressure is not needed here, the momentum equation is not considered. Using a simple heat exchanger model, an enthalpy balance for a molten salt flowing in a 1D pipe gives an equation for the temperature $T$ in $\Omega$:
-\begin{equation}
-  -\div\pqty{k\grad T} + \rho u\cdot\grad\pqty{c_p T} = p - H\pqty{T - T_\text{HX}}
-  \qquad \text{in }\Omega,
-\end{equation}
-where $k$ is the thermal conductivity, $\rho$ is the density, $c_p$ is the specific heat capacity, $H$ is the heat transfer coefficient, $T_\text{HX}$ is the temperature of the heat exchanger, and $p$ is the local power density defined in \cref{eq:local_power_density}.
-Rearranging, we have
+The loop has constant cross-sectional area, so incompressibility gives $\dv{u}{x}=0$. Its uniform velocity is prescribed rather than obtained from a momentum balance; pressure is therefore not an unknown of this model. We take constant thermal conductivity $k$, density $\rho$ and specific heat capacity $c_p$. Writing $H$ for the volumetric heat-transfer coefficient $\gamma$ of \cref{eq:background-volumetric-sink}, the stationary temperature equation \cref{eq:background-temperature-equation} becomes
 \begin{equation}\label{eq:energy_conservation}
   \underbrace{-\div\pqty{k\grad T} + \rho u\cdot\grad\pqty{c_p T} + HT}_{\coloneqq \Theta T} = p + H\pqty{T_\text{HX}}
   \qquad \text{in }\Omega.
 \end{equation}
-If $k$, $\rho$ or $c_p$ were functions of $T$, additional nonlinearities would appear. In the thermal balance used here, however, all three coefficients are considered constant.
+The temperature $T$ is periodic, and $T_\text{HX}$ is the prescribed exchanger temperature. Here $p$ is the local heat source of \cref{eq:local_power_density}, not the fluid pressure.
 
-The coupling between the neutronics and the thermal hydraulics is two-way, as summarized in \cref{fig:1D_MSR_coupling}:
-\begin{itemize}
-  \item $\mathcal{N}\to\mathcal{TH}$: The local power density $p\pqty{x}$ given by \Cref{eq:local_power_density} and calculated via \Cref{eq:1D_MSR_matrix_form,eq:1D_MSR_power_constraint,eq:decay_heat_balance} is imposed as a source term in \Cref{eq:energy_conservation}.
-  \item $\mathcal{TH}\to\mathcal{N}$: The temperature $T$ calculated in \Cref{eq:energy_conservation} is used to modify the nuclear data (diffusion coefficients and cross sections) in \Cref{eq:1D_MSR_matrix_form,eq:1D_MSR_power_constraint,eq:decay_heat_balance,eq:local_power_density} via several possible feedback laws, depending on the specific case. In practice, a linear temperature dependence is introduced in \cref{subsubsec:MSFR_data,eq:temperature_dependence}.
-\end{itemize}
+Since $u$ is prescribed, the feedback described in \cref{subsec:background-feedback} closes here through temperature alone: the heat source determines $T$, which updates the nuclear coefficients. The chosen temperature law is specified with the application data in \cref{subsubsec:MSFR_data,eq:temperature_dependence}. \Cref{fig:1D_MSR_coupling} summarises the resulting loop model, including the separate decay-heat block.
 
 \begin{figure}[htbp]
   \centering

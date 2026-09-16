@@ -19,7 +19,7 @@ This gives a Reynolds number $\Rey=40$ for the reference (laminar) flow. Results
     \label{fig:cnrs-cavity}
 \end{figure}
 
-The neutronics problem uses six energy groups and eight \ac{DNP} groups. A void boundary condition for the neutron fluxes is imposed on $\partial\Omega$, which in the diffusion approximation becomes the Robin boundary condition (\cite{reuss_neutron_2008})
+The neutronics problem uses six energy groups and eight \ac{DNP} groups. We use the vacuum-boundary approximation discussed in \cref{subsec:background-neutron-balance}, taking the Robin condition
 \begin{equation}\label{eq:cnrs-neutron-vacuum}
     J_g^- = \frac{1}{4}\phi_g + \frac{D^g}{2}\pdv{\phi_g}{n} = 0 \quad \forall g\in\bb{1,6},
 \end{equation}
@@ -28,7 +28,7 @@ The impermeability of the cavity walls imposed for the \ac{DNP} balance equation
 \begin{equation}\label{eq:cnrs-dnp-impermeable}
     -D\pdv{c_i}{n} = 0 \quad \forall i\in\bb{1,8}.
 \end{equation}
-A uniform coefficient $\gamma = \SI{1E6}{\watt\per\cubic\metre\per\kelvin}$ is prescribed for the volumetric heat exchanger model introduced in \cref{eq:volumetric-heat-sink}. The cavity walls are adiabatic, i.e. the energy equation is completed by the boundary condition
+A uniform coefficient $\gamma = \SI{1E6}{\watt\per\cubic\metre\per\kelvin}$ is prescribed for the volumetric heat exchanger model introduced in \cref{eq:background-volumetric-sink}. The cavity walls are adiabatic, i.e. the energy equation is completed by the boundary condition
 \begin{equation}\label{eq:cnrs-adiabatic-boundary}
     -k\pdv{T}{n}=0 \qquad \text{on } \partial\Omega.
 \end{equation}

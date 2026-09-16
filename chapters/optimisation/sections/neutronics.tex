@@ -1,12 +1,12 @@
 \section{Sensitivity Analysis of Neutron Diffusion Problems}\label{sec:opti_neutronics}
 
-This section treats the sensitivity analysis of a diffusion problem with respect to the coefficients of the problem. We first consider the case of a source problem, and then that of a critical problem.
+This section applies the sensitivity framework to two stationary, one-group specialisations of the neutron balance introduced in \cref{subsec:background-neutron-balance,subsec:background-criticality}: a source problem and a criticality eigenproblem. The material coefficients are prescribed, without thermal feedback, so that the role of the state constraint and its adjoint can be studied separately.
 We first write the problems (and the operators) in their strong form for readability, but we then systematically use the variational approach introduced in \cref{sec:variational_formulations} combined with the Lagrangian framework introduced in \cref{sec:sensitivity_design_parameters} to work on the sensitivity problems.
 
 \subsection{Source problem}
 
 Let $\Omega \subset \mathbb{R}^d$ be a regular bounded open set. We denote by $\nabla$ the spatial gradient operator and by $\div$ the divergence operator with respect to $x\in\Omega$.
-We consider the following diffusion problem:
+With neutron production represented by a prescribed source $S$, the stationary form of \cref{eq:background-single-speed-balance,eq:background-fick-law} becomes
 \begin{equation}\label{eq:neutro_pb}
   \begin{aligned}
     -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi & = S & \text{in } \Omega,         \\
@@ -188,7 +188,7 @@ We may introduce the adjoint operator $\mathcal{H}^*$ associated to the adjoint 
 
 \subsection{Critical problem}
 
-Let us introduce the criticality problem
+For immobile fuel, eliminating the stationary precursor concentrations as in \cref{subsec:background-criticality} gives the one-group criticality problem
 \begin{equation}\label{eq:neutro_pb_crit}
   \begin{aligned}
     -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi
@@ -198,7 +198,7 @@ Let us introduce the criticality problem
          &                                             & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-where $\pqty{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair (or equivalently first eigenpair or dominant eigenpair), with $\phi \neq 0$. We introduce the operators
+where $\pqty{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair, with $\phi \neq 0$, $\Sigma_f$ is the macroscopic fission cross-section and $\nu$ is the mean neutron yield per fission. We introduce the operators
 \begin{align}
   \mathcal{H}\pqty{\phi} & = -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi, \\
   \mathcal{F}\pqty{\phi} & = \nu\Sigma_f\phi.

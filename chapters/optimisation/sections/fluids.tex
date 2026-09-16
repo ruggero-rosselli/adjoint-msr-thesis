@@ -1,6 +1,6 @@
 \section{Sensitivity Analysis of Fluid Mechanics Problems}\label{sec:opti_fluids}
 
-In this section, we show how to apply the adjoint sensitivity analysis procedure to a steady-state fluid mechanics problem.
+In this section, we apply the adjoint sensitivity analysis procedure to stationary forms of the momentum and mass balances introduced in \cref{subsec:background-conservation-laws}, without thermal coupling.
 First, we consider the simple enough but representative case of the lid-driven cavity problem, which is a classical benchmark for numerical methods in fluid mechanics. In it, a fluid is contained in a square (if in 2D) or cubic (if in 3D) cavity, and its flow is driven by the motion of the lid. We wish to calculate the sensitivity of a functional to the problem parameters (for instance, the fluid properties) and in particular to the prescribed lid velocity, which appears as an inhomogeneous Dirichlet boundary condition. First, we solve a simplified Stokes problem. Then, we generalise to the full incompressible Navier-Stokes equations with mixed boundary conditions.
 
 \input{chapters/optimisation/sections/fluids/stokes}
