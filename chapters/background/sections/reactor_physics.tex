@@ -1,9 +1,9 @@
 \section{Coupled Physics of Circulating-Fuel Reactors}
 \label{sec:background-reactor-physics}
 
-In a circulating-fuel reactor, the liquid in which fission occurs also carries heat and radioactive fission products through the system. The neutron population determines their production, while the flow determines where they are transported before releasing neutrons or heat. We therefore need balances for neutrons, radioactive inventories, mass, momentum and energy, together with the material laws that connect them.
+In a circulating-fuel reactor, the liquid in which fission occurs also carries heat and radioactive fission products through the system. The neutron population determines their production, while the flow determines where they are transported before releasing neutrons or heat. We therefore need balances for neutrons, radioactive isotopes, mass, momentum and energy, together with the material laws that connect them.
 
-We develop these balances for a single liquid phase, with fixed fuel composition apart from the precursor inventories being followed. Long-term depletion, chemical processing and exchanges with a gas phase are outside this model. The spatial domain is denoted by $\Omega$, position by $x$ and time by $t$; where the fuel circuit is truncated, its omitted parts must be represented through boundary data. The presentation follows the fields needed in the subsequent chapters: neutron flux and precursors first, then velocity and temperature, and finally the stationary coupled calculation.
+We develop these balances for a single liquid phase, with fixed fuel composition: long-term depletion, chemical processing and exchanges with a gas phase are neglected in this model, but the precursor inventories are tracked. The spatial domain is denoted by $\Omega$, position by $x$ and time by $t$. If the fuel circuit is truncated, its omitted parts must be represented through boundary data. We first present the governing equations for the neutron fluxes and precursor concentrations, then velocity and temperature, and finally the stationary coupled calculation.
 
 \input{chapters/background/sections/reactor_physics/neutronics}
 \input{chapters/background/sections/reactor_physics/precursors}

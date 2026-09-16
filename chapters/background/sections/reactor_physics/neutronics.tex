@@ -1,19 +1,20 @@
 \subsection{Neutron Balance and the Diffusion Approximation}
 \label{subsec:background-neutron-balance}
 
-A neutron travelling through matter may scatter, be captured or induce fission. Scattering changes its direction and can change its energy; capture removes it from the neutron population; fission absorbs the incident neutron and produces new neutrons. Predicting the rate of these events requires both a description of the neutron population and data on its interactions with the medium~\cite[chs.~2--3]{reuss_neutron_2008}.
+A neutron travelling through matter may scatter, be captured or induce fission. Scattering onto the medium consituents changes its direction and energy; capture removes it from the neutron population; fission absorbs the incident neutron and produces new neutrons. Predicting the rate of these events requires both a description of the neutron population and data on its interactions with the medium~\cite[chs.~2--3]{reuss_neutron_2008}.
 
-For neutrons travelling at a single speed $v$, the \emph{scalar neutron flux} is $\phi = v n_n$, where $n_n$ is the number of neutrons per unit volume. Its units are \si{\neutron\per\square\metre\per\second}. The flux measures the total neutron path length travelled per unit volume and time, including all directions of motion. Thus, two equal populations travelling in opposite directions contribute to the scalar flux even though their net transport vanishes.
+For neutrons travelling at a single speed $v$, the \emph{scalar neutron flux} is $\phi = v n$, where $n$ is the number of neutrons per unit volume. Its units are \si{\neutron\per\square\metre\per\second}. The flux measures the total neutron path length travelled per unit volume and time, including all directions of motion.
+% Thus, two equal populations travelling in opposite directions contribute to the scalar flux even though their net transport vanishes.
 
-The microscopic cross-section $\sigma_{r,a}$ characterises the interaction of a neutron with a nuclide $a$ through reaction $r$. It has the dimensions of an area. Multiplying by the number density $N_a$ of that nuclide and summing over the constituents gives the macroscopic cross-section and the corresponding reaction rate density:
+The microscopic cross-section $\sigma_{r,a}$ characterises the interaction of a neutron with a nuclide $a$ through reaction $r$, and has the dimensions of an area. Multiplying by the number density $N_a$ of that nuclide and summing over the constituents gives the macroscopic cross-section and the corresponding reaction rate density:
 \begin{equation}\label{eq:background-reaction-rate}
     \Sigma_r = \sum_a N_a\sigma_{r,a},
     \qquad
-    R_r = \Sigma_r\phi.
+    R_r = \Sigma_r\phi,
 \end{equation}
-The dimensions of $\Sigma_r$ are inverse length, while $R_r$ counts reactions per unit volume and time. Cross-sections depend on neutron energy. In particular, the relative probabilities of scattering, capture and fission can differ considerably between thermal and fast neutrons. A single-speed description is therefore useful for introducing the balance, but a reactor calculation generally needs to retain some energy dependence.
+where $\Sigma_r$ has dimensions of inverse length and $R_r$ counts reactions per unit volume and time. Cross-sections also greatly depend on neutron energy. In particular, the relative probabilities of scattering, capture and fission can differ considerably between thermal and fast neutrons. Here, we retain for simplicity a one energy group or monoenergetic description, which is useful for introducing the neutron balance.
 
-Let $\mathbf{J}$ denote the neutron current: its component normal to a surface is the net number of neutrons crossing that surface per unit area and time. For a single-speed population in which scattering conserves neutron number, the local balance reads
+Let $\mathbf{J}$ denote the neutron current: its component normal to a surface is the net number of neutrons crossing that surface per unit area and time. For a monoenergetic population, the local balance reads
 \begin{equation}\label{eq:background-single-speed-balance}
     \frac{1}{v}\pdv{\phi}{t}
     + \div\mathbf{J}
@@ -22,11 +23,12 @@ Let $\mathbf{J}$ denote the neutron current: its component normal to a surface i
 \end{equation}
 where $\Sigma_a$ accounts for absorption, including the neutron consumed in fission, and $S$ includes fission production and any external source. The divergence of the current measures net leakage from a small volume. Scattering does not appear as a loss because the scattered neutron remains in the population, although it strongly influences the current.
 
-The balance alone does not determine both $\phi$ and $\mathbf{J}$. Neutron transport theory retains the distribution of neutron directions and supplies the additional information. The diffusion approximation instead closes the balance through Fick's law,
+The balance alone does not determine both $\phi$ and $\mathbf{J}$. Neutron transport theory retains the distribution of neutron directions and supplies the additional information. The diffusion approximation instead closes the balance through Fick's law:
 \begin{equation}\label{eq:background-fick-law}
     \mathbf{J} = -D\grad\phi,
 \end{equation}
-meaning that, on balance, neutrons migrate from regions of higher scalar flux towards regions of lower scalar flux. Repeated scattering tends to reduce directional differences in the neutron population, making this approximation useful when the flux varies slowly over a transport mean free path. In the simplest one-speed description, $D \simeq 1/(3\Sigma_\mathrm{tr})$, where the transport cross-section $\Sigma_\mathrm{tr}$ includes absorption and weights scattering according to how much it changes the neutron direction: small deflections contribute less than large deflections. The neutron diffusion coefficient has units of length; it is the product $vD$ that has the units of a diffusivity in an equation for neutron number density~\cite[ch.~5]{reuss_neutron_2008}.
+meaning that, on balance, neutrons migrate from regions of higher scalar flux towards regions of lower scalar flux.
+Repeated scattering tends to reduce directional differences in the neutron population, making this approximation useful when the flux varies slowly over a transport mean free path. In the simplest one-speed description, $D \simeq 1/(3\Sigma_\mathrm{tr})$, where the transport cross-section $\Sigma_\mathrm{tr}$ includes absorption and weights scattering according to how much it changes the neutron direction: small deflections contribute less than large deflections. The neutron diffusion coefficient $D$ has units of length (whereas it is the product $vD$ that has the units of a diffusivity in an equation for neutron number density $n$)~\cite[ch.~5]{reuss_neutron_2008}.
 
 Diffusion becomes less reliable where the angular distribution is strongly anisotropic, for example near a vacuum boundary, a strong absorber or a weakly scattering region. Sharp material changes may also require a more detailed treatment. These limitations concern the physical approximation and remain even when the diffusion equation is solved accurately.
 
