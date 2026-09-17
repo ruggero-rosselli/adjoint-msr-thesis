@@ -198,6 +198,16 @@ data, boundary conditions, numerical methods and adjoint derivations remain in
 their application chapters. The shared density-feedback laws and core coupling
 figure have been moved from Chapter 5 into Section 2.2.5.
 
+**Diffusion notation, 17 September 2026.** Use \(D^{\mathrm n}\) for the
+one-speed neutron diffusion coefficient, \(D^g\) for its multigroup counterpart,
+and \(D\) for the common effective diffusivity of DNP and DHP groups within a
+given medium. The neutron coefficients have units of length; precursor
+diffusivity has units of area per time. Equal precursor diffusivities are a
+modelling assumption, motivated when turbulent mixing dominates molecular
+transport. `Fiorina2014Transient`, Section 3.2, uses the same turbulent Schmidt
+number (0.85) for DNP transport and the decay-heat groups in its Eq. (1).
+This motivation does not make the laminar cavity benchmark a turbulent model.
+
 #### 2.2.1 Neutron balance and the diffusion approximation — about 2 pages
 
 Introduce neutron population, scalar flux, microscopic/macroscopic cross-sections,
@@ -216,7 +226,7 @@ Introduce production, decay and transport together:
 
 \[
 \partial_t c_i+\nabla\cdot(u c_i)
--\nabla\cdot(D_c\nabla c_i)+\lambda_i c_i
+-\nabla\cdot(D\nabla c_i)+\lambda_i c_i
 =\beta_i\mathcal Q_f(\phi).
 \]
 
@@ -267,7 +277,7 @@ Distinguish energy attributed to fission from heat deposited locally. Introduce
 transported decay-heat groups using the Chapter 4 energy-inventory convention:
 
 \[
-\partial_t d_i+\nabla\cdot(u d_i)-\nabla\cdot(D_h\nabla d_i)
+\partial_t d_i+\nabla\cdot(u d_i)-\nabla\cdot(D\nabla d_i)
 +\lambda_i^h d_i=\beta_i^h p_{\mathrm{fis}},
 \qquad
 q_{\mathrm{heat}}=(1-\textstyle\sum_i\beta_i^h)p_{\mathrm{fis}}

@@ -30,7 +30,7 @@ The notation follows \cref{subsec:background-neutron-balance}: $D^g$ is the neut
   \underbrace{-\div\pqty{D\grad{c_i}} + u\cdot\grad{c_i} + \lambda_i c_i}_{\coloneqq Bc} = \underbrace{\beta_i \sum_{g=1}^{G} \frac{\pqty{\nu\Sigma_f}^g}{\keff} \phi_g}_{\coloneqq \frac{1}{\keff}F_d\phi}
   \qquad \text{in }\Omega,\quad \forall i \in \llbracket 1, N \rrbracket,
 \end{equation}
-Here $D$ denotes the effective precursor diffusivity $D_c$ of \cref{subsec:background-precursor-transport}, and $u$ is the prescribed incompressible salt velocity. All fields are periodic on the loop, and the nuclear coefficients depend on the local temperature $T$. With the block operators $A$ and $F$ defined in \cref{eq:background-coupled-neutron-operators}, the combined problem reads
+Here $D$ is the common effective precursor diffusivity defined in \cref{subsec:background-precursor-transport}, and $u$ is the prescribed incompressible salt velocity. All fields are periodic on the loop, and the nuclear coefficients depend on the local temperature $T$. With the block operators $A$ and $F$ defined in \cref{eq:background-coupled-neutron-operators}, the combined problem reads
 \begin{equation}\label{eq:1D_MSR_matrix_form}
   A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi,
   \qquad \varphi=(\phi,c).
@@ -45,7 +45,7 @@ where $\kappa^g$ is the recoverable energy per fission. The prescribed total fis
 \end{equation}
 
 \subsection{Decay heat model}
-We retain the transported energy inventories $d=(d_i)_{i=1,\dots,N_h}$ defined in \cref{subsec:background-heat-transport}, taking $D_h=D_c=D$. The stationary form of \cref{eq:background-decay-heat-transport} defines the operators $B_h$ and $F_h$ needed below:
+We retain the transported energy inventories $d=(d_i)_{i=1,\dots,N_h}$ defined in \cref{subsec:background-heat-transport}, with the same effective diffusivity $D$ as for the \acp{DNP}. The stationary form of \cref{eq:background-decay-heat-transport} defines the operators $B_h$ and $F_h$ needed below:
 \begin{equation}\label{eq:decay_heat_balance}
   \underbrace{-\div\pqty{D\grad{d_i}} + u\cdot\grad{d_i} + \lambda^h_i d_i}_{\coloneqq B_hd} = \underbrace{\beta^h_i p_\text{fis}\pqty{\phi}}_{\coloneqq F_h\phi}
   \qquad \text{in }\Omega,\quad \forall i \in \bb{1,N_h},

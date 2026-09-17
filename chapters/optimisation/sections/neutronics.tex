@@ -9,21 +9,21 @@ Let $\Omega \subset \mathbb{R}^d$ be a regular bounded open set. We denote by $\
 With neutron production represented by a prescribed source $S$, the stationary form of \cref{eq:background-single-speed-balance,eq:background-fick-law} becomes
 \begin{equation}\label{eq:neutro_pb}
   \begin{aligned}
-    -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi & = S & \text{in } \Omega,         \\
+    -\div\pqty{D^{\mathrm n}\nabla{\phi}} + \Sigma_a\phi & = S & \text{in } \Omega,         \\
     \phi                                     & = 0 & \text{on } \partial\Omega,
   \end{aligned}
 \end{equation}
-where $S\in L^2\pqty{\Omega}$ is the neutron source, $\Sigma_a\in L^\infty\pqty{\Omega}$ is the macroscopic absorption cross-section and satisfies $\Sigma_a\geq 0$ almost everywhere, and $D\in L^\infty\pqty{\Omega}$ is the diffusion coefficient and satisfies $D\geq D_0>0$ almost everywhere.
+where $S\in L^2\pqty{\Omega}$ is the neutron source, $\Sigma_a\in L^\infty\pqty{\Omega}$ is the macroscopic absorption cross-section and satisfies $\Sigma_a\geq 0$ almost everywhere, and $D^{\mathrm n}\in L^\infty\pqty{\Omega}$ is the diffusion coefficient and satisfies $D^{\mathrm n}\geq D^{\mathrm n}_0>0$ almost everywhere.
 We may formally define the differential operator associated with \cref{eq:neutro_pb} by
 \begin{equation}
-  \mathcal{H}\pqty{\phi} = -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi.
+  \mathcal{H}\pqty{\phi} = -\div\pqty{D^{\mathrm n}\nabla{\phi}} + \Sigma_a\phi.
 \end{equation}
 For functions $\phi\in H^1_0\pqty{\Omega}$, this expression is understood in the weak sense, through the variational form below, which is obtained by multiplying the first equation in \cref{eq:neutro_pb} by a test function $\psi$ and integrating over $\Omega$.
 
 \begin{problem}[Source diffusion]\label{prob:neutro_var}
 Find $\phi \in H^1_0\pqty{\Omega}$ such that
 \begin{equation}\label{eq:neutro_var}
-  \int_{\Omega} D \nabla{\phi}\cdot\nabla{\psi} \dd{x}
+  \int_{\Omega} D^{\mathrm n} \nabla{\phi}\cdot\nabla{\psi} \dd{x}
   + \int_{\Omega} \Sigma_a \phi \psi \dd{x}
   = \int_{\Omega} S\psi \dd{x}
   \quad \forall \psi \in H^1_0\pqty{\Omega},
@@ -33,11 +33,11 @@ where $H^1_0\pqty{\Omega}$ is given by \cref{eq:H1_0}.
 
 Under these assumptions, there exists a unique solution $\phi\in H^1_0\pqty{\Omega}$ to \cref{eq:neutro_var} by \cref{thm:lax_milgram}.
 
-Suppose now that the coefficients $D$, $\Sigma_a$, and $S$ depend on a generic function $\alpha\colon\Omega\to\mathbb{R}$,
-which we call the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}. For instance, $\alpha$ may represent the fuel enrichment distribution in the fissile medium, which is indeed a function of space. We can however play with different types of design variables. If we desire, for instance, $\alpha$ may also identify the vector of problem parameters themselves $\alpha\pqty{x} = \pqty{D\pqty{x},\Sigma_a\pqty{x},S\pqty{x}}$, if they are given functions. Furthermore, considering $\alpha$, or its components, uniform in space, leads to scalar parameters. All these different variables are admissible under this same framework, and the sensitivity analysis problem that follows covers all these cases.
+Suppose now that the coefficients $D^{\mathrm n}$, $\Sigma_a$, and $S$ depend on a generic function $\alpha\colon\Omega\to\mathbb{R}$,
+which we call the \emph{optimisation} or \textit{design variable}, as we previously defined in \cref{sec:sensitivity_design_parameters}. For instance, $\alpha$ may represent the fuel enrichment distribution in the fissile medium, which is indeed a function of space. We can however play with different types of design variables. If we desire, for instance, $\alpha$ may also identify the vector of problem parameters themselves $\alpha\pqty{x} = \pqty{D^{\mathrm n}\pqty{x},\Sigma_a\pqty{x},S\pqty{x}}$, if they are given functions. Furthermore, considering $\alpha$, or its components, uniform in space, leads to scalar parameters. All these different variables are admissible under this same framework, and the sensitivity analysis problem that follows covers all these cases.
 
 \begin{problem}[Sensitivity analysis of the source diffusion problem]\label{prob:neutro_source_sensitivity}
-Given an admissible design variable $\alpha\in\mathcal{A}$, let $\phi_\alpha$ be the solution to \cref{eq:neutro_var}, with coefficients $D\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and source $S\pqty{\alpha}$. The objective is to compute the derivative of the map
+Given an admissible design variable $\alpha\in\mathcal{A}$, let $\phi_\alpha$ be the solution to \cref{eq:neutro_var}, with coefficients $D^{\mathrm n}\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and source $S\pqty{\alpha}$. The objective is to compute the derivative of the map
 \begin{equation}\label{eq:neutro_source_reduced_objective}
   \mathcal{J} : \mathcal{A} \to \mathbb{R},
   \qquad
@@ -64,7 +64,7 @@ Clearly, since $\phi_\alpha$ is the solution to \cref{eq:neutro_var}, it indirec
 Following \cref{eq:parametrised_constraint}, we introduce the residual $F\pqty{\alpha,\phi}$ defined by
 \begin{equation}\label{eq:neutro_residual}
   \sprod{F\pqty{\alpha,\phi}}{\psi}
-  = \int_{\Omega} D\pqty{\alpha} \nabla{\phi}\cdot\nabla{\psi} \dd{x}
+  = \int_{\Omega} D^{\mathrm n}\pqty{\alpha} \nabla{\phi}\cdot\nabla{\psi} \dd{x}
   + \int_{\Omega} \Sigma_a\pqty{\alpha} \phi \psi \dd{x}
   - \int_{\Omega} S\pqty{\alpha}\psi \dd{x}
   \quad \forall \psi\in H^1_0\pqty{\Omega}.
@@ -81,7 +81,7 @@ As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce a Lagrangian
      & = J\pqty{\alpha,\hat{\phi}} + \sprod{F\pqty{\alpha,\hat{\phi}}}{\hat{p}} \\
      & = \int_\Omega j\pqty{\alpha,\hat{\phi}} \dd{x}
     + \int_\Omega \pqty{
-      D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
+      D^{\mathrm n}\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
       + \Sigma_a\pqty{\alpha}\hat{\phi}\hat{p}
       - S\pqty{\alpha}\hat{p}
     } \dd{x},
@@ -104,7 +104,7 @@ Following \cref{eq:adjoint_equation_infinite_dim}, we find the adjoint state by 
     \int_\Omega \pdv{j}{\phi}\pqty{\alpha,\phi}\psi \dd{x}
     + \int_\Omega
     \pqty{
-      D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
+      D^{\mathrm n}\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
       + \Sigma_a\pqty{\alpha}\psi p
     }
     \dd{x}                                          \\
@@ -114,13 +114,13 @@ Following \cref{eq:adjoint_equation_infinite_dim}, we find the adjoint state by 
 Note that \cref{eq:neutro_adjoint_var} is a variational formulation of the adjoint problem.
 If we wish to recover a strong formulation, we can integrate the diffusion term by parts, which gives
 \begin{equation}
-  \int_\Omega D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p} \dd{x} = \int_{\partial\Omega} D\pqty{\alpha}\pdv{p}{n} \psi \dd{s} - \int_\Omega \div\pqty{D\pqty{\alpha}\nabla{p}} \psi \dd{x}
+  \int_\Omega D^{\mathrm n}\pqty{\alpha}\nabla{\psi}\cdot\nabla{p} \dd{x} = \int_{\partial\Omega} D^{\mathrm n}\pqty{\alpha}\pdv{p}{n} \psi \dd{s} - \int_\Omega \div\pqty{D^{\mathrm n}\pqty{\alpha}\nabla{p}} \psi \dd{x}
 \end{equation}
 where $\pdv{p}{n} = \nabla{p} \cdot n$ is the normal derivative of $p$ on the boundary $\partial\Omega$.
 By construction, $\eval{\psi}_{\partial\Omega} = 0$ since $\psi\in H^1_0\pqty{\Omega}$, hence the boundary term vanishes and we obtain the following strong formulation of the adjoint problem:
 \begin{equation}\label{eq:neutro_adjoint_strong}
   \begin{aligned}
-    -\div\pqty{D\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p
+    -\div\pqty{D^{\mathrm n}\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p
       & = -\pdv{j}{\phi}\pqty{\alpha,\phi}
       &                                    & \text{in } \Omega,         \\
     p & = 0
@@ -135,11 +135,11 @@ While useful to visualise, let us note that \cref{eq:neutro_adjoint_strong} requ
 
 We may introduce the adjoint operator $\mathcal{H}^*$ associated to the adjoint problem \cref{eq:neutro_adjoint_strong} by
 \begin{equation}
-  \mathcal{H}^*\pqty{p} = -\div\pqty{D\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p.
+  \mathcal{H}^*\pqty{p} = -\div\pqty{D^{\mathrm n}\pqty{\alpha}\nabla{p}} + \Sigma_a\pqty{\alpha} p.
 \end{equation}
 
 \begin{remark}
-  Since \cref{eq:neutro_pb} is a linear problem, the adjoint operator $\mathcal{H}^*$ is independent of the solution of the direct problem $\phi$, which disappears entirely when calculating \cref{eq:neutro_adjoint_var}. Furthermore, in this simple case, $D\pqty{\alpha}$ is a scalar (or more generally a symmetric positive definite matrix), hence the operator $\mathcal{H}$ is self-adjoint, i.e. $\mathcal{H}^* = \mathcal{H}$.
+  Since \cref{eq:neutro_pb} is a linear problem, the adjoint operator $\mathcal{H}^*$ is independent of the solution of the direct problem $\phi$, which disappears entirely when calculating \cref{eq:neutro_adjoint_var}. Furthermore, in this simple case, $D^{\mathrm n}\pqty{\alpha}$ is a scalar (or more generally a symmetric positive definite matrix), hence the operator $\mathcal{H}$ is self-adjoint, i.e. $\mathcal{H}^* = \mathcal{H}$.
 \end{remark}
 
 \begin{theorem}\label{thm:neutro_gradient}
@@ -148,7 +148,7 @@ We may introduce the adjoint operator $\mathcal{H}^*$ associated to the adjoint 
     \mathcal{J}'\pqty{\alpha}
     =
     \pdv{j}{\alpha}
-    + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
+    + \pqty{D^{\mathrm n}}'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
     + \Sigma_a'\pqty{\alpha}\phi p
     - S'\pqty{\alpha}p.
   \end{equation}
@@ -180,7 +180,7 @@ We may introduce the adjoint operator $\mathcal{H}^*$ associated to the adjoint 
     \mathcal{J}'\pqty{\alpha}
     = \pdv{\mathcal{L}}{\alpha}\pqty{\alpha,\phi,p}
     = \pdv{j}{\alpha}
-    + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
+    + \pqty{D^{\mathrm n}}'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
     + \Sigma_a'\pqty{\alpha}\phi p
     - S'\pqty{\alpha}p.
   \end{equation}
@@ -191,7 +191,7 @@ We may introduce the adjoint operator $\mathcal{H}^*$ associated to the adjoint 
 For immobile fuel, eliminating the stationary precursor concentrations as in \cref{subsec:background-criticality} gives the one-group criticality problem
 \begin{equation}\label{eq:neutro_pb_crit}
   \begin{aligned}
-    -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi
+    -\div\pqty{D^{\mathrm n}\nabla{\phi}} + \Sigma_a\phi
          & = \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\phi
          &                                             & \text{in } \Omega,         \\
     \phi & = 0
@@ -200,7 +200,7 @@ For immobile fuel, eliminating the stationary precursor concentrations as in \cr
 \end{equation}
 where $\pqty{k_{\mathrm{eff}},\phi}$ is the fundamental eigenpair, with $\phi \neq 0$, $\Sigma_f$ is the macroscopic fission cross-section and $\nu$ is the mean neutron yield per fission. We introduce the operators
 \begin{align}
-  \mathcal{H}\pqty{\phi} & = -\div\pqty{D\nabla{\phi}} + \Sigma_a\phi, \\
+  \mathcal{H}\pqty{\phi} & = -\div\pqty{D^{\mathrm n}\nabla{\phi}} + \Sigma_a\phi, \\
   \mathcal{F}\pqty{\phi} & = \nu\Sigma_f\phi.
 \end{align}
 The criticality problem can then be written as
@@ -224,7 +224,7 @@ We may also rewrite \cref{eq:neutro_pb_crit} in variational form as follows.
 \begin{problem}[Critical diffusion]\label{prob:neutro_crit_var}
 Find $\pqty{k_{\mathrm{eff}},\phi}\in\mathbb{R}\times \pqty{H^1_0\pqty{\Omega} \setminus \Bqty{0}}$ such that
 \begin{equation}\label{eq:neutro_crit_var}
-  \int_\Omega D\nabla{\phi}\cdot\nabla{\psi} \dd{x} + \int_\Omega \Sigma_a\phi\psi \dd{x}
+  \int_\Omega D^{\mathrm n}\nabla{\phi}\cdot\nabla{\psi} \dd{x} + \int_\Omega \Sigma_a\phi\psi \dd{x}
   = \frac{1}{k_{\mathrm{eff}}} \int_\Omega \nu\Sigma_f\phi\psi \dd{x}
   \quad \forall \psi\in H^1_0\pqty{\Omega}.
 \end{equation}
@@ -245,7 +245,7 @@ We now formulate the sensitivity problem, using two different techniques to trea
 \subsubsection{Implicit normalisation}\label{sec:neutro_implicit_normalisation}
 
 \begin{problem}[Sensitivity analysis of the critical diffusion problem]\label{prob:neutro_crit_sensitivity}
-Given an admissible design variable $\alpha\in\mathcal{A}$, let $\pqty{k_{\mathrm{eff},\alpha},\phi_\alpha}$ be the solution to \cref{eq:neutro_crit_var}, with coefficients $D\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and $\Sigma_f\pqty{\alpha}$. The objective is to compute the derivative of the reduced objective
+Given an admissible design variable $\alpha\in\mathcal{A}$, let $\pqty{k_{\mathrm{eff},\alpha},\phi_\alpha}$ be the solution to \cref{eq:neutro_crit_var}, with coefficients $D^{\mathrm n}\pqty{\alpha}$, $\Sigma_a\pqty{\alpha}$, and $\Sigma_f\pqty{\alpha}$. The objective is to compute the derivative of the reduced objective
 \begin{equation}\label{eq:neutro_crit_reduced_objective}
   \mathcal{J} : \mathcal{A} \to \mathbb{R},
   \qquad
@@ -273,7 +273,7 @@ As in \cref{eq:parametrised_lagrangian_infinite_dim}, we introduce a Lagrangian
      & \quad
     + \int_\Omega
     \pqty{
-      D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
+      D^{\mathrm n}\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
       + \Sigma_a\pqty{\alpha}\hat{\phi}\hat{p}
       - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\hat{\phi}\hat{p}
     }
@@ -316,7 +316,7 @@ Using \cref{eq:neutro_varphi_derivative}, we can now calculate
     \sprod{\pdv{\mathcal{L}}{\hat{\phi}}\pqty{\alpha,k_{\mathrm{eff}},\phi,p}}{\psi}
      & = \int_\Omega \pdv{j}{\varphi}\pqty{\alpha,\varphi} \frac{\pqty{\psi - \varphi\sprod{\varphi}{\psi}}}{\norm{\phi}} \dd{x} \\
      & \quad + \int_\Omega \pqty{
-      D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
+      D^{\mathrm n}\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
       + \Sigma_a\pqty{\alpha}\psi p
       - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\psi p
     } \dd{x}                                                                                                                     \\
@@ -336,7 +336,7 @@ Integrating by parts \cref{eq:neutro_adjoint_crit}, we obtain the following equi
 where
 \begin{align}
   \mathcal{M}\,p
-               & = -\div\pqty{D\pqty{\alpha}\nabla{p}}
+               & = -\div\pqty{D^{\mathrm n}\pqty{\alpha}\nabla{p}}
   + \Sigma_a\pqty{\alpha}p
   - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}p, \\
   g\pqty{\phi} & = \frac{1}{\norm{\phi}}\pqty{
@@ -402,7 +402,7 @@ This condition fixes the component of $p$ in the direction of $\phi$.
   Let $\pqty{k_{\mathrm{eff}},\phi}$ be the fundamental eigenpair of \cref{eq:neutro_pb_crit}, with $\varphi$ defined by \cref{eq:neutro_flux_normalisation}, and let $p$ be the solution to \cref{eq:neutro_adjoint_var_crit} satisfying \cref{eq:neutro_adjoint_crit_keff}. Then the sensitivity of $\mathcal{J}$ at $\alpha$ is given by
   \begin{equation}\label{eq:neutro_gradient_crit}
     \mathcal{J}'\pqty{\alpha} = \pdv{j}{\alpha}
-    + D'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
+    + \pqty{D^{\mathrm n}}'\pqty{\alpha}\nabla{\phi}\cdot\nabla{p}
     + \Sigma_a'\pqty{\alpha}\phi p
     - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f'\pqty{\alpha}\phi p.
   \end{equation}
@@ -456,7 +456,7 @@ where $\phi$ is constrained by \cref{eq:neutro_normalisation_constraint_alt}. We
     +
     \int_\Omega
     \pqty{
-      D\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
+      D^{\mathrm n}\pqty{\alpha}\nabla{\hat{\phi}}\cdot\nabla{\hat{p}}
       + \Sigma_a\pqty{\alpha}\hat{\phi}\hat{p}
       - \frac{1}{\hat{k}_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\hat{\phi}\hat{p}
     }
@@ -485,7 +485,7 @@ Stationarity with respect to $\hat{\phi}$ gives, for all $\psi\in H^1_0\pqty{\Om
     +
     \int_\Omega
     \pqty{
-      D\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
+      D^{\mathrm n}\pqty{\alpha}\nabla{\psi}\cdot\nabla{p}
       + \Sigma_a\pqty{\alpha}\psi p
       - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}\psi p
     }
@@ -500,7 +500,7 @@ Stationarity with respect to $\hat{\phi}$ gives, for all $\psi\in H^1_0\pqty{\Om
 Hence, the adjoint state satisfies
 \begin{equation}\label{eq:neutro_adjoint_crit_alt}
   \begin{aligned}
-    -\div\pqty{D\pqty{\alpha}\nabla{p}}
+    -\div\pqty{D^{\mathrm n}\pqty{\alpha}\nabla{p}}
     + \pqty{\Sigma_a\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
       & =
     -\pdv{j}{\phi}\pqty{\alpha,\phi} - \gamma\phi
@@ -514,7 +514,7 @@ The scalar multiplier $\gamma$ is determined by the solvability condition for \c
 \begin{equation}
   \mathcal{M}\pqty{p}
   =
-  -\div\pqty{D\pqty{\alpha}\nabla{p}}
+  -\div\pqty{D^{\mathrm n}\pqty{\alpha}\nabla{p}}
   + \pqty{\Sigma_a\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}}p.
 \end{equation}
 As before, $\ker{\mathcal{M}}=\spn\Bqty{\phi}$. Since $\mathcal{M}$ is self-adjoint, the Fredholm alternative requires the \ac{RHS} of \cref{eq:neutro_adjoint_crit_alt} to be orthogonal to $\phi$ \cite{allaire2018transport}. Therefore,
@@ -534,7 +534,7 @@ Using $\norm{\phi}=1$, this gives
 Substituting \cref{eq:neutro_gamma_alt} into \cref{eq:neutro_adjoint_crit_alt} yields
 \begin{equation}\label{eq:neutro_adjoint_crit_alt_equiv}
   \begin{aligned}
-    -\div\pqty{D\pqty{\alpha}\nabla{p}}
+    -\div\pqty{D^{\mathrm n}\pqty{\alpha}\nabla{p}}
     + \pqty{\Sigma_a\pqty{\alpha} - \frac{1}{k_{\mathrm{eff}}}\nu\Sigma_f\pqty{\alpha}} p
       & =
     \phi\sprod{\pdv{j}{\phi}\pqty{\alpha,\phi}}{\phi}
