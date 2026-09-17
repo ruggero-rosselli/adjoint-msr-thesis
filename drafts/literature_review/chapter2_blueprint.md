@@ -64,25 +64,33 @@ appears. TMSR-LF1 belongs in the contemporary subsection.
 
 **Source roles:** `Bettis1957` and `Haubenreich1970` for the experiments;
 `Robertson1971MSBR` for the specific 1971 design study and `IAEA2023MSR`, p. 48,
-for the MSBR zoning and influence on later concepts. Energy-policy motivations
-remain in Chapter 1.
+for the MSBR zoning and influence on later concepts. Close with a short bridge
+from the early programmes to renewed interest in low-carbon energy, efficient
+heat production, safety and fuel use, supported by `NooriKalkhoran2026MSR`.
+The broader energy-policy discussion remains in Chapter 1.
 
 **Visual:** the MSBR schematic illustrates fuel passages through graphite. Its
 two zones are described from the report, not claimed to be identifiable in the
 schematic.
 
-#### 2.1.2 Contemporary reactor concepts
+#### 2.1.2 Advantages and challenges
 
-Begin with a subsubsection on advantages and challenges, grounded in
-`IAEA2023MSR`, pp. 14–22, and `KrepelRagusa2024`, especially pp. 89 and 104–105
-and Sections 4.1.3 and 4.1.5. Connect high temperature and low pressure to material
-requirements, liquid-fuel flexibility to processing choices, and fuel arrangement
-to heat transfer and radionuclide management. Keep benefits conditional on the
-chosen design and fuel cycle.
+Give advantages and challenges approximately equal space: two short paragraphs
+each. Explain the appeal of high-temperature heat at low pressure, temperature
+feedback and flexible fuel use. Then introduce the broad needs for reliable
+components, safe fuel handling, operating experience and validated models.
+Use `IAEA2023MSR`, pp. 14–23, and `NooriKalkhoran2026MSR`, Section 4.7.
 
-The next subsubsection compares design choices. Open with TMSR-LF1 as a modern
-experimental continuation of the moderated circulating-fuel family, preserving
-its distinction from the MSRE's operation with externally supplied uranium-233.
+Keep the discussion qualitative and accessible for a thesis in sensitivity
+analysis. Avoid detailed chemistry, material-degradation mechanisms and fuel
+processing schemes. Advantages and challenges are a subsection in their own
+right; do not nest them and the design comparison under an empty parent heading.
+
+#### 2.1.3 Contemporary reactor concepts
+
+Open with TMSR-LF1 as a modern experimental continuation of the moderated
+circulating-fuel family, preserving its distinction from the MSRE's operation
+with externally supplied uranium-233.
 Use `IAEA2023MSR`, pp. 88–90, and `SINAP2025ThoriumConversion` for the design
 and reported conversion experiments.
 
@@ -96,11 +104,11 @@ relevance to the thesis and available technical evidence:
   different fuel-cycle and development objectives;
 - Stellaria Stellarium: a chloride-fuel proposal using natural convection.
 
-Keep the level of detail proportional to the source. Relate individual designs
-to specific requirements: replaceable primary components (IMSR and Thorizon),
-fuel supply (Saltfoss), fuel confinement (Moltex), processing strategy (MCFR and
-ARAMIS-P), and circulation (Stellarium). Distinguish a documented design feature
-from an inferred physical consequence or an unverified performance claim.
+Keep only a few simple links between the designs and the preceding overview:
+replacement and component lifetime (IMSR and Thorizon), fuel supply (Saltfoss),
+fuel confinement (Moltex), fuel use (MCFR and ARAMIS-P), and circulation
+(Stellarium). Avoid turning each description into a technical assessment.
+Distinguish proposed benefits from demonstrated performance.
 Thorizon's cartridges each contain a pump and heat exchanger; they are not
 equivalent to Moltex fuel pins. Use the Moltex figure to explain the distinction
 between fuel and coolant domains, then narrow to the open homogeneous core.
@@ -112,9 +120,9 @@ The evidence and limits of this comparison are recorded in
 | Source | Use in the comparison |
 | --- | --- |
 | [Stellaria concept description](https://www.stellaria.fr/en/offre/) | Chloride liquid-fuel concept with natural convection; no numerical performance claims from this page |
-| [Thorizon FR26 paper, May 2026](https://conferences.iaea.org/event/436/contributions/41090/attachments/22709/39433/FR26-696.pdf) | Full paper checked: Sections 4.3 and 5.1–5.4 support individual primary circuits, replacement and off-line fuel processing; the existing bibliography key now refers to this paper |
+| [Thorizon FR26 paper, May 2026](https://conferences.iaea.org/event/436/contributions/41090/attachments/22709/39433/FR26-696.pdf) | Full paper checked: Sections 5.1 and 5.3 support individual primary circuits and replacement; the manuscript keeps this architectural distinction without developing the processing scheme |
 | [Moltex presentation, 4 October 2024](https://www.moltexenergy.com/wp-content/uploads/Moltex-G4SR-Wasteburning-performance-of-the-Moltex-SSR-W%E2%80%8B.pdf) | Slide 5 specifies fast spectrum and fuel salt confined to pins |
-| `IAEA2023MSR`, p. 73, and [Terrestrial Energy's technology description](https://terrestrialenergy.com/technology/) | IMSR fluoride fuel, thermal spectrum, graphite moderator and proposed seven-year replacement of the integral primary unit |
+| `IAEA2023MSR`, p. 73, and [Terrestrial Energy's technology description](https://terrestrialenergy.com/technology/) | IMSR fluoride fuel, thermal spectrum, graphite moderator and replacement of the integral primary unit |
 | [TerraPower 2024 technology overview](https://www.terrapower.com/downloads/TP_MCFR_Technology.pdf) | MCFR chloride fuel/coolant and the purpose of the associated MCRE; no claimed deployment date or demonstrated performance |
 | [Pascal et al., 2026](https://doi.org/10.1016/j.nucengdes.2025.114681) | Publisher abstract and highlights support the ARAMIS-P plutonium-conversion objective, 300 MW(th) design and six loops; full paper not inspected |
 | [Saltfoss current reactor description](https://www.saltfoss.com/reactor) | seaMSR-100 thermal spectrum, low-enriched uranium in fluoride salt and floating deployment; do not transfer internal-layout details from older CMSR descriptions without checking |
@@ -129,7 +137,7 @@ records insolvency proceedings and a plan to transfer the assets and activities.
 This editorial removal makes no claim that the reactor concept was technically
 disproved or that its intellectual property ceased to exist.
 
-#### 2.1.3 The MSFR reference configuration
+#### 2.1.4 The MSFR reference configuration
 
 Introduce the chosen homogeneous core first: a connected active volume occupied
 by fuel salt, without a moderator lattice or fuel assemblies dividing it into
@@ -153,7 +161,7 @@ for the reference MSFR. The MSFR schematic is Fig. 107, p. 270, in that report.
 All figure extraction records remain in `figures/background/`. The existing GIF
 figure about the reactor and uses of its heat remains available for Chapter 1.
 
-#### 2.1.4 Consequences for the physical model
+#### 2.1.5 Consequences for the physical model
 
 Explain why a core-scale cavity permits cross-stream circulation, recirculation
 and mixing that an imposed one-dimensional channel velocity cannot resolve.
