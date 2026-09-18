@@ -29,7 +29,7 @@ supported by that evidence.
 | --- | --- | ---: |
 | 2.1 Molten salt reactor concepts and scope | Identify the relevant architecture and spectrum through comparison with other designs | 4 pages |
 | 2.2 Coupled physics of circulating-fuel reactors | Introduce quantities, governing equations, feedback and calculation constraints together | 10 pages |
-| 2.3 Modelling approaches and verification | Compare practical models, their applications and supporting evidence | 3 pages |
+| 2.3 Numerical approaches and published MSR codes | Illustrate the coupled calculations of Section 2.2 through published implementations | 3 pages |
 | 2.4 Sensitivity methods and their applications | Define the sensitivity problem, compare methods and examine the relevant literature | 7.5 pages |
 | 2.5 Model and methodological choices | Draw the modelling and sensitivity-method conclusions | 0.5 page |
 
@@ -333,35 +333,53 @@ but construct the circulating-fuel eigenproblem directly. Use Reuss and
 `Perko2013`; leave adjoint normalisation multipliers and solvability to Chapters
 3 and 4.
 
-### 2.3 Modelling approaches and verification
+### 2.3 Numerical approaches and published MSR codes
 
-#### 2.3.1 Models chosen for a calculation — about 1 page
+**Agreed scope, 18 September 2026:** the numerical, code-focused counterpart of
+Section 2.2. Illustrate its coupled calculations through a small selection of
+published implementations. For each example, explain the neutron and flow/heat
+models, their numerical solution and coupling, and an actual calculation reported
+in the paper. The comparison must not be organised around DNP transport.
 
-Compare models through the question being asked and the quantities required:
-criticality and power distribution; precursor redistribution; flow and local
-temperature; transients; fuel-cycle evolution. Separate spatial dimension,
-physical closures and the extent of the represented fuel circuit.
+Use Chapter 2 of Caprais's 2025 PhD thesis (printed pp. 31–43, especially Tables
+2.1–2.2 **and margin note 2.8 on TFM**) for bibliographic discovery, alongside
+the original code papers. Do not import its precursor-centred taxonomy. The
+expanded inventory and reading status are recorded in the source notes below.
 
-Use a small comparison of documented deterministic implementations rather than
-a code catalogue. `Aufiero2014OpenFOAM` and `Greiner2023` are candidates; inspect
-the relevant passages before drafting. Locate transport and Monte Carlo methods
-in this comparison without reproducing their derivations. The 1D loop and 2D
-cavity are controlled reductions with different calculated and prescribed fields.
+**Classification proposed for discussion:** distinguish neutron representation
+(point kinetics, diffusion/SP3, angular transport, direct Monte Carlo, and
+precomputed transport-response matrices such as TFM), flow/heat representation
+(system models, CFD, multiscale) and numerical coupling. Apply these attributes
+to the published calculations, since one platform can support several models.
+Keep shared-framework versus external-code architecture separate from
+monolithic versus partitioned solution. Use the reported calculation objective
+to explain each choice. A compact comparison table can carry these attributes
+while the prose develops a few representative contrasts.
+Include foamForNuclear in the source search and check its published MSR
+applications and relationship to earlier OpenFOAM-based tools.
 
-#### 2.3.2 Verification and supporting evidence — about 1 page
+The standalone verification subsection is removed. The CNRS benchmark paper
+remains useful for its descriptions of participating codes; detailed benchmark
+specifications and results remain in Chapter 5. Settle the subsection structure
+after reviewing the selected sources in
+[section23_code_sources.md](section23_code_sources.md).
 
-Distinguish equation/implementation verification, numerical convergence,
-code-to-code comparison and experimental validation. Introduce staged coupling
-and the purpose of the CNRS cavity benchmark; reserve its geometry, parameters,
-weak form and results for Chapter 5. Use the actual benchmark paper
-(`Tiberga2020` in `references.bib`, DOI `10.1016/j.anucene.2020.107428`).
-The existing citation-key conflict is recorded below.
+**First draft, 18 September 2026:** now included through
+`chapters/background/sections/numerical_models.tex`. A comparison table precedes
+three subsections: spatial diffusion and transport calculations; Monte Carlo
+coupled to thermal hydraulics; and reduced neutron models for transient
+calculations. The latter distinguishes SEALION's prescribed power shape from
+TFM's regional neutron kinetics. The draft includes foamForNuclear and the
+published MSRE application, and keeps verification and geometric optimisation
+out of this section. The nominal three-page budget remains a review target.
 
-Experimental information exists for particular MSR configurations and
-observables. Its transfer to a different architecture needs justification;
-avoid blanket claims that there are no MSR experiments or validation data.
+### 2.4 Sensitivity methods and their applications
 
-#### 2.3.3 From a design objective to a sensitivity problem — about 1 page
+#### Opening example: from a design objective to a sensitivity problem
+
+**Agreed placement, 18 September 2026:** move the developed geometric-optimisation
+example from the former Section 2.3.3 to the opening of Section 2.4. Include it in
+the length allocated to the introductory sensitivity discussion below.
 
 Use geometric optimisation of a reactor core as the engineering bridge. Define
 a response, admissible geometry changes and constraints, then explain why
@@ -383,8 +401,6 @@ the cavity studies are not an industrial shape-optimisation campaign.
 The old circulation sample remains an archived prose-style example. It is not
 the preferred central application and should not be inserted into the new plan.
 Defer changes to Chapter 3's existing example until the agreed later editing pass.
-
-### 2.4 Sensitivity methods and their applications
 
 #### 2.4.1 Responses, parameters and the purpose of sensitivity analysis — about 1.5 pages
 

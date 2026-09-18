@@ -1,0 +1,30 @@
+\begin{table}[tbp]
+    \centering
+    \caption{Selected numerical implementations for liquid-fuel reactors. Neutron models and applications refer to the cited studies, rather than to all capabilities of each platform. All listed implementations resolve spatial flow and temperature fields.}
+    \label{tab:background-msr-codes}
+    \small
+    \renewcommand{\arraystretch}{1.12}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}Y@{}}
+        \toprule
+        Implementation & Neutron treatment & Numerical example or application \\
+        \midrule
+        PoliMi OpenFOAM~\cite{Aufiero2014OpenFOAM,Cervi2019Bubbles} & Diffusion; later comparisons with $\mathrm{SP}_3$ and Monte Carlo & Finite-volume flow and heat; \acs*{MSFR} pump-failure and helium-bubbling studies. \\
+        \addlinespace
+        GeN-Foam~\cite{Fiorina2015GeNFoam} & Multigroup diffusion & Neutron and thermal-hydraulic equations within an OpenFOAM finite-volume framework. \\
+        \addlinespace
+        PHANTOM-SN / DGFlows~\cite{Tiberga2020DG} & Discrete ordinates & Discontinuous Galerkin discretisation; stationary \acs*{MSFR} conditions and loss-of-power transient. \\
+        \addlinespace
+        APOLLO3 / TRUST--TrioCFD~\cite{Greiner2023} & Diffusion, simplified transport or discrete ordinates & Field exchange between neutron and \acs*{CFD} solvers; stationary and transient cavity calculations. \\
+        \addlinespace
+        TRUST-NK~\cite{Ouazzani2024TRUSTNK} & Multigroup diffusion & Finite-volume neutronics coupled internally to TRUST thermal-hydraulic solvers. \\
+        \addlinespace
+        Moltres; Griffin--Pronghorn~\cite{Park2022Moltres,Jaradat2024GriffinPronghornCNRS} & Multigroup diffusion & Finite-element neutronics; respectively finite-element and finite-volume flow/heat in the cited cavity studies. \\
+        \addlinespace
+        Serpent / GeN-Foam within foamForNuclear~\cite{Nervi2026foamForNuclear,Krpan2026MSRE} & Monte Carlo neutron--photon transport & Coupled stationary flow and heat deposition in the \acs*{MSRE} vessel and internals. \\
+        \addlinespace
+        SEALION~\cite{GrothJensen2021} & Modified point kinetics & Precomputed feedback data coupled to OpenFOAM; cavity power response to changes in heat removal. \\
+        \addlinespace
+        \acs*{TFM}--OpenFOAM~\cite{Laureau2017TFM} & Spatial kinetics using precomputed Monte Carlo matrices & \acs*{MSFR} load following, overcooling and reactivity-insertion transients. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
