@@ -12,7 +12,7 @@ The microscopic cross-section $\sigma_{r,a}$ characterises the interaction of a 
     \qquad
     R_r = \Sigma_r\phi,
 \end{equation}
-where $\Sigma_r$ has dimensions of inverse length and $R_r$ counts reactions per unit volume and time. Cross-sections also greatly depend on neutron energy. In particular, the relative probabilities of scattering, capture and fission can differ considerably between thermal and fast neutrons. Here, we retain for simplicity a one energy group or monoenergetic description, which is useful for introducing the neutron balance.
+where $\Sigma_r$ has dimensions of inverse length and $R_r$ counts reactions per unit volume and time. Cross-sections also greatly depend on neutron energy. In particular, the relative probabilities of scattering, capture and fission can differ considerably between thermal and fast neutrons. Initially, we retain for simplicity a one energy group or monoenergetic description, which is useful for introducing the neutron balance.
 
 Let $\mathbf{J}$ denote the neutron current: its component normal to a surface is the net number of neutrons crossing that surface per unit area and time. For a monoenergetic population, the local balance reads
 \begin{equation}\label{eq:background-single-speed-balance}
@@ -21,9 +21,9 @@ Let $\mathbf{J}$ denote the neutron current: its component normal to a surface i
     + \Sigma_a\phi
     = S,
 \end{equation}
-where $\Sigma_a$ accounts for absorption, including the neutron consumed in fission, and $S$ includes fission production and any external source. The divergence of the current measures net leakage from a small volume. Scattering does not appear as a loss because the scattered neutron remains in the population, although it strongly influences the current.
+where $\Sigma_a$ accounts for absorption, including the neutron consumed in fission, and $S$ includes fission production and any external source. The divergence of the current measures net leakage from a small volume. Scattering does not appear in \cref{eq:background-single-speed-balance} as a loss because the scattered neutron remains in the population (although it strongly influences the current).
 
-The balance alone does not determine both $\phi$ and $\mathbf{J}$. Neutron transport theory retains the distribution of neutron directions and supplies the additional information. The diffusion approximation instead closes the balance through Fick's law:
+\Cref{eq:background-single-speed-balance} alone cannot determine both $\phi$ and $\mathbf{J}$. In neutron transport theory, we solve for the whole angular neutron flux, whose 0th and 1st angular moments then give the scalar flux $\phi$ and current $\mathbf{J}$, respectively. On the other hand, in the diffusion approximation we instead close the balance through Fick's law:
 \begin{equation}\label{eq:background-fick-law}
     \mathbf{J} = -D^{\mathrm n}\grad\phi,
 \end{equation}
@@ -53,7 +53,7 @@ where $\nu^g$ is the mean neutron yield per fission. Let $\chi_p^g$ and $\chi_d^
         & =\sum_{g'=1}^{G}\Sigma_{s,0}^{g'\to g}\phi_{g'}
         +(1-\beta)\chi_p^g\mathcal{Q}_f(\phi)\\
         &\quad+\chi_d^g\sum_{i=1}^{N}\lambda_i c_i+S_g,
-        \qquad g=1,\ldots,G.
+        \qquad g\in\bb{1,G}.
     \end{aligned}
 \end{equation}
 Here $\Sigma_t^g$ is the total macroscopic cross-section, $\Sigma_{s,0}^{g'\to g}$ is the zeroth Legendre moment of scattering from group $g'$ into group $g$, and $S_g$ is an external neutron source. The zeroth moment gives the scattering rate integrated over outgoing directions; transport corrections may additionally use the first moment to account for preferential forward scattering when forming the diffusion coefficients. Including $g'=g$ in the scattering sum restores the neutrons that remain in their original group after a collision. The left-hand side therefore counts time variation and losses, while the right-hand side accounts for scattering transfers and neutron production~\cite[ch.~10]{reuss_neutron_2008}.
