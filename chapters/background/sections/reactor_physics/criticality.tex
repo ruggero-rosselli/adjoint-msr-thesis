@@ -1,9 +1,11 @@
 \subsection{Stationary Calculations, Criticality and Power}
 \label{subsec:background-criticality}
 
-The time-dependent balances describe the evolution from specified initial conditions. A stationary calculation asks a different question: which fields can remain constant under the imposed operating conditions? Setting the time derivatives to zero retains precursor transport, heat advection and convective inertia. It does not, by itself, turn the neutron equations into an eigenvalue problem.
+The time-dependent balances describe the evolution of the variables from specified initial conditions. A stationary calculation seeks fields that do not change with time, by setting the time derivatives in these balances to zero. First consider the neutron and precursor equations at fixed temperature and velocity. In a subcritical configuration, where fission alone cannot compensate for neutron losses, an imposed external neutron source can sustain a nonzero stationary population. Without an external source, fission must exactly replace the neutrons lost by absorption and leakage for the population to remain stationary: this is the condition of \emph{criticality}. However, a given geometry, composition and flow state do not in general satisfy this condition.
 
-To make that distinction precise, first hold the temperature and velocity fixed. Collect the neutron fluxes and \ac{DNP} concentrations in $\varphi=(\phi,c)$, and define the stationary operators
+One common formulation of stationary neutronics introduces an unknown scalar, the \emph{effective multiplication factor} $\keff$, and divides fission production by this factor. We then determine $\keff$ together with the nonzero flux and precursor distributions so that the modified production balances the losses. This lets us calculate a stationary flux shape and assess criticality without first adjusting the reactor configuration to achieve an exact physical balance~\cite[pp.~113--114]{Stacey2007}. We use this formulation here.
+
+To write these balances compactly, collect the neutron fluxes and \ac{DNP} concentrations in $\varphi=(\phi,c)$, and define the stationary operators
 \begin{equation}\label{eq:background-neutron-operators}
     \begin{aligned}
         ((L-H)\phi)_g
@@ -17,7 +19,7 @@ To make that distinction precise, first hold the temperature and velocity fixed.
                   +u\cdot\grad c_i+\lambda_i c_i.
     \end{aligned}
 \end{equation}
-Thus, $L-H$ describes neutron losses and scattering transfers, $S_d$ the delayed neutron source, $B$ precursor transport and decay, and $F_p$ and $F_d$ production by fission. Boundary conditions are included in the operator domains. For the eigenproblem below they are homogeneous, including periodic conditions when the complete loop is represented.
+Thus, $L-H$ describes neutron losses and scattering transfers, $S_d$ the delayed neutron source, $B$ precursor transport and decay, and $F_p$ and $F_d$ production by fission. Boundary conditions are included in the operator domains. We use homogeneous boundary conditions for the criticality calculation, including periodic conditions when the complete loop is represented.
 
 Writing
 \begin{equation}\label{eq:background-coupled-neutron-operators}
@@ -33,18 +35,18 @@ Writing
         F_d&0
     \end{bmatrix},
 \end{equation}
-the physical stationary balance is $(A-F)\varphi=(S,0)$, with $S=(S_g)_{g=1,\ldots,G}$. In a subcritical configuration, an imposed neutron source can sustain a nonzero population and fixes its amplitude. Without such a source, a sustained nonzero stationary population requires a critical balance between production and losses.
+the physical stationary balance is $(A-F)\varphi=(S,0)$, with $S=(S_g)_{g=1,\ldots,G}$ the imposed external source. In a subcritical configuration, this source fixes the amplitude of the stationary solution.
 
-To assess a configuration that need not satisfy that balance, the criticality calculation introduces the effective multiplication factor $\keff$:
+Setting $S=0$ and applying the fission-production scaling introduced above gives
 \begin{equation}\label{eq:background-criticality-eigenproblem}
     A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi,
     \qquad \varphi\neq0.
 \end{equation}
-The relevant solution is the fundamental mode with nonnegative fluxes and precursor concentrations. The factor $1/\keff$ rescales fission production to obtain a stationary balance: $\keff<1$, $\keff=1$ and $\keff>1$ correspond to subcritical, critical and supercritical configurations, respectively~\cite[chs.~6, 10]{reuss_neutron_2008}. Because the eigenvector includes precursors, this scaling acts on both prompt neutron production and precursor production. Their decay source $S_dc$ is not multiplied by $1/\keff$ again.
+This is a generalised eigenvalue problem: $1/\keff$ is the eigenvalue and $\varphi$ the corresponding eigenvector. We seek the fundamental mode with nonnegative fluxes and precursor concentrations. The value $\keff=1$ recovers the physical stationary balance without rescaling; $\keff<1$ and $\keff>1$ correspond to subcritical and supercritical configurations, respectively. Because the eigenvector includes precursors, the scaling acts on both prompt neutron production and precursor production. Their decay source $S_dc$ is not multiplied by $1/\keff$ again.
 
 For immobile fuel, the second block row gives $\lambda_i c_i=\beta_i\mathcal{Q}_f(\phi)/\keff$. Substituting this relation into the neutron balance recovers the usual flux-only eigenproblem with the combined prompt and delayed fission spectrum. With circulating fuel, the precursor transport operator must instead be retained.
 
-The distinction from the physical transient is consequential. Neither \cref{eq:background-time-dependent-diffusion} nor \cref{eq:background-precursor-transport} contains this artificial scaling. A computed eigenmode at $\keff\neq1$ characterises the specified material and flow state; it is not a source-free physical steady operating state with unmodified fission production. The associated reactivity is $\varrho=1-1/\keff$, often expressed in \si{\pcm}, with $\SI{1}{\pcm}=10^{-5}$. Its sign locates the state relative to criticality, while the transient equations determine the subsequent evolution.
+The physical time-dependent balances \cref{eq:background-time-dependent-diffusion,eq:background-precursor-transport} retain the unmodified fission production. A computed eigenmode at $\keff\neq1$ characterises the specified material and flow state; it is not a source-free physical steady operating state with unmodified fission production. The associated reactivity is $\varrho=1-1/\keff$, often expressed in \si{\pcm}, with $\SI{1}{\pcm}=10^{-5}$. Its sign locates the state relative to criticality, while the transient equations determine the subsequent evolution.
 
 At fixed temperature and velocity, the eigenvector has an arbitrary amplitude. We fix it by prescribing the total fission power:
 \begin{equation}\label{eq:background-power-normalisation}
@@ -52,6 +54,6 @@ At fixed temperature and velocity, the eigenvector has an arbitrary amplitude. W
 \end{equation}
 When thermal feedback is restored, changing this amplitude changes the heat source, temperature and possibly velocity, which in turn change $A$ and $F$. The power condition therefore helps determine the coupled state. The unknowns are now $\keff$, $\phi$, $c$, $T$, $u$ and $p$, together with $d$ when delayed heat is retained. The decay-heat source remains tied to $p_\mathrm{fis}$ as defined in \cref{eq:background-fission-power-density}.
 
-Prescribing power does not also impose $\keff=1$. Finding a critical operating point at a specified power may require adjustment of a further quantity, such as fuel composition or a control parameter. Conversely, one may constrain criticality and allow power to adjust through feedback. These choices define different families of coupled states and therefore different sensitivities, even for the same reactor equations~\cite{Perko2013}.
+It should be noted that prescribing power does not also impose criticality. Finding a critical operating point at a specified power may then require adjustment of a further quantity, such as fuel composition or a control parameter. Conversely, one may constrain criticality and seek a ``critical'' power to adjust through feedback. These choices define different families of coupled states and therefore different sensitivities, even for the same reactor equations~\cite{Perko2013}. In this thesis, we focus only on the coupled stationary problems at a fixed power, without further adjustments to achieve criticality.
 
-We now have the balances and constraints needed for the models used in this thesis. Their practical content still depends on how the geometry, nuclear data, mixing and external circuit are represented. These modelling choices, and the calculations against which they can be assessed, provide the next step.
+% We now have the balances and constraints needed for the models used in this thesis. Their practical content still depends on how the geometry, nuclear data, mixing and external circuit are represented. These modelling choices, and the calculations against which they can be assessed, provide the next step.
