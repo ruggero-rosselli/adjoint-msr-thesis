@@ -3,14 +3,14 @@
 
 The precursor equations require the fuel velocity. In an open cavity, this field must account for the imposed circulation, viscous stresses and buoyancy. The \ac{TH} description treats the liquid as a continuum, with density $\rho$, velocity $u$, pressure $p$ and temperature $T$.
 
-For a fixed control volume $V$, conservation of mass equates the increase of mass inside $V$ to the net inflow through its boundary. In the absence of a mass source,
+For an arbitrary fixed control volume $\Omega$, conservation of mass equates the increase of mass inside $\Omega$ to the net inflow through its boundary. In the absence of a mass source, we have
 \begin{equation}\label{eq:background-mass-balance}
-    \dv{}{t}\int_V\rho\dd{x}
-    =-\int_{\partial V}\rho u\cdot n\dd{s}
-    \quad\Longrightarrow\quad
+    \dv{}{t}\int_\Omega\rho\dd{x}
+    =-\int_{\partial\Omega}\rho u\cdot n\dd{s}
+    \implies
     \pdv{\rho}{t}+\div(\rho u)=0.
 \end{equation}
-For any field carried by the fluid, the derivative following a fluid particle is $D_t=\partial_t+u\cdot\grad$. Mass conservation can therefore also be written $D_t\rho+\rho\div u=0$. An incompressible fluid retains its density along particle trajectories, giving $\div u=0$. We first use a uniform constant density; the treatment of small temperature-induced density differences is discussed below.
+Expanding the divergence, mass conservation reads $\partial_t\rho+u\cdot\grad\rho+\rho\div u=0$. In an incompressible flow, density is conserved along particle trajectories ($\partial_t\rho+u\cdot\grad\rho=0$), giving $\div u=0$. Simplifying even further, we first assume a uniform constant density, and subsequently we will treat small temperature-induced density differences.
 
 Momentum changes under the action of surface stresses and body forces. The Cauchy stress tensor $\sigma$ gives the traction $\sigma n$ acting on a surface with unit normal $n$. For an incompressible Newtonian fluid, the viscous stress is proportional to the symmetric velocity gradient:
 \begin{equation}\label{eq:background-newtonian-stress}
@@ -23,8 +23,9 @@ where $\mu$ is the dynamic viscosity. The pressure provides the isotropic part o
         \div u&=0,
     \end{aligned}
 \end{equation}
-with $f$ the body force per unit volume. The two acceleration terms distinguish a change at a fixed location from the change experienced by a particle travelling through a spatially varying velocity field. For constant viscosity, the stress divergence reduces the momentum equation to $\rho D_tu-\mu\Delta u+\grad p=f$.
+with $f$ the body force per unit volume. The two acceleration terms distinguish a change at a fixed location from the change experienced by a particle travelling through a spatially varying velocity field. For constant viscosity, the stress divergence reduces the momentum equation to $\rho\pqty{\partial_tu+(u\cdot\grad)u}-\mu\Delta u+\grad p=f$.
 
 Velocity and traction data specify how the fluid interacts with the boundary. A stationary solid wall imposes $u=0$ through the no-slip condition; a moving wall or an inlet may impose a nonzero velocity $u_D$. On another part of the boundary, one may prescribe a traction $\sigma n=h$. The velocity data must be consistent with mass conservation: the total volumetric inflow and outflow balance for an incompressible fluid. Pressure adjusts to enforce this constraint. If velocity is prescribed on the whole boundary, pressure is determined only up to an additive constant, fixed by choosing a reference.
 
-For a steady flow, $\partial_tu$ vanishes but convective inertia remains: a fluid particle can accelerate while moving through a stationary velocity field. The stationary Stokes approximation neglects this inertia, giving $-\div\sigma=f$. The equations themselves do not assume one, two or three spatial dimensions. That choice enters through the domain and the permitted variation of the fields.
+For a steady flow, $\partial_tu$ vanishes, but convective inertia remains: a fluid particle can accelerate while moving through a stationary velocity field. Furthermore, the stationary Stokes approximation can be introduced for low Reynolds number flows by neglecting the inertial term, yielding $-\div\sigma=f$.
+% The equations themselves do not assume one, two or three spatial dimensions. That choice enters through the domain and the permitted variation of the fields.

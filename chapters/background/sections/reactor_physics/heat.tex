@@ -1,21 +1,21 @@
 \subsection{Heat Generation, Transport and Delayed Release}
 \label{subsec:background-heat-transport}
 
-The neutron flux determines the rate of fission, from which we define a fission power density,
+From the neutron flux, we define the fission power density as
 \begin{equation}\label{eq:background-fission-power-density}
     p_\mathrm{fis}(\phi)
     =\sum_{g=1}^{G}(\kappa\Sigma_f)^g\phi_g,
 \end{equation}
-where $\kappa^g$ is the recoverable energy attributed to a fission induced in group $g$. This quantity, measured in \si{\watt\per\cubic\metre}, assigns energy to the place and time of fission. The heat deposited there need not be identical: radiation can carry energy away, and radioactive products can release part of it later. We adopt a local deposition approximation for prompt energy and resolve delayed release through transported inventories.
+where $\kappa^g$ is the energy available as heat from a fission induced in group $g$, including the subsequent radioactive decays; this is the \emph{recoverable fission energy}. Most of this energy is released almost immediately when the nucleus splits, mainly as kinetic energy of the two nuclear fragments. This immediate contribution is called \emph{prompt fission energy}. The radioactive products formed by fission release further energy as they decay, producing \emph{decay heat}~\cite[pp.~10--12]{Stacey2007}.
+
+The quantity $p_\mathrm{fis}$, measured in \si{\watt\per\cubic\metre}, multiplies the fission rate by the total recoverable energy per fission, including the part released later. It therefore need not equal the heat deposited at the place and time of fission. We assume that the prompt contribution heats the salt where fission occurs. For decay heat, we account for the movement of radioactive products with the salt before they decay and release their energy.
 
 The energy balance follows the same control-volume argument as mass conservation. For constant density and specific heat capacity $c_p$, neglecting viscous heating and pressure work, it reads
 \begin{equation}\label{eq:background-integral-heat-balance}
-    \begin{aligned}
-        \dv{}{t}\int_V\rho c_pT\dd{x}
-        ={}&-\int_{\partial V}\rho c_pT u\cdot n\dd{s}
-            -\int_{\partial V}\mathbf{q}\cdot n\dd{s}\\
-           &+\int_V(q_\mathrm{heat}-s)\dd{x}.
-    \end{aligned}
+    \dv{t}\int_\Omega\rho c_pT\dd{x}
+    =-\int_{\partial\Omega}\rho c_pT u\cdot n\dd{s}
+    -\int_{\partial\Omega}\mathbf{q}\cdot n\dd{s}
+    +\int_\Omega(q_\mathrm{heat}-s)\dd{x}.
 \end{equation}
 Heat enters with the liquid and by conduction; $q_\mathrm{heat}$ is its volumetric generation rate and $s$ its volumetric removal rate. Fourier's law, $\mathbf{q}=-k\grad T$, relates the conductive heat flux to the temperature gradient, with thermal conductivity $k$. Applying the divergence theorem and using $\div u=0$ gives
 \begin{equation}\label{eq:background-temperature-equation}
@@ -29,12 +29,12 @@ To represent delayed heat, we introduce $N_h$ groups of \acp{DHP}, with decay co
 \begin{align}
     \pdv{d_i}{t}+\div(u d_i)
     -\div\pqty{D\grad d_i}+\lambda_i^h d_i
-    &=\beta_i^h p_\mathrm{fis}(\phi),
-    \quad i=1,\ldots,N_h,
-    \label{eq:background-decay-heat-transport}\\
+     & =\beta_i^h p_\mathrm{fis}(\phi),
+    \quad i\in\bb{1,N_h},
+    \label{eq:background-decay-heat-transport}                 \\
     q_\mathrm{heat}
-    &=\pqty{1-\sum_{i=1}^{N_h}\beta_i^h}p_\mathrm{fis}(\phi)
-      +\sum_{i=1}^{N_h}\lambda_i^h d_i.
+     & =\pqty{1-\sum_{i=1}^{N_h}\beta_i^h}p_\mathrm{fis}(\phi)
+    +\sum_{i=1}^{N_h}\lambda_i^h d_i.
     \label{eq:background-heat-source}
 \end{align}
 We use the same effective diffusivity $D$ for the \acp{DHP} as for the \acp{DNP}, following the common mixing assumption of \cref{subsec:background-precursor-transport}. Transported decay-heat groups are also used in coupled \ac{MSFR} analyses such as that of Fiorina et al.~\cite[sec.~3.2]{Fiorina2014Transient}. In the present convention, production transfers energy into $d_i$, and decay transfers it into heat. Both prompt and decay energy are assumed to be deposited locally at their respective release positions; radiation transport is not resolved.
@@ -45,4 +45,5 @@ Thermal boundary conditions prescribe temperature, heat flux or exchange with an
 \begin{equation}\label{eq:background-volumetric-sink}
     s(x,T)=\gamma(x)\pqty{T-T_\mathrm{HX}},
 \end{equation}
-where $T_\mathrm{HX}$ is a prescribed coolant temperature and $\gamma$ is a volumetric heat-transfer coefficient, in \si{\watt\per\cubic\metre\per\kelvin}. Its spatial support identifies the cooling region. This term closes the heat balance while keeping the external cooling conditions explicit.
+where $T_\mathrm{HX}$ is a prescribed coolant temperature and $\gamma$ is a volumetric heat-transfer coefficient, in \si{\watt\per\cubic\metre\per\kelvin}. Its spatial support identifies the cooling region.
+% This term closes the heat balance while keeping the external cooling conditions explicit.
