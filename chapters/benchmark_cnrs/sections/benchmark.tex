@@ -19,7 +19,7 @@ This gives a Reynolds number $\Rey=40$ for the reference (laminar) flow. Results
     \label{fig:cnrs-cavity}
 \end{figure}
 
-The neutronics problem uses six energy groups and eight \ac{DNP} groups. We use the vacuum-boundary approximation discussed in \cref{subsec:background-neutron-balance}, taking the Robin condition
+The neutronics problem uses six energy groups and eight \ac{DNP} groups. We apply the Robin vacuum condition derived in \cref{eq:background-vacuum-robin} to each energy group:
 \begin{equation}\label{eq:cnrs-neutron-vacuum}
     J_g^- = \frac{1}{4}\phi_g + \frac{D^g}{2}\pdv{\phi_g}{n} = 0 \quad \forall g\in\bb{1,6},
 \end{equation}

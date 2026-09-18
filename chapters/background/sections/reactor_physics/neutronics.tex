@@ -33,11 +33,31 @@ Repeated scattering tends to reduce directional differences in the neutron popul
 Diffusion becomes less reliable where the angular distribution is strongly anisotropic, for example near a vacuum boundary, a strong absorber or a weakly scattering region.
 % Sharp material changes may also require a more detailed treatment. These limitations concern the physical approximation and remain even when the diffusion equation is solved accurately.
 
-The boundary conditions of \cref{eq:background-single-speed-balance} describe the exchange of neutrons with the surroundings. A reflecting boundary has zero normal current, $\mathbf{J}\cdot n=0$, where $n$ is the outward unit normal. At a vacuum boundary, no neutrons enter from outside, but neutrons may leave. Diffusion represents this condition approximately, for instance by a Robin condition relating flux and current, or by setting the flux to zero at an extrapolated boundary outside the material. Imposing a homogeneous Dirichlet condition directly on the chosen computational boundary is a further idealisation. At an ordinary material interface without a surface source, the diffusion model imposes continuity of the flux and of the normal current~\cite[ch.~5]{reuss_neutron_2008}.
+The boundary conditions of \cref{eq:background-single-speed-balance} describe the exchange of neutrons with the surroundings. A reflecting boundary has zero normal current, $\mathbf{J}\cdot n=0$, where $n$ is the outward unit normal. At a vacuum boundary, no neutrons enter from outside, but neutrons may leave. To obtain the corresponding diffusion condition, let $\psi(x,\omega)$ be the angular neutron flux in the unit direction $\omega$. The first-order angular approximation, or $P_1$ approximation, reconstructs it from the scalar flux and current as
+\begin{equation}\label{eq:background-p1-angular-flux}
+    \psi(x,\omega)\simeq\frac{1}{4\pi}\pqty{\phi(x)+3\omega\cdot\mathbf{J}(x)}.
+\end{equation}
+With $\mu=\omega\cdot n$, incoming directions have $\mu<0$. The incoming partial current $J^-$ counts neutrons entering per unit area and time. Integrating over the incoming hemisphere, and first carrying out the azimuthal integration, gives
+\begin{equation}\label{eq:background-incoming-current}
+    \begin{aligned}
+        J^-&=-\int_{\omega\cdot n<0}(\omega\cdot n)\psi\dd{\omega}\\
+        &\simeq\frac{1}{2}\int_{-1}^{0}(-\mu)\pqty{\phi+3\mu\mathbf{J}\cdot n}\dd{\mu}
+        =\frac{\phi}{4}-\frac{\mathbf{J}\cdot n}{2}.
+    \end{aligned}
+\end{equation}
+The diffusion model imposes the vacuum condition through $J^-=0$. Substituting Fick's law yields the Robin, or Marshak vacuum, boundary condition
+\begin{equation}\label{eq:background-vacuum-robin}
+    \frac{\phi}{4}+\frac{D^{\mathrm n}}{2}\pdv{\phi}{n}=0
+    \iff
+    D^{\mathrm n}\pdv{\phi}{n}+\frac{\phi}{2}=0,
+\end{equation}
+where $\partial_n\phi=\grad\phi\cdot n$. This is an approximate transport boundary condition: it sets the incoming partial current to zero, without enforcing a vanishing angular flux in every incoming direction~\cite[sec.~3.12, pp.~92--93]{Stacey2007}.
+
+Another diffusion treatment places a zero-flux condition at an extrapolated boundary outside the material. A further simplification consists in imposing a homogeneous Dirichlet condition directly on the boundary. At an ordinary material interface without a surface source, the diffusion model imposes continuity of the flux and of the normal current~\cite[pp.~93--94]{Stacey2007}.
 
 To retain energy dependence, we divide the neutron energies into $G$ groups and integrate the energy-dependent flux over each interval. This gives the group fluxes $\phi_g$, $g\in\bb{1,G}$. Each group has its own diffusion coefficient $D^g$, macroscopic cross-sections and representative inverse speed $1/v^g$. Scattering now transfers neutrons between groups as well as changing their directions. The group constants represent averages over the energy distribution within each interval; their preparation is therefore part of the model, and they depend on the spectrum used to form these averages~\cite[ch.~10]{reuss_neutron_2008}.
 
-To specify the fission source, we must also distinguish prompt and delayed neutrons. Most are emitted promptly, but a small fraction appears after the radioactive decay of certain fission products, the \acp{DNP}. This delay gives the neutron population a dependence on its earlier history and strongly affects reactor kinetics~\cite[ch.~4]{reuss_neutron_2008}. We represent the precursors by $N$ effective groups with decay constants $\lambda_i$ and concentrations $c_i$, defined so that $\lambda_i c_i$ is the delayed neutron emission rate per unit volume. The fraction of fission neutrons assigned to group $i$ is $\beta_i$, and $\beta=\sum_i\beta_i$. We stress that, in general, these are production fractions, i.e. before accounting for transport or the ``effectiveness'' of the emitted neutrons.
+To specify the fission source, we must also distinguish prompt and delayed neutrons. Most are emitted promptly, but a small fraction appears after the radioactive decay of certain fission products, the \acp{DNP}. This delay gives the neutron population a dependence on its earlier history and strongly affects reactor kinetics~\cite[ch.~4]{reuss_neutron_2008}. We represent the precursors by $N$ effective groups with decay constants $\lambda_i$ and concentrations $c_i$, so that $\lambda_i c_i$ is the delayed neutron emission rate per unit volume. The fraction of fission neutrons assigned to group $i$ is $\beta_i$, and $\beta=\sum_i\beta_i$. We stress that, in general, these are production fractions, i.e. before accounting for transport or the ``effectiveness'' of the emitted neutrons.
 
 Writing $\phi=(\phi_g)_{g\in\bb{1,G}}$, the total fission-neutron production rate is
 \begin{equation}\label{eq:background-fission-neutron-production}
@@ -58,4 +78,4 @@ where $\nu^g$ is the mean neutron yield per fission. Let $\chi_p^g$ and $\chi_d^
 \end{equation}
 Here $\Sigma_t^g$ is the total macroscopic cross-section, $\Sigma_{s,0}^{g'\to g}$ is the zeroth Legendre moment of scattering from group $g'$ into group $g$, and $S_g$ is an external neutron source. The zeroth moment gives the scattering rate integrated over outgoing directions; transport corrections may additionally use the first moment to account for preferential forward scattering when forming the diffusion coefficients. Including $g'=g$ in the scattering sum restores the neutrons that remain in their original group after a collision. The left-hand side therefore counts time variation and losses, while the right-hand side accounts for scattering transfers and neutron production~\cite[ch.~10]{reuss_neutron_2008}.
 
-This balance applies to liquid as well as solid fuel. In the approximation used here, the neutrons are not advected with the liquid: their speeds are much greater than the salt velocity. Fuel motion enters through the material state and through the distribution of \acp{DNP}, whose balance we now require.
+This balance applies to liquid as well as solid fuel. In the approximation used here, the neutrons are not advected with the liquid: their speeds are much greater than the salt velocity. However, the fuel motion affects the material state and the distribution of \acp{DNP}.
