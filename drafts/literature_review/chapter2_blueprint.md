@@ -375,6 +375,15 @@ out of this section. The nominal three-page budget remains a review target.
 
 ### 2.4 Sensitivity methods and their applications
 
+**First draft, 21 September 2026:** implemented in
+`chapters/background/sections/sensitivity.tex` and its four subsection files.
+It includes the EDF-linked geometric-design example, a compact tangent/adjoint
+derivation and cost table, and an original diagram of the continuous/discrete
+routes. The Perkó and Jeong comparison was checked against the supplied full
+papers. Source locations and qualifications are recorded in
+[section24_sources.md](section24_sources.md). Chapter 3 is unchanged; Section 2.5
+remains to be written.
+
 #### Opening example: from a design objective to a sensitivity problem
 
 **Agreed placement, 18 September 2026:** move the developed geometric-optimisation
@@ -424,7 +433,7 @@ Explain local derivatives at a specified operating point and global measures
 over a specified domain or probability distribution. Introduce screening and
 variance-based indices through their purposes, using [Morris (1991)](https://doi.org/10.1080/00401706.1991.10484804)
 and [Sobol' (2001)](https://www.sciencedirect.com/science/article/pii/S0378475400002706)
-as candidate anchors. Neither is yet an active bibliography entry. Avoid an
+as anchors. Both are now cited in the first draft. Avoid an
 exhaustive taxonomy of global algorithms.
 
 Explain that uncertainty propagation additionally needs information about input
@@ -503,12 +512,12 @@ perturbation. Jeong treats a circulating-fuel 1D MSR with delayed-neutron and
 decay-heat groups and several response types. Their presence makes a general
 claim to the first coupled MSR adjoint inappropriate.
 
-The initial comparison below is deliberately limited to established facts.
+The comparison below records the full-text checks used for the first draft.
 
-| Work | Model and response scope established so far | Points to inspect before writing the detailed comparison |
+| Work | Model and response scope | Findings and limits |
 | --- | --- | --- |
-| [Perkó et al. (2013)](https://www.janleenkloosterman.nl/papers/perko1301.pdf) | Coupled criticality; 1D slab application with thermal and fission-product feedback; eigenvalue, power and control-parameter perturbation viewpoints | Exact response constraints, adjoint normalisation, geometric derivatives and verification procedure |
-| [Jeong et al. (2020)](https://onlinelibrary.wiley.com/doi/abs/10.1002/er.5195) | Stationary 1D circulating-fuel MSR; several responses; 39 parameters including delayed-neutron/decay-heat data and temperature dependencies | Full-text derivation, continuous/discrete treatment, normalisation, parameter definitions and numerical verification |
+| [Perkó et al. (2013)](https://www.janleenkloosterman.nl/papers/perko1301.pdf) | Coupled criticality; 1D slab application with thermal and fission-product feedback; eigenvalue, power and control-parameter perturbation viewpoints | Explicit fixed-power, fixed-criticality and combined constraints. Analytic operator adjoints, later discretised. Analytic and perturbed-solution checks. No flow equation or demonstrated shape derivatives in the slab applications. |
+| [Jeong et al. (2020)](https://onlinelibrary.wiley.com/doi/abs/10.1002/er.5195) | Stationary 1D circulating-fuel MSR; several responses; 39 parameters including delayed-neutron/decay-heat data and temperature dependencies | Differential adjoints followed by finite-difference discretisation; prescribed mass flux, no momentum equation. Reference-state power normalisation, but no explicit differentiated power constraint or eigenvalue sensitivity in the displayed sensitivity system. No demonstrated geometric derivative. |
 | This thesis, Chapter 4 | Periodic 1D loop; prescribed constant velocity; neutron/DNP, decay-heat and temperature fields; eigenvalue-dependent response | Use the current equations and verified results for the comparison; distinguish scope from originality |
 | This thesis, Chapters 5–6 | Spatial finite-element model with calculated flow, DNP transport and temperature feedback; cavity benchmark; eigenvalue-dependent response | State the continuous-adjoint interpretation of the stabilised implementation and the limits of its finite-difference agreement |
 
@@ -516,7 +525,7 @@ For the final working comparison, use the same axes for every study: domain and
 physical closures; state variables; response; power/criticality constraints;
 adjoint formulation and normalisation; scalar, field and geometric parameters;
 solution strategy; and verification evidence. Read the relevant full-text
-sections before filling the remaining cells. No speedup or error figure should
+sections before extending the comparison. No speedup or error figure should
 be compared without its calculation conditions.
 
 **Transition:** draw the model and method choices supported by this comparison.

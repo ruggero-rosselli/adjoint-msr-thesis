@@ -1,0 +1,22 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usetikzlibrary{arrows.meta,positioning}
+\begin{document}
+\begin{tikzpicture}[
+    >=Stealth,
+    box/.style={draw,rounded corners=2pt,align=center,text width=4.4cm,
+        minimum height=1cm,inner sep=6pt,font=\small},
+    every edge/.style={draw,->,semithick},
+    every edge quotes/.style={font=\small}]
+    \node[box] (model) at (0,0) {Continuous model\\and response};
+    \node[box] (continuous) at (-3.2,-2.0) {Continuous adjoint};
+    \node[box] (discrete) at (3.2,-2.0) {Discrete model\\and response};
+    \node[box] (continuousnum) at (-3.2,-4.0) {Discretised\\continuous adjoint};
+    \node[box] (discreteadj) at (3.2,-4.0) {Discrete adjoint};
+    \draw[->,semithick] (model.south west) -- node[above left,font=\small] {Differentiate} (continuous.north);
+    \draw[->,semithick] (model.south east) -- node[above right,font=\small] {Discretise} (discrete.north);
+    \draw[->,semithick] (continuous) -- node[left,font=\small] {Discretise} (continuousnum);
+    \draw[->,semithick] (discrete) -- node[right,font=\small] {Differentiate} (discreteadj);
+\end{tikzpicture}
+\end{document}

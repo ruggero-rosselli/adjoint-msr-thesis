@@ -1,0 +1,19 @@
+\subsection{Continuous and Discrete Adjoint Formulations}
+\label{subsec:background-adjoint-routes}
+
+The algebraic system above is only one possible starting point. In a \emph{continuous adjoint} approach, one first differentiates the differential equations and the response functional. Integration by parts transfers derivatives from the state perturbations to the adjoint fields and supplies their boundary conditions. The resulting adjoint equations are then discretised. In a \emph{discrete adjoint} approach, one first discretises the state equations and response, then differentiates the resulting algebraic system. The transpose Jacobian in \cref{eq:background-adjoint-sensitivity} belongs to this second route~\cite{Giles2000}. \Cref{fig:background-adjoint-routes} summarises the two sequences.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.95\linewidth]{adjoint_routes.pdf}
+    \caption{The order of differentiation and discretisation in continuous and discrete adjoint approaches. The two lower boxes need not produce identical sensitivities at finite resolution.}
+    \label{fig:background-adjoint-routes}
+\end{figure}
+
+The distinction is about what is differentiated, rather than whether the implementation uses finite elements, finite volumes or finite differences. A continuous formulation makes the roles of transport, coupling and boundary terms explicit, and can be discretised in several ways. A discrete formulation targets the derivative of the chosen numerical response. Obtaining that derivative requires differentiating the complete discrete residual, including coefficient interpolation, boundary treatments, numerical stabilisation and any parameter dependence of the mesh~\cite{Giles2000}.
+
+For example, an advection equation may require a stabilising term to avoid oscillations in its numerical solution. Discretising the continuous adjoint with a suitable stabilisation does not automatically give the transpose of the stabilised direct matrix. Likewise, evaluating a continuous sensitivity expression with discrete fields may omit derivatives of terms introduced by the numerical scheme. Agreement at finite mesh size therefore depends on how both the equations and the response are discretised. Under appropriate consistency, stability and regularity assumptions, both approaches can approximate the same continuous sensitivity as the mesh is refined; this is a convergence question, rather than an identity between arbitrary implementations~\cite{Giles2000,Cacuci2003}.
+
+Boundary conditions are part of this comparison. Their adjoint counterparts follow from the response and the boundary terms in the derivation; they cannot generally be copied from the direct problem. Solver convergence also matters. A discrete adjoint of a converged residual equation gives a different target from the derivative of an incompletely converged sequence of solver iterations. A mismatch with \acp{FD} can thus reflect state or adjoint tolerances, a missing differentiated term, or a difference between the continuous and discrete formulations.
+
+\ac{AD} evaluates derivatives by applying the chain rule to the elementary operations in a computation. It can supply derivatives for tangent or adjoint calculations and is distinct from \acp{FD}. Applied to residual evaluations, it can construct Jacobian actions needed by a discrete sensitivity solver. Applied through a fixed number of iterations, it differentiates that finite algorithm instead. Treating a converged solution as an implicit function requires accounting for the fixed-point or residual equation and its convergence, as discussed by Christianson~\cite{Christianson1994}. Automation therefore assists the calculation of derivatives, while the definition of the differentiated model and response remains a modelling decision.
