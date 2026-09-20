@@ -1,7 +1,14 @@
 \subsection{Spatial Diffusion and Transport Calculations}
 \label{subsec:background-spatial-codes}
 
-A direct implementation of the preceding model discretises the neutron, flow and heat equations over the reactor domain. Aufiero et al.~\cite{Aufiero2014OpenFOAM} used finite volumes in OpenFOAM for one-group neutron diffusion, turbulent flow, temperature and transported radioactive species, including delayed heat. Their three-dimensional \ac{MSFR} calculation follows the failure of a single pump: the resulting asymmetry in the circulation changes the temperature distribution and feeds back on neutron production. This is a concrete reason to retain spatially resolved, coupled fields.
+A direct implementation of the preceding model discretises the neutron, flow and heat equations over the reactor domain. Aufiero et al.~\cite{Aufiero2014OpenFOAM} used finite volumes in OpenFOAM for one-group neutron diffusion, turbulent flow, temperature and transported radioactive species, including delayed heat. Their three-dimensional \ac{MSFR} calculation follows the failure of a single pump: the resulting asymmetry in the circulation changes the temperature distribution and feeds back on neutron production. \Cref{fig:background-pump-failure-fields} illustrates the spatially resolved fields obtained in this calculation.
+
+\begin{figure}[tbp]
+    \centering
+    \includegraphics[width=0.6\linewidth]{aufiero2014_pump_failure.png}
+    \caption[Coupled MSFR fields following a single-pump failure.]{Calculated \acs*{MSFR} fields \SI{3.39}{\second} after a single-pump failure: temperature above, power density and velocity magnitude below. Green identifies temperatures below the assumed salt melting point, approximately \SI{837}{\kelvin}; the model does not describe the phase change itself. Reproduced from Aufiero et al.~\cite[fig.~15]{Aufiero2014OpenFOAM}. \textcopyright~2014 Elsevier Ltd.}
+    \label{fig:background-pump-failure-fields}
+\end{figure}
 
 The neutron approximation can be refined while retaining a \ac{CFD} description of the salt. Cervi et al.~\cite{Cervi2019Bubbles} compared diffusion, third-order simplified spherical harmonics ($\mathrm{SP}_3$, which retains additional angular-moment information) and Monte Carlo in a study of helium bubbling in the \ac{MSFR}. PHANTOM-SN instead uses discrete ordinates, representing the angular neutron flux along a finite set of directions. Coupled to DGFlows, it uses discontinuous Galerkin finite elements for neutron and fluid equations, allowing the discrete fields to be discontinuous across element boundaries. Tiberga et al.~\cite{Tiberga2020DG} applied this coupling to stationary \ac{MSFR} conditions and a total-loss-of-power transient.
 
