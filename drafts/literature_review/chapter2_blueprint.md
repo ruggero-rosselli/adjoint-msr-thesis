@@ -381,8 +381,7 @@ It includes the EDF-linked geometric-design example, a compact tangent/adjoint
 derivation and cost table, and an original diagram of the continuous/discrete
 routes. The Perkó and Jeong comparison was checked against the supplied full
 papers. Source locations and qualifications are recorded in
-[section24_sources.md](section24_sources.md). Chapter 3 is unchanged; Section 2.5
-remains to be written.
+[section24_sources.md](section24_sources.md). Chapter 3 is unchanged.
 
 #### Opening example: from a design objective to a sensitivity problem
 
@@ -531,6 +530,13 @@ be compared without its calculation conditions.
 **Transition:** draw the model and method choices supported by this comparison.
 
 ### 2.5 Model and methodological choices
+
+**First draft, 21 September 2026:** implemented in
+`chapters/background/sections/choices.tex` as three short paragraphs. It connects
+the stationary coupled models and prescribed-power condition to local adjoint
+sensitivities, then introduces the continuous variational tools of Chapter 3.
+The methodological conclusion formerly at the end of Section 2.4 is incorporated
+here to avoid repeating it. Objectives and contributions remain in Chapter 1.
 
 **Reader outcome:** understand how the physical mechanisms and literature
 discussed in this chapter motivate the chosen modelling and sensitivity approach.
