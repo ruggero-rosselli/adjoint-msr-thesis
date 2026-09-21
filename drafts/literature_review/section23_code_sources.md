@@ -45,8 +45,10 @@ sampling delayed-neutron emission from a CFD concentration field.
 Use this thesis as a bibliographic starting point, then cite the original implementations
 for their precise algorithms. Its comparison concerns stationary calculations;
 transient coupling must be checked in each original paper. The thesis is broader
-than the pathline article identified in the initial search. Proposed key:
-`Caprais2025Thesis` (not yet added). Do not carry over general rankings of
+than the pathline article identified in the initial search. Added key:
+`Caprais2025Thesis`, cited explicitly in the Section 2.3 opening to credit the
+comparison. Author, title, institution, year and NNT were checked against the
+supplied thesis cover and HAL cover sheet. Do not carry over general rankings of
 numerical methods or assume every paper within a family uses the same scheme.
 
 ### Expanded inventory from Chapter 2, including the surrounding text

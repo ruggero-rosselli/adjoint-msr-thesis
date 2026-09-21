@@ -1,9 +1,9 @@
 \section{Numerical Approaches and Published MSR Codes}
 \label{sec:background-numerical-models}
 
-The balances in \cref{sec:background-reactor-physics} can support calculations of a stationary operating state, the response to a change in heat removal, or the redistribution of power and temperature following a pump failure. These questions place different demands on the numerical model. A prediction of total power may use a prescribed spatial power shape, whereas a study of local temperatures may require that shape to evolve with the flow and thermal feedback.
+\Cref{sec:background-reactor-physics} introduced the physics of \acp{MSR} and developed a set of coupled equations for modelling them. Here, we review published codes used for \ac{MSR} calculations. Some use models similar to those developed above, while others adopt different descriptions of the physics.
 
-We compare selected published calculations through their neutron model, their description of flow and heat transfer, and the way these components are solved together. \Cref{tab:background-msr-codes} summarises the examples. The entries describe the cited implementations; a software platform may offer several models and coupling algorithms. Several studies use the \ac{CNRS} cavity benchmark, a square, two-dimensional domain containing liquid fuel, with a volumetric heat-removal term~\cite{Tiberga2020}.
+The comparison draws on the survey of calculation strategies in Caprais's doctoral thesis~\cite[chap.~2]{Caprais2025Thesis}, supplemented here with further published implementations. For each example, we examine the neutron model, the description of flow and heat transfer, and how these components are solved together. \Cref{tab:background-msr-codes} summarises the examples. The entries describe the cited implementations; a software platform may offer several models and coupling algorithms. Several studies use the \ac{CNRS} cavity benchmark, a square, two-dimensional domain containing liquid fuel, with a volumetric heat-removal term~\cite{Tiberga2020}.
 
 \input{chapters/background/sections/numerical_models/comparison}
 \input{chapters/background/sections/numerical_models/spatial}
