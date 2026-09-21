@@ -4,6 +4,10 @@ Full-text checks for the first manuscript draft, 21 September 2026. These are
 working source notes, not manuscript prose. Local text extracts are retained in
 the ignored `build/section24-fulltext/` directory.
 
+The subsequent expansion of the reactor-applications subsection, including
+references recovered from the 1D paper and recent studies, is documented in
+[section24_additional_sources.md](section24_additional_sources.md).
+
 ## Scope and source roles
 
 The section starts from the documented reactor-design example, defines responses

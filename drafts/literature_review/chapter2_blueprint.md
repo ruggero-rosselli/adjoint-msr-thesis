@@ -496,6 +496,16 @@ criticality constraints and multiphysics feedback.
 
 #### 2.4.4 Reactor-physics and coupled-MSR applications — about 2.5 pages
 
+**Expanded draft, 21 September 2026:** recovered the geometric-sensitivity,
+depletion and code-chain references from the published 1D paper. Added
+Stripling and Gilli (2013), coupled-transient adjoints from Maldonado and
+Perfetti (2026), and global MSR studies by Cervi et al. (2022) and Liu et al.
+(2025). These broaden the context around the detailed Perkó/Jeong comparison.
+Evidence and access limits are recorded in
+[section24_additional_sources.md](section24_additional_sources.md). Jeong's
+2019 thesis and `msrAdjointFoam` remain a priority for full-text checking before
+any claim about the absence of earlier spatial coupled-MSR adjoints.
+
 **Reader outcome:** place the thesis within existing adjoint formulations and
 identify the specific comparisons needed to assess its contribution.
 
