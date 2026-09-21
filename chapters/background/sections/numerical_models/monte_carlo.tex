@@ -5,11 +5,11 @@ Monte Carlo estimates neutron transport by sampling particle histories and inter
 
 A recent reactor application is the \ac{MSRE} model of Krpan et al.~\cite{Krpan2026MSRE}. It couples Serpent neutron--photon transport to GeN-Foam within foamForNuclear, a platform bringing together and extending the GeN-Foam and OFFBEAT developments~\cite{Nervi2026foamForNuclear}. At a prescribed \SI{10}{\mega\watt}, the calculation resolves turbulent salt flow, heat conduction in the vessel internals and heat transfer between fluid and solids. The iteration shown in \cref{fig:background-serpent-genfoam-coupling} gives stationary temperature and heating distributions. Tracking photons also accounts for energy deposited away from the fission site, including in graphite, so the local heat source differs from the local fission-power density.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=0.6\linewidth]{krpan2026_coupling.png}
     \caption[Serpent--GeN-Foam coupling for the MSRE calculation.]{Serpent--GeN-Foam coupling for the \acs*{MSRE} calculation. In the source notation, $Q$ is deposited power per unit volume, $U$ velocity, $T$ temperature and $\rho$ density; $i$ counts coupling iterations. The stopping criterion limits the relative temperature change between successive iterations in every cell. Reproduced from Krpan et al.~\cite[fig.~3]{Krpan2026MSRE}, \textcopyright~2026 the authors, under CC BY-NC-ND 4.0.}
     \label{fig:background-serpent-genfoam-coupling}
 \end{figure}
 
-This example concerns the moderated \ac{MSRE}, but illustrates the practical coupling of a detailed geometry, heat deposition and thermal feedback. The platform also provides diffusion and transport solvers and configurable iterations between selected physics components~\cite{Nervi2026foamForNuclear}; the numerical choices can therefore change with the intended calculation.
+This example concerns the moderated \ac{MSRE}, but illustrates the practical coupling of a detailed geometry, heat deposition and thermal feedback. The platform also provides diffusion and transport solvers and configurable iterations between selected physics components~\cite{Nervi2026foamForNuclear}.
