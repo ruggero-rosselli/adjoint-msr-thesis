@@ -263,6 +263,23 @@ Local PDF: `storage/N3RE42L2/Krpan et al. - 2026 - A full-resolution multiphysic
 Printed and PDF pagination coincide. The `93PEQZN7` copy has identical extracted
 text despite a different binary hash. Proposed key: `Krpan2026MSRE`.
 
+**Purpose and figure recheck, 22 September 2026:** Section 3.4 describes Monte
+Carlo as the most detailed steady-state neutron option in the platform; Sections
+5.2 and 6 compare the model with benchmark values, flow measurements and earlier
+calculations. This supports discussing detailed stationary calculations as a way
+to assess simpler approximations. It does not establish the coupled calculation
+as an error-free reference solution or a formal benchmark for another solver.
+The authors also discuss design and reconstruction of uncertain geometry.
+
+Distinguish the comparisons: flow results in Sections 5.2.2–5.2.4 use the water
+mock-up conditions; Section 5.2.5 uses actual salt properties for the temperature
+calculation. Measured reactor temperature fields were unavailable, so the
+temperature comparison is with the earlier simplified calculation, not with
+temperature measurements. Figure 34 (p. 15), showing the horizontal temperature
+field and channel-scale detail, replaces the coupling flowchart in Section 2.3.
+Extraction and attribution are recorded in
+`figures/background/numerical_models_sources.md`.
+
 ### APOLLO3 / TRUST–TrioCFD: coupling existing solvers
 
 Nathan Greiner, François Madiot, Yannick Gorsse, Cyril Patricot and Guillaume

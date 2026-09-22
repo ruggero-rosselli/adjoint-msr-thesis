@@ -48,9 +48,44 @@ pdftoppm -r 450 -singlefile -png \
   build/section23-figures/aufiero2014_pump_failure-crop.pdf figures/background/aufiero2014_pump_failure
 ```
 
-## Krpan et al. (2026): Figure 3
+## Krpan et al. (2026): Figure 34
 
-The complete Serpent–GeN-Foam coupling flowchart. Retain the original labels and convergence criterion; the manuscript caption defines Q, U, T, rho and the iteration index i.
+Added on 22 September 2026, replacing the flowchart below in the manuscript.
+The complete horizontal temperature field at `z = 1.32 m`, with the original
+close-up, coordinates and three temperature scales. This is the salt/graphite
+temperature calculation from Section 5.2.5, not a water-mock-up flow result.
+The figure is included at `0.9\linewidth` so that the channel detail and legends
+remain readable; the caption gives the plane, coordinate units and attribution.
+The full manuscript builds with `make pdf`; the integrated Figure 2.6 on printed
+p. 20 (PDF p. 34) was rendered and checked. The subsection has no overfull boxes,
+and its citations and figure reference resolve.
+
+- Asset: `figures/background/krpan2026_temperature.png`.
+- Bibliography key: `Krpan2026MSRE`.
+- Source: [Krpan et al. (2026)](https://doi.org/10.1016/j.anucene.2026.112314), printed p. 15, PDF page 15, Figure 34.
+- Local paper: `storage/N3RE42L2/Krpan et al. - 2026 - A full-resolution multiphysics model of the Molten Salt Reactor Experiment.pdf`.
+- Crop: `108 317 488 508`.
+- Source SHA-256: `53c92edf312081808d1ef00833d182a6a22d37de15cb879f9f2ecc91a3390426`.
+- Figure SHA-256: `1cbe3232a77a83ffd0716301d8ee1bfed46797cce713002c392a345ae39b32e5`.
+
+The source states © 2026 the authors, published by Elsevier under [CC BY-NC-ND 4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/).
+
+```sh
+mkdir -p build/krpan-review
+pdfseparate -f 15 -l 15 'storage/N3RE42L2/Krpan et al. - 2026 - A full-resolution multiphysics model of the Molten Salt Reactor Experiment.pdf' \
+  build/krpan-review/temperature-source-%d.pdf \
+  2>build/krpan-review/extract.log
+pdfcrop --bbox '108 317 488 508' --clip \
+  build/krpan-review/temperature-source-15.pdf build/krpan-review/temperature-crop.pdf
+pdftoppm -r 450 -singlefile -png \
+  build/krpan-review/temperature-crop.pdf figures/background/krpan2026_temperature
+```
+
+## Krpan et al. (2026): Figure 3, earlier illustration
+
+The complete Serpent–GeN-Foam coupling flowchart, retaining the original labels
+and convergence criterion. Kept as an earlier asset; no longer included in the
+manuscript following its replacement with Figure 34 on 22 September 2026.
 
 - Asset: `figures/background/krpan2026_coupling.png`.
 - Bibliography key: `Krpan2026MSRE`.
