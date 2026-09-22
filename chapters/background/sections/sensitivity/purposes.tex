@@ -1,20 +1,20 @@
 \subsection{Responses, Parameters and Local or Global Sensitivities}
 \label{subsec:background-sensitivity-purpose}
 
-Let $\alpha=(\alpha_1,\ldots,\alpha_m)$ collect $m$ input parameters, and let $y_\alpha$ denote the state obtained by solving the model at those inputs. In a coupled reactor calculation, this state may contain the neutron flux, precursor concentrations, velocity, pressure and temperature, together with the multiplication factor in a stationary eigenvalue calculation. A scalar \emph{response} $J(\alpha,y)$ extracts the quantity of interest from the inputs and state. Once the state equations have been solved, the response is a function of the inputs alone:
+Let $\alpha=(\alpha_1,\ldots,\alpha_n)$ collect $n$ input parameters, and let $u_\alpha$ denote the state obtained by solving the model at those inputs. In a coupled reactor calculation, this state may contain the neutron flux, precursor concentrations, velocity, pressure and temperature, together with the multiplication factor in a stationary eigenvalue calculation. A scalar \emph{response} $J(\alpha,u)$ extracts the quantity of interest from the inputs and state. Once the state equations have been solved, the response is a function of the inputs alone:
 \begin{equation}\label{eq:background-reduced-response}
-    \mathcal{J}(\alpha)=J(\alpha,y_\alpha).
+    \mathcal{J}(\alpha)=J(\alpha,u_\alpha).
 \end{equation}
-Examples include reactivity, an integrated heating rate or a mean temperature. A response used in optimisation is an objective or a constraint; sensitivity analysis can also be performed without seeking an optimum.
+Examples include reactivity, an integrated heating rate or a mean temperature. A response used in optimisation is an objective or a constraint, but sensitivity analysis can also be performed without seeking an optimum.
 
-The inputs can have different roles. Core dimensions or operating conditions may be adjustable design quantities; they can also be uncertain. Nuclear data and thermophysical properties carry uncertainties which must be propagated to the prediction~\cite{Cacuci2003}. In parameter estimation, sensitivities indicate how a discrepancy between calculated and measured responses changes when a parameter is adjusted. These uses share the same dependence of a model response on its inputs, but ask different questions of it.
+The inputs can have different roles. Core dimensions or operating conditions may be adjustable design quantities, but they can also be uncertain. Nuclear data and thermophysical properties, for instance, carry uncertainties which must be propagated to the prediction~\cite{Cacuci2003}. In parameter estimation, sensitivities indicate how a discrepancy between calculated and measured responses changes when a parameter is adjusted. These uses share the same dependence of a model response on its inputs, but ask different questions of it.
 
 A \emph{local sensitivity} describes that dependence at a specified reference state. Assuming differentiability, define
 \begin{equation}\label{eq:background-local-sensitivity}
     s_i=\pdv{\mathcal{J}}{\alpha_i},
     \qquad
     \mathcal{J}(\alpha+\delta\alpha)
-    =\mathcal{J}(\alpha)+\sum_{i=1}^{m}s_i\delta\alpha_i
+    =\mathcal{J}(\alpha)+\sum_{i=1}^{n}s_i\delta\alpha_i
       +o(\norm{\delta\alpha}),
 \end{equation}
 where $\delta\alpha$ is a small input perturbation and the final term is of smaller order than its magnitude. The coefficients and the unperturbed response are evaluated at the reference input $\alpha$. The derivative is local, although the model used to obtain that reference state can be nonlinear and fully coupled. In particular, temperature feedback remains part of the state response when nuclear data, heat removal or geometry are perturbed.
@@ -26,12 +26,12 @@ The coefficient $s_i$ has units of response per unit of $\alpha_i$. A dimensionl
 \end{equation}
 For nonzero reference input and response, it relates a small fractional input change to the resulting fractional response change. This normalisation is unsuitable when the response vanishes. Reactivity, for example, is zero at criticality: an absolute reactivity derivative remains meaningful there, but a relative coefficient divided by reactivity does not.
 
-\emph{Global sensitivity analysis} examines variations over a specified input domain or probability distribution. It can detect effects which are weak at one reference point but important elsewhere. Morris's screening method samples finite input changes at several points in the domain, using their variation to identify potentially influential inputs and effects involving nonlinearity or interactions~\cite{Morris1991}. Variance-based methods answer a different question: how much of the response variance is associated with each input? For independent inputs and a response with finite, nonzero variance, the usual Sobol decomposition defines first-order indices for individual contributions and total-effect indices which also include interactions involving that input~\cite{Sobol2001}. The resulting ranking depends on the chosen input distributions and ranges.
+\emph{Global sensitivity analysis} examines how a response varies over a specified range of inputs, rather than near a single reference point. For independent inputs and a response with finite, nonzero variance, Sobol\textquotesingle{} indices quantify contributions to the response variance from individual inputs and their interactions~\cite{Sobol2001}. These measures depend on the chosen input distributions and ranges.
 
 Sensitivity and uncertainty are consequently related, but a large derivative alone does not establish a large uncertainty contribution. If uncertain inputs fluctuate near the reference point with covariance matrix $C_\alpha$, the linear approximation in \cref{eq:background-local-sensitivity} gives
 \begin{equation}\label{eq:background-linear-uncertainty}
     \operatorname{Var}(\mathcal{J})
     \simeq s^\top C_\alpha s,
-    \qquad s=(s_1,\ldots,s_m)^\top.
+    \qquad s=(s_1,\ldots,s_n)^\top.
 \end{equation}
 Here $\operatorname{Var}(\mathcal{J})$ is the response variance, and the diagonal and off-diagonal entries of $C_\alpha$ describe input variances and covariances, respectively. The approximation is useful when the response is sufficiently close to linear over the uncertain range; broader variations may require a global treatment. Local derivatives therefore provide both design information and one route to uncertainty propagation. We now consider how to calculate them.

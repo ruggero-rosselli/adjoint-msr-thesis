@@ -1,57 +1,70 @@
 \subsection{Finite Differences, Direct Sensitivities and Adjoints}
 \label{subsec:background-sensitivity-methods}
 
-The most immediate estimate of a local derivative is obtained by changing an input and solving the model again. For the $i$th parameter, a forward \ac{FD} is
+The simplest estimate of a local derivative is obtained by changing an input and solving the model again. For the $i$th parameter, a forward \ac{FD} is
 \begin{equation}\label{eq:background-sensitivity-fd}
     s_i\simeq
     \frac{\mathcal{J}(\alpha+\varepsilon e_i)
-          -\mathcal{J}(\alpha)}{\varepsilon},
+        -\mathcal{J}(\alpha)}{\varepsilon},
 \end{equation}
-where $e_i$ is the unit vector in the $i$th parameter direction and $\varepsilon$ is an admissible perturbation, with the units of $\alpha_i$. Both responses use the corresponding solved states. Holding the fields fixed while changing a coefficient would only estimate an explicit input dependence of $J$, omitting the change in $y_\alpha$.
+where $e_i$ is the unit vector in the $i$th parameter direction and $\varepsilon$ is an admissible perturbation, with the units of $\alpha_i$. Both responses use the corresponding solved states. Holding the fields fixed while changing a coefficient would only estimate an explicit input dependence of $J$, omitting the change in $u_\alpha$.
 
-For a smooth response, a forward difference has an error proportional to $\varepsilon$; a centred difference using positive and negative perturbations reduces the leading truncation error to order $\varepsilon^2$. Decreasing the perturbation indefinitely does not ensure a better result, because subtraction amplifies round-off and errors in the state solves. Statistical noise creates a similar difficulty for Monte Carlo responses. \acp{FD} are nevertheless useful reference calculations: comparisons over a range of perturbation sizes, with sufficiently converged states, can distinguish a stable derivative estimate from an accidental agreement~\cite{Cacuci2003}.
+For a smooth response, a forward difference has an error proportional to $\varepsilon$, while a centred difference using opposite sign perturbations reduces the truncation error to order $\varepsilon^2$. Decreasing the perturbation indefinitely does not ensure a better result, because subtraction amplifies round-off and errors in the state solves.
+% Statistical noise creates a similar difficulty for Monte Carlo responses.
+\acp{FD} are nevertheless useful reference calculations: comparisons over a range of perturbation sizes, with sufficiently converged states, can distinguish a stable derivative estimate from an accidental agreement~\cite{Cacuci2003}.
 
-Direct and adjoint methods instead differentiate the equations defining the state. Their relation is particularly simple after discretisation~\cite{Giles2000}. Write the state equations, boundary conditions and normalisation constraints as a residual system
+Direct and adjoint methods instead differentiate the equations defining the state. Their relation is particularly simple after discretisation~\cite{Giles2000}. Let us write the state equations, boundary conditions and normalisation constraints as a residual system
 \begin{equation}\label{eq:background-sensitivity-residual}
-    F(\alpha,y_\alpha)=0,
-    \qquad F:\mathbb{R}^m\times\mathbb{R}^n\to\mathbb{R}^n,
+    F(\alpha,u_\alpha)=0,
+    \qquad F:\mathbb{R}^n\times\mathbb{R}^N\to\mathbb{R}^N,
 \end{equation}
-where $n$ is the number of state unknowns. Assume that the system is differentiable and that its state Jacobian $A=\partial F/\partial y$ is nonsingular at the reference solution. This assumption concerns the complete constrained system: an eigenvector's arbitrary scaling, for example, must first be fixed by a normalisation.
+where $N$ is the number of state unknowns. Assume that the system is differentiable and that its state Jacobian $L=\partial F/\partial u$ is nonsingular at the reference solution. This assumption concerns the complete constrained system: an eigenvector's arbitrary scaling, for example, must first be fixed by a normalisation.
 
-Differentiating with respect to $\alpha_i$ gives a linear system for the state sensitivity $y_i=\partial y_\alpha/\partial\alpha_i$:
+Differentiating with respect to $\alpha_i$ gives a linear system for the state sensitivity $u_\alpha'(e_i)=\partial u_\alpha/\partial\alpha_i$. Write $b_i=\partial F/\partial\alpha_i$ for the explicit parameter derivative of the residual and $j=\partial J/\partial u$ for the column vector of response derivatives with respect to the state. Then
 \begin{equation}\label{eq:background-tangent-sensitivity}
-    A y_i=-b_i,
-    \qquad b_i=\pdv{F}{\alpha_i},
-    \qquad s_i=\pdv{J}{\alpha_i}+q^\top y_i,
-    \quad q=\nabla_yJ.
+    L u_\alpha'(e_i)=-b_i,
+    \qquad s_i=\pdv{J}{\alpha_i}+j^\top u_\alpha'(e_i).
 \end{equation}
-The vector $b_i$ is the explicit parameter derivative of the residual and $q$ is the gradient of the response with respect to the state. All partial derivatives are evaluated at $(\alpha,y_\alpha)$. This is the direct, or tangent, sensitivity method. One linearised solve provides the change of the complete state for one input direction, which can then be used for several responses.
+All partial derivatives are evaluated at $(\alpha,u_\alpha)$. This is the direct, or tangent, sensitivity method. One linearised solve provides the change of the complete state for one input direction, which can then be used for several responses.
 
-For a single response, one can instead solve for an adjoint vector $z$:
+For a single response, one can instead solve for an adjoint vector $v$:
 \begin{equation}\label{eq:background-adjoint-sensitivity}
-    A^\top z=-q,
-    \qquad
-    s_i=\pdv{J}{\alpha_i}+z^\top b_i.
+    L^\top v=-j.
 \end{equation}
-Indeed, $q^\top y_i=-z^\top A y_i=z^\top b_i$. The same $z$ can therefore be used for every input direction. Its components weight the effect of perturbations in the different state equations on the chosen response.
+This choice lets us rewrite the contribution of the state variation step by step:
+\begin{equation}\label{eq:background-adjoint-identity}
+    \begin{aligned}
+        j^\top u_\alpha'(e_i)
+         & =(-L^\top v)^\top u_\alpha'(e_i) &  & \text{since }L^\top v=-j,           \\
+         & =-v^\top L u_\alpha'(e_i)        &  & \text{transposing},                 \\
+         & =v^\top b_i                      &  & \text{since }L u_\alpha'(e_i)=-b_i.
+    \end{aligned}
+\end{equation}
+Substituting this identity into the response derivative in \cref{eq:background-tangent-sensitivity} gives
+\begin{equation}\label{eq:background-adjoint-response-derivative}
+    s_i=\pdv{J}{\alpha_i}+v^\top b_i.
+\end{equation}
+The state sensitivity $u_\alpha'(e_i)$ no longer needs to be computed explicitly. Since the adjoint equation depends on the chosen response but not on the input direction $e_i$, the same $v$ can be used for every input direction. Its components weight the effect of perturbations in the different state equations on the chosen response.
 
-\begin{table}[tbp]
+\Cref{tab:background-sensitivity-cost} compares the additional solves for $n$ inputs and $r$ scalar responses, after obtaining the reference state.
+
+\begin{table}[htbp]
     \centering
-    \caption{Leading sensitivity solves for $m$ input parameters and $r$ scalar responses, after obtaining the reference state. Matrix factorisations and preconditioners may be reused; evaluating the parameter derivatives and assembling the sensitivities also require work.}
+    \caption{Comparison of sensitivity methods.}
     \label{tab:background-sensitivity-cost}
-    \small
-    \renewcommand{\arraystretch}{1.15}
-    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.23\linewidth}YY@{}}
+    \begin{tabularx}{\linewidth}{llX}
         \toprule
-        Method & Additional solves & Information obtained \\
+        Method            & Additional solves           & Information obtained                                        \\
         \midrule
-        Forward \acs*{FD} & $m$ perturbed state solves & Changes in all responses evaluated at each perturbed state. \\
+        Forward \acs*{FD} & $n$ perturbed state solves  & Changes in all responses evaluated at each perturbed state. \\
         \addlinespace
-        Direct/tangent & $m$ linearised state solves & State derivatives reusable for several responses. \\
+        Centred \acs*{FD} & $2n$ perturbed state solves & Changes in all responses evaluated at positive and negative input perturbations. \\
         \addlinespace
-        Adjoint & $r$ adjoint solves & Input derivatives for each selected response. \\
+        Direct/tangent    & $n$ linearised state solves & State derivatives reusable for several responses.           \\
+        \addlinespace
+        Adjoint           & $r$ adjoint solves          & Input derivatives for each selected response.               \\
         \bottomrule
     \end{tabularx}
 \end{table}
 
-The advantage depends on the question being asked. A tangent solve is useful when the change of an entire field is required for a few input perturbations. An adjoint is particularly useful when many input derivatives are needed for a few scalar responses, as in the geometric-design example. It avoids a new state-sensitivity solve for every design variable; the explicit derivatives of coefficients, boundary data and geometry must still be evaluated. The comparison in \cref{tab:background-sensitivity-cost} concerns the number of solves, rather than a universal execution-time ratio~\cite{Giles2000}.
+The advantage depends on the specific problem at hand. A tangent solve is useful when the change of an entire field is required for a few input perturbations. An adjoint is particularly useful when many input derivatives are needed for a few scalar responses, as in the geometric-design example. It avoids a new state-sensitivity solve for every design variable; the explicit derivatives of coefficients, boundary data and geometry must still be evaluated. The comparison in \cref{tab:background-sensitivity-cost} concerns the number of solves, rather than a universal execution-time ratio~\cite{Giles2000}.

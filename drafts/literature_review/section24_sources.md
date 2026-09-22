@@ -8,6 +8,24 @@ The subsequent expansion of the reactor-applications subsection, including
 references recovered from the 1D paper and recent studies, is documented in
 [section24_additional_sources.md](section24_additional_sources.md).
 
+**Revision, 22 September 2026:** the global-sensitivity overview now retains
+only Sobol's example; the Morris discussion is removed. After the
+continuous/discrete diagram, the discussion is limited to broad trade-offs and
+the motivation for adapting and coupling existing industrial codes. The earlier
+stabilisation and solver-iteration discussion is removed. A short paragraph
+introduces AD and cites `AllaireGfrerer2024AutoFreeFEM` for symbolic automation
+of variational derivations, without treating AutoFreeFEM as differentiation of
+the complete numerical solver. The first-draft reading records below are kept
+for provenance, including sources no longer cited in this subsection.
+
+The user supplied HAL preprint `hal-04645701v1`. Its published version is already
+in `storage/QIG4CWJ6/Allaire and Gfrerer - 2024 - Autofreefem automatic code generation with FreeFEM and LaTex output for shape and topology optimiza.pdf`.
+Sections 1, 3–4 and the conclusion establish the symbolic weak-form/Lagrangian
+workflow and generation of adjoints, shape derivatives, FreeFEM code and LaTeX
+documentation. The [publisher record](https://doi.org/10.1007/s00158-024-03917-5)
+confirms Allaire and Gfrerer, *Structural and Multidisciplinary Optimization*
+67(12), article 213 (2024). The bibliography cites this version of record.
+
 ## Scope and source roles
 
 The section starts from the documented reactor-design example, defines responses
@@ -70,17 +88,20 @@ Additional full-text or publisher sources:
 ## Diagram and algebra
 
 `figures/background/adjoint_routes.tex` is an original TikZ diagram of the two
-orders of differentiation and discretisation, compiled to the adjacent PDF.
-Rebuild with:
+orders of differentiation and discretisation. It is now included directly with
+`\input`, uses the thesis body font, and fills `\linewidth` without scaling the
+text. The adjacent standalone PDF is no longer used. Rebuild with the manuscript:
 
 ```sh
-mkdir -p build/section24-diagram
-pdflatex -interaction=nonstopmode -halt-on-error -output-directory=build/section24-diagram figures/background/adjoint_routes.tex
-cp build/section24-diagram/adjoint_routes.pdf figures/background/adjoint_routes.pdf
+make pdf
 ```
 
 The algebra uses the same sign convention as Chapter 3:
-`A y_i = -b_i`, `A^T z = -q`, hence `s_i = J_{alpha_i} + z^T b_i`.
+`L u_alpha'(e_i) = -b_i`, `L^T v = -j`, hence `s_i = J_{alpha_i} + v^T b_i`.
+Notation aligned on 22 September 2026: state `u_alpha`, adjoint `v`, state
+Jacobian `L`, and `n` input parameters, as in `sec:sensitivity_design_parameters`.
+The discrete state dimension is denoted by `N`. The response derivative vector
+is `j = partial J / partial u`; nabla is reserved for spatial gradients.
 Invertibility is assumed for the complete constrained state system, not for an
 unconstrained critical neutron operator.
 
