@@ -4,6 +4,8 @@ This directory preserves tentative material that is not included in the thesis b
 Its contents may be reused selectively, but they should not be treated as current
 manuscript sources without review.
 
+- [`abstracts_en_fr.md`](abstracts_en_fr.md) contains four English and French
+  abstract versions, from a compact email summary to a full thesis abstract.
 - `appendices/` contains alternative notes on eigenvalue-adjoint singularity and
   normalisation.
 - `literature_review/` contains alternative MSR literature-review drafts and their
