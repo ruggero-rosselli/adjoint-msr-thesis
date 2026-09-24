@@ -1,9 +1,9 @@
 \subsection{Stationary Calculations, Criticality and Power}
 \label{subsec:background-criticality}
 
-The time-dependent balances describe the evolution of the variables from specified initial conditions. A stationary calculation seeks fields that do not change with time, by setting the time derivatives in these balances to zero. First consider the neutron and precursor equations at fixed temperature and velocity. In a subcritical configuration, where fission alone cannot compensate for neutron losses, an imposed external neutron source can sustain a nonzero stationary population. Without an external source, fission must exactly replace the neutrons lost by absorption and leakage for the population to remain stationary: this is the condition of \emph{criticality}. However, a given geometry, composition and flow state do not in general satisfy this condition.
+The time-dependent balances describe the evolution of the variables from specified initial conditions. A stationary calculation seeks fields that do not change with time, by setting the time derivatives in these balances to zero. First consider the neutron and precursor equations at fixed temperature and velocity. Without an external source, fission must exactly replace the neutrons lost by absorption and leakage for the population to remain stationary: this is the condition of \emph{criticality}. However, a given geometry, composition and flow state do not in general satisfy this condition.
 
-One common formulation of stationary neutronics introduces an unknown scalar, the \emph{effective multiplication factor} $\keff$, and divides fission production by this factor. We then determine $\keff$ together with the nonzero flux and precursor distributions so that the modified production balances the losses. This lets us calculate a stationary flux shape and assess criticality without first adjusting the reactor configuration to achieve an exact physical balance~\cite[pp.~113--114]{Stacey2007}. We use this formulation here.
+One common formulation of stationary neutronics introduces an unknown scalar, the \emph{effective multiplication factor} $\keff$, and divides fission production by this factor. We then determine $\keff$ together with the nonzero flux and precursor distributions so that the modified production balances the losses. This defines a generalised eigenvalue problem. We seek its fundamental mode, with nonnegative fluxes and precursor concentrations. For a connected multiplying system with sufficient coupling between the neutron groups, this mode has positive interior fluxes and corresponds to the largest positive multiplication factor~\cite[pp.~113--114]{Stacey2007}. The formulation lets us calculate a stationary flux shape and assess criticality without first adjusting the reactor configuration to achieve an exact physical balance.
 
 To write these balances compactly, collect the neutron fluxes and \ac{DNP} concentrations in $\varphi=(\phi,c)$, and define the stationary operators
 \begin{equation}\label{eq:background-neutron-operators}
@@ -35,14 +35,14 @@ Writing
         F_d&0
     \end{bmatrix},
 \end{equation}
-the physical stationary balance is $(A-F)\varphi=(S,0)$, with $S=(S_g)_{g=1,\ldots,G}$ the imposed external source. In a subcritical configuration, this source fixes the amplitude of the stationary solution.
+the physical stationary balance is $(A-F)\varphi=(S,0)$, with $S=(S_g)_{g=1,\ldots,G}$ the imposed external source. In a subcritical configuration, fission alone cannot compensate for neutron losses; an external source can sustain a nonzero stationary population and fixes its amplitude.
 
 Setting $S=0$ and applying the fission-production scaling introduced above gives
 \begin{equation}\label{eq:background-criticality-eigenproblem}
     A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi,
     \qquad \varphi\neq0.
 \end{equation}
-This is a generalised eigenvalue problem: $1/\keff$ is the eigenvalue and $\varphi$ the corresponding eigenvector. We seek the fundamental mode with nonnegative fluxes and precursor concentrations. The value $\keff=1$ recovers the physical stationary balance without rescaling; $\keff<1$ and $\keff>1$ correspond to subcritical and supercritical configurations, respectively. Because the eigenvector includes precursors, the scaling acts on both prompt neutron production and precursor production. Their decay source $S_dc$ is not multiplied by $1/\keff$ again.
+In this generalised form, $1/\keff$ is the eigenvalue and $\varphi$ the corresponding eigenvector; equivalently, $\keff$ is the dominant eigenvalue of $A^{-1}F$ when $A$ is invertible. The value $\keff=1$ recovers the physical stationary balance without rescaling; $\keff<1$ and $\keff>1$ correspond to subcritical and supercritical configurations, respectively. Because the eigenvector includes precursors, the scaling acts on both prompt neutron production and precursor production. Their decay source $S_dc$ is not multiplied by $1/\keff$ again.
 
 For immobile fuel, the second block row gives $\lambda_i c_i=\beta_i\mathcal{Q}_f(\phi)/\keff$. Substituting this relation into the neutron balance recovers the usual flux-only eigenproblem with the combined prompt and delayed fission spectrum. With circulating fuel, the precursor transport operator must instead be retained.
 
