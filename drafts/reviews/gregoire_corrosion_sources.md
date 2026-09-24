@@ -5,6 +5,8 @@ Use **two** sources in the short thesis paragraph: Guo2018Corrosion (broad revie
 
 Both loaded bibliographies (`references.bib`, `msr1D.bib`) were searched by title, DOI and author and have no duplicate of these works. A narrow filename search of `storage/` and `papers/` found no corrosion-specific copies. Ready-to-add entries, verified against Crossref and publisher/author-institution records, are in `build/gregoire-review/sources/corrosion-proposed-entries.bib`. The manuscript uses Guo2018Corrosion and Delpech2024Corrosion; Zhang2018Redox was not added.
 
+Downloaded PDFs, extracted text and metadata are retained under `build/gregoire-review/sources/` in the main checkout.
+
 ## 1. Broad review, actual scanned paper inspected
 Shaoqiang Guo, Jinsuo Zhang, Wei Wu and Wentao Zhou, “Corrosion in the molten fluoride and chloride salts and materials development for nuclear applications”, Progress in Materials Science 97 (2018) 448--487. DOI: https://doi.org/10.1016/j.pmatsci.2018.05.003
 Publisher: https://www.sciencedirect.com/science/article/pii/S0079642518300537

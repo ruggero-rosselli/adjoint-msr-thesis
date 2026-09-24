@@ -40,3 +40,18 @@ The paragraph cites Guo et al. (2018), a broad fluoride/chloride corrosion revie
 
 
 The merge preserves Cyril’s fast-cavity scope, headings, model choices and source qualifications. Grégoire’s corrosion paragraph replaces the short generic materials discussion within the “Remaining challenges” paragraph; the following operational challenges remain. Both sets of added bibliography entries and both feedback archive entries are retained.
+
+## Revision and validation record
+
+- Independent Grégoire revision: `1e352cd` (archive `123fa28`, physics `017ff08`, corrosion and notes `1e352cd`).
+- Cyril revision retained: `642b640`.
+- Combined manuscript merge: `c0564f4`.
+- The standalone Grégoire branch builds with `make pdf`; no undefined references or citations remain. Existing overfull boxes are outside Chapter 2.
+- `make supervisor-check` validates all 18 entries in the combined archive, including both reviews of the same September 22 source.
+- The unrelated pre-existing edits to `main.tex` and `appendices/adjoint_freefem/neutronics_spectrum.tex` are preserved and excluded from the commits.
+
+An incremental comparison is generated from a clean detached checkout of `c0564f4` using `make latexdiff BASE=642b640`, so it shows only the changes added to Cyril’s revision. This excludes the unrelated uncommitted appendix work. The independent supervisor branches remain available for further feedback on the original sent manuscript.
+
+The combined `make pdf` build completed successfully (179 pages, including the user's existing appendix work). Its final log has no undefined citations/references or new Chapter 2 overfull boxes. The corrosion, boundary-condition and criticality pages were rendered and inspected. The incremental latexdiff completed with the ordinary recipe (173 pages), without the earlier table workaround; it has no unresolved references/citations. It is copied to `main-diff642b640.pdf` at the repository root, and its corrosion page was also rendered and checked.
+
+Build logs are in `build/gregoire-review/`: `gregoire-build.log`, `combined-build.log` and `combined-latexdiff-build.log`. The earlier `main-diffebf3d7b.pdf` remains the Cyril-only comparison against the sent manuscript; use `main-diff642b640.pdf` for these additional corrections. No branches were pushed.
