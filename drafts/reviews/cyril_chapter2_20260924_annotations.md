@@ -16,7 +16,7 @@ Les phrases sont peut-être à inverser pour aller du général au particulier. 
 
 Selected: Even within the liquid-fuel family,
 
-Tu peux d'ailleurs noter en passant qu'il y a des concepts de réacteurs à combustibles liquides qui ne sont pas des MSR. Principalement les réacteurs aqueux (ref à trouver...). 
+Tu peux d'ailleurs noter en passant qu'il y a des concepts de réacteurs à combustibles liquides qui ne sont pas des MSR. Principalement les réacteurs aqueux (ref à trouver...).
 
 ## Comment 3 — printed page 2 (PDF 16)
 
@@ -86,7 +86,7 @@ Ca veut dire quoi ? C'est toi qui as fait une sélection dans un panel beaucoup 
 
 ## Comment 14 — printed page 4 (PDF 18)
 
-Selected: 
+Selected:
 
 Nouveau paragraphe.
 
@@ -128,7 +128,7 @@ allow plutôt, non ?
 
 ## Comment 21 — printed page 6 (PDF 20)
 
-Selected: 
+Selected:
 
 Pourquoi ":" ? Je ne vois pas le lien logique.
 
@@ -352,7 +352,7 @@ ajoute : "(u'_alpha(e_i))"
 
 Selected: s i = ∂J + j ⊤ u ′ α (e i ). ∂α i
 
-Tu devrais peut-être la numéroter séparément et l'introduire par une  phrase : "la sensibilité peut ensuite s'obtenir ainsi :" 
+Tu devrais peut-être la numéroter séparément et l'introduire par une  phrase : "la sensibilité peut ensuite s'obtenir ainsi :"
 
 ## Comment 59 — printed page 23 (PDF 37)
 
@@ -388,7 +388,7 @@ là tu dis comment tu as fait. Non l'intérêt ça serait que tu as une réponse
 
 Selected: the explicit derivatives of coefficients, boundary data and geometry must still be evaluated.
 
-La remarque est important, mais faite dans une moitié de phrase comme ça elle n'est pas bien mise en valeur. Je la ferai dans la présentation des méthodes directes et adjointe du genre : "il est important de noter que l'évaluation des jacobiennes L et B (les b_i) nécessite le calcul préalable des dérivées des équations, conditions aux limites etc. Ces méthodes sont donc fondamentalement intrusives et nécessitent des développements dédiés. " 
+La remarque est important, mais faite dans une moitié de phrase comme ça elle n'est pas bien mise en valeur. Je la ferai dans la présentation des méthodes directes et adjointe du genre : "il est important de noter que l'évaluation des jacobiennes L et B (les b_i) nécessite le calcul préalable des dérivées des équations, conditions aux limites etc. Ces méthodes sont donc fondamentalement intrusives et nécessitent des développements dédiés. "
 
 ## Comment 65 — printed page 24 (PDF 38)
 
@@ -412,7 +412,7 @@ C'est bien d'en parler mais pourquoi ici ? Je mettrais ça dans les approches po
 
 Selected: adjoint neutron flux
 
-Mais défini comment ? Je dirais un truc du genre : "il est connu depuis longtemps que la solution du problème critique transposé, appelé flux adjoint ou importance neutronique, peut être utilisée pour calculer efficacement la sensibilité de la réactivité aux paramètres d'entrée." 
+Mais défini comment ? Je dirais un truc du genre : "il est connu depuis longtemps que la solution du problème critique transposé, appelé flux adjoint ou importance neutronique, peut être utilisée pour calculer efficacement la sensibilité de la réactivité aux paramètres d'entrée."
 
 ## Comment 69 — printed page 25 (PDF 39)
 
