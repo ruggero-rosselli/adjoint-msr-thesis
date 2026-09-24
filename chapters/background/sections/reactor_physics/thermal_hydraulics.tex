@@ -3,6 +3,7 @@
 
 The precursor equations require the fuel velocity. In an open cavity, this field must account for the imposed circulation, viscous stresses and buoyancy. The \ac{TH} description treats the liquid as a continuum, with density $\rho$, velocity $u$, pressure $p$ and temperature $T$.
 
+\paragraph{Mass conservation.}
 For an arbitrary fixed control volume $\Omega$, conservation of mass equates the increase of mass inside $\Omega$ to the net inflow through its boundary. In the absence of a mass source, we have
 \begin{equation}\label{eq:background-mass-balance}
     \dv{}{t}\int_\Omega\rho\dd{x}
@@ -10,8 +11,9 @@ For an arbitrary fixed control volume $\Omega$, conservation of mass equates the
     \implies
     \pdv{\rho}{t}+\div(\rho u)=0.
 \end{equation}
-Expanding the divergence, mass conservation reads $\partial_t\rho+u\cdot\grad\rho+\rho\div u=0$. In an incompressible flow, density is conserved along particle trajectories ($\partial_t\rho+u\cdot\grad\rho=0$), giving $\div u=0$. Simplifying even further, we first assume a uniform constant density, and subsequently we will treat small temperature-induced density differences.
+Expanding the divergence, mass conservation reads $\partial_t\rho+u\cdot\grad\rho+\rho\div u=0$. In an incompressible flow, density is conserved along particle trajectories ($\partial_t\rho+u\cdot\grad\rho=0$), giving $\div u=0$. We use a constant reference density in the mass and inertia terms; temperature-induced density differences are retained only in the buoyancy force, as specified below.
 
+\paragraph{Navier--Stokes equations.}
 Momentum changes under the action of surface stresses and body forces. The Cauchy stress tensor $\sigma$ gives the traction $\sigma n$ acting on a surface with unit normal $n$. For an incompressible Newtonian fluid, the viscous stress is proportional to the symmetric velocity gradient:
 \begin{equation}\label{eq:background-newtonian-stress}
     \sigma=-p\Id+\mu\pqty{\grad u+(\grad u)^\top},
@@ -23,9 +25,37 @@ where $\mu$ is the dynamic viscosity. The pressure provides the isotropic part o
         \div u&=0,
     \end{aligned}
 \end{equation}
-with $f$ the body force per unit volume. The two acceleration terms distinguish a change at a fixed location from the change experienced by a particle travelling through a spatially varying velocity field. For constant viscosity, the stress divergence reduces the momentum equation to $\rho\pqty{\partial_tu+(u\cdot\grad)u}-\mu\Delta u+\grad p=f$.
+with $f$ the body force per unit volume. The two acceleration terms distinguish a change at a fixed location from the change experienced by a particle travelling through a spatially varying velocity field. For constant viscosity, the momentum equation becomes
+\begin{equation}\label{eq:background-navier-stokes-constant-viscosity}
+    \rho\pqty{\pdv{u}{t}+(u\cdot\grad)u}-\mu\Delta u+\grad p=f.
+\end{equation}
 
+\paragraph{Buoyancy.}
+Temperature can influence the velocity through buoyancy. Retaining this effect requires care because the constant-density equations would otherwise produce no buoyancy force associated with temperature differences. Let $\rho$ be the density at a reference temperature $T_\mathrm{ref}$. To first order at fixed pressure, the density change is represented by
+\begin{equation}\label{eq:background-linear-density}
+    \widetilde{\rho}(T)
+    =\rho\pqty{1-\alpha_V(T-T_\mathrm{ref})},
+    \qquad
+    \alpha_V=-\frac{1}{\rho}\eval{\pdv{\widetilde{\rho}}{T}}_\mathrm{ref},
+\end{equation}
+where $\alpha_V$ is the volumetric thermal expansion coefficient. In the Boussinesq approximation, the reference density is retained in mass conservation, inertia and heat storage, while $\widetilde{\rho}$ is retained in the gravitational force. This requires small relative density changes, $\alpha_V\Delta T\ll1$, over the temperature range of interest, together with negligible changes in the other fluid properties and negligible compressibility effects~\cite[ch.~11]{Bird2007TransportPhenomena}\cite{GrayGiorgini1976}.
+
+If gravity is the only body force, its contribution is then
+\begin{equation}\label{eq:background-buoyancy}
+    f(T)=\rho g-\rho\alpha_V(T-T_\mathrm{ref})g,
+\end{equation}
+where $g$ is the gravitational acceleration vector. The first term generates a hydrostatic pressure contribution. For $\alpha_V>0$, once that contribution is absorbed into the pressure, the remaining force points opposite to gravity where the fluid is hotter, and hence lighter, than the reference state. The temperature equation and momentum equation are then coupled in both directions: velocity advects heat, while temperature drives buoyancy.
+
+\paragraph{Boundary conditions.}
 Velocity and traction data specify how the fluid interacts with the boundary. A stationary solid wall imposes $u=0$ through the no-slip condition; a moving wall or an inlet may impose a nonzero velocity $u_D$. On another part of the boundary, one may prescribe a traction $\sigma n=h$. The velocity data must be consistent with mass conservation: the total volumetric inflow and outflow balance for an incompressible fluid. Pressure adjusts to enforce this constraint. If velocity is prescribed on the whole boundary, pressure is determined only up to an additive constant, fixed by choosing a reference.
 
-For a steady flow, $\partial_tu$ vanishes, but convective inertia remains: a fluid particle can accelerate while moving through a stationary velocity field. Furthermore, the stationary Stokes approximation can be introduced for low Reynolds number flows by neglecting the inertial term, yielding $-\div\sigma=f$.
+\paragraph{Stationary flow and the Stokes approximation.}
+For a steady flow, $\partial_tu$ vanishes, but convective inertia remains: a fluid particle can accelerate while moving through a stationary velocity field. For low Reynolds number flows, neglecting this inertia gives the stationary Stokes equations:
+\begin{equation}\label{eq:background-stokes}
+    -\div\sigma=f,\qquad \div u=0.
+\end{equation}
+For constant viscosity, the first equation reads $-\mu\Delta u+\grad p=f$. This simpler problem is used when introducing fluid adjoints in \cref{sec:opti_fluids}.
+
+\paragraph{Laminar scope and turbulent-flow models.}
+The present model is laminar, following the \ac{CNRS} benchmark. Reactor-scale flows can instead be turbulent. One may then write equations for fields averaged over the unresolved fluctuations. Their effect on the mean momentum and heat transport introduces additional terms that require closure relations or further equations~\cite[chs.~5, 13]{Bird2007TransportPhenomena}. These closures are outside the model considered here.
 % The equations themselves do not assume one, two or three spatial dimensions. That choice enters through the domain and the permitted variation of the fields.

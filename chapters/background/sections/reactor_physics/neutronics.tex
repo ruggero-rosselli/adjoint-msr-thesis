@@ -3,7 +3,8 @@
 
 A neutron travelling through matter may scatter, be captured or induce fission. Scattering on the medium constituents changes its direction and can change its energy; capture removes it from the neutron population; fission absorbs the incident neutron and produces new neutrons. Predicting the rate of these events requires both a description of the neutron population and data on its interactions with the medium~\cite[chs.~2--3]{reuss_neutron_2008}.
 
-For neutrons travelling at a single speed $v$, the \emph{scalar neutron flux} is $\phi = v n$, where $n$ is the number of neutrons per unit volume. The flux has units of \si{\neutron\per\square\metre\per\second} and measures the total neutron path length travelled per unit volume and time, including all directions of motion.
+\paragraph{Scalar flux and reaction rates.}
+For neutrons travelling at a single speed $v$, the \emph{scalar neutron flux} is $\phi = v n$, where $n$ is the total number of neutrons per unit volume, summed over all directions of motion. The flux has units of \si{\neutron\per\square\metre\per\second} and measures the total neutron path length travelled per unit volume and time, including all directions of motion.
 % Thus, two equal populations travelling in opposite directions contribute to the scalar flux even though their net transport vanishes.
 
 The microscopic cross-section $\sigma_{r,a}$ characterises the interaction of a neutron with a nuclide $a$ through reaction $r$, and has the dimensions of an area. Multiplying by the number density $N_a$ of that nuclide and summing over the constituents gives the macroscopic cross-section and the corresponding reaction rate density:
@@ -12,27 +13,29 @@ The microscopic cross-section $\sigma_{r,a}$ characterises the interaction of a 
     \qquad
     R_r = \Sigma_r\phi,
 \end{equation}
-where $\Sigma_r$ has dimensions of inverse length and $R_r$ counts reactions per unit volume and time. Cross-sections also greatly depend on neutron energy. In particular, the relative probabilities of scattering, capture and fission can differ considerably between thermal and fast neutrons. Initially, we retain for simplicity a one energy group or monoenergetic description, which is useful for introducing the neutron balance.
+where $\Sigma_r$ has dimensions of inverse length and $R_r$ counts reactions per unit volume and time. Cross-sections also greatly depend on neutron energy. In particular, the relative probabilities of scattering, capture and fission can differ considerably between thermal and fast neutrons. We first use a monoenergetic description to introduce the neutron balance, before retaining energy dependence through a multigroup approximation.
 
-Let $\mathbf{J}$ denote the neutron current: its component normal to a surface is the net number of neutrons crossing that surface per unit area and time. For a monoenergetic population, the local balance reads
+\paragraph{Direction-integrated balance and diffusion closure.}
+Let $\mathbf{J}$ denote the neutron current: its component normal to a surface is the net number of neutrons crossing that surface per unit area and time. For a monoenergetic population, integrating over all directions gives the local balance for the scalar flux:
 \begin{equation}\label{eq:background-single-speed-balance}
     \frac{1}{v}\pdv{\phi}{t}
     + \div\mathbf{J}
     + \Sigma_a\phi
     = S,
 \end{equation}
-where $\Sigma_a$ accounts for absorption, including the neutron consumed in fission, and $S$ includes fission production and any external source. The divergence of the current measures net leakage from a small volume. Scattering does not appear in \cref{eq:background-single-speed-balance} as a loss because the scattered neutron remains in the population (although it strongly influences the current).
+where $\Sigma_a$ accounts for absorption, including the neutron consumed in fission, and $S$ includes fission production and any external source. The divergence of the current measures net leakage from a small volume. Scattering removes neutrons from one direction and adds them to another. These contributions cancel in the direction-integrated monoenergetic balance, since the scattered neutron remains in the population. This cancellation does not require an isotropic angular flux; scattering still redistributes directions and therefore affects the current.
 
 \Cref{eq:background-single-speed-balance} alone cannot determine both $\phi$ and $\mathbf{J}$. In neutron transport theory, we solve for the whole angular neutron flux, whose 0th and 1st angular moments then give the scalar flux $\phi$ and current $\mathbf{J}$, respectively. On the other hand, in the diffusion approximation we instead close the balance through Fick's law:
 \begin{equation}\label{eq:background-fick-law}
     \mathbf{J} = -D^{\mathrm n}\grad\phi,
 \end{equation}
 meaning that neutrons migrate from regions of higher scalar flux towards regions of lower scalar flux.
-Repeated scattering tends to reduce directional differences in the neutron population, making this approximation useful when the flux varies slowly over a transport mean free path. In the simplest one-speed description, $D^{\mathrm n} \simeq 1/(3\Sigma_\mathrm{tr})$, where the transport cross-section $\Sigma_\mathrm{tr}$ includes absorption and weights scattering according to how much it changes the neutron direction: small deflections contribute less than large deflections. The neutron diffusion coefficient $D^{\mathrm n}$ has units of length (whereas it is the product $vD^{\mathrm n}$ that has the units of a diffusivity in an equation for neutron number density $n$)~\cite[ch.~5]{reuss_neutron_2008}.
+Repeated scattering tends to reduce directional differences in the neutron population, making this approximation useful when the flux varies slowly over a transport mean free path. In the simplest one-speed description, $D^{\mathrm n} \simeq 1/(3\Sigma_\mathrm{tr})$, where the transport cross-section $\Sigma_\mathrm{tr}$ includes absorption and weights scattering according to how much it changes the neutron direction: small deflections contribute less than large deflections. The superscript $\mathrm n$ identifies neutron diffusion, to distinguish $D^{\mathrm n}$ from the species diffusivity $D$ introduced below. The neutron diffusion coefficient $D^{\mathrm n}$ has units of length (whereas it is the product $vD^{\mathrm n}$ that has the units of a diffusivity in an equation for neutron number density $n$)~\cite[ch.~5]{reuss_neutron_2008}.
 
 Diffusion becomes less reliable where the angular distribution is strongly anisotropic, for example near a vacuum boundary, a strong absorber or a weakly scattering region.
 % Sharp material changes may also require a more detailed treatment. These limitations concern the physical approximation and remain even when the diffusion equation is solved accurately.
 
+\paragraph{Boundary conditions.}
 The boundary conditions of \cref{eq:background-single-speed-balance} describe the exchange of neutrons with the surroundings. A reflecting boundary has zero normal current, $\mathbf{J}\cdot n=0$, where $n$ is the outward unit normal. At a vacuum boundary, no neutrons enter from outside, but neutrons may leave. To obtain the corresponding diffusion condition, let $\psi(x,\omega)$ be the angular neutron flux in the unit direction $\omega$. The first-order angular approximation, or $P_1$ approximation, reconstructs it from the scalar flux and current as
 \begin{equation}\label{eq:background-p1-angular-flux}
     \psi(x,\omega)\simeq\frac{1}{4\pi}\pqty{\phi(x)+3\omega\cdot\mathbf{J}(x)}.
@@ -51,11 +54,12 @@ The diffusion model imposes the vacuum condition through $J^-=0$. Substituting F
     \iff
     D^{\mathrm n}\pdv{\phi}{n}+\frac{\phi}{2}=0,
 \end{equation}
-where $\partial_n\phi=\grad\phi\cdot n$. This is an approximate transport boundary condition: it sets the incoming partial current to zero, without enforcing a vanishing angular flux in every incoming direction~\cite[sec.~3.12, pp.~92--93]{Stacey2007}.
+where $\partial\phi/\partial n=\grad\phi\cdot n$ is the outward normal derivative. This is an approximate transport boundary condition: it sets the incoming partial current to zero, without enforcing a vanishing angular flux in every incoming direction~\cite[sec.~3.12, pp.~92--93]{Stacey2007}.
 
 Another diffusion treatment places a zero-flux condition at an extrapolated boundary outside the material. A further simplification consists in imposing a homogeneous Dirichlet condition directly on the boundary. At an ordinary material interface without a surface source, the diffusion model imposes continuity of the flux and of the normal current~\cite[pp.~93--94]{Stacey2007}.
 
-To retain energy dependence, we divide the neutron energies into $G$ groups and integrate the energy-dependent flux over each interval. This gives the group fluxes $\phi_g$, $g\in\bb{1,G}$. Each group has its own diffusion coefficient $D^g$, macroscopic cross-sections and representative inverse speed $1/v^g$. Scattering now transfers neutrons between groups as well as changing their directions. The group constants represent averages over the energy distribution within each interval; their preparation is therefore part of the model, and they depend on the spectrum used to form these averages~\cite[ch.~10]{reuss_neutron_2008}.
+\paragraph{Multigroup scalar-flux equations.}
+To retain energy dependence, we divide the neutron energies into $G$ groups and integrate the energy-dependent flux over each interval. This gives the group scalar fluxes $\phi_g$, $g\in\bb{1,G}$. Each group has its own diffusion coefficient $D^g$, macroscopic cross-sections and representative inverse speed $1/v^g$. Scattering now transfers neutrons between groups as well as changing their directions. The group constants represent averages over the energy distribution within each interval; their preparation is therefore part of the model, and they depend on the spectrum used to form these averages~\cite[ch.~10]{reuss_neutron_2008}.
 
 To specify the fission source, we must also distinguish prompt and delayed neutrons. Most are emitted promptly, but a small fraction appears after the radioactive decay of certain fission products, the \acp{DNP}. This delay gives the neutron population a dependence on its earlier history and strongly affects reactor kinetics~\cite[ch.~4]{reuss_neutron_2008}. We represent the precursors by $N$ effective groups with decay constants $\lambda_i$ and concentrations $c_i$, so that $\lambda_i c_i$ is the delayed neutron emission rate per unit volume. The fraction of fission neutrons assigned to group $i$ is $\beta_i$, and $\beta=\sum_i\beta_i$. We stress that, in general, these are production fractions, i.e. before accounting for transport or the ``effectiveness'' of the emitted neutrons.
 
@@ -64,7 +68,7 @@ Writing $\phi=(\phi_g)_{g\in\bb{1,G}}$, the total fission-neutron production rat
     \mathcal{Q}_f(\phi)
     =\sum_{g=1}^{G}(\nu\Sigma_f)^g\phi_g,
 \end{equation}
-where $\nu^g$ is the mean neutron yield per fission. Let $\chi_p^g$ and $\chi_d^g$ be the fractions of prompt and delayed neutrons emitted into group $g$, each spectrum summing to unity. We use a common delayed spectrum and take $\beta_i$ to be independent of the energy group inducing fission. The multigroup balance then reads
+where $\nu^g$ is the mean neutron yield per fission. Let $\chi_p^g$ and $\chi_d^g$ be the fractions of prompt and delayed neutrons emitted into group $g$, each spectrum summing to unity. We use a common delayed spectrum and take $\beta_i$ to be independent of the energy group inducing fission. The multigroup scalar-flux balance then reads
 \begin{equation}\label{eq:background-time-dependent-diffusion}
     \begin{aligned}
         \frac{1}{v^g}\pdv{\phi_g}{t}
@@ -76,6 +80,6 @@ where $\nu^g$ is the mean neutron yield per fission. Let $\chi_p^g$ and $\chi_d^
         \qquad g\in\bb{1,G}.
     \end{aligned}
 \end{equation}
-Here $\Sigma_t^g$ is the total macroscopic cross-section, $\Sigma_{s,0}^{g'\to g}$ is the zeroth Legendre moment of scattering from group $g'$ into group $g$, and $S_g$ is an external neutron source. The zeroth moment gives the scattering rate integrated over outgoing directions; transport corrections may additionally use the first moment to account for preferential forward scattering when forming the diffusion coefficients. Including $g'=g$ in the scattering sum restores the neutrons that remain in their original group after a collision. The left-hand side therefore counts time variation and losses, while the right-hand side accounts for scattering transfers and neutron production~\cite[ch.~10]{reuss_neutron_2008}.
+Here $\Sigma_t^g$ is the total macroscopic cross-section, $\Sigma_{s,0}^{g'\to g}$ is the zeroth Legendre moment of scattering from group $g'$ into group $g$, and $S_g$ is an external neutron source. The zeroth moment gives the scattering rate integrated over outgoing directions; transport corrections may additionally use the first moment to account for preferential forward scattering when forming the diffusion coefficients. The same-group term $\Sigma_{s,0}^{g\to g}\phi_g$ may be moved to the left-hand side and combined with $\Sigma_t^g\phi_g$. The diagonal coefficient is then $\Sigma_t^g-\Sigma_{s,0}^{g\to g}$, leaving only transfers from other groups on the right. This algebraically equivalent form avoids treating same-group scattering as a separate source in an iterative solve. The left-hand side therefore counts time variation and losses, while the right-hand side accounts for scattering transfers and neutron production~\cite[ch.~10]{reuss_neutron_2008}.
 
 This balance applies to liquid as well as solid fuel. In the approximation used here, the neutrons are not advected with the liquid: their speeds are much greater than the salt velocity. However, the fuel motion affects the material state and the distribution of \acp{DNP}.

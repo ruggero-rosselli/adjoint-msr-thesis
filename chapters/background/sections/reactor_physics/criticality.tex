@@ -1,10 +1,12 @@
 \subsection{Stationary Calculations, Criticality and Power}
 \label{subsec:background-criticality}
 
-The time-dependent balances describe the evolution of the variables from specified initial conditions. A stationary calculation seeks fields that do not change with time, by setting the time derivatives in these balances to zero. First consider the neutron and precursor equations at fixed temperature and velocity. In a subcritical configuration, where fission alone cannot compensate for neutron losses, an imposed external neutron source can sustain a nonzero stationary population. Without an external source, fission must exactly replace the neutrons lost by absorption and leakage for the population to remain stationary: this is the condition of \emph{criticality}. However, a given geometry, composition and flow state do not in general satisfy this condition.
+\paragraph{Stationarity and the multiplication factor.}
+The time-dependent balances describe the evolution of the variables from specified initial conditions. A stationary calculation seeks fields that do not change with time, by setting the time derivatives in these balances to zero. First consider the neutron and precursor equations at fixed temperature and velocity. In a subcritical configuration, where fission alone cannot compensate for neutron losses, an imposed external neutron source can sustain a nonzero stationary population. Without an external source, fission must exactly replace the neutrons lost by absorption and leakage for the population to remain stationary: this is the condition of \emph{criticality}. However, a given geometry, composition and temperature distribution do not in general satisfy this condition.
 
 One common formulation of stationary neutronics introduces an unknown scalar, the \emph{effective multiplication factor} $\keff$, and divides fission production by this factor. We then determine $\keff$ together with the nonzero flux and precursor distributions so that the modified production balances the losses. This lets us calculate a stationary flux shape and assess criticality without first adjusting the reactor configuration to achieve an exact physical balance~\cite[pp.~113--114]{Stacey2007}. We use this formulation here.
 
+\paragraph{Coupled neutron--precursor eigenproblem.}
 To write these balances compactly, collect the neutron fluxes and \ac{DNP} concentrations in $\varphi=(\phi,c)$, and define the stationary operators
 \begin{equation}\label{eq:background-neutron-operators}
     \begin{aligned}
@@ -48,6 +50,7 @@ For immobile fuel, the second block row gives $\lambda_i c_i=\beta_i\mathcal{Q}_
 
 The physical time-dependent balances \cref{eq:background-time-dependent-diffusion,eq:background-precursor-transport} retain the unmodified fission production. A computed eigenmode at $\keff\neq1$ characterises the specified material and flow state; it is not a source-free physical steady operating state with unmodified fission production. The associated reactivity is $\varrho=1-1/\keff$, often expressed in \si{\pcm}, with $\SI{1}{\pcm}=10^{-5}$. Its sign locates the state relative to criticality, while the transient equations determine the subsequent evolution.
 
+\paragraph{Prescribed power.}
 At fixed temperature and velocity, the eigenvector has an arbitrary amplitude. We fix it by prescribing the total fission power:
 \begin{equation}\label{eq:background-power-normalisation}
     \int_\Omega p_\mathrm{fis}(\phi)\dd{x}=P_\mathrm{fis}.

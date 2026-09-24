@@ -1,9 +1,17 @@
-\section{Coupled Physics of Circulating-Fuel Reactors}
+\section{Model Adopted for Coupled Sensitivity Calculations}
 \label{sec:background-reactor-physics}
 
-In a circulating-fuel reactor, the liquid in which fission occurs also carries heat and radioactive fission products through the system. The neutron population determines their production, while the flow determines where they are transported before releasing neutrons or heat. We therefore need balances for neutrons, radioactive isotopes, mass, momentum and energy, together with the material laws that connect them.
+The model considered here describes the homogeneous, fast-spectrum fuel cavities introduced in \cref{subsec:background-fast-cores}. Our aim is to calculate local sensitivities of stationary coupled states using continuous adjoints. We retain the neutron, precursor, velocity and temperature fields needed to describe fuel circulation and thermal feedback, while choosing approximations compatible with the \ac{CNRS} cavity benchmark of \cref{subsec:background-cavity-benchmark}.
 
-We develop these balances for a single liquid phase, with fixed fuel composition: long-term depletion, chemical processing and exchanges with a gas phase are neglected in this model, but the precursor inventories are tracked. The spatial domain is denoted by $\Omega$, position by $x$ and time by $t$. If the fuel circuit is truncated, its omitted parts must be represented through boundary data. We first present the governing equations for the neutron fluxes and precursor concentrations, then velocity and temperature, and finally the stationary coupled calculation.
+The main modelling choices are as follows:
+\begin{itemize}
+    \item \textbf{Neutronics:} multigroup neutron diffusion. This approximation provides a comparatively simple description of the neutron field in a large homogeneous core and is used in several of the models reviewed in \cref{sec:background-numerical-models}. Its limitations near boundaries and strongly anisotropic regions are discussed below.
+    \item \textbf{Fluid motion:} incompressible, laminar Navier--Stokes flow with constant reference properties and a Boussinesq buoyancy term. The laminar assumption follows the benchmark; it is not intended to represent the turbulence of a full-scale reactor. A turbulence model could be included in a continuous-adjoint formulation, but its additional equations and coefficients would also have to be differentiated.
+    \item \textbf{Precursor and heat transport:} advection, diffusion and decay of \acp{DNP}, together with an energy balance containing fission heating. Transported \acp{DHP} are included when delayed heat is resolved; the cavity benchmark instead deposits all recoverable fission energy locally.
+    \item \textbf{Thermal feedback:} temperature-dependent salt density modifies the macroscopic nuclear data. For the cavity calculations we follow the benchmark in neglecting explicit Doppler feedback, so that the coupling can be checked against its published results~\cite{Tiberga2020}.
+\end{itemize}
+
+These choices define a family of coupled models, specialised to a prescribed-flow loop in \cref{chap:msr1D} and to cavity flows in \cref{chap:freefem-model,chap:fully-coupled}. We consider one liquid phase with fixed fuel composition: depletion, chemical processing and exchanges with a gas phase are neglected, while precursor inventories are tracked. The spatial domain is denoted by $\Omega$, position by $x$ and time by $t$. The balances are first written with their time derivatives; the final subsection defines the stationary calculation at prescribed fission power, with $\keff$ as an unknown.
 
 \input{chapters/background/sections/reactor_physics/neutronics}
 \input{chapters/background/sections/reactor_physics/precursors}
