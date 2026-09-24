@@ -1,10 +1,10 @@
 \subsection{Neutron Balance and the Diffusion Approximation}
 \label{subsec:background-neutron-balance}
 
-A neutron travelling through matter may scatter, be captured or induce fission. Scattering on the medium constituents changes its direction and can change its energy; capture removes it from the neutron population; fission absorbs the incident neutron and produces new neutrons. Predicting the rate of these events requires both a description of the neutron population and data on its interactions with the medium~\cite[chs.~2--3]{reuss_neutron_2008}.
+A neutron travelling through matter may scatter, be captured or induce fission. Scattering on the medium constituents changes its direction and can change its energy; capture removes it from the neutron population; fission absorbs the incident neutron and produces new neutrons. Predicting the rate of these events requires both a description of the neutron population and data on its interactions with the medium~\cite[chapters~2--3]{reuss_neutron_2008}.
 
 \paragraph{Scalar flux and reaction rates.}
-For neutrons travelling at a single speed $v$, the \emph{scalar neutron flux} is $\phi = v n$, where $n$ is the total number of neutrons per unit volume, summed over all directions of motion. The flux has units of \si{\neutron\per\square\metre\per\second} and measures the total neutron path length travelled per unit volume and time, including all directions of motion.
+For neutrons travelling at a single speed $v$, the magnitude of their velocity, the \emph{scalar neutron flux} is $\phi(x,t)=v n(x,t)$, where $n(x,t)$ is the number of neutrons per unit volume, summed over all directions of motion. The scalar flux depends on position and time, but not on a propagation direction. It has units of \si{\neutron\per\square\metre\per\second} and measures the total neutron path length travelled per unit volume and time.
 % Thus, two equal populations travelling in opposite directions contribute to the scalar flux even though their net transport vanishes.
 
 The microscopic cross-section $\sigma_{r,a}$ characterises the interaction of a neutron with a nuclide $a$ through reaction $r$, and has the dimensions of an area. Multiplying by the number density $N_a$ of that nuclide and summing over the constituents gives the macroscopic cross-section and the corresponding reaction rate density:
@@ -36,9 +36,9 @@ Diffusion becomes less reliable where the angular distribution is strongly aniso
 % Sharp material changes may also require a more detailed treatment. These limitations concern the physical approximation and remain even when the diffusion equation is solved accurately.
 
 \paragraph{Boundary conditions.}
-The boundary conditions of \cref{eq:background-single-speed-balance} describe the exchange of neutrons with the surroundings. A reflecting boundary has zero normal current, $\mathbf{J}\cdot n=0$, where $n$ is the outward unit normal. At a vacuum boundary, no neutrons enter from outside, but neutrons may leave. To obtain the corresponding diffusion condition, let $\psi(x,\omega)$ be the angular neutron flux in the unit direction $\omega$. The first-order angular approximation, or $P_1$ approximation, reconstructs it from the scalar flux and current as
+The time-dependent diffusion problem requires an initial flux $\phi(x,0)=\phi_0(x)$ and boundary conditions describing neutron exchange with the surroundings. A reflecting boundary has zero normal current, $\mathbf{J}\cdot n=0$, where $n$ is the outward unit normal. At a vacuum boundary, no neutrons enter from outside, but neutrons may leave. To obtain the corresponding diffusion condition, let $\psi(x,\omega,t)$ be the angular neutron flux at position $x$ and time $t$, in the unit direction $\omega$. The first-order angular approximation, or $P_1$ approximation, reconstructs it from the scalar flux and current as
 \begin{equation}\label{eq:background-p1-angular-flux}
-    \psi(x,\omega)\simeq\frac{1}{4\pi}\pqty{\phi(x)+3\omega\cdot\mathbf{J}(x)}.
+    \psi(x,\omega,t)\simeq\frac{1}{4\pi}\pqty{\phi(x,t)+3\omega\cdot\mathbf{J}(x,t)}.
 \end{equation}
 With $\mu=\omega\cdot n$, incoming directions have $\mu<0$. The incoming partial current $J^-$ counts neutrons entering per unit area and time. Integrating over the incoming hemisphere, and first carrying out the azimuthal integration, gives
 \begin{equation}\label{eq:background-incoming-current}
@@ -82,4 +82,4 @@ where $\nu^g$ is the mean neutron yield per fission. Let $\chi_p^g$ and $\chi_d^
 \end{equation}
 Here $\Sigma_t^g$ is the total macroscopic cross-section, $\Sigma_{s,0}^{g'\to g}$ is the zeroth Legendre moment of scattering from group $g'$ into group $g$, and $S_g$ is an external neutron source. The zeroth moment gives the scattering rate integrated over outgoing directions; transport corrections may additionally use the first moment to account for preferential forward scattering when forming the diffusion coefficients. The same-group term $\Sigma_{s,0}^{g\to g}\phi_g$ may be moved to the left-hand side and combined with $\Sigma_t^g\phi_g$. The diagonal coefficient is then $\Sigma_t^g-\Sigma_{s,0}^{g\to g}$, leaving only transfers from other groups on the right. This algebraically equivalent form avoids treating same-group scattering as a separate source in an iterative solve. The left-hand side therefore counts time variation and losses, while the right-hand side accounts for scattering transfers and neutron production~\cite[ch.~10]{reuss_neutron_2008}.
 
-This balance applies to liquid as well as solid fuel. In the approximation used here, the neutrons are not advected with the liquid: their speeds are much greater than the salt velocity. However, the fuel motion affects the material state and the distribution of \acp{DNP}.
+Each group equation requires an initial flux $\phi_g(x,0)$ and boundary conditions of the types discussed above. This balance applies to liquid as well as solid fuel. In the approximation used here, the neutrons are not advected with the liquid: their speeds are much greater than the salt velocity. However, the fuel motion affects the material state and the distribution of \acp{DNP}.

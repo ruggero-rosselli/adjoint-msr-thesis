@@ -25,10 +25,10 @@ Heat enters with the liquid and by conduction; $q_\mathrm{heat}$ is its volumetr
     -\div(k\grad T)
     =q_\mathrm{heat}-s.
 \end{equation}
-The terms represent storage, advection, conduction and net heat generation~\cite[chs.~9, 11]{Bird2007TransportPhenomena}. Here $k$ has units of \si{\watt\per\metre\per\kelvin}, whereas $q_\mathrm{heat}$ and $s$ have units of \si{\watt\per\cubic\metre}. Steady temperature removes the storage term but retains advection. An enthalpy formulation is needed when the constant-property approximation is insufficient.
+The terms represent storage, advection, conduction and net heat generation~\cite[chapters~9, 11]{Bird2007TransportPhenomena}. Here $k$ has units of \si{\watt\per\metre\per\kelvin}, whereas $q_\mathrm{heat}$ and $s$ have units of \si{\watt\per\cubic\metre}. Steady temperature removes the storage term but retains advection. An enthalpy formulation is needed when the constant-property approximation is insufficient. The time-dependent problem requires an initial temperature $T(x,0)$ and thermal boundary conditions, described below.
 
 \paragraph{Transported decay heat.}
-To represent delayed heat, we introduce $N_h$ groups of \acp{DHP}, with decay constants $\lambda_i^h$ and fractions $\beta_i^h$ of the recoverable fission energy. Their grouping need not coincide with that of the \acp{DNP}: emitting a delayed neutron and releasing decay heat are different contributions from the radioactive inventory. We define $d_i$ as an \emph{energy inventory per unit volume}, in \si{\joule\per\cubic\metre}, so that $\lambda_i^h d_i$ is a power density. The balances and heat source are
+To represent delayed heat, we introduce $N_h$ groups of \acp{DHP}, with decay constants $\lambda_i^h$ and fractions $\beta_i^h$ of the recoverable fission energy. The decay-heat groups may differ from those used for the \acp{DNP}: emitting a delayed neutron and releasing decay heat are different contributions from the radioactive inventory. We define $d_i$ as an \emph{energy inventory per unit volume}, in \si{\joule\per\cubic\metre}, so that $\lambda_i^h d_i$ is a power density. The balances and heat source are
 \begin{align}
     \pdv{d_i}{t}+\div(u d_i)
     -\div\pqty{D\grad d_i}+\lambda_i^h d_i
@@ -40,12 +40,14 @@ To represent delayed heat, we introduce $N_h$ groups of \acp{DHP}, with decay co
     +\sum_{i=1}^{N_h}\lambda_i^h d_i.
     \label{eq:background-heat-source}
 \end{align}
+The transport equations require initial inventories $d_i(x,0)$ and boundary conditions, as for the \acp{DNP}.
+
 We use the same effective diffusivity $D$ for the \acp{DHP} as for the \acp{DNP}, following the common mixing assumption of \cref{subsec:background-precursor-transport}. Transported decay-heat groups are also used in coupled \ac{MSFR} analyses such as that of Fiorina et al.~\cite[sec.~3.2]{Fiorina2014Transient}. In the present convention, production transfers energy into $d_i$, and decay transfers it into heat. Both prompt and decay energy are assumed to be deposited locally at their respective release positions; radiation transport is not resolved.
 
-For a closed circuit at steady state, with no loss of these inventories through its boundary, integrating the group balances gives $\int_\Omega q_\mathrm{heat}\dd{x}=\int_\Omega p_\mathrm{fis}\dd{x}$. Transport redistributes the heat without changing this total. The equality need not hold over the core alone, or during a transient while the inventories change. A simpler approximation takes $q_\mathrm{heat}=p_\mathrm{fis}$ pointwise, assigning all recoverable energy to the location of fission without tracking delayed release.
+For a closed circuit at steady state, boundary conditions giving zero net inventory flux $\int_{\partial\Omega}(u d_i-D\grad d_i)\cdot n\dd{s}=0$ allow us to integrate the group balances to obtain $\int_\Omega q_\mathrm{heat}\dd{x}=\int_\Omega p_\mathrm{fis}\dd{x}$. Transport redistributes the heat without changing this total. The equality need not hold over the core alone, or during a transient while the inventories change. A simpler approximation takes $q_\mathrm{heat}=p_\mathrm{fis}$ pointwise, assigning all recoverable energy to the location of fission without tracking delayed release.
 
 \paragraph{Cooling and boundary conditions.}
-Thermal boundary conditions prescribe temperature, heat flux or exchange with an adjoining medium; an insulated wall has $\mathbf{q}\cdot n=0$. Cooling can also be represented without resolving the exchanger walls and secondary flow, using a linear volumetric sink
+Thermal boundary conditions prescribe temperature, heat flux or exchange with an adjoining medium. At an impermeable wall, $u\cdot n=0$ eliminates advective heat transport through the boundary; insulation additionally imposes zero conductive flux, $\mathbf{q}\cdot n=0$. Cooling can also be represented without resolving the exchanger walls and secondary flow, using a linear volumetric sink
 \begin{equation}\label{eq:background-volumetric-sink}
     s(x,T)=\gamma(x)\pqty{T-T_\mathrm{HX}},
 \end{equation}
