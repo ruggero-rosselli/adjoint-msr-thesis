@@ -1,14 +1,17 @@
-\subsection{The MSFR Reference Configuration}
+\subsection{Renewed Interest and the MSFR}
 \label{subsec:background-fast-cores}
 
-The reactor class that motivates this thesis has a large, homogeneous core, as in the \ac{MSFR}. Its active volume is occupied by fuel salt, without a lattice of moderator blocks or fuel assemblies dividing that volume into channels.
-% Here, \emph{homogeneous} describes the material arrangement. It does not imply that neutron flux, temperature or velocity is uniform~\cite[pp.~88--89]{KrepelRagusa2024}.
+Interest in \acp{MSR} returned in the 2000s, when the \ac{GIF} selected them among the reactor systems to be investigated for future deployment. The motivations include low-carbon electricity and industrial heat, improved fuel use and the possibility of recycling actinides~\cite{Tiberga2020}\cite[pp.~14--17]{IAEA2023MSR}. The French work on the \ac{MSFR} developed within this renewed research effort.
 
-% This arrangement also avoids the periodic replacement of an irradiated graphite moderator~\cite[p.~19]{IAEA2023MSR}.
+\paragraph{The French research programme.}
+In France, the \ac{CNRS} studied molten-salt concepts through the late 1990s and early 2000s, while the power industry relied on water-cooled reactors and fast-reactor development concentrated on sodium-cooled systems. Studies of graphite-moderated breeders led to a different arrangement: an unmoderated core, proposed in 2004 and later named the \ac{MSFR}~\cite[pp.~11--12]{IAEA2023MSR}. The \ac{CNRS} and its European partners subsequently developed this concept through design studies and common calculation exercises~\cite{Brovchenko2019}.
 
-The reference \ac{MSFR} was developed in particular for thorium--uranium breeding~\cite[p.~270]{IAEA2023MSR}. Homogeneous fluoride fuel can sustain this cycle without graphite moderation, whereas a graphite-moderated breeder generally imposes more stringent requirements on the removal of neutron-absorbing fission products~\cite[p.~122]{KrepelRagusa2024}. Fast spectra also motivate actinide recycling: for plutonium-based fuel cycles, a harder spectrum can favour fission over capture without fission. This helps explain the interest in the chloride concepts introduced above, whose salts generally soften the neutron spectrum less than fluoride mixtures~\cite[pp.~122--123]{KrepelRagusa2024}.
+This continuing research provided a body of knowledge on fast-spectrum molten-salt systems when French advanced-reactor research broadened after the end of the ASTRID design project in 2019. Following the decision to postpone this sodium-cooled demonstrator, the \ac{CEA} retained work on sodium technology and included studies of other reactor architectures in its programme~\cite[p.~14]{CEADEN2019Report}. The \ac{MSFR} work therefore predates the current industrial proposals and provides a documented reference for the fast-spectrum cavity designs discussed below.
 
-The reference \ac{MSFR} developed through \ac{CNRS} and European research programmes has a thermal power of \SI{3}{\giga\watt}. It uses a fluoride fuel salt in a central cavity, with pumps and heat exchangers arranged around it within the vessel. Salt flows through the fission region and the heat-extraction regions, carrying both nuclear fuel and thermal energy~\cite[pp.~269--270]{IAEA2023MSR}. \Cref{fig:background-fuel-circuit} shows this connected fuel circuit. The open cavity allows circulation across the core and mixing between regions, whose description motivates the physical model developed below.
+\paragraph{The reference configuration.}
+The \ac{MSFR} has a large, homogeneous core: its active volume is occupied by fuel salt, without a lattice of moderator blocks or fuel assemblies dividing it into channels. Here, homogeneous describes the material arrangement, not a uniform neutron flux, temperature or velocity. The reference design has a thermal power of \SI{3}{\giga\watt} and uses a fluoride salt in a central cavity, with pumps and heat exchangers arranged around it within the vessel~\cite[pp.~269--270]{IAEA2023MSR}. \Cref{fig:background-fuel-circuit} shows this connected fuel circuit.
+
+The fast spectrum allows the \ac{MSFR} to breed fissile material in a thorium--uranium cycle without a graphite moderator~\cite{Brovchenko2019}. Fast-spectrum salt reactors can also be designed to consume plutonium and other actinides recovered from spent fuel. Breeding and actinide consumption are different fuel-cycle objectives; the salt composition and core design must be chosen accordingly~\cite[pp.~122--123]{KrepelRagusa2024}.
 
 \begin{figure}[htbp]
     \centering
@@ -16,5 +19,9 @@ The reference \ac{MSFR} developed through \ac{CNRS} and European research progra
     \caption{Fuel cavity and surrounding components of the reference \acs*{MSFR}. Reproduced from \cite[Fig.~107, p.~270]{IAEA2023MSR}, credited there to E.~Merle, Laboratoire de Physique Subatomique et de Cosmologie.}
     \label{fig:background-fuel-circuit}
 \end{figure}
+
+\paragraph{The CNRS cavity benchmark.}
+\label{subsec:background-cavity-benchmark}
+Alongside the reactor design, researchers at the \ac{CNRS} developed a simpler cavity problem for comparing coupled calculation tools. Published by Tiberga et al.~\cite{Tiberga2020}, this benchmark represents a homogeneous fuel salt in a two-dimensional square cavity. It introduces fluid motion, heat transfer and neutronics coupling in successive steps. This thesis uses its stationary cases to test the direct model in \cref{chap:freefem-model} and develops the associated sensitivities in \cref{chap:fully-coupled}.
 
 \FloatBarrier

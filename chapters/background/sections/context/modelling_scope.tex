@@ -1,10 +1,9 @@
-\subsection{Consequences for the Physical Model}
+\paragraph{Scope of this thesis.}
 \label{subsec:background-modelling-scope}
+This thesis considers this fast-spectrum, homogeneous cavity configuration, taking the extensively studied \ac{MSFR} and the associated \ac{CNRS} benchmark as references. The aim is to develop sensitivity methods for this reactor class.
 
-In an open core cavity, the liquid is free to move across the core as well as towards its outlets. The inlet arrangement, heat extraction and buoyancy can generate spatially varying circulation and recirculation. A 1D model, for instance, does not describe where hot salt accumulates or how rapidly different regions exchange material. Resolving these effects calls for a complete spatial velocity field obtained from mass and momentum conservation, together with an energy equation containing heat generation inside the moving liquid~\cite[pp.~144--145]{KrepelRagusa2024}.
+The flow in an open core cavity is three-dimensional, and its spatial description requires the Navier--Stokes equations together with an energy balance containing heat generation within the liquid~\cite[pp.~144--145]{KrepelRagusa2024}. The fluid also carries the \acp{DNP} and the radioactive species responsible for delayed heat release. Temperature, in turn, changes the material properties entering the neutron balance. A model of this system must therefore couple neutron production, fluid motion, heat transport and precursor transport~\cite[p.~144]{KrepelRagusa2024}.
 
-This flow also carries the \acp{DNP} and the radioactive species responsible for delayed heat release. Their production is tied to the neutron field, but their subsequent locations depend on transport and decay. Temperature, in turn, changes the material properties entering the neutron balance. Thus, the physical model must connect neutron production, fluid motion, heat transport and precursor transport, rather than determine each field independently~\cite[p.~144]{KrepelRagusa2024}.
-
-These modelling needs are also reflected in the \ac{GIF} research programme, whose 2024 annual report calls for the ``development of improved neutronic and thermal-hydraulic models and tools''~\cite[p.~20]{GIF2024AnnualReport}.
+The following section reviews existing calculation tools for these coupled problems before we introduce sensitivity methods and specify the model used in this thesis.
 
 \FloatBarrier
