@@ -1,7 +1,10 @@
-\subsection{Spatial Diffusion and Transport Calculations}
+\subsection{Deterministic Models}
 \label{subsec:background-spatial-codes}
 
-A direct implementation of the model in \cref{sec:background-reactor-physics} discretises the neutron, flow and heat equations over the reactor domain. Aufiero et al.~\cite{Aufiero2014OpenFOAM} used finite volumes in OpenFOAM for one-group neutron diffusion, turbulent flow, temperature and transported radioactive species, including decay heat.
+Deterministic neutron models discretise diffusion or transport equations over the reactor domain. The following examples illustrate their use in stationary and transient cavity calculations, with different spatial discretisations and coupling algorithms.
+
+\paragraph{Finite-volume models.}
+Aufiero et al.~\cite{Aufiero2014OpenFOAM} used finite volumes in OpenFOAM for one-group neutron diffusion, turbulent flow, temperature and transported radioactive species, including decay heat.
 % Their three-dimensional \ac{MSFR} calculation follows the failure of a single pump: the resulting asymmetry in the circulation changes the temperature distribution and feeds back on neutron production.
 \Cref{fig:background-pump-failure-fields} illustrates the fields obtained in a single pump failure calculation in the \ac{MSFR}.
 
@@ -14,9 +17,13 @@ A direct implementation of the model in \cref{sec:background-reactor-physics} di
 
 The neutron approximation can be refined while retaining a \ac{CFD} description of the salt. Cervi et al.~\cite{Cervi2019Bubbles} compared diffusion, third-order simplified spherical harmonics ($\mathrm{SP}_3$, which retains additional angular-moment information) and Monte Carlo in a study of helium bubbling in the \ac{MSFR}.
 
+\paragraph{Finite-element models.}
 Tiberga et al.~\cite{Tiberga2020DG}, at Delft University of Technology, coupled the neutron-transport code PHANTOM-SN to the flow solver DGFlows. PHANTOM-SN uses discrete ordinates, representing the angular neutron flux along a finite set of directions, and both solvers use discontinuous Galerkin finite elements.\footnote{The discrete fields may be discontinuous across element boundaries.} They applied this coupling to stationary \ac{MSFR} conditions and a total-loss-of-power transient.
 
-The organisation of the software is a separate choice. GeN-Foam implements neutronics and thermal hydraulics within OpenFOAM~\cite{Fiorina2015GeNFoam}; TRUST-NK similarly adds neutron diffusion to the TRUST platform~\cite{Ouazzani2024TRUSTNK}. Greiner et al.~\cite{Greiner2023} instead coupled APOLLO3 to TRUST--TrioCFD, transferring fields between the neutron and fluid meshes.
+Moltres also uses finite elements for neutron diffusion and flow in the \ac{CNRS} cavity~\cite{Park2022Moltres}. In the Griffin--Pronghorn application to the same benchmark, finite-element neutron diffusion is coupled to finite-volume flow and heat transfer~\cite{Jaradat2024GriffinPronghornCNRS}.
+
+\paragraph{Software and coupling algorithms.}
+The organisation of the software is a separate choice. GeN-Foam implements neutronics and thermal hydraulics within OpenFOAM~\cite{Fiorina2015GeNFoam}, and was applied to the \ac{CNRS} cavity benchmark~\cite{Tiberga2020}. TRUST-NK similarly adds neutron diffusion to the TRUST platform, with an application to a simplified cylindrical core inspired by the \ac{MSFR}~\cite{Ouazzani2024TRUSTNK}. Greiner et al.~\cite{Greiner2023} instead coupled APOLLO3 to TRUST--TrioCFD, transferring fields between the neutron and fluid meshes.
 % In a stationary calculation, the solvers repeatedly exchange temperature, fission-source and precursor-concentration fields until the coupled state converges. These separate solves and repeated updates form a partitioned fixed-point iteration.
 
-A common framework also permits different solution strategies. In the Moltres cavity calculations of Park and Munk~\cite{Park2022Moltres}, stationary states are found by alternating neutron and thermal-hydraulic solves, whereas transients use a simultaneous solution of the coupled discrete equations. Aufiero et al.~\cite{Aufiero2014OpenFOAM} iterate neutron, temperature and precursor equations within each time step, while updating the flow only once. The coupling algorithm therefore determines when feedback is updated, even when all fields share a mesh and software framework.
+In a \emph{partitioned} calculation, the physical subsystems are solved separately, exchanging their current fields; a \emph{monolithic} calculation solves the coupled discrete equations together. A common software framework permits either strategy. In the Moltres cavity calculations of Park and Munk~\cite{Park2022Moltres}, stationary states are found by alternating neutron and thermal-hydraulic solves, whereas transients use a monolithic solution. Aufiero et al.~\cite{Aufiero2014OpenFOAM} iterate neutron, temperature and precursor equations within each time step, while updating the flow only once. The coupling algorithm therefore determines when feedback is updated, even when all fields share a mesh and software framework.

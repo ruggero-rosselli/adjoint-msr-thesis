@@ -1,9 +1,13 @@
-\subsection{Reduced Neutron Models for Transient Calculations}
+\subsubsection{Models Using Precomputed Monte Carlo Data}
 \label{subsec:background-reduced-codes}
 
-Transient studies can also use detailed transport calculations to prepare a less expensive model. In point kinetics, the spatial neutron-flux shape is prescribed and its amplitude evolves in time. SEALION combines a modified version of this description with spatially resolved OpenFOAM flow and temperature fields~\cite{GrothJensen2021}. Serpent provides the initial flux and heating shapes, kinetics parameters and the reactivity response to local temperature changes. During the coupled calculation, these data determine the power response without repeating Monte Carlo at every time step. Applied to the \ac{CNRS} cavity, the model predicts the power response to periodic changes in heat removal. The prescribed power shape, however, limits its ability to describe spatial profile changes.
+Transient studies can also use detailed transport calculations to prepare a less expensive model. Two examples are considered here: point kinetics and a spatial model based on precomputed fission matrices.
 
-Laureau et al.~\cite{Laureau2017TFM} retain spatial neutron kinetics through the \ac{TFM} approach. Monte Carlo first estimates matrices whose entries describe neutron production in one region due to fission neutrons born in another, together with information about the propagation time. \Cref{fig:background-fission-matrix} illustrates the construction and use of a fission matrix. The transient calculation evolves the regional neutron populations using these matrices, interpolated to account for thermal feedback. Coupling to OpenFOAM then allows the flow, temperature and power distribution to evolve together. The reported \ac{MSFR} applications include load following, overcooling and reactivity insertion. Here, the principal neutron-transport work is performed before the transient; the usefulness of the reduced calculation depends on how well the precomputed matrices and their interpolation represent the states subsequently reached.
+\paragraph{Point kinetics.}
+In point kinetics, the spatial neutron-flux shape is prescribed and its amplitude evolves in time. SEALION combines a modified version of this description with spatially resolved OpenFOAM flow and temperature fields~\cite{GrothJensen2021}. Serpent provides the initial flux and heating shapes, kinetics parameters and the reactivity response to local temperature changes. During the coupled calculation, these data determine the power response without repeating Monte Carlo at every time step. Applied to the \ac{CNRS} cavity, the model predicts the power response to periodic changes in heat removal. The prescribed power shape, however, limits its ability to describe spatial profile changes.
+
+\paragraph{Transient fission matrices.}
+At \ac{CNRS}, Laureau et al.~\cite{Laureau2017TFM} retain spatial neutron kinetics through the \ac{TFM} approach. Monte Carlo first estimates matrices whose entries describe neutron production in one region due to fission neutrons born in another, together with information about the propagation time. \Cref{fig:background-fission-matrix} illustrates the construction and use of a fission matrix. The transient calculation evolves the regional neutron populations using these matrices, interpolated to account for thermal feedback. Coupling to OpenFOAM then allows the flow, temperature and power distribution to evolve together. The reported \ac{MSFR} applications include load following, overcooling and reactivity insertion. Here, the principal neutron-transport work is performed before the transient; the usefulness of the reduced calculation depends on how well the precomputed matrices and their interpolation represent the states subsequently reached.
 
 \begin{figure}[htbp]
     \centering
@@ -13,7 +17,3 @@ Laureau et al.~\cite{Laureau2017TFM} retain spatial neutron kinetics through the
     Reproduced from Laureau et al.~\cite[fig.~2]{Laureau2017TFM}. \textcopyright~2017 Elsevier B.V.}
     \label{fig:background-fission-matrix}
 \end{figure}
-
-These examples show that the neutronics model and the spatial resolution of flow and heat can be chosen separately, and furthermore that several coupling approaches are possible and in use.
-They determine which changes in the reactor state a calculation can represent, and the work needed to obtain that state.
-Once a response such as total power, a local temperature or the reactivity has been calculated, a further question is how it changes when an input parameter is varied.

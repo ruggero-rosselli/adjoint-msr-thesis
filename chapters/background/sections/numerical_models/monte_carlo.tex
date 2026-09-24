@@ -1,8 +1,16 @@
-\subsection{Monte Carlo Coupled to Thermal Hydraulics}
+\subsection{Approaches Using Monte Carlo Calculations}
 \label{subsec:background-monte-carlo-codes}
 
-The Monte Carlo method solves neutron transport by sampling particle histories and interactions. It can be coupled to a thermal-hydraulic solver by passing the calculated heating distribution to the energy equation, then returning the resulting temperatures and densities to update the transport calculation. Repeating these exchanges incorporates thermal feedback, at the cost of successive particle-transport calculations and their statistical uncertainty. Serpent--OpenFOAM couplings have been used for this purpose, including the cavity calculations of Groth-Jensen et al.~\cite{GrothJensen2021}.
+The Monte Carlo method solves neutron transport by sampling particle histories and interactions. It can either be used repeatedly during a coupled calculation or provide data for a less expensive neutron model used afterwards.
 
+\subsubsection{Transport Calculations Coupled to CFD}
+
+\paragraph{Coupling principle and cavity applications.}
+Monte Carlo can be coupled to a thermal-hydraulic solver by passing the calculated heating distribution to the energy equation, then returning the resulting temperatures and densities to update the macroscopic cross-sections. Repeating these exchanges incorporates thermal feedback, at the cost of successive particle-transport calculations and their statistical uncertainty. Groth-Jensen et al.~\cite{GrothJensen2021} apply such a Serpent--OpenFOAM coupling to the \ac{CNRS} cavity. In a different use of the same codes, Cervi et al.~\cite{Cervi2019Bubbles} transfer calculated bubble distributions from OpenFOAM to Serpent to evaluate their reactivity effect in the \ac{MSFR}.
+
+At \ac{CNRS}, Blanco et al.~\cite{Blanco2021Coupling} coupled Serpent and OpenFOAM for stationary and transient calculations of the cavity benchmark. Their quasi-static treatment separates the neutron-flux amplitude from its spatial shape and updates them on different time scales. They compare this approach with diffusion and $\mathrm{SP}_3$ calculations, including the response to periodic changes in heat removal.
+
+\paragraph{Detailed MSRE model.}
 A recent reactor application is the \ac{MSRE} model of Krpan et al.~\cite{Krpan2026MSRE}. It couples Serpent neutron--photon transport to GeN-Foam within foamForNuclear, a platform bringing together and extending the GeN-Foam and OFFBEAT developments~\cite{Nervi2026foamForNuclear}. At a prescribed \SI{10}{\mega\watt}, the calculation resolves turbulent salt flow, heat conduction in the vessel internals and heat transfer between fluid and solids. Tracking photons also accounts for energy deposited away from the fission site, including in graphite, so the local heat source differs from the local fission-power density.
 
 The authors compare neutronic results with \ac{MSRE} benchmarks, flow with water-mock-up measurements, and temperatures with earlier simplified calculations. Such detailed stationary calculations can help assess the approximations used in simpler models. \Cref{fig:background-msre-temperature} shows the resulting temperature field, including variations across individual salt channels and the surrounding graphite.
@@ -15,3 +23,5 @@ The authors compare neutronic results with \ac{MSRE} benchmarks, flow with water
 \end{figure}
 
 This example concerns the moderated \ac{MSRE}, but illustrates the practical coupling of a detailed geometry, heat deposition and thermal feedback. The platform also provides diffusion and transport solvers and configurable iterations between selected physics components~\cite{Nervi2026foamForNuclear}.
+
+\input{chapters/background/sections/numerical_models/reduced}

@@ -1,30 +1,36 @@
+\subsection{Summary}
+\label{subsec:background-model-comparison}
+
+\Cref{tab:background-msr-codes} summarises the applications to the \ac{MSFR} and to simplified fast-reactor cavities. All resolve spatial flow and temperature fields, while the neutron description ranges from point kinetics to transport. The coupling column identifies the solution strategy, independently of whether the solvers share a software framework. The choices concern the cited calculations rather than all the capabilities of each code. We next consider how to calculate the sensitivity of a reactor response to changes in its inputs.
+
 \begin{table}[htbp]
     \centering
-    \caption{Models and applications of selected \acs*{MSR} codes.}
+    \caption{Selected models for fast-reactor cavity calculations.}
     \label{tab:background-msr-codes}
-    % \small
-    % \renewcommand{\arraystretch}{1.12}
-    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}Y@{}}
+    \small
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}Y@{}}
         \toprule
-        Implementation & Neutron treatment & Numerical example or application \\
+        Implementation & Neutron treatment & Coupling & Application \\
         \midrule
-        PoliMi OpenFOAM~\cite{Aufiero2014OpenFOAM,Cervi2019Bubbles} & Diffusion; later comparisons with $\mathrm{SP}_3$ and Monte Carlo & Finite-volume flow and heat; \acs*{MSFR} pump-failure and helium-bubbling studies. \\
+        PoliMi OpenFOAM~\cite{Aufiero2014OpenFOAM,Cervi2019Bubbles} & Diffusion; $\mathrm{SP}_3$ & Partitioned & \acs*{MSFR} pump failure and helium bubbling. \\
         \addlinespace
-        GeN-Foam~\cite{Fiorina2015GeNFoam} & Multigroup diffusion & Neutron and thermal-hydraulic equations within an OpenFOAM finite-volume framework. \\
+        GeN-Foam~\cite{Fiorina2015GeNFoam,Tiberga2020} & Multigroup diffusion & Partitioned & \acs*{CNRS} cavity, stationary and transient. \\
         \addlinespace
-        PHANTOM-SN / DGFlows~\cite{Tiberga2020DG} & Discrete ordinates & Discontinuous Galerkin discretisation; stationary \acs*{MSFR} conditions and loss-of-power transient. \\
+        PHANTOM-SN / DGFlows~\cite{Tiberga2020DG} & Discrete ordinates & Partitioned & \acs*{MSFR} stationary state and loss of power. \\
         \addlinespace
-        APOLLO3 / TRUST--TrioCFD~\cite{Greiner2023} & Diffusion, simplified transport or discrete ordinates & Field exchange between neutron and \acs*{CFD} solvers; stationary and transient cavity calculations. \\
+        APOLLO3 / TRUST--TrioCFD~\cite{Greiner2023} & Diffusion or transport & Partitioned & \acs*{CNRS} cavity, stationary and transient. \\
         \addlinespace
-        TRUST-NK~\cite{Ouazzani2024TRUSTNK} & Multigroup diffusion & Finite-volume neutronics coupled internally to TRUST thermal-hydraulic solvers. \\
+        TRUST-NK~\cite{Ouazzani2024TRUSTNK} & Multigroup diffusion & Partitioned & Simplified cylindrical \acs*{MSFR}-like core. \\
         \addlinespace
-        Moltres; Griffin--Pronghorn~\cite{Park2022Moltres,Jaradat2024GriffinPronghornCNRS} & Multigroup diffusion & Finite-element neutronics; respectively finite-element and finite-volume flow/heat in the cited cavity studies. \\
+        Moltres~\cite{Park2022Moltres} & Multigroup diffusion & Partitioned (stationary); monolithic (transient) & \acs*{CNRS} cavity. \\
         \addlinespace
-        Serpent / GeN-Foam within foamForNuclear~\cite{Nervi2026foamForNuclear,Krpan2026MSRE} & Monte Carlo neutron--photon transport & Coupled stationary flow and heat deposition in the \acs*{MSRE} vessel and internals. \\
+        Griffin--Pronghorn~\cite{Jaradat2024GriffinPronghornCNRS} & Multigroup diffusion & Partitioned & \acs*{CNRS} cavity, stationary. \\
         \addlinespace
-        SEALION~\cite{GrothJensen2021} & Modified point kinetics & Precomputed feedback data coupled to OpenFOAM; cavity power response to changes in heat removal. \\
+        Serpent / OpenFOAM~\cite{Blanco2021Coupling,GrothJensen2021} & Monte Carlo; quasi-static transients in the \acs*{CNRS} implementation & Partitioned & \acs*{CNRS} cavity. \\
         \addlinespace
-        \acs*{TFM}--OpenFOAM~\cite{Laureau2017TFM} & Spatial kinetics using precomputed Monte Carlo matrices & \acs*{MSFR} load following, overcooling and reactivity-insertion transients. \\
+        SEALION~\cite{GrothJensen2021} & Modified point kinetics; precomputed feedback & Partitioned & Cavity power response to heat removal. \\
+        \addlinespace
+        \acs*{TFM}--OpenFOAM~\cite{Laureau2017TFM} & Spatial kinetics; precomputed Monte Carlo matrices & Partitioned & \acs*{MSFR} load following and accidental transients. \\
         \bottomrule
     \end{tabularx}
 \end{table}
