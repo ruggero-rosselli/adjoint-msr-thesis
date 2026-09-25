@@ -4,11 +4,11 @@
 \paragraph{A new experimental reactor.}
 The renewed interest has also led to a new operating experiment. The Chinese TMSR-LF1 reactor, designed for \SI{2}{\mega\watt} of thermal power, adopted the same broad arrangement as the \ac{MSRE}, with fluoride fuel salt circulating through passages in a graphite moderator~\cite[pp.~88--90]{IAEA2023MSR}. While the \ac{MSRE} demonstrated operation with uranium-235 and subsequently with externally supplied uranium-233~\cite{Haubenreich1970}, TMSR-LF1 also investigates the conversion of thorium into uranium-233 within the fuel salt. Thorium was added in October 2024, and the Shanghai Institute of Applied Physics reported this conversion in November 2025~\cite{SINAP2025ThoriumConversion}.
 
-Several organisations are also developing power-reactor concepts. We discuss a selection below, grouped into moderated circulating-fuel reactors, reactors that confine the fuel in separate containers, and fast reactors with a common fuel cavity. \Cref{tab:background-msr-designs} summarises their main characteristics.
+Several organisations are also developing power-reactor concepts. The examples below illustrate different fuel arrangements: moderated circulating-fuel cores, fuel confined to pins or cartridges, and fast cores with a common fuel cavity. Particular attention is given to French fast-spectrum cavity concepts, which are closest to the configuration studied in this thesis. This overview is not exhaustive. \Cref{tab:background-msr-designs} summarises their main characteristics.
 
 \begin{table}[htbp]
     \centering
-    \caption{Selected contemporary liquid-fuel \acs*{MSR} concepts.}
+    \caption{Examples of contemporary liquid-fuel \acs*{MSR} concepts.}
     \label{tab:background-msr-designs}
     \small
     \renewcommand{\arraystretch}{1.15}
@@ -23,13 +23,15 @@ Several organisations are also developing power-reactor concepts. We discuss a s
         \addlinespace
         seaMSR-100 (Saltfoss)~\cite{SaltfossReactor,Seaborg2023FuelChoice} & Low-enriched uranium & 250~MW$_{\mathrm{th}}$\newline 100~MW$_{\mathrm{e}}$ & Floating power platform \\
         \midrule
+        \multicolumn{4}{@{}l@{}}{\textit{Thermal spectrum; heavy-water moderator; fluoride fuel salt}} \\
+        \addlinespace
+        Onion Core (Copenhagen Atomics)~\cite{CopenhagenAtomicsTechnology} & Low-enriched uranium & 100~MW$_{\mathrm{th}}$ & Separate thorium-bearing blanket; containerised module \\
+        \midrule
         \multicolumn{4}{@{}l@{}}{\textit{Fast spectrum; no moderator; chloride fuel salt}} \\
         \addlinespace
         \acs*{SSR-W} (Moltex)~\cite{OSullivan2024SSRW} & Recycled transuranics & 300--500~MW$_{\mathrm{e}}$ & Fuel salt in replaceable pin assemblies; separate fluoride coolant~\cite[p.~279]{IAEA2023MSR}; actinide consumption \\
         \addlinespace
         Thorizon One (Thorizon)~\cite{DeGroot2026Thorizon,Merle2025ENDURANCE} & Recycled actinides; depleted U & 250~MW$_{\mathrm{th}}$\newline $\simeq\!100$~MW$_{\mathrm{e}}$ & Replaceable cartridges (fuel salt, pump, heat exchanger); actinide consumption \\
-        \addlinespace
-        \acs*{MCFR} (TerraPower)~\cite{TerraPower2024MCFR} & --- & --- & Associated \acs*{MCRE} experimental programme \\
         \addlinespace
         ARAMIS-P (\acs*{CEA}--Orano)~\cite{Pascal2026ARAMIS,Merle2025ENDURANCE} & Recycled Pu & 300~MW$_{\mathrm{th}}$ & Plutonium consumption; common fuel cavity with six pumped loops \\
         \addlinespace
@@ -38,7 +40,7 @@ Several organisations are also developing power-reactor concepts. We discuss a s
     \end{tabularx}
     \par\smallskip
     \begin{minipage}{\linewidth}
-        \footnotesize Fuel salt is also the core coolant, except in the \acs*{SSR-W}. Fuel material denotes the actinides in the salt: U, Pu and Th are uranium, plutonium and thorium. Powers refer to one reactor in the cited design; MW$_{\mathrm{th}}$ and MW$_{\mathrm{e}}$ denote thermal and electrical power. A dash indicates information not specified in the cited source. The Stellarium report also considers a \SI{500}{\mega\watt} thermal version.
+        \footnotesize Fuel salt is also the core coolant, except in the \acs*{SSR-W}. Fuel material denotes the actinides in the salt: U, Pu and Th are uranium, plutonium and thorium. Powers refer to one reactor in the cited design; MW$_{\mathrm{th}}$ and MW$_{\mathrm{e}}$ denote thermal and electrical power. The Stellarium report also considers a \SI{500}{\mega\watt} thermal version.
     \end{minipage}
 \end{table}
 
@@ -46,6 +48,8 @@ Several organisations are also developing power-reactor concepts. We discuss a s
 Among the thermal-spectrum concepts, Terrestrial Energy's \ac{IMSR} houses the fuel salt, graphite moderator, primary pumps and heat exchangers in a sealed core unit, which is replaced as a whole~\cite[pp.~255--256]{IAEA2023MSR}. Periodic replacement is intended to help manage component ageing.
 
 Saltfoss's seaMSR-100 uses low-enriched uranium dissolved in a fluoride salt and is intended for a floating power platform. The design uses graphite moderation, following the change from the sodium-hydroxide moderator announced by Seaborg, now Saltfoss, in 2023~\cite{Seaborg2023FuelChoice}. The developer presents its fuel choice as a way to use an established supply chain~\cite{SaltfossReactor}.
+
+Copenhagen Atomics' Onion Core concept uses a heavy-water moderator and fluoride salts, with a proposed thermal power of \SI{100}{\mega\watt}. Its first planned commercial version would use low-enriched uranium fuel and a separate salt region, called a \emph{blanket}, containing thorium to produce additional fissile material. The developer also considers later variants using recycled transuranics as the initial fuel~\cite{CopenhagenAtomicsTechnology}.
 
 \paragraph{Fuel confined to pins or cartridges.}
 In Moltex's fast-spectrum \ac{SSR-W}, illustrated in \cref{fig:background-ssrw-pins}, fuel salt remains inside pins while a separate coolant salt removes the heat~\cite{OSullivan2024SSRW}. This keeps the fuel out of the external coolant circuit, with heat transferred through the pin walls. Compared with solid pellets, the liquid fuel avoids the need to maintain a solid fuel microstructure under irradiation; the proposed fuel is prepared by blending salts and filling the pins~\cite[slide~6]{OSullivan2024SSRW}.
@@ -62,8 +66,6 @@ Thorizon One uses larger cartridges, each containing its own fuel salt, pump and
 \end{figure}
 
 \paragraph{Fast reactors with a common fuel cavity.}
-Other fast concepts circulate the fuel salt through a common core cavity and heat-removal system. TerraPower's \ac{MCFR} uses a chloride salt as both fuel and coolant. Its programme also includes the \ac{MCRE}, intended to provide operating data for fast-spectrum salt reactors~\cite{TerraPower2024MCFR}.
-
 The ARAMIS-P concept developed by the \ac{CEA} and Orano targets the consumption of plutonium recovered from spent nuclear fuel, with the reactor integrated into a reprocessing facility. Its \SI{300}{\mega\watt} thermal design uses a chloride fuel salt and six fuel loops, each containing a pump and a heat exchanger~\cite{Pascal2026ARAMIS,Merle2025ENDURANCE}.
 
 Stellaria's Stellarium concept is a fast chloride-fuel reactor with natural fuel circulation. The fuel salt carries heat from the core to a heat exchanger in the upper part of the same vessel. An internal chimney guides the rising and descending flows, without a fuel-circulation pump~\cite[pp.~31--33]{Merle2025ENDURANCE}.

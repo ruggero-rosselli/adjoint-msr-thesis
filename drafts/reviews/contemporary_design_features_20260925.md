@@ -56,3 +56,17 @@ The MCFR entry no longer treats absence of online reprocessing as a distinguishi
 The removed second table label has no remaining manuscript references. The one-table label remains `tab:background-msr-designs`.
 
 Consolidated-table validation: `make pdf` completed successfully with no undefined citations or references. The final table, including SSR-W assembly replacement, was visually checked on PDF page 20 (printed page 6); it fits on one portrait page at the unchanged font size. The original single-table checkpoint (`b7d554b`) and the two-table trial (`99d8478`) remain in history.
+
+## Copenhagen Atomics substitution and selection scope
+
+At the user's request, Copenhagen Atomics replaces MCFR in the table and accompanying prose. The table now includes a third group heading for the heavy-water-moderated thermal design. Font size, column widths and portrait orientation are unchanged.
+
+Added `CopenhagenAtomicsTechnology`, the developer's [Onion Core Reactor Technology](https://copenhagenatomics.com/technology/) page, accessed 25 September 2026. It supports the 100 MW thermal rating, heavy-water moderator, fluoride salts, containerised module and separate thorium blanket. The row follows the first proposed commercial version's low-enriched uranium fuel; recycled-transuranic starting fuel is described only as a later option. ENDURANCE D1.1, pp. 16–17, independently records the moderator and power under the older “Waste Burner” name, but does not distinguish the newer fuel-cycle stages as clearly.
+
+The selection is explicitly illustrative, with emphasis on French fast-spectrum cavity concepts relevant to the thesis. It is not a maturity or commercial-prospect ranking. Copenhagen Atomics adds an architectural contrast that the removed generic MCFR row did not provide. The caption now says “Examples”.
+
+MCFR was **not** removed on the factual premise that the programme had been abandoned. [INL reported on 3 December 2025](https://inl.gov/feature-story/idaho-lab-produces-first-ever-fuel-for-fast-molten-salt-reactor-experiment-opening-door-to-maritime-commercial-reactor-deployment/) that it had begun enriched fuel-salt production for MCRE and explicitly linked the experiment to MCFR development. This is evidence of continued development at that date, not a guarantee about commercial deployment. No abandonment claim is added to the thesis.
+
+A maturity cross-check also consulted [PSI's BALDER FAQ](https://www.psi.ch/en/ahl/faqs-on-the-balder-project): its Q2/2026 update anticipates first tests no earlier than 2028, subject to licensing. Neither that statement nor vendor performance ambitions supports calling the seven entries the “most advanced” or “most promising” concepts. The manuscript therefore uses the illustrative scope authorised by the user.
+
+Substitution validation: `make pdf` completed successfully with no undefined citations or references. The revised table was visually checked on PDF page 20 (printed page 6): it remains on one portrait page with unchanged font size and column widths, and the final LaTeX log reports no overflow in `designs.tex`. No MCFR, MCRE or TerraPower mention remains in Chapter 2.
