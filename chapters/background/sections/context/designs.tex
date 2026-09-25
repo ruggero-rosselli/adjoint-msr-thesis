@@ -4,34 +4,70 @@
 \paragraph{A new experimental reactor.}
 The renewed interest has also led to a new operating experiment. The Chinese TMSR-LF1 reactor, designed for \SI{2}{\mega\watt} of thermal power, adopted the same broad arrangement as the \ac{MSRE}, with fluoride fuel salt circulating through passages in a graphite moderator~\cite[pp.~88--90]{IAEA2023MSR}. While the \ac{MSRE} demonstrated operation with uranium-235 and subsequently with externally supplied uranium-233~\cite{Haubenreich1970}, TMSR-LF1 also investigates the conversion of thorium into uranium-233 within the fuel salt. Thorium was added in October 2024, and the Shanghai Institute of Applied Physics reported this conversion in November 2025~\cite{SINAP2025ThoriumConversion}.
 
-Several organisations are also developing power-reactor concepts. We discuss a selection below, grouped into moderated circulating-fuel reactors, reactors that confine the fuel in separate containers, and fast reactors with a common fuel cavity. \Cref{tab:background-msr-designs} summarises the examples considered here.
+Several organisations are also developing power-reactor concepts. We discuss a selection below, grouped into moderated circulating-fuel reactors, reactors that confine the fuel in separate containers, and fast reactors with a common fuel cavity. \Cref{tab:background-msr-designs,tab:background-msr-uses} summarise their physical characteristics and intended applications, respectively.
 
 \begin{table}[htbp]
     \centering
-    \caption{Selected contemporary liquid-fuel \acs*{MSR} concepts.}
+    \caption{Physical characteristics of selected liquid-fuel \acs*{MSR} concepts.}
     \label{tab:background-msr-designs}
     \small
     \renewcommand{\arraystretch}{1.15}
-    \setlength{\tabcolsep}{4pt}
-    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.14\linewidth}>{\raggedright\arraybackslash}p{0.11\linewidth}YY@{}}
+    \setlength{\tabcolsep}{3pt}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.10\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}>{\raggedright\arraybackslash}p{0.115\linewidth}YY@{}}
         \toprule
-        Concept and developer & Spectrum / moderator & Fuel salt & Fuel arrangement & Distinctive feature \\
+        Concept and developer & Spectrum & Moderator & Fuel salt & Fuel material & Core coolant \\
         \midrule
-        \acs*{IMSR} (Terrestrial Energy)~\cite[pp.~255--256]{IAEA2023MSR} & Thermal / graphite & Fluoride & Channels in graphite & Replaceable integral core unit \\
+        \acs*{IMSR} (Terrestrial Energy)~\cite[pp.~255--256]{IAEA2023MSR} & Thermal & Graphite & Fluoride & Low-enriched uranium & Fuel salt \\
         \addlinespace
-        seaMSR-100 (Saltfoss)~\cite{SaltfossReactor,Seaborg2023FuelChoice} & Thermal / graphite & Fluoride & Circulating fuel & Floating power plant \\
+        seaMSR-100 (Saltfoss)~\cite{SaltfossReactor,Seaborg2023FuelChoice} & Thermal & Graphite & Fluoride & Low-enriched uranium & Fuel salt \\
         \addlinespace
-        \acs*{SSR-W} (Moltex)~\cite{OSullivan2024SSRW} & Fast & Chloride & Fuel confined to pins & Separate coolant salt \\
+        \acs*{SSR-W} (Moltex)~\cite{OSullivan2024SSRW} & Fast & None & Chloride & Recycled transuranics & Separate fluoride salt~\cite[p.~279]{IAEA2023MSR} \\
         \addlinespace
-        Thorizon One (Thorizon)~\cite{DeGroot2026Thorizon,Merle2025ENDURANCE} & Fast & Chloride & Separate fuel cartridges & Replacement of entire cartridges \\
+        Thorizon One (Thorizon)~\cite{DeGroot2026Thorizon,Merle2025ENDURANCE} & Fast & None & Chloride & Recycled actinides; depleted U & Fuel salt \\
         \addlinespace
-        \acs*{MCFR} (TerraPower)~\cite{TerraPower2024MCFR} & Fast & Chloride & Circulating fuel & No online fuel reprocessing \\
+        \acs*{MCFR} (TerraPower)~\cite{TerraPower2024MCFR} & Fast & None & Chloride & --- & Fuel salt \\
         \addlinespace
-        ARAMIS-P (\acs*{CEA}--Orano)~\cite{Pascal2026ARAMIS} & Fast & Chloride & Open fuel cavity & Plutonium consumption; six pumped fuel loops \\
+        ARAMIS-P (\acs*{CEA}--Orano)~\cite{Pascal2026ARAMIS,Merle2025ENDURANCE} & Fast & None & Chloride & Recycled Pu & Fuel salt \\
         \addlinespace
-        Stellarium (Stellaria)~\cite[pp.~31--33]{Merle2025ENDURANCE} & Fast & Chloride & Integral fuel vessel & Natural fuel circulation \\
+        Stellarium (Stellaria)~\cite[pp.~31--34]{Merle2025ENDURANCE} & Fast & None & Chloride & U, Pu, Th & Fuel salt \\
         \bottomrule
     \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\linewidth}
+        \footnotesize Core coolant denotes the fluid removing heat from the fuel region, before transfer to an intermediate circuit. Fuel material refers to the actinides in the salt; U, Pu and Th denote uranium, plutonium and thorium. A dash indicates information not specified in the cited source.
+    \end{minipage}
+\end{table}
+
+\begin{table}[htbp]
+    \centering
+    \caption{Power, intended uses and features of the selected concepts.}
+    \label{tab:background-msr-uses}
+    \small
+    \renewcommand{\arraystretch}{1.15}
+    \setlength{\tabcolsep}{4pt}
+    \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.17\linewidth}YY@{}}
+        \toprule
+        Concept & Design power & Intended uses & Particular features \\
+        \midrule
+        \acs*{IMSR}~\cite[pp.~255--256]{IAEA2023MSR} & $\simeq\!440$~MW$_{\mathrm{th}}$\newline $\simeq\!195$~MW$_{\mathrm{e}}$ & Electricity; industrial heat & Replaceable integral core unit \\
+        \addlinespace
+        seaMSR-100~\cite{SaltfossReactor} & 250~MW$_{\mathrm{th}}$\newline 100~MW$_{\mathrm{e}}$ & Electricity; industrial heat & Floating power platform \\
+        \addlinespace
+        \acs*{SSR-W}~\cite{OSullivan2024SSRW} & 300--500~MW$_{\mathrm{e}}$ & Electricity; consumption of recycled actinides & Fuel salt held in pins; refuelling by assembly replacement \\
+        \addlinespace
+        Thorizon One~\cite{DeGroot2026Thorizon} & 250~MW$_{\mathrm{th}}$\newline $\simeq\!100$~MW$_{\mathrm{e}}$ & Electricity; industrial heat; actinide consumption & Replaceable cartridges containing fuel salt, pump and heat exchanger \\
+        \addlinespace
+        \acs*{MCFR}~\cite{TerraPower2024MCFR} & --- & Electricity; industrial heat & No online fuel reprocessing \\
+        \addlinespace
+        ARAMIS-P~\cite{Pascal2026ARAMIS} & 300~MW$_{\mathrm{th}}$ & Plutonium consumption; electricity & Common fuel cavity with six pumped loops \\
+        \addlinespace
+        Stellarium~\cite[pp.~31--34]{Merle2025ENDURANCE} & 250~MW$_{\mathrm{th}}$ & Electricity; industrial heat & Integral fuel vessel with natural fuel circulation \\
+        \bottomrule
+    \end{tabularx}
+    \par\smallskip
+    \begin{minipage}{\linewidth}
+        \footnotesize Powers refer to one reactor in the cited design, rather than a multi-reactor plant; MW$_{\mathrm{th}}$ and MW$_{\mathrm{e}}$ denote thermal and electrical power. A dash indicates that no rating is given in the cited source. The Stellarium report also considers a larger, \SI{500}{\mega\watt} thermal version.
+    \end{minipage}
 \end{table}
 
 \paragraph{Moderated circulating-fuel reactors.}

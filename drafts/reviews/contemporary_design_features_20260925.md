@@ -28,3 +28,21 @@ Additional cross-checks, not added as bibliography entries:
 The short table and the prose now describe the same replacement units, circulation systems and fuel-cycle scope. The subsection's existing `[htbp]` float placement and final `\FloatBarrier` are preserved.
 
 Validation: `make pdf` completed successfully. The final LaTeX log has no undefined citations or references; the new bibliography entry resolves. The table was visually checked on PDF page 20 (printed page 6). Existing duplicate bibliography keys and layout warnings elsewhere were left unchanged.
+
+## Expanded-table trial
+
+Checkpoint before this experiment: `b7d554b` (the original five-column table is intact there). The trial divides the comparison into physical characteristics and power/uses/features, retaining the seven concepts in the same order. Both tables remain portrait floats at the existing `\small` size, without scaling.
+
+Additional fields were checked as follows:
+
+- IMSR: IAEA TRS 489, pp. 255–256: low-enriched uranium, fuel as coolant, approximately 440 MW thermal / 195 MW electric per core unit. These are the rounded values in the cited 2023 account, not the output of the two-reactor plant. The developer's 2025 annual report lists 2 × 442 MW thermal and 2 × 195 MW electric for the plant.
+- seaMSR-100: current Saltfoss reactor page: low-enriched uranium, 250 MW thermal / 100 MW electric per reactor, electricity and industrial heat.
+- SSR-W: O’Sullivan 2024, slides 3, 5–6: recycled transuranics, 300–500 MW electric per reactor, fuel-assembly replacement. IAEA TRS 489, p. 279, identifies the separate primary coolant as a fluoride salt. Do not turn the 1,200 MW thermal burnup-model assumption on slide 9 into an extra rated-power claim, or substitute the older SSR-W300 peak-storage rating.
+- Thorizon: de Groot et al. 2026, §§5.1 and 6.1: 250 MW thermal / approximately 100 MW electric, steam supply, recycled actinides and depleted uranium in the current fuel-cycle proposal. The 2025 ENDURANCE report supplies the chloride classification; its broader U/Pu/Th fuel discussion is not treated as the sole current fuel choice.
+- MCFR: the cited TerraPower overview does not fix a commercial power rating or fuel actinide choice. Both fields are marked unspecified; the uranium fuel of MCRE is not silently assigned to the commercial MCFR.
+- ARAMIS-P: ENDURANCE D1.1, pp. 6–10, and Pascal et al.: plutonium fuel, 300 MW thermal, plutonium conversion and electricity production.
+- Stellarium: ENDURANCE D1.1, pp. 31–34: fuel composition and the 250 MW thermal design; the larger 500 MW thermal variant is mentioned in the table note. No electrical rating is inferred from efficiency or taken from the inconsistent older website wording.
+
+The core-coolant column concerns heat removal from the fuel region; it does not describe every intermediate or secondary circuit. U, Pu and Th are explained in the table note. The shared fuel state (liquid) is given in the first caption, rather than repeated in seven cells.
+
+Trial validation: the isolated two-page preview has no overfull boxes. `make pdf` completed successfully (181 pages), with no undefined citations or references. Both tables were visually checked in the full manuscript: PDF pages 20–21, printed pages 6–7. They appear consecutively, retain readable text, and remain within the page margins.
