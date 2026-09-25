@@ -1,0 +1,37 @@
+% Standalone draft preview; build from the repository root.
+% See drafts/framing/README.md for the command and reference-data dependency.
+\documentclass[12pt,a4paper,oneside,openany]{book}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}
+\usepackage{acro}
+\usepackage{csquotes}
+\usepackage{xr-hyper}
+\usepackage{hyperref}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage[backend=biber,style=alphabetic]{biblatex}
+\addbibresource{bibliography/references.bib}
+\DeclareAcronym{SUPG}{short=SUPG,long=Streamline Upwind Petrov--Galerkin}
+\DeclareSIUnit\pcm{pcm}
+\newcommand{\keff}{k_\text{eff}}
+\externaldocument[][nocite]{build/latex/main}[../../main.pdf]
+\hypersetup{
+    pdftitle={Proposed Thesis Introduction, Conclusions and Perspectives},
+    pdfauthor={Ruggero Rosselli},
+    pdfsubject={Editorial draft for review},
+    hidelinks
+}
+
+\begin{document}
+\pagestyle{plain}
+\input{drafts/framing/introduction}
+\setcounter{chapter}{6}
+\input{drafts/framing/conclusions_perspectives}
+\clearpage
+\printbibliography[heading=bibintoc,title={References cited in the drafts}]
+\end{document}
