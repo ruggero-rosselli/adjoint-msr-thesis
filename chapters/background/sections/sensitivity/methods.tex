@@ -84,3 +84,5 @@ Evaluating $L$ and the vectors $b_i$ requires derivatives of the model equations
 \end{table}
 
 The advantage depends on the specific problem at hand. A tangent solve is useful when the change of an entire field is required for a few input perturbations. An adjoint is particularly useful when many input derivatives are needed for a few scalar responses, as in the geometric-design example. It avoids a new state-sensitivity solve for every design variable. The comparison in \cref{tab:background-sensitivity-cost} concerns the number of solves, rather than a universal execution-time ratio~\cite{Giles2000}.
+
+\FloatBarrier

@@ -27,3 +27,5 @@ The organisation of the software is a separate choice. GeN-Foam implements neutr
 % In a stationary calculation, the solvers repeatedly exchange temperature, fission-source and precursor-concentration fields until the coupled state converges. These separate solves and repeated updates form a partitioned fixed-point iteration.
 
 In a \emph{partitioned} calculation, the physical subsystems are solved separately, exchanging their current fields; a \emph{monolithic} calculation solves the coupled discrete equations together. A common software framework permits either strategy. In the Moltres cavity calculations of Park and Munk~\cite{Park2022Moltres}, stationary states are found by alternating neutron and thermal-hydraulic solves, whereas transients use a monolithic solution. Aufiero et al.~\cite{Aufiero2014OpenFOAM} iterate neutron, temperature and precursor equations within each time step, while updating the flow only once. The coupling algorithm therefore determines when feedback is updated, even when all fields share a mesh and software framework.
+
+\FloatBarrier

@@ -13,7 +13,7 @@ In a \emph{discrete adjoint} approach, one first discretises the state equations
 
 Discrete adjoints give the derivatives of the numerical response, up to errors in the state and adjoint solves, which facilitates comparison with \acp{FD}. They are tied to the chosen discretisation, however, and require access to derivatives of its equations, including the exchanges between coupled solvers~\cite{Giles2000}.
 
-\begin{figure}[tbp]
+\begin{figure}[htbp]
     \centering
     \input{figures/background/adjoint_routes}
     \caption{Comparison of continuous and discrete adjoint formulations.}
@@ -22,3 +22,5 @@ Discrete adjoints give the derivatives of the numerical response, up to errors i
 
 \paragraph{Approach adopted in this thesis.}
 In this thesis, we adopt the continuous approach with the adaptation of existing industrial codes in mind, particularly for multiphysics calculations. We can derive the adjoint equations for each physical model and the terms that couple them, then implement these equations using the numerical methods available in the respective codes.
+
+\FloatBarrier
