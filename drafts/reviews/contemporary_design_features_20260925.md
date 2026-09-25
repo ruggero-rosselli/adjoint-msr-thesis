@@ -46,3 +46,13 @@ Additional fields were checked as follows:
 The core-coolant column concerns heat removal from the fuel region; it does not describe every intermediate or secondary circuit. U, Pu and Th are explained in the table note. The shared fuel state (liquid) is given in the first caption, rather than repeated in seven cells.
 
 Trial validation: the isolated two-page preview has no overfull boxes. `make pdf` completed successfully (181 pages), with no undefined citations or references. Both tables were visually checked in the full manuscript: PDF pages 20–21, printed pages 6–7. They appear consecutively, retain readable text, and remain within the page margins.
+
+## Consolidated table
+
+Following the user's review of the two-table trial (`99d8478`), the comparison now has one table with four columns. The common spectrum/moderator/salt combinations appear once as group headings. The coolant and intended-use columns are removed; the SSR-W coolant exception and specialised actinide-consumption objectives remain in the features column. The original `\small` font, `\arraystretch` and portrait page orientation are retained.
+
+The MCFR entry no longer treats absence of online reprocessing as a distinguishing feature. Its associated MCRE experiment is retained as a programme detail, supported by `TerraPower2024MCFR`, p. 2. This is not a claim of unique reactor architecture. Further checking included TerraPower's [current programme page](https://www.terrapower.com/future/) and the developer report [Representative Neutronics Models of MCFR Reactors](https://www.researchgate.net/publication/372522251_Representative_Neutronics_Models_of_MCFR_Reactors), MCFR-ENG-PRSNT-0021 Rev. 0, 6 February 2023, especially §3.1. These describe experimental, demonstration and commercial versions; their specific fuel and power specifications have not been silently substituted for the generic MCFR row. A uranium–plutonium breeding cycle also does not by itself distinguish MCFR from every other concept listed.
+
+The removed second table label has no remaining manuscript references. The one-table label remains `tab:background-msr-designs`.
+
+Consolidated-table validation: `make pdf` completed successfully with no undefined citations or references. The final table, including SSR-W assembly replacement, was visually checked on PDF page 20 (printed page 6); it fits on one portrait page at the unchanged font size. The original single-table checkpoint (`b7d554b`) and the two-table trial (`99d8478`) remain in history.
