@@ -8,7 +8,7 @@ These drafts are not included in the thesis build.
 | 1 | Super compact | 33 words | 42 mots |
 | 2 | Short email paragraph | 79 words | 105 mots |
 | 3 | Extended research summary | 181 words | 224 mots |
-| 4 | Full thesis abstract | 344 words | 424 mots |
+| 4 | Full thesis abstract | 340 words | 419 mots |
 
 ## Level 1 Super compact
 
@@ -50,7 +50,7 @@ Une boucle de combustible unidimensionnelle simplifiée, implémentée en Python
 
 Sensitivity analysis supports reactor optimisation and uncertainty assessment, but evaluating derivatives through repeated perturbed calculations becomes costly when many inputs are involved. Adjoint methods are particularly suited to problems with many parameters and few responses. In liquid-fuel molten-salt reactors, even stationary calculations couple neutronics, delayed-neutron precursor transport, heat transfer and flow. Although adjoint methods are well established in reactor physics, these interactions require a coupled treatment of the sensitivity problem.
 
-This thesis develops continuous adjoints for stationary reactor models at prescribed fission power. Variational formulations and the Lagrangian framework of constrained optimisation provide a systematic way to derive the coupled adjoint equations and sensitivity expressions while accounting for the power constraint and the neutron eigenvalue problem.
+This thesis develops continuous adjoints for stationary reactor models. Variational formulations and the Lagrangian framework of constrained optimisation provide a systematic way to derive the coupled adjoint equations and sensitivity expressions while accounting for the power constraint and the neutron eigenvalue problem.
 
 A simplified one-dimensional fuel loop first provides a controlled setting combining multigroup neutron diffusion, prescribed circulation, delayed-neutron and decay-heat precursor transport, and temperature feedback. Direct and adjoint problems are implemented in Python using finite volumes. A partitioned adjoint iteration handles the singular neutronics problem through eigenvalue shifting. Reactivity sensitivities to selected scalar parameters are compared with finite differences.
 
@@ -62,7 +62,7 @@ In the two-dimensional application, once the reference state is available, one c
 
 L’analyse de sensibilité contribue à l’optimisation des réacteurs et à l’évaluation des incertitudes, mais le calcul des dérivées par perturbations successives devient coûteux lorsque les paramètres sont nombreux. Les méthodes adjointes conviennent particulièrement aux problèmes comportant de nombreux paramètres et peu de réponses. Dans les réacteurs à sels fondus à combustible liquide, même les calculs stationnaires couplent neutronique, transport des précurseurs de neutrons retardés, transferts thermiques et écoulement. Bien que les méthodes adjointes soient établies en physique des réacteurs, ces interactions nécessitent un traitement couplé du problème de sensibilité.
 
-Cette thèse développe des adjoints continus pour des modèles stationnaires à puissance de fission imposée. Les formulations variationnelles et le cadre lagrangien de l’optimisation sous contraintes permettent de dériver systématiquement les équations adjointes couplées et les expressions des sensibilités, en tenant compte de la contrainte de puissance et du problème neutronique aux valeurs propres.
+Cette thèse développe des adjoints continus pour des modèles stationnaires. Les formulations variationnelles et le cadre lagrangien de l’optimisation sous contraintes permettent de dériver systématiquement les équations adjointes couplées et les expressions des sensibilités, en tenant compte de la contrainte de puissance et du problème neutronique aux valeurs propres.
 
 Une boucle de combustible unidimensionnelle simplifiée fournit d’abord un cadre maîtrisé associant diffusion neutronique multigroupe, circulation imposée, transport des précurseurs de neutrons retardés et de chaleur résiduelle, et rétroaction thermique. Les problèmes direct et adjoint sont implémentés en Python par volumes finis. Une résolution adjointe partitionnée traite la singularité du problème neutronique par décalage spectral. Les sensibilités de la réactivité à quelques paramètres scalaires sont comparées à des différences finies.
 
