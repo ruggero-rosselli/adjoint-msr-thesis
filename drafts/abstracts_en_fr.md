@@ -7,7 +7,7 @@ These drafts are not included in the thesis build.
 | --- | --- | ---: | ---: |
 | 1 | Super compact | 33 words | 42 mots |
 | 2 | Short email paragraph | 79 words | 105 mots |
-| 3 | Extended research summary | 185 words | 231 mots |
+| 3 | Extended research summary | 181 words | 224 mots |
 | 4 | Full thesis abstract | 344 words | 424 mots |
 
 ## Level 1 Super compact
@@ -34,13 +34,13 @@ L’analyse de sensibilité pour l’optimisation des réacteurs et l’évaluat
 
 ### English
 
-Reactor optimisation and uncertainty assessment often involve sensitivities to many input parameters. Adjoint methods are particularly efficient when the number of responses is small. For liquid-fuel molten-salt reactors, however, even stationary calculations couple neutronics, precursor transport, heat transfer and flow, so these interactions must be included in the adjoint problem. This thesis uses variational formulations and a Lagrangian framework to derive continuous coupled adjoints for reactivity sensitivity analysis at prescribed fission power.
+Reactor optimisation and uncertainty assessment often involve sensitivities to many input parameters. Adjoint methods are particularly efficient when the number of responses is small. For liquid-fuel molten-salt reactors, however, even stationary calculations couple neutronics, precursor transport, heat transfer and flow, so these interactions must be included in the adjoint problem. This thesis uses variational formulations and a Lagrangian framework to derive continuous coupled adjoints for reactor core calculations.
 
 A simplified one-dimensional fuel loop, implemented in Python using finite volumes, provides a controlled setting for developing and checking the approach. The method is then extended to a multidimensional formulation coupling multigroup neutron diffusion and delayed-neutron precursor transport with the Navier–Stokes and heat equations. FreeFEM allows the weak formulations and sensitivity integrals to be expressed directly in a finite-element implementation. The direct solver is verified against independent codes on the two-dimensional CNRS cavity benchmark. Comparisons with finite differences assess the adjoint sensitivities; one coupled adjoint solution supplies derivatives with respect to 103 scalar parameters. Extensions to responses such as power peaking and maximum temperature would broaden its use in optimisation and uncertainty-propagation studies.
 
 ### Français
 
-L’optimisation des réacteurs et l’évaluation des incertitudes font souvent intervenir des sensibilités à de nombreux paramètres d’entrée. Les méthodes adjointes sont particulièrement efficaces lorsque le nombre de réponses est faible. Pour les réacteurs à sels fondus à combustible liquide, même les calculs stationnaires couplent toutefois neutronique, transport des précurseurs, transferts thermiques et écoulement ; ces interactions doivent donc être incluses dans le problème adjoint. Cette thèse utilise des formulations variationnelles et un cadre lagrangien pour dériver des adjoints continus couplés et calculer les sensibilités de la réactivité à puissance de fission imposée.
+L’optimisation des réacteurs et l’évaluation des incertitudes font souvent intervenir des sensibilités à de nombreux paramètres d’entrée. Les méthodes adjointes sont particulièrement efficaces lorsque le nombre de réponses est faible. Pour les réacteurs à sels fondus à combustible liquide, même les calculs stationnaires couplent toutefois neutronique, transport des précurseurs, transferts thermiques et écoulement ; ces interactions doivent donc être incluses dans le problème adjoint. Cette thèse utilise des formulations variationnelles et un cadre lagrangien pour dériver des adjoints continus couplés applicables aux calculs de cœur.
 
 Une boucle de combustible unidimensionnelle simplifiée, implémentée en Python par volumes finis, fournit un cadre maîtrisé pour développer et vérifier l’approche. Celle-ci est ensuite étendue à une formulation multidimensionnelle couplant diffusion neutronique multigroupe et transport des précurseurs de neutrons retardés aux équations de Navier–Stokes et de la chaleur. FreeFEM permet d’exprimer directement les formulations faibles et les intégrales de sensibilité dans une implémentation par éléments finis. Le solveur direct est vérifié par comparaison avec des codes indépendants sur le cas de référence CNRS en cavité bidimensionnelle. Les sensibilités adjointes sont comparées à des différences finies ; une seule résolution adjointe couplée fournit les dérivées par rapport à 103 paramètres scalaires. Des extensions à des réponses telles que le facteur de forme de la puissance et la température maximale élargiraient les possibilités d’application en optimisation et en propagation des incertitudes.
 
