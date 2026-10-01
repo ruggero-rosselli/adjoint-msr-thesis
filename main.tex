@@ -156,7 +156,7 @@
 
 \frontmatter
 
-\includepdf{Modele_these_IP_Paris/1ere.pdf}
+\includepdf{build/covers/front.pdf}
 
 \tableofcontents
 
@@ -191,5 +191,8 @@
 \backmatter
 
 \printbibliography
+
+% Append the cover after package bookkeeping to avoid a trailing empty page.
+\AtEndDocument{\includepdf{build/covers/back.pdf}}
 
 \end{document}

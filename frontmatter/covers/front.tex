@@ -1,0 +1,87 @@
+% !TeX root = ../../main.tex
+% IP Paris front cover, adapted from the 22 August 2019 template.
+% Original template: Guillaume Brigot; update: Aurélien Arnoux.
+% Standalone build: python tools/thesis_build.py pdf --root frontmatter/covers/front.tex
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[left=16mm,top=30mm,right=16mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\usepackage[absolute,overlay]{textpos}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{tabularx}
+\usepackage[french]{babel}
+
+\input{frontmatter/covers/metadata}
+
+\hypersetup{
+    pdfauthor={\PhDname},
+    pdfsubject={Manuscrit de thèse de doctorat},
+    pdftitle={\PhDTitleFR},
+}
+
+\begin{document}
+\thispagestyle{empty}
+
+% Preserve the institutional artwork and the template's sans-serif typography.
+\color{black}\hfill\vfill\tiny\ecodocnum
+\begin{textblock*}{66mm}(0mm,0mm)
+    \textblockcolour{black}
+    \noindent\includegraphics[scale=0.95]{frontmatter/covers/assets/bande.png}
+    \vspace{300mm}
+\end{textblock*}
+
+% Print the national thesis number only once it has been assigned.
+\ifx\NNT\empty\else
+\begin{textblock}{1}(0.6,3)
+    \Large\rotatebox{90}{\color{white}\textbf{NNT : \NNT}}
+\end{textblock}
+\fi
+
+% École polytechnique and CEA are the preparation/supervision institutions.
+\begin{textblock*}{40mm}(80mm,5.6mm)
+    \textblockcolour{white}
+    \noindent\includegraphics[scale=0.2]{frontmatter/covers/assets/etab/X_new.png}
+\end{textblock*}
+\begin{textblock*}{40mm}(147.6mm,13mm)
+    \textblockcolour{white}
+    \noindent\includegraphics[scale=0.5]{frontmatter/covers/assets/etab/LOGO_CEA.png}
+\end{textblock*}
+
+\begin{textblock*}{120mm}(74mm,58mm)
+    \textblockcolour{white}
+    \color{black}
+    \normalsize
+    \setlength{\parindent}{0pt}
+    \begin{flushright}
+        {\huge\PhDTitleFR\par}
+        \bigskip
+        {\normalsize Thèse de doctorat de l'Institut Polytechnique de Paris\par}
+        préparée au \PhDworkingplace\par
+        \bigskip
+        École doctorale n$^\circ$\ecodocnum{} : \ecodoctitle{} (\ecodocacro)\par
+        {\small Spécialité de doctorat : \PhDspeciality\par}
+        \bigskip
+        {\footnotesize Soutenance le \defensedate{} à \defensetime\par
+        \defenseplace\par}
+        \bigskip
+        {\Large\textbf{\textsc{\PhDname}}\par}
+    \end{flushright}
+
+    \bigskip
+    {\small Composition du jury :\par}
+    \medskip
+    {\small
+    \begin{tabularx}{\linewidth}{@{} >{\raggedright\arraybackslash}X >{\raggedleft\arraybackslash}p{3.5cm} @{}}
+        \juryrows
+    \end{tabularx}\par}
+
+    \bigskip
+    {\small Invités (encadrants au CEA) :\par}
+    \smallskip
+    {\small\invitedmembers\par}
+\end{textblock*}
+\end{document}

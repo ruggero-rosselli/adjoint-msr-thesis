@@ -4,23 +4,23 @@
             "name": "thesis-pdf",
             "command": "python",
             "args": [
-                "%DIR%/tools/thesis_build.py",
+                "%WORKSPACE_FOLDER%/tools/thesis_build.py",
                 "pdf",
                 "--root",
                 "%DOC%"
             ],
-            "cwd": "%DIR%"
+            "cwd": "%WORKSPACE_FOLDER%"
         },
         {
             "name": "latexdiff-head",
             "command": "python",
             "args": [
-                "%DIR%/tools/thesis_build.py",
+                "%WORKSPACE_FOLDER%/tools/thesis_build.py",
                 "latexdiff",
                 "--root",
                 "%DOC%"
             ],
-            "cwd": "%DIR%"
+            "cwd": "%WORKSPACE_FOLDER%"
         }
     ],
     "latex-workshop.latex.recipes": [
@@ -38,7 +38,7 @@
         }
     ],
     "latex-workshop.latex.recipe.default": "thesis: PDF",
-    "latex-workshop.latex.outDir": "%DIR%",
-    "latex-workshop.latex.auxDir": "%DIR%/build/latex",
+    "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%",
+    "latex-workshop.latex.auxDir": "%WORKSPACE_FOLDER%/build/latex",
     "python-envs.defaultEnvManager": "ms-python.python:pyenv"
 }

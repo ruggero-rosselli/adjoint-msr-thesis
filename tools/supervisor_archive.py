@@ -16,7 +16,13 @@ import tempfile
 from datetime import date, datetime
 from xml.etree import ElementTree
 
-from thesis_build import BuildError, build_pdf as build_manuscript_pdf
+from thesis_build import (
+    BuildError,
+    COVER_AUXILIARY_DIRECTORY,
+    COVER_DOCUMENTS,
+    COVER_OUTPUT_DIRECTORY,
+    build_pdf as build_manuscript_pdf,
+)
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
@@ -284,13 +290,31 @@ def biber_datasource_paths() -> list[str]:
     return sorted(paths)
 
 
+def recorder_input_paths(recorder: Path) -> list[str]:
+    if not recorder.is_file():
+        raise ArchiveError(f"LaTeX input recorder not found: {recorder}")
+    with recorder.open("r", encoding="utf-8", errors="replace") as stream:
+        return [line[6:].strip() for line in stream if line.startswith("INPUT ")]
+
+
 def manuscript_input_paths() -> list[str]:
     paths: set[str] = set()
-    with FLS_PATH.open("r", encoding="utf-8", errors="replace") as stream:
-        for line in stream:
-            if not line.startswith("INPUT "):
-                continue
-            add_repository_input(paths, line[6:].strip())
+    cover_recorders = {}
+    for cover in COVER_DOCUMENTS:
+        cover_pdf = (COVER_OUTPUT_DIRECTORY / f"{cover.stem}.pdf").resolve()
+        cover_recorders[cover_pdf] = COVER_AUXILIARY_DIRECTORY / f"{cover.stem}.fls"
+    used_cover_recorders: set[Path] = set()
+    for raw_path in recorder_input_paths(FLS_PATH):
+        add_repository_input(paths, raw_path)
+        candidate = Path(raw_path)
+        if not candidate.is_absolute():
+            candidate = REPOSITORY_ROOT / candidate
+        recorder = cover_recorders.get(candidate.resolve())
+        if recorder is not None:
+            used_cover_recorders.add(recorder)
+    for recorder in sorted(used_cover_recorders):
+        for raw_path in recorder_input_paths(recorder):
+            add_repository_input(paths, raw_path)
     paths.update(biber_datasource_paths())
     if not paths:
         raise ArchiveError("No repository inputs were found in build/latex/main.fls")

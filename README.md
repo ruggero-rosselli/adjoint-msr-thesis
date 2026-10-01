@@ -2,7 +2,7 @@
 
 LaTeX sources for Ruggero Rosselli's doctoral thesis:
 
-> *Méthode de Sensibilité Adjointe pour la Modélisation Multi-physique d'un Réacteur à Sels Fondus*
+> *Méthode de sensibilité adjointe pour la modélisation multi-physique d'un réacteur à sels fondus*
 
 The manuscript develops adjoint sensitivity methods for coupled molten-salt-reactor modelling. The active chapters cover the optimisation and Lagrangian framework, a simplified one-dimensional MSR model, and a multidimensional FreeFEM benchmark.
 
@@ -32,7 +32,25 @@ If GNU Make is installed, the equivalent convenience target is:
 make pdf
 ```
 
-The final document is written to `main.pdf`; auxiliary files remain under `build/latex/`.
+The final document is written to `main.pdf`; auxiliary files remain under `build/latex/`. Both cover PDFs are rebuilt first through the same driver, so the manuscript uses the current cover sources.
+
+### Covers
+
+The IP Paris cover sources are `frontmatter/covers/front.tex` and `frontmatter/covers/back.tex`. Shared thesis and defense information lives in `metadata.tex`, and the bilingual abstracts in `abstracts/fr.tex` and `abstracts/en.tex`. The NNT and jury presidency remain to be confirmed. The institutional cover layout and fonts are retained independently of the manuscript's typography.
+
+Build both standalone covers with:
+
+```bash
+python tools/thesis_build.py covers
+```
+
+or `make covers`. PDFs are written to `build/covers/front.pdf` and `build/covers/back.pdf`; auxiliary files stay in `build/covers/latex/`. To build just one cover with the shared PDF recipe:
+
+```bash
+make pdf ROOT_TEX=frontmatter/covers/front.tex
+```
+
+Cover assets use paths relative to the repository root. Run these commands from the repository root, as for the manuscript.
 
 ### Review changes against a committed baseline
 
@@ -60,7 +78,7 @@ or:
 make latexdiff BASE=supervisor-2026-08-25_114221_full_8913c5e-source-clean
 ```
 
-Uncommitted changes are intentionally accepted. Included files are flattened in temporary copies before `latexdiff` runs, so changes distributed across chapters and other inputs appear in one comparison. The resulting PDF is written to the repository root as `main-diff<baseline>.pdf`, with characters that are unsafe in filenames replaced by hyphens. The default remains `main-diffHEAD.pdf`. Generated source and auxiliary files remain under `build/latexdiff/`.
+Uncommitted changes are intentionally accepted. Included files are flattened in temporary copies before `latexdiff` runs, so changes distributed across chapters and other inputs appear in one comparison. The cover PDFs are rebuilt before compiling the comparison. The resulting PDF is written to the repository root as `main-diff<baseline>.pdf`, with characters that are unsafe in filenames replaced by hyphens. The default remains `main-diffHEAD.pdf`. Generated source and auxiliary files remain under `build/latexdiff/`.
 
 ### LaTeX Workshop
 
@@ -69,7 +87,7 @@ The tracked `.vscode/settings.json` provides two recipes:
 - `thesis: PDF`, which is the default recipe used on save;
 - `latexdiff: HEAD -> working tree`.
 
-These recipes call `tools/thesis_build.py`; they do not duplicate the `latexmk` or `latexdiff` options. The editor recipe uses the default `HEAD` baseline, while arbitrary baselines can be selected through the Python or Make commands above. The same driver is used by the Make targets and by the supervisor archive workflow.
+These recipes call `tools/thesis_build.py`; they do not duplicate the `latexmk` or `latexdiff` options. The cover entry files point LaTeX Workshop to `main.tex`, so saving a cover updates its PDF and the manuscript through the default recipe. The editor recipe uses the default `HEAD` baseline, while arbitrary baselines can be selected through the Python or Make commands above. The same driver is used by the Make targets and by the supervisor archive workflow.
 
 ### Windows
 
@@ -87,10 +105,9 @@ If a Python installation exposes only the Windows launcher, `py -3.14` may be us
 - `main.tex`: root document and chapter selection
 - `chapters/`: thesis chapters, with prose in per-chapter `sections/` directories
 - `appendices/`: optimisation and one-dimensional-model appendices
-- `frontmatter/`: acronyms, notation, and other front matter
+- `frontmatter/`: acronyms, notation, and the IP Paris cover sources and assets in `covers/`
 - `bibliography/`: BibLaTeX databases
 - `figures/`: manuscript figures grouped by chapter
-- `Modele_these_IP_Paris/`: Institut Polytechnique de Paris cover sources and assets
 - `drafts/`: preserved exploratory manuscript material not included in the thesis build
 - `versions/`: sent manuscripts, returned annotated PDFs, and their manifest
 - `tools/`: repository workflow helpers
@@ -105,7 +122,7 @@ Create an archived PDF from the current working tree:
 make supervisor-snapshot SCOPE=full
 ```
 
-A dirty working tree is allowed. The command records both the state of the complete repository and the state of the manuscript inputs actually used by LaTeX and Biber. Consequently, unrelated uncommitted notes do not make an otherwise committed manuscript appear source-dirty.
+A dirty working tree is allowed. The command records both the state of the complete repository and the state of the manuscript inputs actually used by LaTeX and Biber, including the sources and assets of embedded covers. Consequently, unrelated uncommitted notes do not make an otherwise committed manuscript appear source-dirty.
 
 The generated identifier has the form:
 

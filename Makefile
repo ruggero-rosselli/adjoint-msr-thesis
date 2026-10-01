@@ -19,11 +19,14 @@ export PYTHON LATEXMK LATEXDIFF LATEXPAND SCOPE NOTE PUBLISH ALLOW_PUBLIC FILE S
 
 .DEFAULT_GOAL := help
 
-.PHONY: help pdf latexdiff supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
+.PHONY: help pdf covers latexdiff supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
 
 define HELP_TEXT
-make pdf
-    Build main.pdf with auxiliary files under build/latex/.
+make pdf [ROOT_TEX=main.tex]
+    Build the manuscript and its covers; auxiliary files stay under build/.
+
+make covers
+    Build front.pdf and back.pdf under build/covers/.
 
 make latexdiff [BASE=HEAD] [ROOT_TEX=main.tex]
     Compare BASE with the working tree and build main-diff<BASE>.pdf.
@@ -50,6 +53,9 @@ help:
 
 pdf:
 	@$(PYTHON) tools/thesis_build.py pdf --root "$(ROOT_TEX)"
+
+covers:
+	@$(PYTHON) tools/thesis_build.py covers
 
 latexdiff:
 	@$(PYTHON) tools/thesis_build.py latexdiff --root "$(ROOT_TEX)" --baseline "$(BASE)"

@@ -1,0 +1,75 @@
+% !TeX root = ../../main.tex
+% IP Paris back cover, adapted from the 22 August 2019 template.
+% Original template: Nikolas Stott; update: Aurélien Arnoux.
+% Standalone build: python tools/thesis_build.py pdf --root frontmatter/covers/back.tex
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[left=16mm,top=30mm,right=16mm,bottom=30mm]{geometry}
+\usepackage{xcolor}
+\usepackage[absolute,overlay]{textpos}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{multicol}
+\setlength{\columnseprule}{0pt}
+\setlength{\columnsep}{10pt}
+\usepackage[english,french]{babel}
+
+\input{frontmatter/covers/metadata}
+\hypersetup{
+    pdfauthor={\PhDname},
+    pdfsubject={Résumés de la thèse de doctorat},
+    pdftitle={\PhDTitleFR},
+    pdfkeywords={\keywordsFR},
+}
+
+\begin{document}
+\pagestyle{empty}
+
+% The supplied doctoral-school image is a placeholder; use the school name.
+\begin{textblock*}{160mm}(16mm,10mm)
+    \noindent\small\textbf{\ecodoctitle}
+\end{textblock*}
+
+% Full bilingual abstracts; keep both panels on this single cover page.
+\fontsize{9}{10}\selectfont
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\setlength{\multicolsep}{5pt}
+\begin{center}
+\fcolorbox{black}{white}{\parbox{0.95\textwidth}{
+    \textbf{Titre :} \PhDTitleFR\par
+    \smallskip
+    \textbf{Mots clés :} \keywordsFR
+    \begin{multicols}{2}
+        \textbf{Résumé :}
+        \input{frontmatter/covers/abstracts/fr}
+    \end{multicols}
+}}
+\end{center}
+
+\begin{otherlanguage}{english}
+\begin{center}
+\fcolorbox{black}{white}{\parbox{0.95\textwidth}{
+    \textbf{Title:} \PhDTitleEN\par
+    \smallskip
+    \textbf{Keywords:} \keywordsEN
+    \begin{multicols}{2}
+        \textbf{Abstract:}
+        \input{frontmatter/covers/abstracts/en}
+    \end{multicols}
+}}
+\end{center}
+\end{otherlanguage}
+
+\begin{textblock*}{161mm}(10mm,270mm)
+    \color{black}
+    \textbf{Institut Polytechnique de Paris}\par
+    91120 Palaiseau, France
+\end{textblock*}
+\begin{textblock*}{20mm}(175mm,265mm)
+    \includegraphics[width=20mm]{frontmatter/covers/assets/IPPARIS-petit.png}
+\end{textblock*}
+\end{document}
