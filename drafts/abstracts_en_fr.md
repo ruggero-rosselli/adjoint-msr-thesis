@@ -8,7 +8,7 @@ These drafts are not included in the thesis build.
 | 1 | Super compact | 33 words | 42 mots |
 | 2 | Short email paragraph | 79 words | 105 mots |
 | 3 | Extended research summary | 181 words | 224 mots |
-| 4 | Full thesis abstract | 327 words | 470 mots |
+| 4 | Full thesis abstract | 330 words | 479 mots |
 
 ## Level 1 Super compact
 
@@ -48,7 +48,7 @@ Une boucle de combustible unidimensionnelle simplifiée, implémentée en Python
 
 ### English
 
-Designing and assessing nuclear reactors requires understanding how their behaviour depends on physical parameters and operating conditions. Sensitivity analysis quantifies this dependence through derivatives and supports optimisation and uncertainty assessment. Adjoint methods evaluate these derivatives efficiently when many parameters influence a small number of quantities of interest, reducing the need for repeated perturbed calculations.
+Designing nuclear reactors requires understanding how material properties and operating conditions affect quantities such as reactivity and temperature. Sensitivity analysis quantifies these effects through derivatives used in optimisation and uncertainty assessment. Estimating these derivatives by perturbing each parameter requires repeated reactor calculations. A single adjoint calculation provides sensitivities to many parameters for a chosen quantity of interest.
 
 For liquid-fuel molten-salt reactors, this analysis must account for the coupling between neutronics, heat transfer and fluid dynamics. Building on adjoint methods established in neutronics, this thesis develops continuous adjoints for stationary multiphysics reactor models using variational formulations and the Lagrangian framework of constrained optimisation.
 
@@ -60,7 +60,7 @@ In the two-dimensional application, once the reference state has been computed, 
 
 ### Français
 
-La conception et l’évaluation des réacteurs nucléaires nécessitent de comprendre comment leur comportement dépend des paramètres physiques et des conditions de fonctionnement. L’analyse de sensibilité quantifie cette dépendance à l’aide de dérivées et contribue à l’optimisation ainsi qu’à l’évaluation des incertitudes. Lorsque les paramètres sont nombreux et les grandeurs d’intérêt peu nombreuses, les méthodes adjointes permettent de calculer efficacement ces dérivées en limitant le nombre de calculs perturbés.
+La conception des réacteurs nucléaires nécessite de comprendre comment les propriétés des matériaux et les conditions de fonctionnement influencent des grandeurs telles que la réactivité et la température. L’analyse de sensibilité quantifie ces effets à l’aide de dérivées, utiles à l’optimisation et à l’évaluation des incertitudes. Estimer ces dérivées en perturbant les paramètres un à un nécessite de répéter les calculs. Un seul calcul adjoint fournit les sensibilités à de nombreux paramètres pour une grandeur d’intérêt donnée.
 
 Dans les réacteurs à sels fondus à combustible liquide, cette analyse doit prendre en compte les couplages entre la neutronique, les transferts thermiques et la mécanique des fluides. En s’appuyant sur les méthodes adjointes établies en neutronique, cette thèse développe des adjoints continus pour des modèles multiphysiques stationnaires de réacteurs. La démarche repose sur des formulations variationnelles et sur le formalisme lagrangien de l’optimisation sous contraintes.
 
