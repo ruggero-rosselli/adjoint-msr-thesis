@@ -6,8 +6,8 @@ manuscript sources without review.
 
 - [`abstracts_en_fr.md`](abstracts_en_fr.md) contains four English and French
   abstract versions, from a compact email summary to a full thesis abstract.
-- [`framing/`](framing/README.md) contains proposed introduction and
-  conclusions/perspectives chapters, with a standalone PDF preview.
+- [`framing/`](framing/README.md) preserves the original introduction and
+  conclusions/perspectives drafts and links to their active manuscript versions.
 - `appendices/` contains alternative notes on eigenvalue-adjoint singularity and
   normalisation.
 - `literature_review/` contains alternative MSR literature-review drafts and their

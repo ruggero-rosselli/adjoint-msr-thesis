@@ -1,7 +1,37 @@
-# Proposed introduction, conclusions and perspectives
+# Introduction and conclusions drafting archive
 
-English chapter drafts prepared on 25 September 2026 from the current manuscript
-and the bilingual abstract drafts. They are separate from the active thesis.
+The original English drafts below were prepared on 25 September 2026. They are
+preserved as a drafting archive; they are not the active manuscript sources.
+
+## Active integration
+
+Branch `work/introduction-conclusions-20261002` starts from `master` at
+`74ba66f`. The first integration uses:
+
+- [Introduction](../../chapters/introduction/main.tex), included as Chapter 1.
+- [Conclusions and perspectives](../../chapters/conclusions/main.tex), included as Chapter 7.
+- [Full manuscript](../../main.pdf), rebuilt with `make pdf`.
+
+Edit the chapter sources above for further manuscript work. The initial pass
+puts the sensitivity rationale and multiphysics objective first, treats solver
+splitting as an implementation choice, and gives priority to other responses
+(including power peaking and maximum temperature), optimisation and uncertainty
+propagation. It removes the older generic perturbation/mesh-study and industrial
+scalability programme. A focused comparison with a discrete adjoint remains.
+
+This is a working integration, not a final scientific sign-off. Further editorial
+work should review overlap with Chapter 2 and the balance of the concluding
+perspectives. Numerical reconciliation of the corrected 1D sensitivities remains
+separate from this integration; no new solver runs or corrected error figures
+have been introduced. The original numerical notes below record the earlier
+manuscript state and should be checked against the active results chapters.
+
+The integrated manuscript builds with the canonical PDF command. Chapter labels
+resolve to 1–7, all citations and cross-references resolve, and the new chapter
+openings and contents page have been inspected. Existing layout warnings outside
+these chapters remain; the integration does not change their sources.
+
+## Original drafts
 
 - [introduction.tex](introduction.tex): proposed Chapter 1.
 - [conclusions_perspectives.tex](conclusions_perspectives.tex): proposed Chapter 7.
@@ -58,8 +88,8 @@ calculations were rerun while preparing these drafts.
 
 3. **Boundary and weak-sensitivity discrepancies.** The lid-velocity corner
    explanation remains plausible rather than conclusive. The delayed-neutron
-   fraction outliers also remain open. The perspectives propose tests to
-   distinguish regularity, discretisation, finite-difference and solver errors.
+   fraction outliers also remain open. The original draft proposed a broader test programme; the integrated
+   chapter retains a focused comparison with the complete discrete adjoint.
 
 ## Evidence used for the synthesis
 
@@ -79,13 +109,14 @@ not experimental validation. The general mathematical framework and its possible
 applications are distinguished from the coupled reactivity calculations actually
 demonstrated.
 
-## Eventual integration
+## Chapter integration
 
-The proposed introduction would replace the placeholder
-`chapters/01_introduction.tex` and be included before Chapter 2, replacing the
-current `\setcounter{chapter}{1}` workaround. The concluding chapter would be
-included after Chapter 6 and before the appendices. Neither change has been made
-to `main.tex`; the existing manuscript and its current numbering are preserved.
+`main.tex` now includes the active introduction before Chapter 2 and the active
+conclusions after Chapter 6, before the appendices. The artificial chapter-counter
+increment has been removed; Chapters 2–6 keep their existing numbers. The unused
+instructional placeholders `chapters/01_introduction.tex` and
+`chapters/06_conclusion.tex` have been retired in favour of the descriptive chapter
+paths above.
 
 ## Draft checks
 
