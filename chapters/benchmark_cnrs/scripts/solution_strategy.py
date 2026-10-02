@@ -25,7 +25,7 @@ LINEWIDTH_MM = 160.0
 FIGURE_WIDTH_IN = LINEWIDTH_MM / 25.4
 
 # These are the only two font sizes used anywhere in either figure.
-TEXT_FONTSIZE = 11.0
+TEXT_FONTSIZE = 12.0
 HEADING_FONTSIZE = 12.0
 
 LATIN_MODERN_FONT_FILES = (
@@ -37,7 +37,7 @@ LATIN_MODERN_FONT_FILES = (
 
 # Restrained colours that remain distinguishable in grayscale.
 NEUTRONICS_FILL = "#e9f0f6"
-FLOW_FILL = "#f1ede5"
+FLOW_FILL = "#e7f0e9"
 ENERGY_FILL = "#f6e9e7"
 NEUTRAL_FILL = "#f2f2f2"
 THERMAL_HYDRAULICS_FILL = "#eaf1e7"
@@ -412,7 +412,7 @@ def draw_coupling_panel(ax, font_scale):
         0.60,
         3.10,
         1.25,
-        "Navier Stokes",
+        "Fluid motion",
         r"$(u,p)$",
         facecolor=FLOW_FILL,
         font_scale=font_scale,
@@ -437,6 +437,7 @@ def draw_coupling_panel(ax, font_scale):
         start_offset=(0.75, -0.32),
         end_offset=(-0.65, 0.32),
         style=STRONG_STYLE,
+        connectionstyle="arc3,rad=0.10",
     )
     arrow_label(
         ax,
@@ -455,6 +456,7 @@ def draw_coupling_panel(ax, font_scale):
         start_offset=(0.60, 0.32),
         end_offset=(0.75, 0.10),
         style=WEAK_STYLE,
+        connectionstyle="arc3,rad=0.10",
     )
     arrow_label(
         ax,
@@ -473,6 +475,7 @@ def draw_coupling_panel(ax, font_scale):
         start_offset=(0.78, 0.32),
         end_offset=(-0.75, -0.32),
         style=WEAKER_STYLE,
+        connectionstyle="arc3,rad=0.10",
     )
     arrow_label(
         ax,
@@ -491,11 +494,12 @@ def draw_coupling_panel(ax, font_scale):
         start_offset=(0.90, 0.18),
         end_offset=(-0.90, 0.18),
         style=STRONG_STYLE,
+        connectionstyle="arc3,rad=-0.14",
     )
     arrow_label(
         ax,
         4.70,
-        1.65,
+        1.85,
         r"$u$",
         font_scale=font_scale,
     )
@@ -506,11 +510,12 @@ def draw_coupling_panel(ax, font_scale):
         start_offset=(-0.90, -0.18),
         end_offset=(0.90, -0.18),
         style=STRONG_STYLE,
+        connectionstyle="arc3,rad=-0.14",
     )
     arrow_label(
         ax,
         4.70,
-        0.78,
+        0.60,
         r"$T$",
         font_scale=font_scale,
     )

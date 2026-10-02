@@ -1,14 +1,14 @@
-\section{Model Adopted for Coupled Sensitivity Calculations}
+\section{Coupled Models for Sensitivity Calculations}
 \label{sec:background-reactor-physics}
 
-The model considered here describes the homogeneous, fast-spectrum fuel cavities introduced in \cref{subsec:background-fast-cores}. Our aim is to calculate local sensitivities of stationary coupled states using continuous adjoints. We retain the neutron, precursor, velocity and temperature fields needed to describe fuel circulation and thermal feedback, while choosing approximations compatible with the \ac{CNRS} cavity benchmark of \cref{subsec:background-cavity-benchmark}.
+We now introduce a class of coupled models for the homogeneous, fast-spectrum cores discussed in \cref{subsec:background-fast-cores}. Our aim is to calculate local sensitivities of stationary states using continuous adjoints. The models describe the neutron population, precursor transport, fluid motion and heat transfer, including the feedback of temperature on the neutron balance.
 
 The main modelling choices are as follows:
 \begin{itemize}
     \item \textbf{Neutronics:} multigroup neutron diffusion. This approximation provides a comparatively simple description of the neutron field in a large homogeneous core and is used in several of the models reviewed in \cref{sec:background-numerical-models}. Its limitations near boundaries and strongly anisotropic regions are discussed below.
-    \item \textbf{Fluid motion:} incompressible, laminar Navier--Stokes flow with constant reference properties and a Boussinesq buoyancy term. The laminar assumption follows the benchmark; it is not intended to represent the turbulence of a full-scale reactor.
-    \item \textbf{Precursor and heat transport:} advection, diffusion and decay of \acp{DNP}, together with an energy balance containing fission heating. Transported \acp{DHP} are included when delayed heat is resolved; the cavity benchmark instead deposits all recoverable fission energy locally.
-    \item \textbf{Thermal feedback:} temperature-dependent salt density modifies the macroscopic nuclear data. For the cavity calculations we follow the benchmark in neglecting explicit Doppler feedback, so that the coupling can be checked against its published results~\cite{Tiberga2020}.
+    \item \textbf{Fluid motion:} incompressible, laminar Navier--Stokes flow with constant reference properties and a Boussinesq buoyancy term. This retains the interaction between circulation and temperature, without introducing a turbulence closure.
+    \item \textbf{Precursor and heat transport:} advection, diffusion and decay of \acp{DNP}, together with an energy balance containing fission heating. Transported \acp{DHP} account for energy released after the fission products have moved with the salt. A simpler option deposits all recoverable fission energy at the point of fission.
+    \item \textbf{Thermal feedback:} temperature-dependent nuclear coefficients represent salt expansion and Doppler effects. We distinguish these mechanisms before giving the simpler density-only feedback laws.
 \end{itemize}
 
 The continuous-adjoint approach is not tied to these approximations: more detailed models can be considered, provided their equations and couplings are also differentiated.

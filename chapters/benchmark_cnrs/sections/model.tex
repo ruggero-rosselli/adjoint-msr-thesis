@@ -35,4 +35,11 @@ The energy model takes $q_\mathrm{heat}=p_\mathrm{fis}$, omitting the separate \
 \end{equation}
 with constant thermal conductivity $k$ and specific heat capacity $c_p$. We use the volumetric cooling model \cref{eq:background-volumetric-sink}, so that $s=\gamma(x)(T-T_\mathrm{HX})$, with prescribed coefficient $\gamma$ and exchanger temperature $T_\mathrm{HX}$.
 
-At prescribed power, the unknowns are therefore $(\keff,\phi,c,u,p,T)$. The coupling paths shown in \cref{fig:msr-core-coupling-hierarchy} are retained: temperature updates the nuclear data and buoyancy, velocity transports precursors and heat, and the neutron flux determines the heat source. The following section describes how the corresponding blocks are assembled and solved.
+At prescribed power, the unknowns are therefore $(\keff,\phi,c,u,p,T)$. \Cref{fig:msr-core-coupling-hierarchy} summarises their coupling: temperature updates the nuclear data and buoyancy, velocity transports precursors and heat, and the neutron flux determines the heat source. The indicated relative strengths describe the configurations considered here and motivate the initialisation strategy in \cref{sec:freefem-solution-strategy}. The following section describes how the corresponding blocks are assembled and solved.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{figures/benchmark/coupling_hierarchy.pdf}
+    \caption[Couplings in the stationary core model]{Couplings in the stationary core model, with the qualitative hierarchy used for initialisation.}
+    \label{fig:msr-core-coupling-hierarchy}
+\end{figure}

@@ -18,7 +18,7 @@ DEFAULT_OUTPUT_PATH = REPO_ROOT / "figures" / "msr1D" / "coupling.pdf"
 LINEWIDTH_MM = 160.0
 FIGURE_WIDTH_IN = LINEWIDTH_MM / 25.4
 
-TEXT_FONTSIZE = 11
+TEXT_FONTSIZE = 12
 HEADING_FONTSIZE = 12
 
 LATIN_MODERN_FONT_FILES = (
@@ -28,9 +28,9 @@ LATIN_MODERN_FONT_FILES = (
     "lmroman12-bolditalic.otf",
 )
 
-# Match the restrained palette used by solution_strategy.py.
+# Use the same physics colours as the Chapter 2 and cavity diagrams.
 NEUTRONICS_FILL = "#e9f0f6"
-DECAY_HEAT_FILL = "#f1ede5"
+DECAY_HEAT_FILL = "#f4ebda"
 ENERGY_FILL = "#f6e9e7"
 PANEL_FILL = "#fbfbfa"
 PANEL_EDGE = "#a8a8a8"
@@ -298,10 +298,11 @@ def draw_model(ax, font_scale):
         start_offset=(-1.15, -0.15),
         end_offset=(-0.40, 0.25),
         style=STRONG_STYLE,
+        connectionstyle="arc3,rad=0.08",
     )
     arrow_label(
         ax,
-        2.38,
+        2.15,
         2.67,
         r"$\beta_i^h p_{\mathrm{fis}}$",
         font_scale,
@@ -316,6 +317,7 @@ def draw_model(ax, font_scale):
         start_offset=(1.05, -0.15),
         end_offset=(0.10, 0.25),
         style=STRONG_STYLE,
+        connectionstyle="arc3,rad=-0.06",
     )
     arrow_label(
         ax,
@@ -334,6 +336,7 @@ def draw_model(ax, font_scale):
         start_offset=(0.80, 0.05),
         end_offset=(-0.80, 0.05),
         style=WEAK_STYLE,
+        connectionstyle="arc3,rad=0.08",
     )
     arrow_label(
         ax,
@@ -352,6 +355,7 @@ def draw_model(ax, font_scale):
         start_offset=(0.75, 0.22),
         end_offset=(1.20, 0.00),
         style=WEAK_STYLE,
+        connectionstyle="arc3,rad=0.08",
     )
     arrow_label(ax, 7.08, 2.76, r"$T$", font_scale, ha="left")
 
