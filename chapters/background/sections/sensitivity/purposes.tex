@@ -2,9 +2,9 @@
 \label{subsec:background-sensitivity-purpose}
 
 \paragraph{Responses and parameters.}
-Let $\alpha=(\alpha_1,\ldots,\alpha_n)$ collect $n$ input parameters, and let $u_\alpha$ denote the state obtained by solving the model at those inputs. In a coupled reactor calculation, this state may contain the neutron flux, precursor concentrations, velocity, pressure and temperature, together with the multiplication factor in a stationary eigenvalue calculation. A scalar \emph{response} $J(\alpha,u)$ extracts the quantity of interest from the inputs and state. Once the state equations have been solved, the response is a function of the inputs alone:
+Let $\alpha=\pqty{\alpha_1,\ldots,\alpha_n}$ be a vector of $n$ input parameters, and let $u_\alpha$ denote the state obtained by solving the model at those inputs. In a coupled reactor calculation, this state may contain the neutron flux, precursor concentrations, velocity, pressure and temperature, together with the multiplication factor in a stationary eigenvalue calculation. A scalar \emph{response} $J\pqty{\alpha,u}$ extracts the quantity of interest from the inputs and state. Once the state equations have been solved, the response is a function of the inputs alone:
 \begin{equation}\label{eq:background-reduced-response}
-    \mathcal{J}(\alpha)=J(\alpha,u_\alpha).
+    \mathcal{J}\pqty{\alpha}=J\pqty{\alpha,u_\alpha}.
 \end{equation}
 Examples include reactivity, an integrated heating rate or a mean temperature. A response used in optimisation is an objective or a constraint, but sensitivity analysis can also be used to estimate the uncertainty of a calculated response.
 
@@ -15,30 +15,33 @@ A \emph{local sensitivity} describes that dependence at a specified reference st
 \begin{equation}\label{eq:background-local-sensitivity}
     s_i=\pdv{\mathcal{J}}{\alpha_i},
     \qquad
-    \mathcal{J}(\alpha+\delta\alpha)
-    =\mathcal{J}(\alpha)+\sum_{i=1}^{n}s_i\delta\alpha_i
-      +o(\norm{\delta\alpha}),
+    \mathcal{J}\pqty{\alpha+\delta\alpha}
+    =\mathcal{J}\pqty{\alpha}+\sum_{i=1}^{n}s_i\delta\alpha_i
+      +o\pqty{\norm{\delta\alpha}},
 \end{equation}
-where $\delta\alpha$ is a small input perturbation and the final term is of smaller order than its magnitude. The coefficients and the unperturbed response are evaluated at the reference input $\alpha$. The derivative is local, although the model used to obtain that reference state can be nonlinear and fully coupled. In particular, temperature feedback remains part of the state response when nuclear data, heat removal or geometry are perturbed.
+where $\delta\alpha$ is a small input perturbation.
+% The remainder $o\pqty{\norm{\delta\alpha}}$ is the error of the linear approximation: its ratio to $\norm{\delta\alpha}$ tends to zero as $\delta\alpha\to0$.
+The coefficients and the unperturbed response are evaluated at the reference input $\alpha$. The derivative is local, although the model used to obtain that reference state can be nonlinear and fully coupled.
+% In particular, temperature feedback remains part of the state response when nuclear data, heat removal or geometry are perturbed.
 
 The coefficient $s_i$ has units of response per unit of $\alpha_i$. A dimensionless form often used to compare relative changes is
 \begin{equation}\label{eq:background-relative-sensitivity}
     s_i^{\mathrm{rel}}
-    =\frac{\alpha_i}{\mathcal{J}(\alpha)}s_i.
+    =\frac{\alpha_i}{\mathcal{J}\pqty{\alpha}}s_i.
 \end{equation}
-For nonzero reference input and response, it relates a small fractional input change to the resulting fractional response change. This normalisation is unsuitable when the response vanishes. Reactivity, for example, is zero at criticality: an absolute reactivity derivative remains meaningful there, but a relative coefficient divided by reactivity does not.
+For nonzero reference input and response, it relates a small fractional input change to the resulting fractional response change. This normalisation is not possible when the response vanishes. Reactivity, for example, is zero at criticality: an absolute reactivity derivative remains meaningful there, but a relative coefficient divided by reactivity does not.
 
 Local sensitivities can also be used to propagate input uncertainties. A large derivative alone does not establish a large uncertainty contribution, since the size of the input uncertainty also matters. If uncertain inputs fluctuate near the reference point with covariance matrix $C_\alpha$, the linear approximation in \cref{eq:background-local-sensitivity} gives
 \begin{equation}\label{eq:background-linear-uncertainty}
-    \operatorname{Var}(\mathcal{J})
+    \operatorname{Var}\pqty{\mathcal{J}}
     \simeq s^\top C_\alpha s,
-    \qquad s=(s_1,\ldots,s_n)^\top.
+    \qquad s=\pqty{s_1,\ldots,s_n}^\top.
 \end{equation}
-Here $\operatorname{Var}(\mathcal{J})$ is the response variance, and the diagonal and off-diagonal entries of $C_\alpha$ describe input variances and covariances, respectively. The approximation is useful when the response is sufficiently close to linear over the uncertain range.
+Here $\operatorname{Var}\pqty{\mathcal{J}}$ is the response variance, and the diagonal and off-diagonal entries of $C_\alpha$ describe input variances and covariances, respectively. The approximation is useful when the response is sufficiently close to linear over the uncertain range.
 
 \paragraph{Global sensitivities.}
 \emph{Global sensitivity analysis} examines how a response varies over a specified range of inputs, rather than near a single reference point. For independent inputs and a response with finite, nonzero variance, Sobol\textquotesingle{} indices quantify contributions to the response variance from individual inputs and their interactions~\cite{Sobol2001}. These measures depend on the chosen input distributions and ranges. Global analyses can therefore identify influential inputs over an operating range, including interactions or nonlinear behaviour that a derivative at one point may not represent. Such measures can be estimated by evaluating the model at sampled input combinations.
 
-The aim of this thesis is to calculate derivatives of coupled reactor responses at specified operating states, including derivatives with respect to many design parameters. We therefore focus on local sensitivity methods, which provide the information needed to assess small design changes and construct gradient-based optimisations.
+The aim of this thesis is to calculate derivatives of coupled reactor responses with respect to many design parameters at specified operating states. We therefore focus on local sensitivity methods, which provide the information needed to assess small design changes and construct gradient-based optimisations.
 
 \FloatBarrier

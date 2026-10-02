@@ -1,10 +1,10 @@
 \subsection{Contemporary Reactor Concepts}
 \label{subsec:background-msr-designs}
 
+This subsection introduces the Chinese TMSR-LF1 experiment and several proposed power reactors. The examples illustrate different fuel arrangements: moderated circulating-fuel cores, fuel confined to pins or cartridges, and fast cores with a common fuel cavity. Particular attention is given to French fast-spectrum cavity concepts, which are closest to the configuration studied in this thesis. \Cref{tab:background-msr-designs} summarises the main characteristics of the power-reactor concepts.
+
 \paragraph{A new experimental reactor.}
 The renewed interest has also led to a new operating experiment. The Chinese TMSR-LF1 reactor, designed for \SI{2}{\mega\watt} of thermal power, adopted the same broad arrangement as the \ac{MSRE}, with fluoride fuel salt circulating through passages in a graphite moderator~\cite[pp.~88--90]{IAEA2023MSR}. While the \ac{MSRE} demonstrated operation with uranium-235 and subsequently with externally supplied uranium-233~\cite{Haubenreich1970}, TMSR-LF1 also investigates the conversion of thorium into uranium-233 within the fuel salt. Thorium was added in October 2024, and the Shanghai Institute of Applied Physics reported this conversion in November 2025~\cite{SINAP2025ThoriumConversion}.
-
-Several organisations are also developing power-reactor concepts. The examples below illustrate different fuel arrangements: moderated circulating-fuel cores, fuel confined to pins or cartridges, and fast cores with a common fuel cavity. Particular attention is given to French fast-spectrum cavity concepts, which are closest to the configuration studied in this thesis. This overview is not exhaustive. \Cref{tab:background-msr-designs} summarises their main characteristics.
 
 \begin{table}[htbp]
     \centering
@@ -33,14 +33,14 @@ Several organisations are also developing power-reactor concepts. The examples b
         \addlinespace
         Thorizon One (Thorizon)~\cite{DeGroot2026Thorizon,Merle2025ENDURANCE} & Recycled actinides; depleted U & 250~MW$_{\mathrm{th}}$\newline $\simeq\!100$~MW$_{\mathrm{e}}$ & Replaceable cartridges (fuel salt, pump, heat exchanger); actinide consumption \\
         \addlinespace
-        ARAMIS-P (\acs*{CEA}--Orano)~\cite{Pascal2026ARAMIS,Merle2025ENDURANCE} & Recycled Pu & 300~MW$_{\mathrm{th}}$ & Plutonium consumption; common fuel cavity with six pumped loops \\
+        ARAMIS-P / -A (\acs*{CEA} and partners)~\cite[pp.~7--9]{Merle2025ENDURANCE} & Plutonium (P);\newline plutonium and americium (A) & 300~MW$_{\mathrm{th}}$ & Common fuel cavity with six pumped loops \\
         \addlinespace
         Stellarium (Stellaria)~\cite[pp.~31--34]{Merle2025ENDURANCE} & U, Pu, Th & 250~MW$_{\mathrm{th}}$ & Natural fuel circulation in an integral vessel \\
         \bottomrule
     \end{tabularx}
     \par\smallskip
     \begin{minipage}{\linewidth}
-        \footnotesize Fuel salt is also the core coolant, except in the \acs*{SSR-W}. Fuel material denotes the actinides in the salt: U, Pu and Th are uranium, plutonium and thorium. Powers refer to one reactor in the cited design; MW$_{\mathrm{th}}$ and MW$_{\mathrm{e}}$ denote thermal and electrical power. The Stellarium report also considers a \SI{500}{\mega\watt} thermal version.
+        \footnotesize For all designs, except in the \acs*{SSR-W}, fuel salt is also the core coolant.
     \end{minipage}
 \end{table}
 
@@ -52,7 +52,7 @@ Saltfoss's seaMSR-100 uses low-enriched uranium dissolved in a fluoride salt and
 Copenhagen Atomics' Onion Core concept uses a heavy-water moderator and fluoride salts, with a proposed thermal power of \SI{100}{\mega\watt}. Its first planned commercial version would use low-enriched uranium fuel and a separate salt region, called a \emph{blanket}, containing thorium to produce additional fissile material. The developer also considers later variants using recycled transuranics as the initial fuel~\cite{CopenhagenAtomicsTechnology}.
 
 \paragraph{Fuel confined to pins or cartridges.}
-In Moltex's fast-spectrum \ac{SSR-W}, illustrated in \cref{fig:background-ssrw-pins}, fuel salt remains inside pins while a separate coolant salt removes the heat~\cite{OSullivan2024SSRW}. This keeps the fuel out of the external coolant circuit, with heat transferred through the pin walls. Compared with solid pellets, the liquid fuel avoids the need to maintain a solid fuel microstructure under irradiation; the proposed fuel is prepared by blending salts and filling the pins~\cite[slide~6]{OSullivan2024SSRW}.
+Moltex's fast-spectrum \ac{SSR-W}, illustrated in \cref{fig:background-ssrw-pins}, combines liquid fuel with the replaceable assemblies used in solid-fuel reactors: molten salt is held in pins and cooled by a separate salt. Compared with solid pellets, fuel preparation consists of blending salts and filling the pins, without the need to manufacture and qualify a solid fuel microstructure. Compared with circulating-fuel designs, the arrangement keeps fuel salt out of pumps and heat exchangers, while retaining refuelling by assembly replacement~\cite{OSullivan2024SSRW}. The compromise is that heat must cross the pin walls, and the cladding must withstand both molten-salt corrosion and irradiation, which limit its lifetime~\cite{Warren2023SSRWMaterials}.
 
 Thorizon One uses larger cartridges, each containing its own fuel salt, pump and primary heat exchanger. The entire cartridge is replaced as a unit~\cite[secs.~5.1--5.3]{DeGroot2026Thorizon}. Each cartridge therefore contains a circulating fuel system, unlike Moltex's fuel pins; the fuel salt is chloride-based~\cite[pp.~40--43]{Merle2025ENDURANCE}. As in the \ac{IMSR}, replacement is intended to help manage the lifetime of components exposed to the salt~\cite[sec.~5.3]{DeGroot2026Thorizon}.
 
@@ -66,9 +66,9 @@ Thorizon One uses larger cartridges, each containing its own fuel salt, pump and
 \end{figure}
 
 \paragraph{Fast reactors with a common fuel cavity.}
-The ARAMIS-P concept developed by the \ac{CEA} and Orano targets the consumption of plutonium recovered from spent nuclear fuel, with the reactor integrated into a reprocessing facility. Its \SI{300}{\mega\watt} thermal design uses a chloride fuel salt and six fuel loops, each containing a pump and a heat exchanger~\cite{Pascal2026ARAMIS,Merle2025ENDURANCE}.
+The ARAMIS work began in 2020 through a collaboration between the \ac{CEA} and Orano, with ARAMIS-P targeting plutonium conversion~\cite{Pascal2026ARAMIS}. This design provided the basis for ARAMIS-A, which uses plutonium--americium fuel to study americium transmutation within ISAC (Innovative System for Actinides Conversion). Launched in 2022, ISAC is led by the \ac{CEA} with the \ac{CNRS}, EDF, Framatome and Orano. Both published concepts use chloride fuel salts, have a thermal power of \SI{300}{\mega\watt}, and connect a common fuel cavity to six loops, each containing a pump and a heat exchanger~\cite[pp.~7--9]{Merle2025ENDURANCE}.
 
 Stellaria's Stellarium concept is a fast chloride-fuel reactor with natural fuel circulation. The fuel salt carries heat from the core to a heat exchanger in the upper part of the same vessel. An internal chimney guides the rising and descending flows, without a fuel-circulation pump~\cite[pp.~31--33]{Merle2025ENDURANCE}.
 
-ARAMIS-P and Stellarium belong to the same broad family as the \ac{MSFR}: fast-spectrum reactors with a common fuel cavity. Although their salts, core internals and circulation systems differ, this common arrangement makes the \ac{MSFR} studies relevant to the modelling of these French concepts.
+The ARAMIS concepts and Stellarium belong to the same broad family as the \ac{MSFR}: fast-spectrum reactors with a common fuel cavity. Although their salts, core internals and circulation systems differ, this common arrangement makes the \ac{MSFR} studies relevant to the modelling of these French concepts.
 \FloatBarrier

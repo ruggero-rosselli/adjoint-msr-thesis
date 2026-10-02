@@ -6,30 +6,27 @@ When the nuclear fuel is liquid, a precursor formed in the core need not decay w
 Let $u$ be the fuel velocity and $D$ a common effective diffusivity for the precursor groups. Assuming that they remain in the liquid, their balance is
 \begin{equation}\label{eq:background-precursor-transport}
     \pdv{c_i}{t}
-    +\div(u c_i)
+    +\div\pqty{u c_i}
     -\div\pqty{D\grad c_i}
     +\lambda_i c_i
-    =\beta_i\mathcal{Q}_f(\phi),
+    =\beta_i\mathcal{Q}_f\pqty{\phi},
     \qquad i\in\bb{1,N},
 \end{equation}
-The terms describe accumulation, advection, diffusive redistribution, radioactive decay and production by fission. For incompressible flow, $\div u=0$ and $\div(u c_i)=u\cdot\grad c_i$. Chemical separation, deposition on structures and transfer into bubbles would introduce additional terms, but these phenomena are neglected here~\cite[pp.~155--156]{KrepelRagusa2024}.
+The terms describe accumulation, advection, diffusive redistribution, radioactive decay and production by fission. For incompressible flow, $\div u=0$ and $\div\pqty{u c_i}=u\cdot\grad c_i$. Chemical separation, deposition on structures and transfer into bubbles would introduce additional terms, but these phenomena are neglected here~\cite[pp.~155--156]{KrepelRagusa2024}.
 
-The time-dependent problem also requires initial concentrations $c_i(x,0)$ and boundary conditions for precursor transport, such as prescribed inlet concentrations and zero normal precursor flux through impermeable walls.
+The time-dependent problem also requires initial concentrations $c_i\pqty{x,0}$ and boundary conditions for precursor transport, such as prescribed inlet concentrations and zero normal precursor flux through impermeable walls.
 
 The coefficient $D$ has units of \si{\square\metre\per\second}, unlike the neutron diffusion coefficients $D^{\mathrm n}$ or $D^g$, which have units of length. It may describe molecular diffusion or, in equations for averaged concentrations, effective mixing. Taking a single scalar diffusivity for all precursor groups within a given medium is a modelling assumption, particularly appropriate when turbulent mixing dominates species-dependent molecular diffusion. Such a common turbulent diffusivity is used for both \acp{DNP} and \acp{DHP} in the \ac{MSFR} model of Fiorina et al.~\cite[sec.~3.2]{Fiorina2014Transient}. In the laminar cavity benchmark used here, $D$ is instead a prescribed constant transport coefficient~\cite{Tiberga2020}.
 
 Transport changes both how many delayed neutrons are emitted in the core and where they appear. Those emitted near a leaking boundary do not generally contribute to subsequent fissions as effectively as those emitted deeper within the fuel. The effective delayed neutron fraction therefore depends on neutron importance as well as precursor survival~\cite{Aufiero2014BetaEff}.
 
-The familiar immobile-fuel equations follow by suppressing both advection and precursor diffusion:
+The familiar static fuel equations follow as a limit of the circulating-fuel model by suppressing both advection and precursor diffusion:
 \begin{equation}\label{eq:background-stationary-fuel-precursors}
     u=0,\quad D=0
     \implies
     \pdv{c_i}{t}+\lambda_i c_i
-    =\beta_i\mathcal{Q}_f(\phi).
+    =\beta_i\mathcal{Q}_f\pqty{\phi}.
 \end{equation}
-At steady state, $\lambda_i c_i=\beta_i\mathcal{Q}_f(\phi)$ pointwise. The decay constants determine the precursor inventory but disappear from the stationary neutron source, whose combined spectrum becomes $\chi^g=(1-\beta)\chi_p^g+\beta\chi_d^g$. With transport, production and decay generally balance only after allowing for spatial exchange, so this local elimination no longer applies. Taking $u=0$ alone would still leave diffusive redistribution if $D$ remained nonzero.
-
-Thus, the solid-fuel neutron--precursor balance is a limit of the circulating-fuel model.
-% A complete solid-fuel reactor model additionally needs heat conduction in the fuel and heat exchange with a separate coolant domain; those thermal equations cannot be recovered simply by setting the liquid velocity to zero.
+At steady state, hence, $\lambda_i c_i=\beta_i\mathcal{Q}_f\pqty{\phi}$ pointwise. The decay constants determine the precursor inventory but disappear from the stationary neutron source, whose combined spectrum becomes $\chi^g=\pqty{1-\beta}\chi_p^g+\beta\chi_d^g$.
 
 \FloatBarrier

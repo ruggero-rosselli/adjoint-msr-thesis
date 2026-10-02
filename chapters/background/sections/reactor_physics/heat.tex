@@ -4,8 +4,8 @@
 \paragraph{Fission energy and local heating.}
 From the neutron flux, we define the fission power density as
 \begin{equation}\label{eq:background-fission-power-density}
-    p_\mathrm{fis}(\phi)
-    =\sum_{g=1}^{G}(\kappa\Sigma_f)^g\phi_g,
+    p_\mathrm{fis}\pqty{\phi}
+    =\sum_{g=1}^{G}\pqty{\kappa\Sigma_f}^g\phi_g,
 \end{equation}
 where $\kappa^g$ is the energy available as heat from a fission induced in group $g$, including the subsequent radioactive decays; this is the \emph{recoverable fission energy}. Most of this energy is released almost immediately when the nucleus splits, mainly as kinetic energy of the two nuclear fragments. This immediate contribution is called \emph{prompt fission energy}. The radioactive products formed by fission release further energy as they decay, producing \emph{decay heat}~\cite[pp.~10--12]{Stacey2007}.
 
@@ -17,39 +17,39 @@ The energy balance follows the same control-volume argument as mass conservation
     \dv{t}\int_\Omega\rho c_pT\dd{x}
     =-\int_{\partial\Omega}\rho c_pT u\cdot n\dd{s}
     -\int_{\partial\Omega}\mathbf{q}\cdot n\dd{s}
-    +\int_\Omega(q_\mathrm{heat}-s)\dd{x}.
+    +\int_\Omega\pqty{q_\mathrm{heat}-s}\dd{x}.
 \end{equation}
 Heat enters with the liquid and by conduction; $q_\mathrm{heat}$ is its volumetric generation rate and $s$ its volumetric removal rate. Fourier's law, $\mathbf{q}=-k\grad T$, relates the conductive heat flux to the temperature gradient, with thermal conductivity $k$. Applying the divergence theorem and using $\div u=0$ gives
 \begin{equation}\label{eq:background-temperature-equation}
     \rho c_p\pqty{\pdv{T}{t}+u\cdot\grad T}
-    -\div(k\grad T)
+    -\div\pqty{k\grad T}
     =q_\mathrm{heat}-s.
 \end{equation}
-The terms represent storage, advection, conduction and net heat generation~\cite[chapters~9, 11]{Bird2007TransportPhenomena}. Here $k$ has units of \si{\watt\per\metre\per\kelvin}, whereas $q_\mathrm{heat}$ and $s$ have units of \si{\watt\per\cubic\metre}. Steady temperature removes the storage term but retains advection. An enthalpy formulation is needed when the constant-property approximation is insufficient. The time-dependent problem requires an initial temperature $T(x,0)$ and thermal boundary conditions, described below.
+The terms represent storage, advection, conduction and net heat generation~\cite[chapters~9, 11]{Bird2007TransportPhenomena}. Here $k$ has units of \si{\watt\per\metre\per\kelvin}, whereas $q_\mathrm{heat}$ and $s$ have units of \si{\watt\per\cubic\metre}. Steady temperature removes the storage term but retains advection. An enthalpy formulation is needed when the constant-property approximation is insufficient. The time-dependent problem requires an initial temperature $T\pqty{x,0}$ and thermal boundary conditions, described below.
 
 \paragraph{Transported decay heat.}
 To represent delayed heat, we introduce $N_h$ groups of \acp{DHP}, with decay constants $\lambda_i^h$ and fractions $\beta_i^h$ of the recoverable fission energy. The decay-heat groups may differ from those used for the \acp{DNP}: emitting a delayed neutron and releasing decay heat are different contributions from the radioactive inventory. We define $d_i$ as an \emph{energy inventory per unit volume}, in \si{\joule\per\cubic\metre}, so that $\lambda_i^h d_i$ is a power density. The balances and heat source are
 \begin{align}
-    \pdv{d_i}{t}+\div(u d_i)
+    \pdv{d_i}{t}+\div\pqty{u d_i}
     -\div\pqty{D\grad d_i}+\lambda_i^h d_i
-     & =\beta_i^h p_\mathrm{fis}(\phi),
+     & =\beta_i^h p_\mathrm{fis}\pqty{\phi},
     \quad i\in\bb{1,N_h},
     \label{eq:background-decay-heat-transport}                 \\
     q_\mathrm{heat}
-     & =\pqty{1-\sum_{i=1}^{N_h}\beta_i^h}p_\mathrm{fis}(\phi)
+     & =\pqty{1-\sum_{i=1}^{N_h}\beta_i^h}p_\mathrm{fis}\pqty{\phi}
     +\sum_{i=1}^{N_h}\lambda_i^h d_i.
     \label{eq:background-heat-source}
 \end{align}
-The transport equations require initial inventories $d_i(x,0)$ and boundary conditions, as for the \acp{DNP}.
+The transport equations require initial inventories $d_i\pqty{x,0}$ and boundary conditions, as for the \acp{DNP}.
 
 We use the same effective diffusivity $D$ for the \acp{DHP} as for the \acp{DNP}, following the common mixing assumption of \cref{subsec:background-precursor-transport}. Transported decay-heat groups are also used in coupled \ac{MSFR} analyses such as that of Fiorina et al.~\cite[sec.~3.2]{Fiorina2014Transient}. In the present convention, production transfers energy into $d_i$, and decay transfers it into heat. Both prompt and decay energy are assumed to be deposited locally at their respective release positions; radiation transport is not resolved.
 
-For a closed circuit at steady state, boundary conditions giving zero net inventory flux $\int_{\partial\Omega}(u d_i-D\grad d_i)\cdot n\dd{s}=0$ allow us to integrate the group balances to obtain $\int_\Omega q_\mathrm{heat}\dd{x}=\int_\Omega p_\mathrm{fis}\dd{x}$. Transport redistributes the heat without changing this total. The equality need not hold over the core alone, or during a transient while the inventories change. A simpler approximation takes $q_\mathrm{heat}=p_\mathrm{fis}$ pointwise, assigning all recoverable energy to the location of fission without tracking delayed release.
+For a closed circuit at steady state, boundary conditions giving zero net inventory flux $\int_{\partial\Omega}\pqty{u d_i-D\grad d_i}\cdot n\dd{s}=0$ allow us to integrate the group balances to obtain $\int_\Omega q_\mathrm{heat}\dd{x}=\int_\Omega p_\mathrm{fis}\dd{x}$. Transport redistributes the heat without changing this total. The equality need not hold over the core alone, or during a transient while the inventories change. A simpler approximation takes $q_\mathrm{heat}=p_\mathrm{fis}$ pointwise, assigning all recoverable energy to the location of fission without tracking delayed release.
 
 \paragraph{Cooling and boundary conditions.}
 Thermal boundary conditions prescribe temperature, heat flux or exchange with an adjoining medium. At an impermeable wall, $u\cdot n=0$ eliminates advective heat transport through the boundary; insulation additionally imposes zero conductive flux, $\mathbf{q}\cdot n=0$. Cooling can also be represented without resolving the exchanger walls and secondary flow, using a linear volumetric sink
 \begin{equation}\label{eq:background-volumetric-sink}
-    s(x,T)=\gamma(x)\pqty{T-T_\mathrm{HX}},
+    s\pqty{x,T}=\gamma\pqty{x}\pqty{T-T_\mathrm{HX}},
 \end{equation}
 where $T_\mathrm{HX}$ is a prescribed coolant temperature and $\gamma$ is a volumetric heat-transfer coefficient, in \si{\watt\per\cubic\metre\per\kelvin}.
 % This term closes the heat balance while keeping the external cooling conditions explicit.

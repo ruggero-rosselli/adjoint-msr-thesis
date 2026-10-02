@@ -1,7 +1,7 @@
 \subsection{Continuous and Discrete Adjoint Formulations}
 \label{subsec:background-adjoint-routes}
 
-There are two approaches to deriving adjoint equations: differentiate the continuous model before discretising, or differentiate its discrete equations. We describe them below and summarise their order of operations in \cref{fig:background-adjoint-routes}.
+We used the discrete formulation in \cref{eq:background-adjoint-sensitivity} to illustrate the adjoint principle. Adjoint equations can be derived by two routes: differentiating the continuous model before discretising, or differentiating its discrete equations. We describe them below and summarise their order of operations in \cref{fig:background-adjoint-routes}.
 
 \paragraph{Continuous adjoints.}
 In a \emph{continuous adjoint} approach, one first differentiates the differential equations and the response functional. Integration by parts transfers derivatives from the state perturbations to the adjoint fields and determines their boundary conditions. The resulting adjoint equations are then discretised.
@@ -9,7 +9,7 @@ In a \emph{continuous adjoint} approach, one first differentiates the differenti
 Continuous adjoints give equations that can be discretised using different numerical methods, while making the contributions of each physical model explicit. Their derivation, including the boundary conditions, requires analytical work. After discretisation, the computed sensitivities may not exactly match the derivatives of the numerical response.
 
 \paragraph{Discrete adjoints.}
-In a \emph{discrete adjoint} approach, one first discretises the state equations and response, then differentiates the resulting algebraic system. The transpose Jacobian in \cref{eq:background-adjoint-sensitivity} belongs to this second route~\cite{Giles2000}.
+In a \emph{discrete adjoint} approach, one first discretises the state equations and response, then differentiates the resulting algebraic system. The transposed Jacobian in \cref{eq:background-adjoint-sensitivity} belongs to this second route~\cite{Giles2000}.
 
 Discrete adjoints give the derivatives of the numerical response, up to errors in the state and adjoint solves, which facilitates comparison with \acp{FD}. They are tied to the chosen discretisation, however, and require access to derivatives of its equations, including the exchanges between coupled solvers~\cite{Giles2000}.
 

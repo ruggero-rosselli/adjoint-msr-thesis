@@ -58,3 +58,19 @@ entirely from precomputed Monte Carlo data.
 Other algorithm distinctions remain supported by the existing full-text audit in
 `drafts/literature_review/section23_code_sources.md`. Table classifications describe
 these published applications, not every capability of their code platforms.
+
+## Software-organisation column, 29 September 2026
+
+Replaced the mostly uniform partitioned/monolithic column with the software arrangement, as requested. The algorithm distinction remains in the preceding prose. All ten classifications were checked against the existing full local papers:
+
+- PoliMi / GeN-Foam / TRUST-NK: neutronics implemented in a CFD framework (OpenFOAM or TRUST); see Aufiero 2014, Cervi 2019, Tiberga 2020 benchmark section 4.3, and Ouazzani 2024 section 2.
+- PHANTOM-SN / DGFlows: existing neutron and flow codes exchange fields; Tiberga 2020 solver paper, section 2.3.
+- APOLLO3 / TRUST–TrioCFD: codes coupled through C3PO; Greiner 2023, section III. Added the library name to the accompanying prose.
+- Moltres: neutronics uses the MOOSE Navier–Stokes module; Park and Munk 2022 methods. Griffin–Pronghorn: two MOOSE applications coupled through the framework; Jaradat 2024, section II.A. These are not described as equivalent forms of integration. The Moltres online theory documentation was also checked as a cross-check, not substituted for the cited 2022 implementation.
+- Serpent / OpenFOAM: existing Monte Carlo code coupled to OpenFOAM. The row does not imply separate executables or a universally external interface: the CNRS implementation can integrate Serpent as a callable library, whereas the Groth-Jensen implementation exchanges fields between the codes.
+- SEALION: a separate point-kinetics module and OpenFOAM-based nCFD module coordinated by a master iterator; Groth-Jensen 2021, section 4.2, pp. 6–7. Do not label it as point kinetics implemented directly in OpenFOAM.
+- TFM–OpenFOAM: matrix-based kinetics implemented directly in OpenFOAM; Laureau 2017, sections 4.1 and 4.3. Monte Carlo supplies precomputed matrices, rather than being called within each coupled transient step.
+
+No new bibliography entry was needed. The code set, neutron treatments, applications and table font size are unchanged.
+
+Validation: `make pdf` completed successfully with no unresolved citations or references and no overflow in the comparison subsection. Table 2.2 was visually checked on PDF page 28 (printed page 14); all ten rows fit on one portrait page with unchanged font size and column widths.

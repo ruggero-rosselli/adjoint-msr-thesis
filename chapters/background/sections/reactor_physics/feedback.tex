@@ -12,21 +12,21 @@ The Reynolds number compares convective inertia with viscous stresses. Small val
 \paragraph{Density and Doppler effects.}
 Temperature changes the neutron balance. Two mechanisms can be distinguished in the macroscopic cross-section at neutron energy $E$,
 \begin{equation}\label{eq:background-temperature-cross-sections}
-    \Sigma_r(E,T)=\sum_a N_a(T)\sigma_{r,a}(E,T).
+    \Sigma_r\pqty{E,T}=\sum_a N_a\pqty{T}\sigma_{r,a}\pqty{E,T}.
 \end{equation}
 Thermal expansion changes the nuclide number densities $N_a$. At fixed composition, their relative change follows that of the material density. Independently, thermal motion of the target nuclei changes the effective microscopic cross-sections, notably by Doppler broadening of resonances. These mechanisms affect neutron absorption, scattering and fission differently. Their combined effect on reactivity depends on the composition and neutron spectrum~\cite[ch.~13]{reuss_neutron_2008}; their relative contributions in fast reactors are discussed by Tsvetkov et al.~\cite{Tsvetkov2012ReactivityEffects}.
 
 \paragraph{Feedback law retained for the cavity.}
 In a multigroup calculation, this feedback is represented through the temperature dependence of the group constants and diffusion coefficients. For the cavity benchmark, we retain the density change while holding microscopic data and the group-averaging spectrum fixed. This isolates salt-expansion feedback and avoids differences between the Doppler treatments of the participating codes~\cite{Tiberga2020}. This is a benchmark simplification: the relative magnitudes of density and Doppler feedback depend on the fuel composition, as illustrated by the \ac{MSFR} comparisons of Brovchenko et al.~\cite{Brovchenko2019}. Applying \cref{eq:background-linear-density} then gives
 \begin{equation}\label{eq:background-density-cross-sections}
-    \Sigma_r^g(T)=\Sigma_{r,\mathrm{ref}}^g
-    \pqty{1-\alpha_V(T-T_\mathrm{ref})},
+    \Sigma_r^g\pqty{T}=\Sigma_{r,\mathrm{ref}}^g
+    \pqty{1-\alpha_V\pqty{T-T_\mathrm{ref}}},
     \qquad r\in\{t,s,f\},
 \end{equation}
 with the same factor applied to every scattering transfer. For a diffusion coefficient inversely proportional to a macroscopic cross-section, the corresponding law is
 \begin{equation}\label{eq:background-density-diffusion}
-    D^g(T)=D_\mathrm{ref}^g
-    \pqty{1-\alpha_V(T-T_\mathrm{ref})}^{-1}.
+    D^g\pqty{T}=D_\mathrm{ref}^g
+    \pqty{1-\alpha_V\pqty{T-T_\mathrm{ref}}}^{-1}.
 \end{equation}
 The reference coefficients are evaluated at $T_\mathrm{ref}$. This is the feedback model prescribed in the coupled cavity benchmark of Tiberga et al.~\cite{Tiberga2020}; it excludes explicit Doppler feedback and changes in the spectrum used to average the nuclear data.
 

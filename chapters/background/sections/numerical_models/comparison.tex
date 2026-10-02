@@ -1,7 +1,7 @@
 \subsection{Summary}
 \label{subsec:background-model-comparison}
 
-\Cref{tab:background-msr-codes} summarises the applications to the \ac{MSFR} and to simplified fast-reactor cavities. All resolve spatial flow and temperature fields, while the neutron description ranges from point kinetics to transport. The coupling column identifies the solution strategy, independently of whether the solvers share a software framework. The choices concern the cited calculations rather than all the capabilities of each code. We next consider how to calculate the sensitivity of a reactor response to changes in its inputs.
+\Cref{tab:background-msr-codes} summarises the applications to the \ac{MSFR} and to simplified fast-reactor cavities. All resolve spatial flow and temperature fields, while the neutron description ranges from point kinetics to transport. The software organisation column shows whether neutronics was implemented within a CFD framework, existing codes were coupled, or physics modules were combined within a common multiphysics framework. The choices concern the cited calculations rather than all the capabilities of each code. We next consider how to calculate the sensitivity of a reactor response to changes in its inputs.
 
 \begin{table}[htbp]
     \centering
@@ -10,27 +10,27 @@
     \small
     \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.24\linewidth}>{\raggedright\arraybackslash}p{0.23\linewidth}>{\raggedright\arraybackslash}p{0.19\linewidth}Y@{}}
         \toprule
-        Implementation & Neutron treatment & Coupling & Application \\
+        Implementation & Neutron treatment & Software organisation & Application \\
         \midrule
-        PoliMi OpenFOAM~\cite{Aufiero2014OpenFOAM,Cervi2019Bubbles} & Diffusion; $\mathrm{SP}_3$ & Partitioned & \acs*{MSFR} pump failure and helium bubbling. \\
+        PoliMi OpenFOAM~\cite{Aufiero2014OpenFOAM,Cervi2019Bubbles} & Diffusion; $\mathrm{SP}_3$ & Neutronics added to OpenFOAM & \acs*{MSFR} pump failure and helium bubbling. \\
         \addlinespace
-        GeN-Foam~\cite{Fiorina2015GeNFoam,Tiberga2020} & Multigroup diffusion & Partitioned & \acs*{CNRS} cavity, stationary and transient. \\
+        GeN-Foam~\cite{Fiorina2015GeNFoam,Tiberga2020} & Multigroup diffusion & Neutronics added to OpenFOAM & \acs*{CNRS} cavity, stationary and transient. \\
         \addlinespace
-        PHANTOM-SN / DGFlows~\cite{Tiberga2020DG} & Discrete ordinates & Partitioned & \acs*{MSFR} stationary state and loss of power. \\
+        PHANTOM-SN / DGFlows~\cite{Tiberga2020DG} & Discrete ordinates & Coupled neutron and CFD codes & \acs*{MSFR} stationary state and loss of power. \\
         \addlinespace
-        APOLLO3 / TRUST--TrioCFD~\cite{Greiner2023} & Diffusion or transport & Partitioned & \acs*{CNRS} cavity, stationary and transient. \\
+        APOLLO3 / TRUST--TrioCFD~\cite{Greiner2023} & Diffusion or transport & Separate codes; C3PO coupling library & \acs*{CNRS} cavity, stationary and transient. \\
         \addlinespace
-        TRUST-NK~\cite{Ouazzani2024TRUSTNK} & Multigroup diffusion & Partitioned & Simplified cylindrical \acs*{MSFR}-like core. \\
+        TRUST-NK~\cite{Ouazzani2024TRUSTNK} & Multigroup diffusion & Neutronics added to TRUST & Simplified cylindrical \acs*{MSFR}-like core. \\
         \addlinespace
-        Moltres~\cite{Park2022Moltres} & Multigroup diffusion & Partitioned (stationary); monolithic (transient) & \acs*{CNRS} cavity. \\
+        Moltres~\cite{Park2022Moltres} & Multigroup diffusion & Neutronics with MOOSE flow module & \acs*{CNRS} cavity. \\
         \addlinespace
-        Griffin--Pronghorn~\cite{Jaradat2024GriffinPronghornCNRS} & Multigroup diffusion & Partitioned & \acs*{CNRS} cavity, stationary. \\
+        Griffin--Pronghorn~\cite{Jaradat2024GriffinPronghornCNRS} & Multigroup diffusion & Two applications coupled within MOOSE & \acs*{CNRS} cavity, stationary. \\
         \addlinespace
-        Serpent / OpenFOAM~\cite{Blanco2021Coupling,GrothJensen2021} & Monte Carlo; quasi-static transients in the \acs*{CNRS} implementation & Partitioned & \acs*{CNRS} cavity. \\
+        Serpent / OpenFOAM~\cite{Blanco2021Coupling,GrothJensen2021} & Monte Carlo; quasi-static transients in the \acs*{CNRS} implementation & Monte Carlo code coupled to OpenFOAM & \acs*{CNRS} cavity. \\
         \addlinespace
-        SEALION~\cite{GrothJensen2021} & Modified point kinetics; precomputed feedback & Partitioned & Cavity power response to heat removal. \\
+        SEALION~\cite{GrothJensen2021} & Modified point kinetics; precomputed feedback & Separate kinetics and OpenFOAM modules & Cavity power response to heat removal. \\
         \addlinespace
-        \acs*{TFM}--OpenFOAM~\cite{Laureau2017TFM} & Spatial kinetics; precomputed Monte Carlo matrices & Partitioned & \acs*{MSFR} load following and accidental transients. \\
+        \acs*{TFM}--OpenFOAM~\cite{Laureau2017TFM} & Spatial kinetics; precomputed Monte Carlo matrices & TFM kinetics added to OpenFOAM & \acs*{MSFR} load following and accidental transients. \\
         \bottomrule
     \end{tabularx}
 \end{table}
