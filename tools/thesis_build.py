@@ -261,6 +261,10 @@ def build_latexdiff(
                     "--math-markup=off",
                     "--graphics-markup=new-only",
                     "--disable-citation-markup",
+                    # Numeric-column parsers and booktabs rules cannot contain
+                    # inline change commands. Keep the current table body intact;
+                    # captions and surrounding prose still receive diff markup.
+                    "--add-to-config=PICTUREENV=tabular;tabularx;longtable",
                     f"--label={baseline}",
                     "--label=working tree",
                     str(old_flat),

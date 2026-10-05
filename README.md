@@ -80,6 +80,8 @@ make latexdiff BASE=supervisor-2026-08-25_114221_full_8913c5e-source-clean
 
 Uncommitted changes are intentionally accepted. Included files are flattened in temporary copies before `latexdiff` runs, so changes distributed across chapters and other inputs appear in one comparison. The cover PDFs are rebuilt before compiling the comparison. The resulting PDF is written to the repository root as `main-diff<baseline>.pdf`, with characters that are unsafe in filenames replaced by hyphens. The default remains `main-diffHEAD.pdf`. Generated source and auxiliary files remain under `build/latexdiff/`.
 
+Table bodies (`tabular`, `tabularx`, and `longtable`) show the current version without inline change markup, which would interfere with numeric columns and table rules. Captions outside these environments and the surrounding prose remain marked.
+
 ### LaTeX Workshop
 
 The tracked `.vscode/settings.json` provides two recipes:
