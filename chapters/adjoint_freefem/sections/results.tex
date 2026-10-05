@@ -140,10 +140,7 @@ The sensitivity to $u_\mathrm{lid}$ is the main exception to the trend relating 
 We also note that the scaled sensitivities $\partial\varrho/\partial\alpha\cdot\alpha$ for the two parameters $P_\mathrm{fis}$ and $\alpha_V$ are equal.
 Heuristically, the temperature rise scales with the prescribed power, while the density feedback depends on the product $\alpha_V\pqty{T-T_\mathrm{ref}}$; the reactivity therefore depends predominantly on the combined scale $\alpha_VP_\mathrm{fis}$, leading to very close scaled sensitivities.
 
-Finally, the order of \SI{1}{\percent} discrepancy previously obtained for the analogous thermal expansion coefficient in the one-dimensional calculation of \cref{tab:sens_various} was traced to an implementation error in the derivative of the finite-volume diffusion operator.
-The diffusion coefficients at cell faces are obtained through nonlinear harmonic averaging, whose derivative was not accounted for correctly when assembling the parameter derivative.
-In fact, once this term is corrected, the discrepancy between the adjoint and finite-difference sensitivities becomes negligible.
-Instead, the present FreeFEM formulation can simply evaluate the corresponding derivative directly from the weak diffusion form and therefore does not encounter this particular difficulty. The implementation of this particular calculation in the FreeFEM post-processing script looks like
+The diffusion contribution to the $\alpha_V$ sensitivity is evaluated directly from the weak form, using the product of the direct and adjoint flux gradients. This is also the structure of the $\alpha_T$ sensitivity in the one-dimensional model, given in \cref{eq:sensitivity_alpha_T}. In FreeFEM, the corresponding contribution to the scaled sensitivity is assembled as
 \begin{minted}{freefem}
 real drhodalphav = int2d(Th)(
         (
