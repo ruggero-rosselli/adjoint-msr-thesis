@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Record separate field updates in one unchanged nominal MSR1D solve.
+
+Run with the MSR1D virtual environment and its frozen calculation directory::
+
+    python tools/msr1d_record_updates.py --run /path/to/thesis-60000-upwind-20261005
+
+The Model subclass only copies each packed iterate. It does not change the
+equations, initial guess, stopping test, or solver controls. The output stores
+small convergence records; no solution arrays or production files are written.
+"""
+from __future__ import annotations
+
+import argparse
+from datetime import datetime, timezone
+import hashlib
+import json
+import os
+from pathlib import Path
+import sys
+import time
+
+
+THESIS = Path(__file__).resolve().parents[1]
+FIELD_NAMES = ("flux", "neutron_precursors", "heat_precursors", "temperature")
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run", required=True, type=Path)
+    parser.add_argument(
+        "--output", type=Path,
+        default=THESIS / "figures/msr1D/data/direct_updates_20261005.json",
+    )
+    args = parser.parse_args()
+    run = args.run.resolve()
+    output = args.output.resolve()
+    source, data = run / "source", run / "data"
+    for name in (
+        "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"
+    ):
+        os.environ[name] = "1"
+    os.environ["PYTHONDONTWRITEBYTECODE"] = "1"
+    sys.dont_write_bytecode = True
+    sys.path.insert(0, str(source))
+    import numpy as np
+    from solvers.model import Model
+    from utilities import check_source, load_direct, source_hash, versions
+
+    expected_source = source_hash()
+    protected_files = [data / f"{name}.{suffix}"
+                       for name in ("direct", "adjoint") for suffix in ("json", "npz")]
+    protected_files.append(run / "pipeline.py")
+    hashes_before = {str(path): digest(path) for path in protected_files}
+    reference_model, reference_arrays, metadata = load_direct(data)
+    if metadata["n_cells"] != 60000 or metadata["scheme"] != "upwind":
+        raise ValueError("Expected the 60,000-cell upwind reference calculation")
+    if versions() != metadata["versions"]:
+        raise ValueError("Use the numerical environment recorded in the reference")
+    first_call = metadata["continuation_calls"][0]
+    if first_call["warm_start"]:
+        raise ValueError("The reference must begin with a cold nominal solve")
+
+    class RecordingModel(Model):
+        """Observe completed iterates without changing their values or lifetime."""
+
+        def __init__(self, *args, **kwargs):
+            super().__init__(*args, **kwargs)
+            self.iterates = []
+
+        def pack(self, *args, **kwargs):
+            state = super().pack(*args, **kwargs)
+            self.iterates.append(state.copy())
+            return state
+
+    model = RecordingModel(reference_model.parameters, model_n := metadata["n_cells"],
+                           metadata["scheme"])
+    tolerance = metadata["raw_tolerance"]
+    max_iterations = metadata["raw_max_iterations_per_call"]
+    started = time.monotonic()
+    result = model.solve(tolerance=tolerance, max_iterations=max_iterations, initial_state=None)
+    elapsed = time.monotonic() - started
+    if len(model.iterates) != result["iterations"]:
+        raise RuntimeError("Observation count differs from the solver iteration count")
+    if not np.array_equal(model.iterates[-1], result["state"]):
+        raise RuntimeError("Last observed state differs from the returned solution")
+    if result["iterations"] != first_call["iterations"]:
+        raise RuntimeError("Nominal solve did not reproduce the archived iteration count")
+
+    def relative_updates(new, old, use_max):
+        new_fields, old_fields = model.unpack(new), model.unpack(old)
+        new_values = (*new_fields[:-1], 1 / (1 - new_fields[-1]))
+        old_values = (*old_fields[:-1], 1 / (1 - old_fields[-1]))
+        changes = {}
+        for name, newer, older in zip((*FIELD_NAMES, "keff"), new_values, old_values, strict=True):
+            old_norm = float(np.linalg.norm(older))
+            divisor = max(old_norm, float(np.linalg.norm(newer))) if use_max else old_norm
+            if divisor <= 0:
+                raise ValueError(f"Undefined update for zero {name} norm")
+            changes[name] = float(np.linalg.norm(newer - older) / divisor)
+        return changes
+
+    rows = []
+    for index, state in enumerate(model.iterates):
+        empty = {name: None for name in (*FIELD_NAMES, "keff")}
+        rows.append({
+            "iteration": index + 1,
+            "keff": float(1 / (1 - state[-1])),
+            "relative_updates_old_norm": (
+                relative_updates(state, model.iterates[index - 1], False) if index else empty.copy()
+            ),
+            "relative_updates_max_norm": (
+                relative_updates(state, model.iterates[index - 1], True) if index else empty.copy()
+            ),
+        })
+
+    raw_history = np.asarray(result["history"])
+    archived_history = np.asarray(first_call["history"])
+    history_deltas = np.max(np.abs(raw_history - archived_history), axis=0)
+    final_state = result["state"]
+    accepted_state = reference_arrays["state"]
+    comparisons = {
+        "raw_history_matches_archived_initial_call_exactly": bool(np.array_equal(raw_history, archived_history)),
+        "raw_history_max_absolute_differences": dict(zip(result["history_columns"], history_deltas.tolist(), strict=True)),
+        "relative_fields_vs_accepted_nominal": {
+            name: float(np.linalg.norm(new - old) / np.linalg.norm(old))
+            for name, new, old in zip(FIELD_NAMES, model.unpack(final_state)[:-1],
+                                      model.unpack(accepted_state)[:-1], strict=True)
+        },
+        "absolute_rho_difference_vs_accepted_nominal": float(abs(final_state[-1] - accepted_state[-1])),
+        "absolute_keff_difference_vs_accepted_nominal": float(abs(result["keff"] - metadata["keff"])),
+    }
+    check_source(expected_source)
+    hashes_after = {str(path): digest(path) for path in protected_files}
+    if hashes_after != hashes_before:
+        raise RuntimeError("Reference calculation files changed during recording")
+    record = {
+        "schema": 1,
+        "purpose": "Separate field updates from one nominal cold solve for the thesis convergence figure.",
+        "run": str(run),
+        "recorded_utc": datetime.now(timezone.utc).isoformat(),
+        "source_sha256": expected_source,
+        "helper_sha256": digest(Path(__file__)),
+        "reference_direct_json_sha256": digest(data / "direct.json"),
+        "reference_direct_arrays_sha256": digest(data / "direct.npz"),
+        "versions": versions(),
+        "n_cells": model_n,
+        "scheme": metadata["scheme"],
+        "parameters": metadata["parameters"],
+        "solver": "Frozen Model.solve, observed by a subclass that copies each packed state.",
+        "initial_state": None,
+        "solve_calls": 1,
+        "tolerance": tolerance,
+        "max_iterations": max_iterations,
+        "iterations": result["iterations"],
+        "elapsed_seconds": elapsed,
+        "definitions": {
+            "relative_updates_old_norm": "L2(new-old) / L2(old); absolute value for keff.",
+            "relative_updates_max_norm": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff.",
+            "first_iteration": "Null: no previous completed iterate exists. It is omitted from the plot.",
+            "fields": "All groups within each field block are included in its norm. On this uniform mesh the cell width cancels.",
+            "scope": "This is the initial nominal solve only. It does not replace the accepted nominal state or sensitivity data.",
+        },
+        "history_rows": rows,
+        "raw_solver_history_columns": result["history_columns"],
+        "raw_solver_history": raw_history.tolist(),
+        "final_keff": float(result["keff"]),
+        "final_rho": float(result["rho"]),
+        "final_residual_norm": float(result["residual_norm"]),
+        "final_power_balance": result["power_balance"],
+        "reference_checks": comparisons,
+        "protected_reference_files_sha256": hashes_before,
+        "source_and_reference_files_unchanged": True,
+    }
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(json.dumps({"output": str(output), "iterations": result["iterations"],
+                      "elapsed_seconds": elapsed, "reference_checks": comparisons}, indent=2))
+
+
+if __name__ == "__main__":
+    main()

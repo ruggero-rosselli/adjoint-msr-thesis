@@ -38,6 +38,10 @@ def main() -> None:
     parser.add_argument("--run", type=Path, required=True)
     parser.add_argument("--output", type=Path, default=THESIS / "figures/msr1D")
     parser.add_argument("--provenance", type=Path)
+    parser.add_argument("--direct-updates", type=Path,
+                        default=THESIS / "figures/msr1D/data/direct_updates_20261005.json")
+    parser.add_argument("--convergence-only", action="store_true",
+                        help="Retain the six verified field PDFs and refresh only convergence plots.")
     args = parser.parse_args()
     run, output = args.run.resolve(), args.output.resolve()
     source, data = run / "source", run / "data"
@@ -62,8 +66,26 @@ def main() -> None:
     assert direct_meta["strict_acceptance"]["accepted"]
     for name, meta in (("direct", direct_meta), ("adjoint", adjoint_meta)):
         assert digest(data / f"{name}.npz") == meta["arrays_sha256"], name
+    inputs = {str(data / name): digest(data / name)
+              for name in ("direct.json", "direct.npz", "adjoint.json", "adjoint.npz")}
+    updates_path = args.direct_updates.resolve()
+    direct_updates = json.loads(updates_path.read_text())
+    assert direct_updates["source_sha256"] == source_hash
+    assert direct_updates["reference_direct_json_sha256"] == digest(data / "direct.json")
+    assert direct_updates["reference_direct_arrays_sha256"] == direct_meta["arrays_sha256"]
+    assert direct_updates["n_cells"] == direct_meta["n_cells"]
+    assert direct_updates["scheme"] == direct_meta["scheme"]
+    assert direct_updates["parameters"] == direct_meta["parameters"]
+    assert np.array_equal(direct_updates["raw_solver_history"], direct_meta["continuation_calls"][0]["history"])
+    convergence_names = {"msr1d_coupled_residuals", "msr1d_adjoint_results"}
+    if args.convergence_only:
+        previous = json.loads(provenance_path.read_text())
+        assert previous["inputs"] == inputs
+        for name, checksum in previous["outputs"].items():
+            if Path(name).stem not in convergence_names:
+                assert digest(output / name) == checksum, name
     with np.load(data / "direct.npz", allow_pickle=False) as saved:
-        state, direct_history = saved["state"].copy(), saved["history"].copy()
+        state = saved["state"].copy()
     with np.load(data / "adjoint.npz", allow_pickle=False) as saved:
         adjoint, adjoint_history = saved["adjoint"].copy(), saved["history"].copy()
     n = direct_meta["n_cells"]
@@ -134,11 +156,12 @@ def main() -> None:
 
     def save(fig, name):
         path = output / f"{name}.pdf"
-        fig.savefig(path, bbox_inches="tight", pad_inches=.035,
-                    metadata={"Creator": "msr1d_refresh_figures.py", "CreationDate": None, "ModDate": None})
+        if not args.convergence_only or name in convergence_names:
+            fig.savefig(path, bbox_inches="tight", pad_inches=.035,
+                        metadata={"Creator": "msr1d_refresh_figures.py", "CreationDate": None, "ModDate": None})
+            print(path)
         plt.close(fig)
         generated.append(path)
-        print(path)
 
     fig, ax = canvas()
     for group, values in enumerate(phi / 1e15, 1):
@@ -175,35 +198,25 @@ def main() -> None:
     save(fig, "msr1d_coupled_power_temperature")
 
     fig, ax = canvas()
-    calls = direct_meta["continuation_calls"]
-    phase_starts = np.cumsum([0] + [item["iterations"] for item in calls[:-1]])
-    field_change = direct_history[:, 2].copy()
-    field_change[phase_starts] = np.nan  # first row of each solve is the marker 1, not a measured change
-    keff_change = np.r_[np.nan, np.abs(np.diff(direct_history[:, 1])) / np.abs(direct_history[:-1, 1])]
-    iteration = direct_history[:, 0]
-    for values, label, style in ((keff_change, r"$k_{\mathrm{eff}}$ change", "o-"),
-                                 (field_change, "Max. field change", "s-"),
-                                 (direct_history[:, 3], "Equation residual", "d-")):
+    rows = direct_updates["history_rows"]
+    iteration = [row["iteration"] for row in rows]
+    for key, label in (("keff", r"$k_{\mathrm{eff}}$"), ("flux", r"$\phi$"),
+                       ("neutron_precursors", r"$c$"), ("heat_precursors", r"$d$"),
+                       ("temperature", r"$T$")):
+        values = np.asarray([row["relative_updates_max_norm"][key] for row in rows], dtype=float)
         values = np.where(values > 0, values, np.nan)
-        ax.semilogy(iteration, values, style, markersize=3, label=label)
-    for index, start in enumerate(phase_starts):
-        if index:
-            ax.axvline(start+.5, color=".4", linestyle="--", linewidth=.6)
-        end = start + calls[index]["iterations"]
-        ax.text((start+1+end)/2, .02, "Initial" if index == 0 else f"W{index}",
-                transform=ax.get_xaxis_transform(), ha="center", va="bottom", fontsize=9,
-                bbox={"facecolor": "white", "edgecolor": "none", "alpha": .85, "pad": 1})
-    ax.set(xlabel="Cumulative iteration", ylabel="Relative change / residual", xlim=(.7, len(iteration)+.3))
+        ax.semilogy(iteration, values, "o-", markersize=3, label=label)
+    ax.set(xlabel="Iteration", ylabel="Relative change")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.grid(False, which="minor", axis="x")
-    ax.legend(loc="upper right", fontsize=9)
+    ax.legend(loc="upper right", fontsize=10)
     save(fig, "msr1d_coupled_residuals")
 
     fig, ax = canvas()
-    for column, label in ((1, r"$\phi^*$"), (2, r"$c^*$"), (3, r"$d^*$"), (4, r"$T^*$"), (5, "Equation residual")):
+    for column, label in ((1, r"$\phi^*$"), (2, r"$c^*$"), (3, r"$d^*$"), (4, r"$T^*$")):
         values = np.where(adjoint_history[:, column] > 0, adjoint_history[:, column], np.nan)
         ax.semilogy(adjoint_history[:, 0], values, "o-", markersize=3, label=label)
-    ax.set(xlabel="Iteration", ylabel="Relative change / residual")
+    ax.set(xlabel="Iteration", ylabel="Relative change")
     ax.xaxis.set_major_locator(MaxNLocator(integer=True))
     ax.grid(False, which="minor", axis="x")
     ax.legend(loc="upper right", fontsize=10)
@@ -242,25 +255,27 @@ def main() -> None:
         "run_git_commit": json.loads((run / "launch.json").read_text())["git_commit"],
         "wrapper_sha256": direct_meta["wrapper_sha256"], "helper_sha256": digest(Path(__file__)),
         "python": sys.version, "numpy": np.__version__, "matplotlib": matplotlib.__version__,
-        "inputs": {str(data / name): digest(data / name) for name in ("direct.json", "direct.npz", "adjoint.json", "adjoint.npz")},
+        "inputs": inputs,
         "cells": n, "scheme": direct_meta["scheme"], "keff": direct_meta["keff"],
         "fission_pairing": normalization, "deposited_power_W": deposited_total,
         "normalization": "Dimensionless reactivity objective, f(phi,phi*)=-1. Saved adjoint values are unchanged.",
         "adjoint_mapping": "d*=stored_h*+saved_P*; T*,phi*,c* unchanged. d* is the manuscript fission-power-constraint multiplier.",
         "adjoint_axis_labels": {"phi_star": "Adjoint flux (x -10^-16)", "c_star": "Adjoint conc. (x -10^-16)", "T_star_and_d_star": "Adjoint variable (10^-8 J^-1)"},
         "adjoint_axis_convention": "Original manuscript labels restored at the author's request. These labels retain the manuscript convention rather than defining the dimensions of the archived line-integrated multipliers.",
-        "direct_convergence": {"phase_starts_zero_based": phase_starts.tolist(),
-            "phase_iterations": [item["iterations"] for item in calls],
-            "field_trace": "Maximum relative change of the four saved field blocks; artificial first-row=1 markers omitted in every phase.",
-            "keff_trace": "Absolute change divided by the previous recorded keff; undefined first value omitted.",
-            "residual_trace": "Recorded equation residual; all iterations retained.",
-            "warm_start_labels": "W1, W2, W3, ...; dashed boundaries separate raw solver calls.",
-            "raw_residual_tolerance": direct_meta["tolerance"], "strict_acceptance": direct_meta["strict_acceptance"]},
+        "relative_update_definition": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff. All groups in each field block are included.",
+        "direct_convergence": {"history_file": str(updates_path), "history_sha256": digest(updates_path),
+            "iterations": direct_updates["iterations"],
+            "plotted_fields": ["keff", "flux", "neutron_precursors", "heat_precursors", "temperature"],
+            "history": "One nominal cold solve, exactly reproducing the archived initial call. Undefined first updates are omitted. Equation residuals and subsequent verification calls are not plotted.",
+            "reference_checks": direct_updates["reference_checks"]},
         "adjoint_convergence": {"iterations": adjoint_meta["iterations"], "accepted_tolerance": adjoint_meta["tolerance"],
             "retry": adjoint_meta["retry"], "history": "Only the accepted solve; earlier rejected 100-iteration attempt is not plotted.",
+            "plotted_columns": ["flux_change", "precursor_change", "heat_change", "temperature_change"],
             "heat_change": "The saved heat_change column already measures the internal manuscript variable d*, before storage as h*=d*-P*."},
         "outputs": {path.name: digest(path) for path in generated},
     }
+    if args.convergence_only:
+        provenance["retained_figures"] = "The six field-profile PDFs retain their previous verified files. Only the two convergence plots were regenerated."
     provenance_path.parent.mkdir(parents=True, exist_ok=True)
     provenance_path.write_text(json.dumps(provenance, indent=2, allow_nan=False) + "\n")
     print(provenance_path)

@@ -60,7 +60,7 @@ An updated version of \cref{fig:simple_loop} taking into account these modelling
 The following calculations use a uniform mesh of \num{60000} cells, with the core and heat-exchanger interfaces aligned with cell faces, yielding $\keff = \num{1.06321349}$.
 \Cref{fig:MSFR_fluxes} shows the calculated neutron fluxes, which are centered in the core region and decrease in the inactive regions. \Cref{fig:MSFR_DNP_activities} shows the calculated \ac{DNP} activities; the shorter lived groups are more concentrated in the core region, while the longer lived groups are transported by the flow and are more skewed towards the outlet of the core region.
 The produced and exchanged power profiles and the salt temperature profile obtained are shown in \cref{fig:MSFR_profiles}. The power produced greatly resembles the neutron flux distributions from \cref{fig:MSFR_fluxes}, but drops abruptly at the core interfaces, since the fission cross section drops to zero. Outside the core region, however, the power is small but not zero, due to the decay of the \acp{DHP}. The power exchanged at the heat exchanger follows a spatial negative exponential profile, as expected from \cref{eq:energy_conservation}. The temperature increases greatly in the core region, where most of the power is produced, keeps increasing slightly in the ``hot leg'', due to the decay of the \acp{DHP}, and then decreases in the heat exchanger region, where the heat is transferred to the secondary loop.
-\Cref{fig:MSFR_convergence} shows the fixed-point convergence, using the relative change $\abs{\keff^{n+1}-\keff^n}/\keff^n$ and the maximum of $\norm{\xi^{n+1}-\xi^n}_{L^2}/\norm{\xi^{n+1}}_{L^2}$ over the field blocks $\xi\in\Bqty{\phi,c,d,T}$. After the initial solve, the iteration is restarted from the latest solution to check repeatability. Two consecutive checks require relative field changes below \num{e-10} and absolute reactivity changes below \num{e-11}. The final scaled equation residual is \num{1.9e-8}, and the relative imbalance between deposited and removed power is \num{2.5e-11}.
+\Cref{fig:MSFR_convergence} shows the relative changes in $\keff$ and the field variables between successive fixed-point iterations, using the $L^2$ norm for the fields. These changes decrease by several orders of magnitude within a few iterations.
 \begin{figure}[htb]
   \centering
   \includegraphics[width=0.6\linewidth]{msr1d_all_flux_groups}
@@ -82,7 +82,7 @@ The produced and exchanged power profiles and the salt temperature profile obtai
 \begin{figure}[htb]
   \centering
   \includegraphics[width=0.6\linewidth]{msr1d_coupled_residuals}
-  \caption{Convergence of the direct problem solution, including restarts from the latest state. Vertical lines separate solver calls; field changes without a stored preceding iterate are omitted.}
+  \caption{Convergence of the direct problem solution.}
   \label{fig:MSFR_convergence}
 \end{figure}
 
@@ -103,7 +103,7 @@ Then \cref{eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} are solved for $d^*$
 The normalisation constraint \cref{eq:1D_MSR_adjoint_keff} is imposed at each iteration by multiplying the current values of $\pqty{\varphi^*,d^*,T^*,P^*}$ by a common constant.
 In practice, the response function $j\pqty{\keff}$ must be defined to evaluate $j^\prime\pqty{\keff}$ in \cref{eq:1D_MSR_adjoint_keff}. Choosing the reactivity $j\pqty{\keff}=1-\frac{1}{\keff}$ gives $j^\prime\pqty{\keff}=\frac{1}{\keff^2}$, so the normalisation becomes $f\pqty{\varphi,\varphi^*}=-1$.
 The adjoint problem is solved for the \ac{MSFR} case, using the problem data and the direct problem solution $\pqty{\keff, \varphi, d, T}$ obtained previously. Its convergence is shown in \cref{fig:MSFR_adjoint_convergence}.
-The calculation uses one shifted neutronics update per coupled iteration and converges in eight iterations with a tolerance of \num{e-10}. Convergence is checked on the relative field changes, the scaled equation residual, and the normalisation and compatibility defects. The final equation residual is \num{6.6e-12}; the normalisation and compatibility defects are both below \num{e-12}.
+With one shifted neutronics update per coupled iteration, the relative adjoint field updates fall below \num{e-10} after eight iterations.
 The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown in \cref{fig:MSFR_adjoint_fluxes,fig:MSFR_adjoint_DNP_activities}, while the adjoint temperature and \acp{DHP} profiles are shown in \cref{fig:MSFR_adjoint_temperature}.
 \begin{figure}[htb]
   \centering
