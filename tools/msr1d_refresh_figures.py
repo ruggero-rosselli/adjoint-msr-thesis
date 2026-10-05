@@ -82,7 +82,7 @@ def main() -> None:
     temperature_star = adjoint[15*n:16*n]
     power_star = float(adjoint[-1])
     # The saved residual uses deposited power; the manuscript uses fission power.
-    # On periodic steady solutions d* = h* + P*, with no area rescaling.
+    # On periodic steady solutions d* = h* + P*.
     d_star = stored_h_star + power_star
     core = (x > p["core_start"]) & (x < p["core_start"] + p["core_length"])
     exchanger = (x > p["exchanger_start"]) & (x < p["exchanger_start"] + p["exchanger_length"])
@@ -212,7 +212,7 @@ def main() -> None:
     fig, ax = canvas()
     for group, values in enumerate(phi_star / -1e-16, 1):
         ax.plot(x, values, label=rf"$\phi_{{{group}}}^*$")
-    ax.set_ylabel(r"Adjoint flux ($-10^{-16}\,\mathrm{cm}^{2}\,\mathrm{s}$)")
+    ax.set_ylabel(r"Adjoint flux ($\times -10^{-16}$)")
     ax.yaxis.set_major_locator(MultipleLocator(.5))
     regions(ax, height=.18)
     ax.legend(loc="upper right")
@@ -221,7 +221,7 @@ def main() -> None:
     fig, ax = canvas()
     for group, values in enumerate(c_star / -1e-16, 1):
         ax.plot(x, values, label=rf"$c_{{{group}}}^*$")
-    ax.set_ylabel(r"Adjoint concentration ($-10^{-16}\,\mathrm{cm}^{2}\,\mathrm{s}$)")
+    ax.set_ylabel(r"Adjoint conc. ($\times -10^{-16}$)")
     ax.yaxis.set_major_locator(MultipleLocator(.25))
     regions(ax, height=.18)
     ax.legend(loc="upper right", ncols=3, columnspacing=.7, handlelength=1.3)
@@ -231,7 +231,7 @@ def main() -> None:
     ax.plot(x, temperature_star/1e-8, color="green", label=r"$T^*$")
     for group, color in enumerate(("#684431", "#ba7049", "#ffa574")):
         ax.plot(x, d_star[group]/1e-8, color=color, label=rf"$d_{{{group+1}}}^*$")
-    ax.set_ylabel(r"Adjoint variable ($10^{-8}\,\mathrm{cm}^{2}\,\mathrm{W}^{-1}$)")
+    ax.set_ylabel(r"Adjoint variable ($10^{-8}\,\mathrm{J}^{-1}$)")
     ax.yaxis.set_major_locator(MultipleLocator(.5))
     regions(ax, height=.10)
     ax.legend(loc="upper center")
@@ -245,9 +245,10 @@ def main() -> None:
         "inputs": {str(data / name): digest(data / name) for name in ("direct.json", "direct.npz", "adjoint.json", "adjoint.npz")},
         "cells": n, "scheme": direct_meta["scheme"], "keff": direct_meta["keff"],
         "fission_pairing": normalization, "deposited_power_W": deposited_total,
-        "normalization": "Dimensionless reactivity objective, line-integrated residuals, f(phi,phi*)=-1. No area rescaling of saved adjoints.",
+        "normalization": "Dimensionless reactivity objective, f(phi,phi*)=-1. Saved adjoint values are unchanged.",
         "adjoint_mapping": "d*=stored_h*+saved_P*; T*,phi*,c* unchanged. d* is the manuscript fission-power-constraint multiplier.",
-        "adjoint_units": {"phi_star_and_c_star": "cm^2 s", "T_star_d_star_P_star": "cm^2/W"},
+        "adjoint_axis_labels": {"phi_star": "Adjoint flux (x -10^-16)", "c_star": "Adjoint conc. (x -10^-16)", "T_star_and_d_star": "Adjoint variable (10^-8 J^-1)"},
+        "adjoint_axis_convention": "Original manuscript labels restored at the author's request. These labels retain the manuscript convention rather than defining the dimensions of the archived line-integrated multipliers.",
         "direct_convergence": {"phase_starts_zero_based": phase_starts.tolist(),
             "phase_iterations": [item["iterations"] for item in calls],
             "field_trace": "Maximum relative change of the four saved field blocks; artificial first-row=1 markers omitted in every phase.",

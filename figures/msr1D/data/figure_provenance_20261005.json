@@ -3,7 +3,7 @@
   "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
   "run_git_commit": "cf54c794945dd5cc2bdd797c28062d2819364e99",
   "wrapper_sha256": "46a9def756f5f0711afff62452529f9dc0b7eb030a19554946155be7302dfba7",
-  "helper_sha256": "91950f4c1876bfe1e8114ed7e8bbe83db48a5c2d70be66e06c06a856ffe29b88",
+  "helper_sha256": "148165737bd30202744eac5790d57444863cf7b65be0eb6d482f4559ed4b5125",
   "python": "3.14.7 (main, Aug  9 2026, 16:36:36) [GCC 11.4.0]",
   "numpy": "2.5.3",
   "matplotlib": "3.11.1",
@@ -18,12 +18,14 @@
   "keff": 1.0632134928886203,
   "fission_pairing": -0.9999999999999994,
   "deposited_power_W": 3000000000.00061,
-  "normalization": "Dimensionless reactivity objective, line-integrated residuals, f(phi,phi*)=-1. No area rescaling of saved adjoints.",
+  "normalization": "Dimensionless reactivity objective, f(phi,phi*)=-1. Saved adjoint values are unchanged.",
   "adjoint_mapping": "d*=stored_h*+saved_P*; T*,phi*,c* unchanged. d* is the manuscript fission-power-constraint multiplier.",
-  "adjoint_units": {
-    "phi_star_and_c_star": "cm^2 s",
-    "T_star_d_star_P_star": "cm^2/W"
+  "adjoint_axis_labels": {
+    "phi_star": "Adjoint flux (x -10^-16)",
+    "c_star": "Adjoint conc. (x -10^-16)",
+    "T_star_and_d_star": "Adjoint variable (10^-8 J^-1)"
   },
+  "adjoint_axis_convention": "Original manuscript labels restored at the author's request. These labels retain the manuscript convention rather than defining the dimensions of the archived line-integrated multipliers.",
   "direct_convergence": {
     "phase_starts_zero_based": [
       0,
@@ -164,8 +166,9 @@
     "msr1d_coupled_power_temperature.pdf": "481d871714682b06b0ff33564b996296ef31f5240b5e6f88a03f09724ba30278",
     "msr1d_coupled_residuals.pdf": "bb53825596ca87887331fbfa5bca2a77eecad39f3d275a6cfb357f96fe686387",
     "msr1d_adjoint_results.pdf": "55ece4616d64c31651c69b2901f063fc85055093c509261ca5bf5d512530f830",
-    "msr1d_all_adjoint_flux_groups.pdf": "1b50b9eb130ff81fc7a48e6e76bd8b6bb54a80c3f8728eacafa502f4d5071784",
-    "msr1d_all_adjoint_dnp_groups.pdf": "cabe3606822bba57d9d590ce97af81047e29057e360b4c332c9dedbcf0724461",
-    "msr1d_adjoint_temp_dhps.pdf": "0844673f5ca191ddcf4b32f52e2edd47a1fc82f2f0bcec341859c827db471832"
-  }
+    "msr1d_all_adjoint_flux_groups.pdf": "8a3b129c3e613ecc11c69e3b0acd13191790174f09cf22fdb1eefe494df70639",
+    "msr1d_all_adjoint_dnp_groups.pdf": "7dae7809713716fa7cc074b636b95d15ee8c0c8cbeb02242c6d7a3fdde917c2e",
+    "msr1d_adjoint_temp_dhps.pdf": "0841910d6887c29c513fa46f6cca2e4671ca9251ca96f1b5a10dc663ca1e2272"
+  },
+  "retained_figures": "The five figures whose labels are unchanged retain their previous PDFs, avoiding metadata-only regeneration changes. All use the same verified input arrays."
 }

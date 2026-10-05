@@ -17,14 +17,13 @@ Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some 
   \caption{Known MSFR data \cite{Brovchenko2019}.}
   \begin{tabularx}{\columnwidth}{XXXX}
     \toprule
-    Total fuel salt volume & Proportion of fuel salt in the core region & Circulation time & Total fission power        \\
+    Total fuel salt volume & Proportion of fuel salt in the core region & Circulation time & $P_\text{fis}$        \\
     \midrule
     \SI{18}{\metre\cubed}  & 50\si{\percent}                            & \SI{4}{\second}  & \SI{3000}{\mega\watt} \\
     \bottomrule
   \end{tabularx}
   \label{tab:MSFR_3D_data}
 \end{table}
-The constant cross-sectional area is $S=\SI{3}{\metre\squared}$. Thus the total power $P_\text{fis}^\mathrm{tot}=\SI{3}{\giga\watt}$ corresponds to $P_\text{fis}=P_\text{fis}^\mathrm{tot}/S=\SI{1}{\giga\watt\per\metre\squared}$ in the one-dimensional power constraint.
 To model the ``active'' and inactive regions of the circuit, the homogeneous-salt fission cross sections $\pqty{\widehat{\Sigma}_f^g}_{g=1,\dots,G}$ are restricted to the core according to
 \begin{equation}\label{eq:sigma_f_piecewise}
   \Sigma_f^g\pqty{x}
@@ -141,10 +140,10 @@ To be able to compare sensitivities to different parameters (with different unit
   S_\alpha \coloneq \dv{\widetilde{j}}{\alpha}\cdot \alpha.
 \end{equation}
 For all parameters $\alpha$, then, $S_\alpha$ has the same unit as the response function $j\pqty{\keff}$. In this case, since $j\pqty{\keff}$ is a reactivity, we express $S_\alpha$ in \si{\pcm}.
-At fixed cross-section, the scaled power sensitivity is identical whether power is expressed per unit area or as total reactor power. The tables report the signed difference $S_\alpha^\mathrm{Adj}-S_\alpha^\mathrm{FD}$ and its magnitude relative to $\abs{S_\alpha^\mathrm{FD}}$.
+The tables report the signed difference $S_\alpha^\mathrm{Adj}-S_\alpha^\mathrm{FD}$ and its magnitude relative to $\abs{S_\alpha^\mathrm{FD}}$.
 
 \subsubsection{Example of sensitivity calculation: core length}\label{subsubsec:example_sensitivity_core_length}
-To demonstrate an example of a sensitivity calculation using \cref{eq:1D_MSR_sensitivity}, let us consider the particular case of the sensitivity of the reactivity $\widetilde{j}$ to the core length $\ell_\text{core}$. To perturb this parameter, we assume for simplicity that only the position of the core outlet $x_\text{out}$ is perturbed, while the position of its inlet $x_\text{in}$ and the total length of the circuit $\ell_\text{tot}$ are left unchanged, so that $\pdv{\ell_\text{core}} = \pdv{x_\text{out}}$. The cross-section, exchanger position and prescribed power also remain fixed. In our model, moving the outlet displaces the discontinuity in the fission cross sections and, through \cref{eq:sigma_t}, the discontinuities in the total cross sections and diffusion coefficients.
+To demonstrate an example of a sensitivity calculation using \cref{eq:1D_MSR_sensitivity}, let us consider the particular case of the sensitivity of the reactivity $\widetilde{j}$ to the core length $\ell_\text{core}$. To perturb this parameter, we assume for simplicity that only the position of the core outlet $x_\text{out}$ is perturbed, while the position of its inlet $x_\text{in}$ and the total length of the circuit $\ell_\text{tot}$ are left unchanged, so that $\pdv{\ell_\text{core}} = \pdv{x_\text{out}}$. The exchanger position and prescribed power also remain fixed. In our model, moving the outlet displaces the discontinuity in the fission cross sections and, through \cref{eq:sigma_t}, the discontinuities in the total cross sections and diffusion coefficients.
 Let us first consider a simple bilinear form
 \begin{equation}
   m\pqty{\ell_\text{core}; \phi, \phi^*} \coloneq \int_\Omega \phi^* \Sigma_f \phi \dd{x}
