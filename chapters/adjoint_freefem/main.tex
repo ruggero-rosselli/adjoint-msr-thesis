@@ -1,7 +1,7 @@
 \chapter{Adjoint of the MSR Model in FreeFEM}
 \label{chap:fully-coupled}
 
-Building on the formulation and numerical solution of the direct problem in \cref{chap:freefem-model}, this chapter develops its associated adjoint system and the resulting sensitivity analysis procedure.
+This chapter derives and implements the adjoint of the stationary coupled model developed in \cref{chap:freefem-model}. Velocity and pressure are included in the differentiated state, so the sensitivity accounts for changes in flow, their effects on heat and precursor transport, and the associated buoyancy and temperature feedbacks. The numerical application evaluates reactivity sensitivities in the two-dimensional cavity with prescribed fission power.
 
 \minitoc
 
