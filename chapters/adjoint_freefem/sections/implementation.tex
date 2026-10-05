@@ -15,7 +15,7 @@ The coupled source-adjoint iteration is initialised by solving the homogeneous a
     =
     \begin{bmatrix}
         \pqty{L-H}^* & 0 \\
-        -S_d^*       & U^*
+        -S_d^*       & B^*
     \end{bmatrix},
     \qquad
     F^*
@@ -48,7 +48,7 @@ The adjoint problem is linear by construction, but its physics blocks are couple
     \bqty{\pqty{L-H}^*-\frac{1}{\keff}F_p^*}\phi^{*,n+1}
      & =s_{\varphi}+\frac{1}{\keff}F_d^*c^{*,n},
     \label{eq:freefem-adjoint-split-flux}\\
-    U^*c^{*,n+1}
+    B^*c^{*,n+1}
      & =S_d^*\phi^{*,n+1}.
     \label{eq:freefem-adjoint-split-precursors}
 \end{align}

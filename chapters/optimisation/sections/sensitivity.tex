@@ -104,7 +104,7 @@ To do so, we can derive an equation for the state sensitivity $u_\alpha'\pqty{\e
     + \sprod{\pdv{F}{u} u_\alpha'\pqty{\eta}}{\delta u}
     = 0 \quad \forall \delta u \in V,
 \end{equation}
-where $\pdv{F}{\alpha}, \pdv{F}{u}: V \times \mathcal{A} \to V$ are linear operators, respectively applied to the perturbation direction $\eta$ and to the state sensitivity $u_\alpha'\pqty{\eta}$. Assuming that $\pdv{F}{u}$ is invertible, then \cref{eq:state_sensitivity_infinite_dim} can be solved for $u_\alpha'\pqty{\eta}$, and the sensitivity of the objective function can be evaluated using \cref{eq:direct_cost_sensitivity_infinite_dim}.
+where, at the fixed state $\pqty{\alpha,u}$, $\pdv{F}{\alpha}:\mathcal{A}\to V$ and $\pdv{F}{u}:V\to V$ are linear operators, respectively applied to the perturbation direction $\eta$ and to the state sensitivity $u_\alpha'\pqty{\eta}$. Assuming that $\pdv{F}{u}$ is invertible, then \cref{eq:state_sensitivity_infinite_dim} can be solved for $u_\alpha'\pqty{\eta}$, and the sensitivity of the objective function can be evaluated using \cref{eq:direct_cost_sensitivity_infinite_dim}.
 The \textit{direct sensitivity} approach consists in solving one sensitivity equation of the form \cref{eq:state_sensitivity_infinite_dim} for each perturbation direction $\eta$.
 
 \subsection{Adjoint sensitivity via the Lagrangian framework}

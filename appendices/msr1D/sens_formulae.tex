@@ -1,9 +1,9 @@
 \section{Sensitivity formulae}\label{appendix:sensitivity_formulae}
-Here we provide the formulae for the sensitivities of the reactivity $j\pqty{\keff} = 1 - \frac{1}{\keff}$ to the parameters in \Cref{tab:sens_various,tab:sens_beta,tab:sens_beta_dhp} obtained using \Cref{eq:1D_MSR_sensitivity}.
+Here we provide the formulae for the sensitivities of the reduced reactivity response $\widetilde{j}\pqty{\alpha}=j\pqty{\keff\pqty{\alpha}}$, with $j\pqty{\keff}=1-1/\keff$, to the parameters in \Cref{tab:sens_various,tab:sens_beta,tab:sens_beta_dhp} obtained using \Cref{eq:1D_MSR_sensitivity}.
 The sensitivity to the feedback coefficient $\alpha_T$ is
 \begin{equation}\label{eq:sensitivity_alpha_T}
   \begin{aligned}
-    \dv{j}{\alpha_T} & = \pdv{a}{\alpha_T}\pqty{\varphi, \varphi^*} - \frac{1}{\keff}\pdv{f}{\alpha_T}\pqty{\varphi, \varphi^*} - \pdv{f_h}{\alpha_T}\pqty{\phi, d^*} - \pdv{\int_\Omega pT^* \dd{x}}{\alpha_T} + P^*\pdv{\int_\Omega p_\text{fis} \dd{x}}{\alpha_T} \\
+    \dv{\widetilde{j}}{\alpha_T} & = \pdv{a}{\alpha_T}\pqty{\varphi, \varphi^*} - \frac{1}{\keff}\pdv{f}{\alpha_T}\pqty{\varphi, \varphi^*} - \pdv{f_h}{\alpha_T}\pqty{\phi, d^*} - \pdv{\int_\Omega pT^* \dd{x}}{\alpha_T} + P^*\pdv{\int_\Omega p_\text{fis} \dd{x}}{\alpha_T} \\
                      & =
     \int_\Omega \sum_{g=1}^{G} \pqty{\frac{\pqty{D^g}^2}{D^g\pqty{T_\text{ref}}}\grad{\phi_g}\cdot\grad{\phi^*_g} - \Sigma_t^g\pqty{T_\text{ref}} \phi_g \phi^*_g + \sum_{g'=1}^G \Sigma_{s,0}^{g'\to g}\pqty{T_\text{ref}} \phi_{g'} \phi^*_g} \pqty{T-T_\text{ref}} \dd{x}
     \\
@@ -19,24 +19,24 @@ The sensitivity to the feedback coefficient $\alpha_T$ is
 \end{equation}
 The sensitivity to the imposed fission power $P_\text{fis}$ is simply calculated as
 \begin{equation}\label{eq:sensitivity_P_fis}
-  \dv{j}{P_\text{fis}} = P^*\pdv{\pqty{\int_\Omega p_\text{fis} \dd{x} - P_\text{fis}}}{P_\text{fis}} = -\int_\Omega \frac{p}{P_\text{fis}} T^* \dd{x},
+  \dv{\widetilde{j}}{P_\text{fis}} = P^*\pdv{\pqty{\int_\Omega p_\text{fis} \dd{x} - P_\text{fis}}}{P_\text{fis}} = -\int_\Omega \frac{p}{P_\text{fis}} T^* \dd{x},
 \end{equation}
 while the sensitivities to the heat exchanger temperature $T_\text{HX}$ and heat exchange coefficient $H$ are
 \begin{align}
-  \dv{j}{T_\text{HX}} & = -\pdv{\pqty{\int_\Omega H T_\text{HX} T^* \dd{x}}}{T_\text{HX}} = -\int_{\text{HX}} H T^* \dd{x}, \label{eq:sensitivity_T_HX}                             \\
-  \dv{j}{H}           & = \pdv{\pqty{\theta\pqty{T, T^*} - \int_\Omega H T_\text{HX} T^* \dd{x}}}{H} = \int_{\text{HX}} \pqty{T - T_\text{HX}} T^* \dd{x}, \label{eq:sensitivity_H}
+  \dv{\widetilde{j}}{T_\text{HX}} & = -\pdv{\pqty{\int_\Omega H T_\text{HX} T^* \dd{x}}}{T_\text{HX}} = -\int_{\text{HX}} H T^* \dd{x}, \label{eq:sensitivity_T_HX}                             \\
+  \dv{\widetilde{j}}{H}           & = \pdv{\pqty{\theta\pqty{T, T^*} - \int_\Omega H T_\text{HX} T^* \dd{x}}}{H} = \int_{\text{HX}} \pqty{T - T_\text{HX}} T^* \dd{x}, \label{eq:sensitivity_H}
 \end{align}
 where the integrals are calculated only over the heat exchanger region where $H \neq 0$.
 Furthermore, the sensitivity to the circulation velocity $u$ is
 \begin{equation}\label{eq:sensitivity_u}
   \begin{aligned}
-    \dv{j}{u} & = \pdv{a}{u}\pqty{\varphi, \varphi^*} + \pdv{b_h}{u}\pqty{d, d^*} + \pdv{\theta}{u}\pqty{T, T^*}                                                                \\
+    \dv{\widetilde{j}}{u} & = \pdv{a}{u}\pqty{\varphi, \varphi^*} + \pdv{b_h}{u}\pqty{d, d^*} + \pdv{\theta}{u}\pqty{T, T^*}                                                                \\
               & = \int_\Omega \sum_{i=1}^{N} \grad{c_i} \, c^*_i \dd{x} + \int_\Omega \sum_{i=1}^{N_h} \grad{d_i} \, d^*_i \dd{x} + \int_\Omega \rho c_p \grad{T} \, T^* \dd{x}
   \end{aligned}
 \end{equation}
 where the gradient operator $\grad$ in 1D reduces to the spatial derivative $\dv{x}$.
 Finally, the sensitivities to the delayed neutron fractions $\beta_i$ and decay heat fractions $\beta^h_i$ are respectively
 \begin{align}
-  \dv{j}{\beta_i}   & = -\frac{1}{\keff} \pdv{f}{\beta_i}\pqty{\varphi, \varphi^*} = \frac{1}{\keff} \int_\Omega \pqty{\sum_{g=1}^G \chi_p^g \phi^*_g - c^*_i} \pqty{\sum_{g'=1}^G \pqty{\nu\Sigma_f}^{g'} \phi_{g'}} \dd{x}, \label{eq:sensitivity_beta_i} \\
-  \dv{j}{\beta^h_i} & = -\pdv{f_h}{\beta^h_i}\pqty{\phi, d^*} - \pdv{\int_\Omega p T^* \dd{x}}{\beta^h_i} = \int_\Omega \pqty{T^* - d^*_i} \pqty{\sum_{g=1}^{G} \pqty{\kappa\Sigma_f}^g \phi_g} \dd{x}. \label{eq:sensitivity_beta_h_i}
+  \dv{\widetilde{j}}{\beta_i}   & = -\frac{1}{\keff} \pdv{f}{\beta_i}\pqty{\varphi, \varphi^*} = \frac{1}{\keff} \int_\Omega \pqty{\sum_{g=1}^G \chi_p^g \phi^*_g - c^*_i} \pqty{\sum_{g'=1}^G \pqty{\nu\Sigma_f}^{g'} \phi_{g'}} \dd{x}, \label{eq:sensitivity_beta_i} \\
+  \dv{\widetilde{j}}{\beta^h_i} & = -\pdv{f_h}{\beta^h_i}\pqty{\phi, d^*} - \pdv{\int_\Omega p T^* \dd{x}}{\beta^h_i} = \int_\Omega \pqty{T^* - d^*_i} \pqty{\sum_{g=1}^{G} \pqty{\kappa\Sigma_f}^g \phi_g} \dd{x}. \label{eq:sensitivity_beta_h_i}
 \end{align}

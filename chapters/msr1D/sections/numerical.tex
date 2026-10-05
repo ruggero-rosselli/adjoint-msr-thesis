@@ -1,5 +1,5 @@
 \section{Numerical Application}\label{sec:nse-numerical_application}
-The 1D MSR model was implemented in python using the \texttt{scipy.sparse} module. A finite volumes (P0) scheme is used hereafter, with a uniform mesh and upwind advection. All the equations are solved on the whole domain $\Omega$, with periodic boundary conditions hard-coded in the discretized operators.
+The 1D MSR model was implemented in Python using the \texttt{scipy.sparse} module. A finite-volume (P0) scheme is used hereafter, with a uniform mesh and upwind advection. All the equations are solved on the whole domain $\Omega$, with periodic boundary conditions hard-coded in the discretised operators.
 
 \subsection{Direct Problem Solution}\label{subsec:direct_problem_solution}
 To solve the neutronics eigenvalue problem given by \cref{eq:1D_MSR_matrix_form}, a dedicated method assembles the global matrices $A$ and $F$ (i.e. for all energy and \ac{DNP} groups). The \texttt{scipy.sparse.linalg.eigs} function then returns the eigenvalue $\keff$ and eigenvector $\varphi$.
@@ -12,6 +12,7 @@ It has been verified that the macroscopic cross sections are linearly dependent 
 \begin{equation}\label{eq:temperature_dependence}
   \Sigma^g_r\pqty{T} = \Sigma^g_r\pqty{T_\text{ref}}\pqty{1 - \alpha_T\pqty{T - T_\text{ref}}} \quad \text{with } \alpha_T = \SI{2.0e-4}{\per\kelvin}.
 \end{equation}
+Here, $\alpha_T$ is the effective coefficient retained for the temperature dependence of the nuclear data. It is distinct from the volumetric expansion coefficient $\alpha_V$ used in \cref{chap:freefem-model,chap:fully-coupled}, where density changes determine both nuclear feedback and buoyancy.
 Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some reasonable 1D-equivalent fuel circuit parameters were chosen, in order to reproduce some of the actually known 3D parameters. For instance, the 1D core length and circulation velocity $u$ are chosen to yield the 3D circulation time of \SI{4}{\second}. Some of the reference parameters are summarized in \cref{tab:MSFR_3D_data}.
 \begin{table}[htb]
   \caption{Known MSFR data \cite{Brovchenko2019}.}
@@ -207,7 +208,7 @@ In this one-dimensional setting, we assume that the direct and adjoint solutions
 \subsubsection{Results}
 
 \Cref{tab:sens_various} presents a few examples of sensitivities of the response to some global reactor model parameters. The core length $\ell_\text{core}$ is found to be the most influential parameter, followed by the heat exchanger temperature $T_\text{HX}$.
-All six relative discrepancies are below \SI{0.003}{\percent}. In particular, the adjoint sensitivities to $\alpha_T$ and $\ell_\text{core}$ are approximately \SI{-11.26684}{\pcm} and \SI{6738.916}{\pcm}, with relative discrepancies of \SI{0.0016}{\percent} and \SI{1.9e-5}{\percent}, respectively. These comparisons check the sensitivity calculation at the chosen mesh and perturbation sizes; they do not by themselves measure the spatial discretisation error.
+All six relative discrepancies are below \SI{0.003}{\percent}. In particular, the scaled adjoint sensitivities $S_{\alpha_T}$ and $S_{\ell_\text{core}}$ are approximately \SI{-11.26684}{\pcm} and \SI{6738.916}{\pcm}, with relative discrepancies of \SI{0.0016}{\percent} and \SI{1.9e-5}{\percent}, respectively. These comparisons check the sensitivity calculation at the chosen mesh and perturbation sizes; they do not by themselves measure the spatial discretisation error.
 The signs of all the calculated sensitivities are also consistent with physical intuition.
 \input{chapters/msr1D/tables/sens_various}
 
