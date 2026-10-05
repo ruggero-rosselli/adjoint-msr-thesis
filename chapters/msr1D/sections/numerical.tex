@@ -166,7 +166,7 @@ where $\mathds{1}$ is the Heaviside step function, defined by
     1, & z > 0.
   \end{cases}
 \end{equation}
-Its value at $z=0$ is irrelevant here. The function $\widehat{\Sigma}_f$ is a continuous fission cross section, which still depends on the position $x$ via the temperature $T$ due to feedback effects. Here and below, the partial parameter derivative keeps the direct and adjoint fields fixed, and the superscripts $^-$ and $^+$ denote one-sided traces from the core and loop sides of the interface, respectively. Since the inlet is fixed, the only dependence on $\ell_\text{core}$ is through the moving outlet $x_\text{out}$. Splitting the integral at this interface and using $\pdv{\ell_\text{core}}=\pdv{x_\text{out}}$ therefore gives
+Its value at $z=0$ is irrelevant here. The function $\widehat{\Sigma}_f$ is a continuous fission cross section, which still depends on the position $x$ via the temperature $T$ due to feedback effects. For this reaction integral, the partial parameter derivative keeps the direct and adjoint fields fixed. The superscripts $^-$ and $^+$ denote one-sided traces from the core and loop sides of the interface, respectively. Since the inlet is fixed, the only explicit dependence on $\ell_\text{core}$ is through the moving outlet $x_\text{out}$. Splitting the integral at this interface and using $\pdv{\ell_\text{core}}=\pdv{x_\text{out}}$ therefore gives
 \begin{align}
   \pdv{m}{\ell_\text{core}}
    & = \pdv{x_\text{out}}
@@ -178,12 +178,18 @@ Its value at $z=0$ is irrelevant here. The function $\widehat{\Sigma}_f$ is a co
   - \underbrace{\eval{\phi^*\Sigma_f\phi}_{x=x_\text{out}^+}}_{=0\ \text{since}\ \Sigma_f\pqty{x_\text{out}^+}=0} \\
    & = \eval{\phi^*\widehat{\Sigma}_f\phi}_{x=x_\text{out}^-}.
 \end{align}
-Applying the same one-dimensional interface differentiation to all the explicitly $\ell_\text{core}$-dependent terms of the Lagrangian in \cref{eq:1D_MSR_Lagrangian} gives
+The diffusion contribution also requires differentiating the continuity conditions at the moving interface, since the flux gradients can jump there. Write $[v]=v^- -v^+$ and denote the common traces of $D^g\partial_x\phi_g$ and $D^g\partial_x\phi_g^*$ by $q_g$ and $q_g^*$, respectively. For a unit displacement of the outlet, differentiating continuity of the fields gives $[\dot\phi_g]=-[\partial_x\phi_g]$ and $[\dot\phi_g^*]=-[\partial_x\phi_g^*]$, where the dots denote variations at fixed spatial coordinates. Integration by parts then gives the diffusion contribution
+\begin{align}
+    &[D^g\partial_x\phi_g\,\partial_x\phi_g^*]
+      + q_g^*[\dot\phi_g] + q_g[\dot\phi_g^*] \notag\\
+    &\qquad = -[D^g\partial_x\phi_g\,\partial_x\phi_g^*]
+      = q_g q_g^*\pqty{\frac{1}{D^{g,+}}-\frac{1}{D^{g,-}}}.
+\end{align}
+Combining this term with the reaction, production and heat contributions in \cref{eq:1D_MSR_Lagrangian} gives
 \begin{equation}\label{eq:sensitivity_core_length_full}
   \begin{aligned}
-    \dv{\widetilde{j}}{\ell_\text{core}} & = \pdv{a}{\ell_\text{core}}\pqty{\varphi, \varphi^*} - \frac{1}{\keff} \pdv{f}{\ell_\text{core}}\pqty{\varphi, \varphi^*} - \pdv{f_h}{\ell_\text{core}}\pqty{\phi, d^*} - \pdv{\int_\Omega p T^* \dd{x}}{\ell_\text{core}} + P^*\pdv{\int_\Omega p_\text{fis} \dd{x}}{\ell_\text{core}} \\
-                             & =
-    \sum_{g=1}^{G} \pqty{\eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^-} - \eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^+}} + \sum_{g=1}^{G} \eval{\Sigma_f^g \phi_g \phi^*_g}_{x=x_\text{out}^-}
+    \dv{\widetilde{j}}{\ell_\text{core}} & =
+    -\sum_{g=1}^{G} \pqty{\eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^-} - \eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^+}} + \sum_{g=1}^{G} \eval{\Sigma_f^g \phi_g \phi^*_g}_{x=x_\text{out}^-}
     \\
                              & \quad - \frac{1}{\keff}
     \eval{\pqty{\pqty{1-\sum_i^N\beta_i}\sum_{g=1}^G\chi_p^g\phi^*_g + \sum_{i=1}^N\beta_ic^*_i} \pqty{\sum_{g'=1}^G \pqty{\nu\Sigma_f}^{g'} \phi_{g'}}}_{x=x_\text{out}^-}
@@ -198,7 +204,7 @@ Applying the same one-dimensional interface differentiation to all the explicitl
     ,
   \end{aligned}
 \end{equation}
-In this one-dimensional setting, we assume that the direct and adjoint solutions are piecewise regular enough for the one-sided traces of the diffusion terms to be well defined. The extension of this calculation to higher spatial dimensions is not addressed here. Ultimately, the formula obtained is a particular case of the formulae available in the literature for perturbations of interface positions in neutronics problems. An example is given by Favorite and Bledsoe, who derive an interface formula and apply it to a two-dimensional cylindrical $r$--$z$ reactor-physics problem \cite[Equation~(32) and Section~5.2]{Favorite2010}. \Cref{eq:sensitivity_core_length_full} also explicitly shows the effect of the coupling between neutronics and thermal hydraulics on the sensitivity formula, which contains terms stemming from both physics. More examples of sensitivity calculations using \cref{eq:1D_MSR_sensitivity} are provided in \cref{appendix:sensitivity_formulae}.
+In this one-dimensional setting, we assume that the direct and adjoint solutions are piecewise regular enough for the one-sided traces to be well defined. The diffusion term uses continuity of the diffusive fluxes rather than continuity of the gradients. Related interface sensitivities in neutron transport are derived by Favorite and Bledsoe \cite[Equation~(32) and Section~5.2]{Favorite2010}; the present diffusion calculation is restricted to one dimension. \Cref{eq:sensitivity_core_length_full} includes the contributions of both neutronics and thermal hydraulics. More examples of sensitivity calculations using \cref{eq:1D_MSR_sensitivity} are provided in \cref{appendix:sensitivity_formulae}.
 
 \subsubsection{Results}
 
