@@ -54,7 +54,7 @@ def main() -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import AutoMinorLocator, MaxNLocator, MultipleLocator
+    from matplotlib.ticker import AutoMinorLocator, MultipleLocator, NullLocator
     from model_data import CHI_P, FISSION_ENERGY, NU, SIGMA_F
 
     direct_meta = json.loads((data / "direct.json").read_text())
@@ -76,7 +76,8 @@ def main() -> None:
     assert direct_updates["n_cells"] == direct_meta["n_cells"]
     assert direct_updates["scheme"] == direct_meta["scheme"]
     assert direct_updates["parameters"] == direct_meta["parameters"]
-    assert np.array_equal(direct_updates["raw_solver_history"], direct_meta["continuation_calls"][0]["history"])
+    assert direct_updates["iterations"] == direct_meta["iterations"]
+    assert direct_updates["field_update_tolerance"] == direct_meta["strict_acceptance"]["field_tolerance"]
     convergence_names = {"msr1d_coupled_residuals", "msr1d_adjoint_results"}
     if args.convergence_only:
         previous = json.loads(provenance_path.read_text())
@@ -86,6 +87,7 @@ def main() -> None:
                 assert digest(output / name) == checksum, name
     with np.load(data / "direct.npz", allow_pickle=False) as saved:
         state = saved["state"].copy()
+        assert np.array_equal(direct_updates["raw_solver_history"], saved["history"])
     with np.load(data / "adjoint.npz", allow_pickle=False) as saved:
         adjoint, adjoint_history = saved["adjoint"].copy(), saved["history"].copy()
     n = direct_meta["n_cells"]
@@ -203,23 +205,30 @@ def main() -> None:
     for key, label in (("keff", r"$k_{\mathrm{eff}}$"), ("flux", r"$\phi$"),
                        ("neutron_precursors", r"$c$"), ("heat_precursors", r"$d$"),
                        ("temperature", r"$T$")):
-        values = np.asarray([row["relative_updates_max_norm"][key] for row in rows], dtype=float)
+        values = np.asarray([row["relative_updates_new_norm"][key] for row in rows], dtype=float)
         values = np.where(values > 0, values, np.nan)
         ax.semilogy(iteration, values, "o-", markersize=3, label=label)
+    field_tolerance = direct_updates["field_update_tolerance"]
+    ax.axhline(field_tolerance, color="black", linestyle="--", linewidth=1,
+               label="Field tolerance")
     ax.set(xlabel="Iteration", ylabel="Relative change")
-    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.grid(False, which="minor", axis="x")
-    ax.legend(loc="upper right", fontsize=10)
+    ax.set_xticks(np.arange(1, direct_updates["iterations"] + 1))
+    ax.set_xlim(.8, direct_updates["iterations"] + .2)
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.legend(loc="upper right", fontsize=9)
     save(fig, "msr1d_coupled_residuals")
 
     fig, ax = canvas()
     for column, label in ((1, r"$\phi^*$"), (2, r"$c^*$"), (3, r"$d^*$"), (4, r"$T^*$")):
         values = np.where(adjoint_history[:, column] > 0, adjoint_history[:, column], np.nan)
         ax.semilogy(adjoint_history[:, 0], values, "o-", markersize=3, label=label)
+    adjoint_tolerance = adjoint_meta["tolerance"]
+    ax.axhline(adjoint_tolerance, color="black", linestyle="--", linewidth=1,
+               label="Field tolerance")
     ax.set(xlabel="Iteration", ylabel="Relative change")
-    ax.xaxis.set_major_locator(MaxNLocator(integer=True))
-    ax.grid(False, which="minor", axis="x")
-    ax.legend(loc="upper right", fontsize=10)
+    ax.set_xticks(np.arange(1, adjoint_meta["iterations"] + 1))
+    ax.xaxis.set_minor_locator(NullLocator())
+    ax.legend(loc="upper right", fontsize=9)
     save(fig, "msr1d_adjoint_results")
 
     fig, ax = canvas()
@@ -262,15 +271,22 @@ def main() -> None:
         "adjoint_mapping": "d*=stored_h*+saved_P*; T*,phi*,c* unchanged. d* is the manuscript fission-power-constraint multiplier.",
         "adjoint_axis_labels": {"phi_star": "Adjoint flux (x -10^-16)", "c_star": "Adjoint conc. (x -10^-16)", "T_star_and_d_star": "Adjoint variable (10^-8 J^-1)"},
         "adjoint_axis_convention": "Original manuscript labels restored at the author's request. These labels retain the manuscript convention rather than defining the dimensions of the archived line-integrated multipliers.",
-        "relative_update_definition": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff. All groups in each field block are included.",
+        "relative_update_definitions": {
+            "direct": "L2(new-old) / L2(new); absolute value for keff. Matches the direct solver's field-update normalization.",
+            "adjoint": "L2(new-old) / max(L2(new), L2(old)).",
+            "fields": "All groups in each field block are included."},
         "direct_convergence": {"history_file": str(updates_path), "history_sha256": digest(updates_path),
             "iterations": direct_updates["iterations"],
             "plotted_fields": ["keff", "flux", "neutron_precursors", "heat_precursors", "temperature"],
-            "history": "One nominal cold solve, exactly reproducing the archived initial call. Undefined first updates are omitted. Equation residuals and subsequent verification calls are not plotted.",
+            "history": "All ten archived iterations, exactly reproduced. Measured changes across solver calls use the previous completed state. No restart markers or equation residuals are plotted. The axis includes iteration 1, where no complete previous state exists and no update is fabricated.",
+            "field_update_tolerance": field_tolerance,
+            "criterion_note": "The dashed line shows the final field-update tolerance. Reactivity, power balance and equation residual checks remain in the calculation archive.",
+            "integer_ticks_only": True,
             "reference_checks": direct_updates["reference_checks"]},
         "adjoint_convergence": {"iterations": adjoint_meta["iterations"], "accepted_tolerance": adjoint_meta["tolerance"],
             "retry": adjoint_meta["retry"], "history": "Only the accepted solve; earlier rejected 100-iteration attempt is not plotted.",
             "plotted_columns": ["flux_change", "precursor_change", "heat_change", "temperature_change"],
+            "field_update_tolerance": adjoint_tolerance, "integer_ticks_only": True,
             "heat_change": "The saved heat_change column already measures the internal manuscript variable d*, before storage as h*=d*-P*."},
         "outputs": {path.name: digest(path) for path in generated},
     }

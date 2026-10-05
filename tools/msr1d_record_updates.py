@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Record separate field updates in one unchanged nominal MSR1D solve.
+"""Record separate field updates throughout the archived nominal MSR1D solve.
 
 Run with the MSR1D virtual environment and its frozen calculation directory::
 
     python tools/msr1d_record_updates.py --run /path/to/thesis-60000-upwind-20261005
 
-The Model subclass only copies each packed iterate. It does not change the
-equations, initial guess, stopping test, or solver controls. The output stores
-small convergence records; no solution arrays or production files are written.
+The Model subclass only copies each packed iterate. Every archived solver call
+is replayed with its original controls, and both its history and the final state
+must match exactly. No solution arrays or production files are written.
 """
 from __future__ import annotations
 
@@ -82,23 +82,41 @@ def main() -> None:
     tolerance = metadata["raw_tolerance"]
     max_iterations = metadata["raw_max_iterations_per_call"]
     started = time.monotonic()
-    result = model.solve(tolerance=tolerance, max_iterations=max_iterations, initial_state=None)
+    previous = None
+    history_chunks = []
+    calls = []
+    for expected in metadata["continuation_calls"]:
+        start = len(model.iterates)
+        if expected["warm_start"] != (previous is not None):
+            raise RuntimeError("Initial state does not match the archived call")
+        result = model.solve(tolerance=tolerance, max_iterations=max_iterations, initial_state=previous)
+        if len(model.iterates) - start != result["iterations"]:
+            raise RuntimeError("Observation count differs from the solver iteration count")
+        if not np.array_equal(result["history"], expected["history"]):
+            raise RuntimeError(f"Solver history differs from archived call {expected['call']}")
+        history = np.asarray(result["history"]).copy()
+        history[:, 0] += start
+        history_chunks.append(history)
+        calls.append({"call": expected["call"], "first_iteration": start + 1,
+                      "last_iteration": len(model.iterates), "history_matches_exactly": True})
+        previous = result["state"]
     elapsed = time.monotonic() - started
-    if len(model.iterates) != result["iterations"]:
-        raise RuntimeError("Observation count differs from the solver iteration count")
     if not np.array_equal(model.iterates[-1], result["state"]):
         raise RuntimeError("Last observed state differs from the returned solution")
-    if result["iterations"] != first_call["iterations"]:
+    if len(model.iterates) != metadata["iterations"]:
         raise RuntimeError("Nominal solve did not reproduce the archived iteration count")
+    if not np.array_equal(result["state"], reference_arrays["state"]):
+        raise RuntimeError("Final state differs from the accepted nominal solution")
 
-    def relative_updates(new, old, use_max):
+    def relative_updates(new, old, normalization):
         new_fields, old_fields = model.unpack(new), model.unpack(old)
         new_values = (*new_fields[:-1], 1 / (1 - new_fields[-1]))
         old_values = (*old_fields[:-1], 1 / (1 - old_fields[-1]))
         changes = {}
         for name, newer, older in zip((*FIELD_NAMES, "keff"), new_values, old_values, strict=True):
             old_norm = float(np.linalg.norm(older))
-            divisor = max(old_norm, float(np.linalg.norm(newer))) if use_max else old_norm
+            new_norm = float(np.linalg.norm(newer))
+            divisor = {"old": old_norm, "new": new_norm, "max": max(old_norm, new_norm)}[normalization]
             if divisor <= 0:
                 raise ValueError(f"Undefined update for zero {name} norm")
             changes[name] = float(np.linalg.norm(newer - older) / divisor)
@@ -110,21 +128,21 @@ def main() -> None:
         rows.append({
             "iteration": index + 1,
             "keff": float(1 / (1 - state[-1])),
-            "relative_updates_old_norm": (
-                relative_updates(state, model.iterates[index - 1], False) if index else empty.copy()
-            ),
-            "relative_updates_max_norm": (
-                relative_updates(state, model.iterates[index - 1], True) if index else empty.copy()
-            ),
+            **{f"relative_updates_{normalization}_norm": (
+                relative_updates(state, model.iterates[index - 1], normalization) if index else empty.copy()
+            ) for normalization in ("old", "new", "max")},
         })
 
-    raw_history = np.asarray(result["history"])
-    archived_history = np.asarray(first_call["history"])
+    raw_history = np.concatenate(history_chunks)
+    archived_history = reference_arrays["history"]
+    if not np.array_equal(raw_history, archived_history):
+        raise RuntimeError("Complete history differs from the accepted nominal archive")
     history_deltas = np.max(np.abs(raw_history - archived_history), axis=0)
     final_state = result["state"]
     accepted_state = reference_arrays["state"]
     comparisons = {
-        "raw_history_matches_archived_initial_call_exactly": bool(np.array_equal(raw_history, archived_history)),
+        "raw_history_matches_archived_nominal_exactly": bool(np.array_equal(raw_history, archived_history)),
+        "final_state_matches_accepted_nominal_exactly": bool(np.array_equal(final_state, accepted_state)),
         "raw_history_max_absolute_differences": dict(zip(result["history_columns"], history_deltas.tolist(), strict=True)),
         "relative_fields_vs_accepted_nominal": {
             name: float(np.linalg.norm(new - old) / np.linalg.norm(old))
@@ -139,8 +157,8 @@ def main() -> None:
     if hashes_after != hashes_before:
         raise RuntimeError("Reference calculation files changed during recording")
     record = {
-        "schema": 1,
-        "purpose": "Separate field updates from one nominal cold solve for the thesis convergence figure.",
+        "schema": 2,
+        "purpose": "Separate field updates for the complete accepted nominal calculation, with continuous iteration numbering.",
         "run": str(run),
         "recorded_utc": datetime.now(timezone.utc).isoformat(),
         "source_sha256": expected_source,
@@ -153,17 +171,22 @@ def main() -> None:
         "parameters": metadata["parameters"],
         "solver": "Frozen Model.solve, observed by a subclass that copies each packed state.",
         "initial_state": None,
-        "solve_calls": 1,
+        "solve_calls": len(calls),
+        "calls": calls,
         "tolerance": tolerance,
+        "field_update_tolerance": metadata["strict_acceptance"]["field_tolerance"],
+        "reactivity_tolerance": metadata["strict_acceptance"]["rho_tolerance"],
+        "power_balance_tolerance": metadata["strict_acceptance"]["power_balance_tolerance"],
         "max_iterations": max_iterations,
-        "iterations": result["iterations"],
+        "iterations": len(model.iterates),
         "elapsed_seconds": elapsed,
         "definitions": {
             "relative_updates_old_norm": "L2(new-old) / L2(old); absolute value for keff.",
+            "relative_updates_new_norm": "L2(new-old) / L2(new); absolute value for keff. Matches the direct solver's field-update criterion.",
             "relative_updates_max_norm": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff.",
             "first_iteration": "Null: no previous completed iterate exists. It is omitted from the plot.",
             "fields": "All groups within each field block are included in its norm. On this uniform mesh the cell width cancels.",
-            "scope": "This is the initial nominal solve only. It does not replace the accepted nominal state or sensitivity data.",
+            "scope": "All archived nominal calls, including measured differences across call boundaries. No solver first-row markers are used as update data. The accepted state and sensitivity data are unchanged.",
         },
         "history_rows": rows,
         "raw_solver_history_columns": result["history_columns"],
@@ -178,7 +201,7 @@ def main() -> None:
     }
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(record, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    print(json.dumps({"output": str(output), "iterations": result["iterations"],
+    print(json.dumps({"output": str(output), "iterations": len(model.iterates),
                       "elapsed_seconds": elapsed, "reference_checks": comparisons}, indent=2))
 
 

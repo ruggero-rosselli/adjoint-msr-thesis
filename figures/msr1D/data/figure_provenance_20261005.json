@@ -3,7 +3,7 @@
   "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
   "run_git_commit": "cf54c794945dd5cc2bdd797c28062d2819364e99",
   "wrapper_sha256": "46a9def756f5f0711afff62452529f9dc0b7eb030a19554946155be7302dfba7",
-  "helper_sha256": "f6ed85d9b8bf2bcfaede9375f28174b980d036907399574f8c5a9ff4649f4402",
+  "helper_sha256": "1f2a5748970759af9e703b03e976821f0f5d9e40a81747809dc19554a961ff91",
   "python": "3.14.7 (main, Aug  9 2026, 16:36:36) [GCC 11.4.0]",
   "numpy": "2.5.3",
   "matplotlib": "3.11.1",
@@ -26,11 +26,15 @@
     "T_star_and_d_star": "Adjoint variable (10^-8 J^-1)"
   },
   "adjoint_axis_convention": "Original manuscript labels restored at the author's request. These labels retain the manuscript convention rather than defining the dimensions of the archived line-integrated multipliers.",
-  "relative_update_definition": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff. All groups in each field block are included.",
+  "relative_update_definitions": {
+    "direct": "L2(new-old) / L2(new); absolute value for keff. Matches the direct solver's field-update normalization.",
+    "adjoint": "L2(new-old) / max(L2(new), L2(old)).",
+    "fields": "All groups in each field block are included."
+  },
   "direct_convergence": {
     "history_file": "/home/catB/rr270828/Documents/Th\u00e8se/figures/msr1D/data/direct_updates_20261005.json",
-    "history_sha256": "0e2a06be611711c27127669ebf69ad6e1d0eada6645cac2672dbba461635e329",
-    "iterations": 4,
+    "history_sha256": "a9fb406c00786efe0df548f77a9762245733060892b8b6120551bddea69e4f80",
+    "iterations": 10,
     "plotted_fields": [
       "keff",
       "flux",
@@ -38,9 +42,13 @@
       "heat_precursors",
       "temperature"
     ],
-    "history": "One nominal cold solve, exactly reproducing the archived initial call. Undefined first updates are omitted. Equation residuals and subsequent verification calls are not plotted.",
+    "history": "All ten archived iterations, exactly reproduced. Measured changes across solver calls use the previous completed state. No restart markers or equation residuals are plotted. The axis includes iteration 1, where no complete previous state exists and no update is fabricated.",
+    "field_update_tolerance": 1e-10,
+    "criterion_note": "The dashed line shows the final field-update tolerance. Reactivity, power balance and equation residual checks remain in the calculation archive.",
+    "integer_ticks_only": true,
     "reference_checks": {
-      "raw_history_matches_archived_initial_call_exactly": true,
+      "raw_history_matches_archived_nominal_exactly": true,
+      "final_state_matches_accepted_nominal_exactly": true,
       "raw_history_max_absolute_differences": {
         "iteration": 0.0,
         "keff": 0.0,
@@ -49,13 +57,13 @@
         "eigen_residual": 0.0
       },
       "relative_fields_vs_accepted_nominal": {
-        "flux": 5.998743126216332e-10,
-        "neutron_precursors": 3.6463002425910583e-11,
-        "heat_precursors": 1.1516855936805906e-13,
-        "temperature": 5.812585097087829e-12
+        "flux": 0.0,
+        "neutron_precursors": 0.0,
+        "heat_precursors": 0.0,
+        "temperature": 0.0
       },
-      "absolute_rho_difference_vs_accepted_nominal": 3.247591084942769e-11,
-      "absolute_keff_difference_vs_accepted_nominal": 3.6711522710675126e-11
+      "absolute_rho_difference_vs_accepted_nominal": 0.0,
+      "absolute_keff_difference_vs_accepted_nominal": 0.0
     }
   },
   "adjoint_convergence": {
@@ -78,14 +86,16 @@
       "heat_change",
       "temperature_change"
     ],
+    "field_update_tolerance": 1e-10,
+    "integer_ticks_only": true,
     "heat_change": "The saved heat_change column already measures the internal manuscript variable d*, before storage as h*=d*-P*."
   },
   "outputs": {
     "msr1d_all_flux_groups.pdf": "26ecac0ff31643d828a218f553ce4cee7bfebe3d5a32aa219d084ee8c89f2f0d",
     "msr1d_all_dnp_groups.pdf": "af3f1d46b9e6262da676c3ffe2c3a009727cc0f4f3b702c822cc8ead62a5fc6c",
     "msr1d_coupled_power_temperature.pdf": "481d871714682b06b0ff33564b996296ef31f5240b5e6f88a03f09724ba30278",
-    "msr1d_coupled_residuals.pdf": "1b1470400738d50f35d58172a9c50e7780f5a399c37ef07676f1e60b42c58201",
-    "msr1d_adjoint_results.pdf": "b5f191c3846cd86f459f2c59a62133b7822f2b1a669c8d795de39d040cd6236c",
+    "msr1d_coupled_residuals.pdf": "3077d535117ecc18157041c1de7b45fda531b33ff7950ae0e082074a334993c5",
+    "msr1d_adjoint_results.pdf": "9601f1557a9b3865d7a408912c206739adbd6f36448b7394be624b93b6db8d62",
     "msr1d_all_adjoint_flux_groups.pdf": "8a3b129c3e613ecc11c69e3b0acd13191790174f09cf22fdb1eefe494df70639",
     "msr1d_all_adjoint_dnp_groups.pdf": "7dae7809713716fa7cc074b636b95d15ee8c0c8cbeb02242c6d7a3fdde917c2e",
     "msr1d_adjoint_temp_dhps.pdf": "0841910d6887c29c513fa46f6cca2e4671ca9251ca96f1b5a10dc663ca1e2272"

@@ -1,10 +1,10 @@
 {
-  "schema": 1,
-  "purpose": "Separate field updates from one nominal cold solve for the thesis convergence figure.",
+  "schema": 2,
+  "purpose": "Separate field updates for the complete accepted nominal calculation, with continuous iteration numbering.",
   "run": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005",
-  "recorded_utc": "2026-10-05T15:23:06.774126+00:00",
+  "recorded_utc": "2026-10-05T21:25:15.344969+00:00",
   "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
-  "helper_sha256": "67ca9f827f01f90316eab89f54e0530a090f9d277478e0e4b8164a4a8305add5",
+  "helper_sha256": "5ed6e3eafdc82703c48fa34f77bbc318d47c20db5908bfd4383997b0de364f70",
   "reference_direct_json_sha256": "5c4190abee12c50c4324e086ee59cbb5ff8fb8107f9f8b1ab8d173c99327a359",
   "reference_direct_arrays_sha256": "829e330ad19aa21cd6f46a92ec5134052f41599beca250061f0182de5784e048",
   "versions": {
@@ -57,23 +57,60 @@
   },
   "solver": "Frozen Model.solve, observed by a subclass that copies each packed state.",
   "initial_state": null,
-  "solve_calls": 1,
+  "solve_calls": 4,
+  "calls": [
+    {
+      "call": 0,
+      "first_iteration": 1,
+      "last_iteration": 4,
+      "history_matches_exactly": true
+    },
+    {
+      "call": 1,
+      "first_iteration": 5,
+      "last_iteration": 6,
+      "history_matches_exactly": true
+    },
+    {
+      "call": 2,
+      "first_iteration": 7,
+      "last_iteration": 8,
+      "history_matches_exactly": true
+    },
+    {
+      "call": 3,
+      "first_iteration": 9,
+      "last_iteration": 10,
+      "history_matches_exactly": true
+    }
+  ],
   "tolerance": 1e-07,
+  "field_update_tolerance": 1e-10,
+  "reactivity_tolerance": 1e-11,
+  "power_balance_tolerance": 1e-08,
   "max_iterations": 40,
-  "iterations": 4,
-  "elapsed_seconds": 29.43692959501641,
+  "iterations": 10,
+  "elapsed_seconds": 75.04711012996268,
   "definitions": {
     "relative_updates_old_norm": "L2(new-old) / L2(old); absolute value for keff.",
+    "relative_updates_new_norm": "L2(new-old) / L2(new); absolute value for keff. Matches the direct solver's field-update criterion.",
     "relative_updates_max_norm": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff.",
     "first_iteration": "Null: no previous completed iterate exists. It is omitted from the plot.",
     "fields": "All groups within each field block are included in its norm. On this uniform mesh the cell width cancels.",
-    "scope": "This is the initial nominal solve only. It does not replace the accepted nominal state or sensitivity data."
+    "scope": "All archived nominal calls, including measured differences across call boundaries. No solver first-row markers are used as update data. The accepted state and sensitivity data are unchanged."
   },
   "history_rows": [
     {
       "iteration": 1,
       "keff": 1.0633374777692322,
       "relative_updates_old_norm": {
+        "flux": null,
+        "neutron_precursors": null,
+        "heat_precursors": null,
+        "temperature": null,
+        "keff": null
+      },
+      "relative_updates_new_norm": {
         "flux": null,
         "neutron_precursors": null,
         "heat_precursors": null,
@@ -98,6 +135,13 @@
         "temperature": 0.0001766222759554436,
         "keff": 0.00011368975517550145
       },
+      "relative_updates_new_norm": {
+        "flux": 0.003616267809429034,
+        "neutron_precursors": 0.00031815258837955914,
+        "heat_precursors": 2.7953777444554688e-06,
+        "temperature": 0.00017660354604064012,
+        "keff": 0.00011370268200558146
+      },
       "relative_updates_max_norm": {
         "flux": 0.003616267809429034,
         "neutron_precursors": 0.00031815258837955914,
@@ -115,6 +159,13 @@
         "heat_precursors": 7.068069097819436e-09,
         "temperature": 3.5718780029470256e-07,
         "keff": 2.9103335950230426e-06
+      },
+      "relative_updates_new_norm": {
+        "flux": 4.873172676526149e-05,
+        "neutron_precursors": 2.9985451116731964e-06,
+        "heat_precursors": 7.068069097829918e-09,
+        "temperature": 3.5718780255923673e-07,
+        "keff": 2.9103420650893276e-06
       },
       "relative_updates_max_norm": {
         "flux": 4.873172676526149e-05,
@@ -134,12 +185,169 @@
         "temperature": 2.310302373675209e-09,
         "keff": 2.337662282711391e-11
       },
+      "relative_updates_new_norm": {
+        "flux": 2.9060320519984235e-08,
+        "neutron_precursors": 4.1083581634661996e-09,
+        "heat_precursors": 3.858146375976351e-11,
+        "temperature": 2.310302376541483e-09,
+        "keff": 2.3376622827660377e-11
+      },
       "relative_updates_max_norm": {
         "flux": 2.9060320519984235e-08,
         "neutron_precursors": 4.1083581634661996e-09,
         "heat_precursors": 3.85814637597634e-11,
         "temperature": 2.310302373675209e-09,
         "keff": 2.337662282711391e-11
+      }
+    },
+    {
+      "iteration": 5,
+      "keff": 1.0632134928852863,
+      "relative_updates_old_norm": {
+        "flux": 5.958967575812181e-10,
+        "neutron_precursors": 3.354420812300563e-11,
+        "heat_precursors": 1.1580974405537855e-13,
+        "temperature": 5.8237225068457936e-12,
+        "keff": 3.1393058113094145e-11
+      },
+      "relative_updates_new_norm": {
+        "flux": 5.958967579266054e-10,
+        "neutron_precursors": 3.3544208124052536e-11,
+        "heat_precursors": 1.1580974405537716e-13,
+        "temperature": 5.823722506847499e-12,
+        "keff": 3.1393058112108624e-11
+      },
+      "relative_updates_max_norm": {
+        "flux": 5.958967575812181e-10,
+        "neutron_precursors": 3.354420812300563e-11,
+        "heat_precursors": 1.1580974405537716e-13,
+        "temperature": 5.8237225068457936e-12,
+        "keff": 3.1393058112108624e-11
+      }
+    },
+    {
+      "iteration": 6,
+      "keff": 1.0632134928881827,
+      "relative_updates_old_norm": {
+        "flux": 1.0619246292052157e-11,
+        "neutron_precursors": 2.7597933940779404e-12,
+        "heat_precursors": 5.785337954471333e-15,
+        "temperature": 1.654483045606248e-13,
+        "keff": 2.724146980849692e-12
+      },
+      "relative_updates_new_norm": {
+        "flux": 1.0619246292086595e-11,
+        "neutron_precursors": 2.7597933940855017e-12,
+        "heat_precursors": 5.7853379544713526e-15,
+        "temperature": 1.6544830456061247e-13,
+        "keff": 2.724146980842271e-12
+      },
+      "relative_updates_max_norm": {
+        "flux": 1.0619246292052157e-11,
+        "neutron_precursors": 2.7597933940779404e-12,
+        "heat_precursors": 5.785337954471333e-15,
+        "temperature": 1.6544830456061247e-13,
+        "keff": 2.724146980842271e-12
+      }
+    },
+    {
+      "iteration": 7,
+      "keff": 1.0632134928889905,
+      "relative_updates_old_norm": {
+        "flux": 8.727954791855197e-12,
+        "neutron_precursors": 7.987345861714453e-13,
+        "heat_precursors": 1.3035922926241085e-14,
+        "temperature": 1.2173277155556989e-13,
+        "keff": 7.597705240956901e-13
+      },
+      "relative_updates_new_norm": {
+        "flux": 8.72795479186452e-12,
+        "neutron_precursors": 7.987345861720578e-13,
+        "heat_precursors": 1.3035922926240916e-14,
+        "temperature": 1.2173277155557716e-13,
+        "keff": 7.597705240951129e-13
+      },
+      "relative_updates_max_norm": {
+        "flux": 8.727954791855197e-12,
+        "neutron_precursors": 7.987345861714453e-13,
+        "heat_precursors": 1.3035922926240916e-14,
+        "temperature": 1.2173277155556989e-13,
+        "keff": 7.597705240951129e-13
+      }
+    },
+    {
+      "iteration": 8,
+      "keff": 1.063213492893266,
+      "relative_updates_old_norm": {
+        "flux": 2.7141184005802234e-11,
+        "neutron_precursors": 4.166615905115602e-12,
+        "heat_precursors": 1.2762267788430455e-14,
+        "temperature": 6.120906183954176e-13,
+        "keff": 4.021270324752996e-12
+      },
+      "relative_updates_new_norm": {
+        "flux": 2.7141184005814603e-11,
+        "neutron_precursors": 4.1666159051324504e-12,
+        "heat_precursors": 1.2762267788430542e-14,
+        "temperature": 6.120906183956497e-13,
+        "keff": 4.021270324736825e-12
+      },
+      "relative_updates_max_norm": {
+        "flux": 2.7141184005802234e-11,
+        "neutron_precursors": 4.166615905115602e-12,
+        "heat_precursors": 1.2762267788430455e-14,
+        "temperature": 6.120906183954176e-13,
+        "keff": 4.021270324736825e-12
+      }
+    },
+    {
+      "iteration": 9,
+      "keff": 1.0632134928936994,
+      "relative_updates_old_norm": {
+        "flux": 3.7575097298139126e-11,
+        "neutron_precursors": 1.3985523985496522e-12,
+        "heat_precursors": 1.4794922808785616e-14,
+        "temperature": 7.967134433199647e-13,
+        "keff": 4.0766136971624423e-13
+      },
+      "relative_updates_new_norm": {
+        "flux": 3.757509729823417e-11,
+        "neutron_precursors": 1.3985523985502385e-12,
+        "heat_precursors": 1.4794922808785705e-14,
+        "temperature": 7.967134433195879e-13,
+        "keff": 4.076613697160781e-13
+      },
+      "relative_updates_max_norm": {
+        "flux": 3.7575097298139126e-11,
+        "neutron_precursors": 1.3985523985496522e-12,
+        "heat_precursors": 1.4794922808785616e-14,
+        "temperature": 7.967134433195879e-13,
+        "keff": 4.076613697160781e-13
+      }
+    },
+    {
+      "iteration": 10,
+      "keff": 1.0632134928886203,
+      "relative_updates_old_norm": {
+        "flux": 4.180514772136188e-11,
+        "neutron_precursors": 5.0123123239927664e-12,
+        "heat_precursors": 1.5440859215010504e-14,
+        "temperature": 7.858513594696131e-13,
+        "keff": 4.7770728334454765e-12
+      },
+      "relative_updates_new_norm": {
+        "flux": 4.1805147721222484e-11,
+        "neutron_precursors": 5.012312323968598e-12,
+        "heat_precursors": 1.5440859215010387e-14,
+        "temperature": 7.858513594699603e-13,
+        "keff": 4.777072833468297e-12
+      },
+      "relative_updates_max_norm": {
+        "flux": 4.1805147721222484e-11,
+        "neutron_precursors": 5.012312323968598e-12,
+        "heat_precursors": 1.5440859215010387e-14,
+        "temperature": 7.858513594696131e-13,
+        "keff": 4.7770728334454765e-12
       }
     }
   ],
@@ -178,19 +386,62 @@
       2.9060320519984235e-08,
       1.9114881397730165e-08,
       2.0663036485142026e-09
+    ],
+    [
+      5.0,
+      1.0632134928852863,
+      1.0,
+      1.922020886538173e-08,
+      1.9887753287824575e-09
+    ],
+    [
+      6.0,
+      1.0632134928881827,
+      1.0619246292086595e-11,
+      1.9305535040264527e-08,
+      1.994494927285056e-09
+    ],
+    [
+      7.0,
+      1.0632134928889905,
+      1.0,
+      1.9282363947805125e-08,
+      2.0010502316976627e-09
+    ],
+    [
+      8.0,
+      1.063213492893266,
+      2.7141184005814603e-11,
+      1.906277053947609e-08,
+      1.9763440621722546e-09
+    ],
+    [
+      9.0,
+      1.0632134928936994,
+      1.0,
+      1.922633483445232e-08,
+      2.01971586120211e-09
+    ],
+    [
+      10.0,
+      1.0632134928886203,
+      4.1805147721222484e-11,
+      1.9132399617407183e-08,
+      2.016264731382685e-09
     ]
   ],
-  "final_keff": 1.0632134928519088,
-  "final_rho": 0.05945512662969332,
-  "final_residual_norm": 1.9114881397730165e-08,
+  "final_keff": 1.0632134928886203,
+  "final_rho": 0.05945512666216923,
+  "final_residual_norm": 1.9132399617407183e-08,
   "final_power_balance": {
-    "deposited_power_W": 3000000001.7432265,
-    "fission_power_W": 2999999999.503141,
-    "removed_power_W": 3000000000.074129,
-    "relative_error": 5.563657029092959e-10
+    "deposited_power_W": 3000000000.0006094,
+    "fission_power_W": 2999999997.6818447,
+    "removed_power_W": 3000000000.07413,
+    "relative_error": 2.4506880436087638e-11
   },
   "reference_checks": {
-    "raw_history_matches_archived_initial_call_exactly": true,
+    "raw_history_matches_archived_nominal_exactly": true,
+    "final_state_matches_accepted_nominal_exactly": true,
     "raw_history_max_absolute_differences": {
       "iteration": 0.0,
       "keff": 0.0,
@@ -199,13 +450,13 @@
       "eigen_residual": 0.0
     },
     "relative_fields_vs_accepted_nominal": {
-      "flux": 5.998743126216332e-10,
-      "neutron_precursors": 3.6463002425910583e-11,
-      "heat_precursors": 1.1516855936805906e-13,
-      "temperature": 5.812585097087829e-12
+      "flux": 0.0,
+      "neutron_precursors": 0.0,
+      "heat_precursors": 0.0,
+      "temperature": 0.0
     },
-    "absolute_rho_difference_vs_accepted_nominal": 3.247591084942769e-11,
-    "absolute_keff_difference_vs_accepted_nominal": 3.6711522710675126e-11
+    "absolute_rho_difference_vs_accepted_nominal": 0.0,
+    "absolute_keff_difference_vs_accepted_nominal": 0.0
   },
   "protected_reference_files_sha256": {
     "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/data/direct.json": "5c4190abee12c50c4324e086ee59cbb5ff8fb8107f9f8b1ab8d173c99327a359",
