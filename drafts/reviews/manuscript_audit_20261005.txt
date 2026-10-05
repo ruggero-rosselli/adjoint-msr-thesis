@@ -1,0 +1,138 @@
+MANUSCRIPT CONSISTENCY AUDIT — 5 OCTOBER 2026
+
+Scope
+
+Reviewed the active manuscript, its included appendices, and both cover
+abstracts: 71 TeX source files. The main focus was the corrected 1D results,
+their discussion in Chapters 4 and 6, the introduction and general conclusion,
+and consistency of notation and mathematical LaTeX. Dormant drafts and the
+commented-out spatial-neutronics appendix are outside the compiled manuscript.
+This was a manuscript audit, not a new solver run or a complete independent
+proof audit of every derivation.
+
+1. Corrected 1D results and their interpretation
+
+The discussion consistently uses the archived 60,000-cell upwind calculation.
+The two relevant parameter-scaled reactivity sensitivities are:
+
+  Parameter     Adjoint [pcm]       Centred FD [pcm]    Relative difference [%]
+  alpha_T       -11.2668421482       -11.2670204222      0.00158226357
+  ell_core       6738.91605661        6738.91475622      0.0000192967214
+
+Relative differences here use the FD value as the denominator, as in the
+Chapter 4 tables. The text rounds these to 0.0016% and 1.9e-5%, respectively.
+They are approximate differences, not strict upper bounds at those rounded
+values. The pcm values are sensitivities multiplied by the nominal parameter,
+not the unscaled derivatives.
+
+Chapter 4 identifies the weak-form diffusion contribution to the thermal
+adjoint and the one-sided interface contribution to the core-length
+sensitivity. Chapter 6 now explicitly relates its diffusion-gradient product
+to the loop expression and reports the corrected loop agreement. The
+introduction identifies temperature feedback and the moving material
+interface among the derivative checks. The general conclusion gives the two
+corrected relative differences.
+
+No active passage attributes these 1D discrepancies to an accumulation or sum
+of small errors. A separate speculative sentence in the direct cavity
+benchmark discussion was also replaced by a factual comparison of the coupled
+profiles; it concerned differences between codes, not adjoint versus FD.
+
+All fifteen tabulated loop sensitivities were checked by reconstructing
+centred differences from the saved positive and negative response values.
+The six global and six delayed-neutron comparisons are below 0.003%. The
+three decay-heat comparisons use the documented 5% perturbation and remain
+below 0.016%; changing that step to 1% changes each FD estimate by less than
+0.07%. The extra precursor-diffusivity comparison in the archive is not one
+of the fifteen reported table entries. Numerical archives, tables and figures
+were not changed in this audit.
+
+2. Notation and interpretation
+
+The two thermal coefficients retain different symbols deliberately:
+
+  alpha_T: the loop's effective nuclear-data temperature-feedback coefficient.
+  alpha_V: the cavity's volumetric expansion coefficient, used for both
+           density-dependent nuclear data and buoyancy.
+
+Their equal nominal values do not make their roles identical. This distinction
+is now stated in Chapter 4, Chapter 6 and the notation section. No lowercase
+alpha_v or alpha_t variant was found in the active manuscript.
+
+The notation section also clarifies mass density rho versus reactivity
+varrho, unreduced J versus reduced responses, and the meaning of the loop's
+scaled sensitivity S_alpha. Context-dependent uses of nu and k are identified.
+The cavity scalar table explicitly states that its reactivities are
+dimensionless; the sensitivity figures use pcm as stated locally.
+
+Two occurrences of U* for the adjoint precursor operator in Chapter 6 were
+corrected to B*. The 1D sensitivity appendix now differentiates the reduced
+response tilde{j}, matching the main sensitivity definition. The Chapter 3
+partial-derivative operators now have the correct direction spaces A and V,
+respectively. The cavity's power and expansion-coefficient scaled
+sensitivities are described as nearly equal at the reference state, rather
+than exactly equal. Its operator-data discrepancy is consistently 0.0582%;
+this bound is not claimed for all 103 sensitivities.
+
+3. LaTeX and presentation
+
+Standardised ordinary mathematical parentheses with \pqty and used the
+existing \keff, \Lagr, \grad, \transp and \Id commands where appropriate.
+Code listings, prose punctuation and half-open interval notation were kept
+intact. Indexed k_{eff,alpha} forms remain explicit to avoid double
+subscripts. The SUPG advection-diffusion operator remains \mathcal{L}; it is
+not the Lagrangian and should not use the semantic \Lagr command.
+
+The active sources contain no $$ displays, eqnarray environments, unresolved
+label targets, duplicate labels or TODO/FIXME/TBD/XXX placeholders. Existing
+equation/align environments are retained. A manual chapter reference was
+converted to \cref and a bare percentage to \SI. Link borders remain disabled
+by hidelinks. The notation-table column widths now account for inter-column
+spacing, removing its overfull boxes.
+
+The main PDF compiles without unresolved references or citations. Three
+pre-existing overfull boxes remain: the long 1D Lagrangian, a sentence
+introducing its temperature derivative, and a bibliography title. They were
+not introduced by this audit. The French summary compiles without overfull
+boxes. Selected rendered pages were checked, including the notation section
+and the beginning, middle and end of the summary.
+
+4. Extended French summary
+
+The new standalone resume-francais.tex includes
+frontmatter/resume_francais.tex. It has 4,561 body words according to
+texcount -inc resume-francais.tex, excluding headings and mathematical
+expressions, and produces a 10-page PDF. Its nine sections cover the physical
+motivation, prior-work positioning, mathematical formulation, loop model and
+results, spatial model, direct benchmark, coupled adjoint results, and limits
+and perspectives. It is separate from main.tex for review.
+
+Build with:
+  make pdf ROOT_TEX=resume-francais.tex
+
+5. Review and preservation
+
+The audit started from commit 47a75e8 on review/jeong-positioning-20261005.
+The source changes are grouped in commits:
+  0a80236 — corrected-result discussion and scientific notation.
+  4f96dd6 — mathematical LaTeX consistency and notation guide.
+  5b6696a — extended French summary and build instructions.
+
+The user's pre-existing edits to the spatial-neutronics appendix, conclusion
+and loop-figure width are preserved and excluded from these commits. The
+normal main.pdf includes the current working manuscript. Review diffs are
+built from a clean detached checkout to isolate the committed changes.
+
+Canonical review commands:
+  make pdf
+  make latexdiff BASE=47a75e8   (this audit)
+  make latexdiff BASE=1287525   (cumulative manuscript review)
+
+All four PDF builds completed successfully. The manuscript and audit diff
+have 182 pages, the cumulative diff has 184 pages, and the French summary has
+10 pages. Their final logs contain no unresolved references or citations.
+The diffs are available at the repository root as main-diff47a75e8.pdf and
+main-diff1287525.pdf. Final checks completed early on 6 October.
+
+Detailed static checks, response-pair verification, build logs and snapshots
+of the preserved user edits are under build/manuscript-audit-20261005/.
