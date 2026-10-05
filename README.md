@@ -34,6 +34,16 @@ make pdf
 
 The final document is written to `main.pdf`; auxiliary files remain under `build/latex/`. Both cover PDFs are rebuilt first through the same driver, so the manuscript uses the current cover sources.
 
+### Extended French summary
+
+The extended French summary is kept separate from the manuscript for review. Its text is in `frontmatter/resume_francais.tex`; the standalone entry point is `resume-francais.tex`.
+
+```bash
+make pdf ROOT_TEX=resume-francais.tex
+```
+
+This produces `resume-francais.pdf`, with auxiliary files under `build/latex/`. To count the prose separately from headings and mathematical expressions, run `texcount -inc resume-francais.tex`.
+
 ### Covers
 
 The IP Paris cover sources are `frontmatter/covers/front.tex` and `frontmatter/covers/back.tex`. Shared thesis and defense information lives in `metadata.tex`, and the bilingual abstracts in `abstracts/fr.tex` and `abstracts/en.tex`. The NNT and jury presidency remain to be confirmed. The institutional cover layout and fonts are retained independently of the manuscript's typography.
