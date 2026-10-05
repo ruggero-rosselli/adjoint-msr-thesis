@@ -23,6 +23,8 @@ def write_table(filename, label, caption, parameters, comparisons):
         r"  \centering",
         rf"  \caption{{{caption}}}",
         rf"  \label{{{label}}}",
+        r"  \small",
+        r"  \setlength{\tabcolsep}{3pt}",
         r"  \begin{tabular}{l",
         r"      *{2}{S[round-mode=figures, round-precision=7]}",
         r"      *{2}{S[round-mode=figures, round-precision=2, scientific-notation=true]}}",

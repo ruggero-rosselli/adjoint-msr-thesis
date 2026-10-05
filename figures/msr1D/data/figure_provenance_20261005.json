@@ -1,0 +1,171 @@
+{
+  "run": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005",
+  "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
+  "run_git_commit": "cf54c794945dd5cc2bdd797c28062d2819364e99",
+  "wrapper_sha256": "46a9def756f5f0711afff62452529f9dc0b7eb030a19554946155be7302dfba7",
+  "helper_sha256": "91950f4c1876bfe1e8114ed7e8bbe83db48a5c2d70be66e06c06a856ffe29b88",
+  "python": "3.14.7 (main, Aug  9 2026, 16:36:36) [GCC 11.4.0]",
+  "numpy": "2.5.3",
+  "matplotlib": "3.11.1",
+  "inputs": {
+    "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/data/direct.json": "5c4190abee12c50c4324e086ee59cbb5ff8fb8107f9f8b1ab8d173c99327a359",
+    "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/data/direct.npz": "829e330ad19aa21cd6f46a92ec5134052f41599beca250061f0182de5784e048",
+    "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/data/adjoint.json": "9aca667c80b6f6020f634764cb5dde993b53eb02dd4a316cb8ca522c76c8bdcd",
+    "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/data/adjoint.npz": "a3cc64335f588535e65444ac035269aeec40c2715e2e1a2a611e921947501bdd"
+  },
+  "cells": 60000,
+  "scheme": "upwind",
+  "keff": 1.0632134928886203,
+  "fission_pairing": -0.9999999999999994,
+  "deposited_power_W": 3000000000.00061,
+  "normalization": "Dimensionless reactivity objective, line-integrated residuals, f(phi,phi*)=-1. No area rescaling of saved adjoints.",
+  "adjoint_mapping": "d*=stored_h*+saved_P*; T*,phi*,c* unchanged. d* is the manuscript fission-power-constraint multiplier.",
+  "adjoint_units": {
+    "phi_star_and_c_star": "cm^2 s",
+    "T_star_d_star_P_star": "cm^2/W"
+  },
+  "direct_convergence": {
+    "phase_starts_zero_based": [
+      0,
+      4,
+      6,
+      8
+    ],
+    "phase_iterations": [
+      4,
+      2,
+      2,
+      2
+    ],
+    "field_trace": "Maximum relative change of the four saved field blocks; artificial first-row=1 markers omitted in every phase.",
+    "keff_trace": "Absolute change divided by the previous recorded keff; undefined first value omitted.",
+    "residual_trace": "Recorded equation residual; all iterations retained.",
+    "warm_start_labels": "W1, W2, W3, ...; dashed boundaries separate raw solver calls.",
+    "raw_residual_tolerance": 1e-07,
+    "strict_acceptance": {
+      "accepted": true,
+      "consecutive_calls_required": 2,
+      "field_tolerance": 1e-10,
+      "rho_tolerance": 1e-11,
+      "max_warm_calls": 8,
+      "warm_calls_used": 3,
+      "power_balance_tolerance": 1e-08,
+      "rho_jitter": 4.496847338941734e-12,
+      "rho_jitter_definition": "maximum absolute rho change in the final two accepted warm calls; empirical repeatability, not an error bound",
+      "last_two_checks": [
+        {
+          "call": 2,
+          "warm_start": true,
+          "wall_seconds": 14.836231732973829,
+          "iterations": 2,
+          "last_internal_field_change": 2.7141184005814603e-11,
+          "between_state_relative_field_changes": {
+            "flux": 3.238693520300369e-11,
+            "neutron_precursors": 4.957773776231454e-12,
+            "heat_precursors": 1.3449513448766956e-14,
+            "temperature": 7.179724232734775e-13
+          },
+          "abs_delta_rho": 4.496847338941734e-12,
+          "rho": 0.059455126666278946,
+          "keff": 1.063213492893266,
+          "raw_residual": 1.906277053947609e-08,
+          "power_balance_relative_error": 2.455650246701727e-11,
+          "strict_call_pass": true,
+          "consecutive_passes": 1,
+          "history_columns": [
+            "iteration",
+            "keff",
+            "relative_change",
+            "residual_norm",
+            "eigen_residual"
+          ],
+          "history": [
+            [
+              1.0,
+              1.0632134928889905,
+              1.0,
+              1.9282363947805125e-08,
+              2.0010502316976627e-09
+            ],
+            [
+              2.0,
+              1.063213492893266,
+              2.7141184005814603e-11,
+              1.906277053947609e-08,
+              1.9763440621722546e-09
+            ]
+          ]
+        },
+        {
+          "call": 3,
+          "warm_start": true,
+          "wall_seconds": 14.57569131499622,
+          "iterations": 2,
+          "last_internal_field_change": 4.1805147721222484e-11,
+          "between_state_relative_field_changes": {
+            "flux": 1.5135381759270236e-11,
+            "neutron_precursors": 4.4092619193878764e-12,
+            "heat_precursors": 3.727208006636346e-15,
+            "temperature": 1.258595489518718e-13
+          },
+          "abs_delta_rho": 4.109712570254942e-12,
+          "rho": 0.05945512666216923,
+          "keff": 1.0632134928886203,
+          "raw_residual": 1.9132399617407183e-08,
+          "power_balance_relative_error": 2.4506880436087638e-11,
+          "strict_call_pass": true,
+          "consecutive_passes": 2,
+          "history_columns": [
+            "iteration",
+            "keff",
+            "relative_change",
+            "residual_norm",
+            "eigen_residual"
+          ],
+          "history": [
+            [
+              1.0,
+              1.0632134928936994,
+              1.0,
+              1.922633483445232e-08,
+              2.01971586120211e-09
+            ],
+            [
+              2.0,
+              1.0632134928886203,
+              4.1805147721222484e-11,
+              1.9132399617407183e-08,
+              2.016264731382685e-09
+            ]
+          ]
+        }
+      ]
+    }
+  },
+  "adjoint_convergence": {
+    "iterations": 8,
+    "accepted_tolerance": 1e-10,
+    "retry": {
+      "initial_tolerance": 1e-12,
+      "retry_tolerance": 1e-10,
+      "initial_error": "Partitioned adjoint did not converge in 100 iterations; residual=6.627e-12, field change=0.000e+00, compatibility defect=8.729e-13",
+      "reported_metrics": {
+        "residual": 6.627e-12,
+        "field_change": 0.0,
+        "compatibility": 8.729e-13
+      }
+    },
+    "history": "Only the accepted solve; earlier rejected 100-iteration attempt is not plotted.",
+    "heat_change": "The saved heat_change column already measures the internal manuscript variable d*, before storage as h*=d*-P*."
+  },
+  "outputs": {
+    "msr1d_all_flux_groups.pdf": "26ecac0ff31643d828a218f553ce4cee7bfebe3d5a32aa219d084ee8c89f2f0d",
+    "msr1d_all_dnp_groups.pdf": "af3f1d46b9e6262da676c3ffe2c3a009727cc0f4f3b702c822cc8ead62a5fc6c",
+    "msr1d_coupled_power_temperature.pdf": "481d871714682b06b0ff33564b996296ef31f5240b5e6f88a03f09724ba30278",
+    "msr1d_coupled_residuals.pdf": "bb53825596ca87887331fbfa5bca2a77eecad39f3d275a6cfb357f96fe686387",
+    "msr1d_adjoint_results.pdf": "55ece4616d64c31651c69b2901f063fc85055093c509261ca5bf5d512530f830",
+    "msr1d_all_adjoint_flux_groups.pdf": "1b50b9eb130ff81fc7a48e6e76bd8b6bb54a80c3f8728eacafa502f4d5071784",
+    "msr1d_all_adjoint_dnp_groups.pdf": "cabe3606822bba57d9d590ce97af81047e29057e360b4c332c9dedbcf0724461",
+    "msr1d_adjoint_temp_dhps.pdf": "0844673f5ca191ddcf4b32f52e2edd47a1fc82f2f0bcec341859c827db471832"
+  }
+}
