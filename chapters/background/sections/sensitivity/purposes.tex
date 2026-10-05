@@ -34,8 +34,8 @@ For nonzero reference input and response, it relates a small fractional input ch
 Local sensitivities can also be used to propagate input uncertainties. A large derivative alone does not establish a large uncertainty contribution, since the size of the input uncertainty also matters. If uncertain inputs fluctuate near the reference point with covariance matrix $C_\alpha$, the linear approximation in \cref{eq:background-local-sensitivity} gives
 \begin{equation}\label{eq:background-linear-uncertainty}
     \operatorname{Var}\pqty{\mathcal{J}}
-    \simeq s^\top C_\alpha s,
-    \qquad s=\pqty{s_1,\ldots,s_n}^\top.
+    \simeq s^\transp C_\alpha s,
+    \qquad s=\pqty{s_1,\ldots,s_n}^\transp.
 \end{equation}
 Here $\operatorname{Var}\pqty{\mathcal{J}}$ is the response variance, and the diagonal and off-diagonal entries of $C_\alpha$ describe input variances and covariances, respectively. The approximation is useful when the response is sufficiently close to linear over the uncertain range.
 

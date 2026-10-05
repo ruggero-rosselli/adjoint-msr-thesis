@@ -18,7 +18,7 @@ The Sobolev space $H^1\pqty{\Omega}$ of functions with square-integrable first-o
 \end{equation}
 It is also a Hilbert space for the scalar product
 \begin{equation}
-    \sprod{u}{v}_{H^1\pqty{\Omega}} = \int_\Omega uv\dd{x} + \int_\Omega \nabla u\cdot\nabla v\dd{x}.
+    \sprod{u}{v}_{H^1\pqty{\Omega}} = \int_\Omega uv\dd{x} + \int_\Omega \grad u\cdot\grad v\dd{x}.
 \end{equation}
 
 Since functions in $H^1\pqty{\Omega}$ are not necessarily continuous, their values on the boundary $\partial\Omega$ are not defined pointwise in the classical sense. Nevertheless, for sufficiently regular functions, the boundary value is simply the restriction $v_{\mid\partial\Omega}$. The following theorem states that this restriction can be extended continuously to all functions in $H^1\pqty{\Omega}$.
@@ -73,20 +73,20 @@ Let us consider the Poisson problem as an example, which is a classical elliptic
 On the other hand, its \textit{weak} formulation is obtained by multiplying the strong equation by a test function and integrating by parts.
 Multiplying by $v\in H^1_0\pqty{\Omega}$ and using Green's formula gives
 \begin{equation}
-    \int_\Omega -\Delta u v\dd{x} = -\int_{\partial\Omega} \pdv{u}{n} v\dd{s} + \int_\Omega \nabla u\cdot\nabla v\dd{x},
+    \int_\Omega -\Delta u v\dd{x} = -\int_{\partial\Omega} \pdv{u}{n} v\dd{s} + \int_\Omega \grad u\cdot\grad v\dd{x},
 \end{equation}
 where $\pdv{u}{n}$ is the normal derivative of $u$ on the boundary. However, since $v=0$ on $\partial\Omega$, the boundary term vanishes, and doing the same for the \ac{RHS} of \cref{eq:generic_poisson_strong} gives
 \begin{equation}
-    \int_\Omega \nabla u\cdot\nabla v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
+    \int_\Omega \grad u\cdot\grad v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
 \end{equation}
 Thus, this gives us the variational formulation of \cref{eq:generic_poisson_strong}:
 \begin{problem}[Variational formulation of the Poisson problem]
 Find $u\in H^1_0\pqty{\Omega}$ such that
 \begin{equation}
-    \int_\Omega \nabla u\cdot\nabla v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
+    \int_\Omega \grad u\cdot\grad v\dd{x} = \int_\Omega fv\dd{x} \quad \forall v\in H^1_0\pqty{\Omega}.
 \end{equation}
 \begin{equation}
-    a\pqty{u,v} = \int_\Omega \nabla u\cdot\nabla v\dd{x},
+    a\pqty{u,v} = \int_\Omega \grad u\cdot\grad v\dd{x},
     \qquad L\pqty{v} = \int_\Omega fv\dd{x}.
 \end{equation}
 \end{problem}

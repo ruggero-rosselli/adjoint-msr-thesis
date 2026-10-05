@@ -2,7 +2,7 @@
 
 We take the stationary Stokes limit described in \cref{subsec:background-conservation-laws}, with no body force, and use a dimensionless form with unit viscous coefficient. In a lid-driven square cavity, the state equations are
 \begin{align}
-    -\Delta{u} + \nabla{p} & = 0 \quad \text{in } \Omega, \label{eq:stokes1} \\
+    -\Delta{u} + \grad{p} & = 0 \quad \text{in } \Omega, \label{eq:stokes1} \\
     -\div\pqty{u}          & = 0 \quad \text{in } \Omega, \label{eq:stokes2}
 \end{align}
 where $\Omega = \bqty{0, 1} \times \bqty{0, 1}$ is the unit square, $u = \pqty{u_x, u_y}$ is the velocity field and $p$ is the pressure.
@@ -28,7 +28,7 @@ We fix the pressure reference by imposing
 \end{equation}
 
 \begin{remark}
-    The sign preceding $\div\pqty{u}$ in \cref{eq:stokes2} is a matter of convention. However, using a sign opposite to that of $\nabla p$ in \cref{eq:stokes1} makes the Stokes operator self-adjoint, which is a convenient property.
+    The sign preceding $\div\pqty{u}$ in \cref{eq:stokes2} is a matter of convention. However, using a sign opposite to that of $\grad p$ in \cref{eq:stokes1} makes the Stokes operator self-adjoint, which is a convenient property.
 \end{remark}
 
 Let us now introduce a functional
@@ -50,7 +50,7 @@ Then, with a change of variable
 \end{equation}
 we can rewrite \cref{eq:stokes1,eq:stokes2} as
 \begin{align}
-    -\Delta{\tilde{u}} + \nabla{p} & = \Delta{\tilde{u}_D} \quad \text{in } \Omega, \label{eq:stokes3}    \\
+    -\Delta{\tilde{u}} + \grad{p} & = \Delta{\tilde{u}_D} \quad \text{in } \Omega, \label{eq:stokes3}    \\
     -\div\pqty{\tilde{u}}          & = \div\pqty{\tilde{u}_D} \quad \text{in } \Omega, \label{eq:stokes4}
 \end{align}
 with a simpler, homogeneous Dirichlet boundary condition on the new, lifted velocity variable
@@ -60,15 +60,15 @@ with a simpler, homogeneous Dirichlet boundary condition on the new, lifted velo
 
 Multiplying \cref{eq:stokes3} by a test function $u'$ and integrating by parts, we have
 \begin{equation}
-    \int_{\Omega} \pqty{-\Delta{\tilde{u}} + \nabla{p}} \cdot u' \dd{x}
+    \int_{\Omega} \pqty{-\Delta{\tilde{u}} + \grad{p}} \cdot u' \dd{x}
     =
     \underbrace{\int_{\partial\Omega} \pqty{-\pdv{\tilde{u}}{n} + p\,n} \cdot u' \dd{s}}_{=0 \text{ if } u'=0 \text{ on } \partial\Omega}
-    + \int_{\Omega} \nabla{\tilde{u}} : \nabla{u'} \dd{x}
+    + \int_{\Omega} \grad{\tilde{u}} : \grad{u'} \dd{x}
     - \int_{\Omega} p \div\pqty{u'} \dd{x},
 \end{equation}
 where
 \begin{equation}
-    \nabla{u} : \nabla{v}
+    \grad{u} : \grad{v}
     =
     \sum_{i,j} \partial_i u_j \partial_i v_j
 \end{equation}
@@ -77,7 +77,7 @@ Similarly,
 \begin{equation}
     \int_{\Omega} \Delta{\tilde{u}_D}\cdot u' \dd{x}
     =
-    -\int_{\Omega} \nabla{\tilde{u}_D}:\nabla{u'} \dd{x}
+    -\int_{\Omega} \grad{\tilde{u}_D}:\grad{u'} \dd{x}
 \end{equation}
 for $u'=0$ on $\partial\Omega$.
 In the same fashion, multiplying \cref{eq:stokes4} by a test function $p'$ and integrating, we may finally write the weak form of the Stokes problem as follows.
@@ -85,10 +85,10 @@ In the same fashion, multiplying \cref{eq:stokes4} by a test function $p'$ and i
 \begin{problem}[Lifted Stokes problem]\label{prob:stokes_lifted}
 Find $\pqty{\tilde{u}, p} \in V \times Q$ such that, for all $\pqty{u', p'} \in V \times Q$,
 \begin{align}
-    \int_{\Omega} \nabla{\tilde{u}} : \nabla{u'} \dd{x}
+    \int_{\Omega} \grad{\tilde{u}} : \grad{u'} \dd{x}
     - \int_{\Omega} p \div\pqty{u'} \dd{x}
      & =
-    -\int_{\Omega} \nabla{\tilde{u}_D} : \nabla{u'} \dd{x}, \label{eq:stokes_variational1} \\
+    -\int_{\Omega} \grad{\tilde{u}_D} : \grad{u'} \dd{x}, \label{eq:stokes_variational1} \\
     -\int_{\Omega} \div\pqty{\tilde{u}} p' \dd{x}
      & =
     \int_{\Omega} \div\pqty{\tilde{u}_D} p' \dd{x}, \label{eq:stokes_variational2}
@@ -108,9 +108,9 @@ Considering $u_D$ as an optimisation variable, we write a Lagrangian functional 
     \begin{aligned}
         \Lagr\pqty{u_D, \tilde{u}, p, v, q}
          & =
-        \int_{\Omega} \nabla{\tilde{u}} : \nabla{v} \dd{x}
+        \int_{\Omega} \grad{\tilde{u}} : \grad{v} \dd{x}
         - \int_{\Omega} p \div\pqty{v} \dd{x}
-        + \int_{\Omega} \nabla{\tilde{u}_D} : \nabla{v} \dd{x} \\
+        + \int_{\Omega} \grad{\tilde{u}_D} : \grad{v} \dd{x} \\
          & \quad
         - \int_{\Omega} \div\pqty{\tilde{u}} q \dd{x}
         - \int_{\Omega} \div\pqty{\tilde{u}_D} q \dd{x}
@@ -121,7 +121,7 @@ As usual, taking the partial derivatives with respect to the adjoint variables $
 \begin{align}
     \sprod{\pdv{\Lagr}{\tilde{u}}}{\delta u}
      & =
-    \int_{\Omega} \nabla{\delta u} : \nabla{v} \dd{x}
+    \int_{\Omega} \grad{\delta u} : \grad{v} \dd{x}
     - \int_{\Omega} \div\pqty{\delta u} q \dd{x}
     + \int_{\Omega} \pdv{j}{u} \cdot \delta u \dd{x}, \label{eq:stokes_adjoint_derivative_u} \\
     \sprod{\pdv{\Lagr}{p}}{\delta p}
@@ -134,7 +134,7 @@ Setting these to zero, we find the variational formulation of the adjoint proble
 \begin{definition}[Adjoint Stokes problem]\label{prob:stokes_adjoint_lifted}
     Find $\pqty{v, q} \in V \times Q$ such that, for all $\pqty{\delta u, \delta p} \in V \times Q$,
     \begin{align}
-        \int_{\Omega} \nabla{v} : \nabla{\delta u} \dd{x}
+        \int_{\Omega} \grad{v} : \grad{\delta u} \dd{x}
         - \int_{\Omega} q \div\pqty{\delta u} \dd{x}
          & =
         -\int_{\Omega} \pdv{j}{u} \cdot \delta u \dd{x}, \label{eq:stokes_adjoint1} \\
@@ -163,7 +163,7 @@ Hence, for a function $g\in L^2\pqty{\Omega}$, we introduce its projection onto 
 where $\abs{\Omega}=\int_\Omega 1\dd{x}$ is the measure of $\Omega$.
 We apply the projection $\Pi_0\pqty{\pdv{j}{p}}$ to correct \cref{eq:stokes_adjoint_strong2_wrong} and obtain the strong form
 \begin{align}
-    -\Delta{v} + \nabla{q} & = -\pdv{j}{u} \quad \text{in } \Omega, \label{eq:stokes_adjoint_strong1}             \\
+    -\Delta{v} + \grad{q} & = -\pdv{j}{u} \quad \text{in } \Omega, \label{eq:stokes_adjoint_strong1}             \\
     -\div\pqty{v}          & = -\Pi_0\pqty{\pdv{j}{p}} \quad \text{in } \Omega, \label{eq:stokes_adjoint_strong2} \\
     v                      & = 0 \quad \text{on } \partial\Omega.
 \end{align}
@@ -206,7 +206,7 @@ We now wish to calculate $\mathcal{J}'\pqty{u_D}$. We have
 \begin{equation}\label{eq:stokes_gradient_lifted_raw}
     \sprod{\pdv{\Lagr}{u_D}}{\delta u_D}
     =
-    \int_{\Omega} \nabla{\delta \tilde{u}_D} : \nabla{v} \dd{x}
+    \int_{\Omega} \grad{\delta \tilde{u}_D} : \grad{v} \dd{x}
     - \int_{\Omega} q \div\pqty{\delta \tilde{u}_D} \dd{x}
     + \int_{\Omega} \pdv{j}{u}\cdot \delta \tilde{u}_D \dd{x},
 \end{equation}
@@ -216,20 +216,20 @@ where
 \end{equation}
 The extension $\delta\tilde{u}_D$ is determined by its boundary trace, but is otherwise arbitrary inside $\Omega$. Therefore, in \cref{eq:stokes_gradient_lifted_raw} we expect only boundary contributions to remain. Indeed, assuming additionally that the adjoint variables are regular enough for the following integrations by parts, one obtains
 \begin{align}
-    \int_{\Omega} \nabla{\delta\tilde{u}_D} : \nabla{v} \dd{x}
+    \int_{\Omega} \grad{\delta\tilde{u}_D} : \grad{v} \dd{x}
      & =
     \int_{\partial\Omega} \delta\tilde{u}_D \cdot \pdv{v}{n} \dd{s}
     - \int_{\Omega} \delta\tilde{u}_D \cdot \Delta v \dd{x}, \\
     -\int_{\Omega} q \div\pqty{\delta\tilde{u}_D} \dd{x}
      & =
     -\int_{\partial\Omega} q\,\delta\tilde{u}_D \cdot n \dd{s}
-    + \int_{\Omega} \delta\tilde{u}_D \cdot \nabla q \dd{x}.
+    + \int_{\Omega} \delta\tilde{u}_D \cdot \grad q \dd{x}.
 \end{align}
 Substituting back into \cref{eq:stokes_gradient_lifted_raw}, we obtain
 \begin{equation}
     \sprod{\pdv{\Lagr}{u_D}}{\delta u_D}
     =
-    \int_{\Omega} \delta\tilde{u}_D \cdot \underbrace{\pqty{-\Delta v + \nabla q + \pdv{j}{u}}}_{=0 \text{ by } \cref{eq:stokes_adjoint_strong1}} \dd{x}
+    \int_{\Omega} \delta\tilde{u}_D \cdot \underbrace{\pqty{-\Delta v + \grad q + \pdv{j}{u}}}_{=0 \text{ by } \cref{eq:stokes_adjoint_strong1}} \dd{x}
     +
     \int_{\partial\Omega} \delta\tilde{u}_D\cdot \pqty{\pdv{v}{n} - q n} \dd{s}.
 \end{equation}
@@ -262,7 +262,7 @@ It is not necessary here to recall the precise construction of the spaces $H^{1/
 \begin{problem}[Boundary-multiplier Stokes problem]\label{prob:stokes_boundary_lm}
 Find $\pqty{u,p,\tau}\in W\times Q\times\Lambda$ such that, for all $\pqty{u',p',\mu}\in W\times Q\times\Lambda$,
 \begin{align}
-    \int_{\Omega} \nabla u : \nabla u' \dd{x}
+    \int_{\Omega} \grad u : \grad u' \dd{x}
     - \int_{\Omega} p \div\pqty{u'} \dd{x}
     + \int_{\partial\Omega} \tau\cdot u' \dd{s}
      & = 0, \label{eq:stokes_boundary_lm1} \\
@@ -280,7 +280,7 @@ The corresponding Lagrangian is
     \begin{aligned}
         \Lagr\pqty{u_D,u,p,\tau,v,q,\lambda}
          & =
-        \int_{\Omega} \nabla u : \nabla v \dd{x}
+        \int_{\Omega} \grad u : \grad v \dd{x}
         - \int_{\Omega} p \div\pqty{v} \dd{x}
         + \int_{\partial\Omega} \tau\cdot v \dd{s} \\
          & \quad
@@ -299,7 +299,7 @@ Taking the derivatives with respect to the state variables $u$ and $p$ gives
 \begin{align}
     \pdv{\Lagr}{u}\pqty{\delta u}
      & =
-    \int_{\Omega} \nabla{\delta u} : \nabla v \dd{x}
+    \int_{\Omega} \grad{\delta u} : \grad v \dd{x}
     - \int_{\Omega} \div\pqty{\delta u} q \dd{x}
     + \int_{\partial\Omega} \delta u\cdot\lambda \dd{s}
     + \int_{\Omega} \pdv{j}{u}\cdot\delta u \dd{x}, \label{eq:stokes_boundary_lm_derivative_u} \\
@@ -310,7 +310,7 @@ Taking the derivatives with respect to the state variables $u$ and $p$ gives
 \end{align}
 For variations $\delta u\in H^1_0\pqty{\Omega}^2$, the boundary term in \cref{eq:stokes_boundary_lm_derivative_u} vanishes and we recover the adjoint equation
 \begin{equation}
-    \int_{\Omega} \nabla{\delta u} : \nabla v \dd{x}
+    \int_{\Omega} \grad{\delta u} : \grad v \dd{x}
     - \int_{\Omega} \div\pqty{\delta u} q \dd{x}
     + \int_{\Omega} \pdv{j}{u}\cdot\delta u \dd{x}
     = 0 \quad \forall \delta u\in H^1_0\pqty{\Omega}^2.
@@ -325,12 +325,12 @@ This is the same weak adjoint problem as in \cref{prob:stokes_adjoint_lifted}. W
 
 To identify the boundary multiplier $\lambda$, we now use general variations $\delta u\in W$. Integrating by parts in \cref{eq:stokes_boundary_lm_derivative_u}, we obtain
 \begin{equation}
-    0 = \int_{\Omega} \delta u\cdot \pqty{-\Delta v + \nabla q + \pdv{j}{u}} \dd{x}
+    0 = \int_{\Omega} \delta u\cdot \pqty{-\Delta v + \grad q + \pdv{j}{u}} \dd{x}
     + \int_{\partial\Omega} \delta u\cdot \pqty{\pdv{v}{n} - qn + \lambda} \dd{s}.
 \end{equation}
 The volume term gives the adjoint momentum equation
 \begin{equation}
-    -\Delta v + \nabla q = -\pdv{j}{u} \quad \text{in } \Omega,
+    -\Delta v + \grad q = -\pdv{j}{u} \quad \text{in } \Omega,
 \end{equation}
 while the boundary term determines the boundary multiplier:
 \begin{equation}\label{eq:stokes_boundary_lm_lambda}

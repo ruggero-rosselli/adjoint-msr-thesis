@@ -3,39 +3,39 @@
 We now specialise the balances of \cref{sec:background-reactor-physics} to an incompressible core flow on a domain $\Omega\subset\mathbb{R}^d$, with $d=2$ or $3$. In contrast to the periodic loop of \cref{chap:msr1D}, the velocity is an unknown obtained from the momentum balance. We retain \ac{DNP} transport and density feedback, while taking all fission energy to be deposited locally. The equations below collect the state problem used by the FreeFEM solver; the cavity geometry, boundary conditions and material data are specified in \cref{sec:cnrs-benchmark}.
 
 \subsection{Neutronics and feedback assumptions}
-We use the multigroup diffusion and precursor operators of \cref{eq:background-neutron-operators}, with $\phi=(\phi_g)_{g=1,\ldots,G}$ the neutron fluxes and $c=(c_i)_{i=1,\ldots,N}$ the \ac{DNP} concentrations. The stationary equations are
+We use the multigroup diffusion and precursor operators of \cref{eq:background-neutron-operators}, with $\phi=\pqty{\phi_g}_{g=1,\ldots,G}$ the neutron fluxes and $c=\pqty{c_i}_{i=1,\ldots,N}$ the \ac{DNP} concentrations. The stationary equations are
 \begin{align}
-    (L-H)\phi-S_dc&=\frac{1}{\keff}F_p\phi,
+    \pqty{L-H}\phi-S_dc&=\frac{1}{\keff}F_p\phi,
     \label{eq:freefem-neutron-diffusion}\\
     Bc&=\frac{1}{\keff}F_d\phi.
     \label{eq:freefem-dnp-balance}
 \end{align}
-Here $L-H$ contains neutron leakage, absorption and scattering transfers, $S_dc$ is the delayed neutron source, $B$ describes precursor transport and decay, and $F_p$ and $F_d$ give prompt neutron and precursor production. As in Chapter~\ref{ch:background}, $D$ is the common effective precursor diffusivity and $D^g$ is the neutron diffusion coefficient for energy group $g$.
+Here $L-H$ contains neutron leakage, absorption and scattering transfers, $S_dc$ is the delayed neutron source, $B$ describes precursor transport and decay, and $F_p$ and $F_d$ give prompt neutron and precursor production. As in \cref{ch:background}, $D$ is the common effective precursor diffusivity and $D^g$ is the neutron diffusion coefficient for energy group $g$.
 
-Temperature feedback follows the density-only laws \cref{eq:background-linear-density,eq:background-density-cross-sections,eq:background-density-diffusion}, as prescribed by the benchmark \cite{Tiberga2020}. Thus, $\rho$ is the density at $T_\mathrm{ref}$, $\alpha_V$ is the volumetric expansion coefficient, and the nuclear data vary through the factor $1-\alpha_V(T-T_\mathrm{ref})$. No explicit Doppler dependence of the microscopic cross-sections is included.
+Temperature feedback follows the density-only laws \cref{eq:background-linear-density,eq:background-density-cross-sections,eq:background-density-diffusion}, as prescribed by the benchmark \cite{Tiberga2020}. Thus, $\rho$ is the density at $T_\mathrm{ref}$, $\alpha_V$ is the volumetric expansion coefficient, and the nuclear data vary through the factor $1-\alpha_V\pqty{T-T_\mathrm{ref}}$. No explicit Doppler dependence of the microscopic cross-sections is included.
 
 With the block operators of \cref{eq:background-coupled-neutron-operators}, the combined eigenproblem is
 \begin{equation}\label{eq:freefem-eig}
-    A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi,
-    \qquad \varphi=(\phi,c).
+    A\pqty{T,u}\varphi=\frac{1}{\keff}F\pqty{T}\varphi,
+    \qquad \varphi=\pqty{\phi,c}.
 \end{equation}
 We impose the fission power using \cref{eq:background-power-normalisation}:
 \begin{equation}\label{eq:power-normalisation}
-    \int_\Omega p_\mathrm{fis}(\phi)\dd{x}=P_\mathrm{fis},
+    \int_\Omega p_\mathrm{fis}\pqty{\phi}\dd{x}=P_\mathrm{fis},
 \end{equation}
-where $p_\mathrm{fis}(\phi)=\sum_{g=1}^{G}(\kappa\Sigma_f)^g\phi_g$ and $\kappa^g$ is the recoverable energy per fission. The imposed power $P_\mathrm{fis}$ is an input; $\keff$ is part of the coupled solution.
+where $p_\mathrm{fis}\pqty{\phi}=\sum_{g=1}^{G}\pqty{\kappa\Sigma_f}^g\phi_g$ and $\kappa^g$ is the recoverable energy per fission. The imposed power $P_\mathrm{fis}$ is an input; $\keff$ is part of the coupled solution.
 
 \subsection{Flow and temperature assumptions}
 For the velocity $u$ and pressure $p$, we retain the stationary Navier--Stokes equations \cref{eq:background-navier-stokes}, with the Newtonian stress \cref{eq:background-newtonian-stress} and constant dynamic viscosity $\mu$. The body force is the Boussinesq force \cref{eq:background-buoyancy}. We use the same reference density $\rho$, temperature $T_\mathrm{ref}$ and expansion coefficient $\alpha_V$ for buoyancy and nuclear feedback. Velocity or traction data complete the momentum balance; they are supplied for each configuration.
 
 The energy model takes $q_\mathrm{heat}=p_\mathrm{fis}$, omitting the separate \ac{DHP} inventories of the loop model. At steady state, \cref{eq:background-temperature-equation} reduces to
 \begin{equation}\label{eq:freefem-energy-balance}
-    -\div\pqty{k\grad T}+\rho c_p(u\cdot\grad)T=p_\mathrm{fis}-s
+    -\div\pqty{k\grad T}+\rho c_p\pqty{u\cdot\grad}T=p_\mathrm{fis}-s
     \quad\text{in }\Omega,
 \end{equation}
-with constant thermal conductivity $k$ and specific heat capacity $c_p$. We use the volumetric cooling model \cref{eq:background-volumetric-sink}, so that $s=\gamma(x)(T-T_\mathrm{HX})$, with prescribed coefficient $\gamma$ and exchanger temperature $T_\mathrm{HX}$.
+with constant thermal conductivity $k$ and specific heat capacity $c_p$. We use the volumetric cooling model \cref{eq:background-volumetric-sink}, so that $s=\gamma\pqty{x}\pqty{T-T_\mathrm{HX}}$, with prescribed coefficient $\gamma$ and exchanger temperature $T_\mathrm{HX}$.
 
-At prescribed power, the unknowns are therefore $(\keff,\phi,c,u,p,T)$. \Cref{fig:msr-core-coupling-hierarchy} summarises their coupling: temperature updates the nuclear data and buoyancy, velocity transports precursors and heat, and the neutron flux determines the heat source. The indicated relative strengths describe the configurations considered here and motivate the initialisation strategy in \cref{sec:freefem-solution-strategy}. The following section describes how the corresponding blocks are assembled and solved.
+At prescribed power, the unknowns are therefore $\pqty{\keff,\phi,c,u,p,T}$. \Cref{fig:msr-core-coupling-hierarchy} summarises their coupling: temperature updates the nuclear data and buoyancy, velocity transports precursors and heat, and the neutron flux determines the heat source. The indicated relative strengths describe the configurations considered here and motivate the initialisation strategy in \cref{sec:freefem-solution-strategy}. The following section describes how the corresponding blocks are assembled and solved.
 
 \begin{figure}[htbp]
     \centering

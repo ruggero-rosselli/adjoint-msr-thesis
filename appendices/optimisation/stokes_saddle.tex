@@ -5,13 +5,13 @@ In this appendix, we briefly show how the Stokes problem can be interpreted as a
 
 We consider the usual Stokes system with inhomogeneous Dirichlet boundary conditions:
 \begin{align}
-    -\Delta u + \nabla p & = 0 \quad \text{in } \Omega, \label{eq:app_stokes_strong1}           \\
+    -\Delta u + \grad p & = 0 \quad \text{in } \Omega, \label{eq:app_stokes_strong1}           \\
     -\div\pqty{u}        & = 0 \quad \text{in } \Omega, \label{eq:app_stokes_strong2}           \\
     u                    & = u_D \quad \text{on } \partial\Omega. \label{eq:app_stokes_strong3}
 \end{align}
 The viscous part of \cref{eq:app_stokes_strong1} is associated with the \textit{Dirichlet energy} (viscous energy dissipation), which is defined for $w\in H^1\pqty{\Omega}^2$ as
 \begin{equation}\label{eq:app_stokes_energy}
-    E\pqty{w} = \frac{1}{2} \int_\Omega \abs{\nabla w}^2 \dd{x},
+    E\pqty{w} = \frac{1}{2} \int_\Omega \abs{\grad w}^2 \dd{x},
 \end{equation}
 We then introduce an admissible set
 \begin{equation}\label{eq:app_stokes_admissible_set}
@@ -39,9 +39,9 @@ We define the function spaces for the primal variable (velocity) and the Lagrang
 \end{equation}
 and the Lagrangian
 \begin{equation}\label{eq:app_stokes_lagrangian}
-    \mathcal{L}\pqty{w,r,\theta}
+    \Lagr\pqty{w,r,\theta}
     =
-    \frac{1}{2}\int_\Omega \abs{\nabla w}^2 \dd{x}
+    \frac{1}{2}\int_\Omega \abs{\grad w}^2 \dd{x}
     - \int_\Omega r\,\div\pqty{w} \dd{x}
     + \int_{\partial\Omega} \theta\cdot\pqty{w-u_D} \dd{s}.
 \end{equation}
@@ -49,12 +49,12 @@ and the Lagrangian
 The minimisation problem \cref{eq:app_stokes_minimisation} is then formally equivalent to the \textbf{saddle-point problem}
 \begin{equation}\label{eq:app_stokes_inf_sup}
     \inf_{w\in W}\sup_{\pqty{r,\theta}\in Q\times\Lambda}
-    \mathcal{L}\pqty{w,r,\theta}.
+    \Lagr\pqty{w,r,\theta}.
 \end{equation}
 
 At a saddle point $\pqty{u,p,\tau}$, the Lagrangian is stationary with respect to all three variables. To find this point, we then take the partial derivatives of the Lagrangian \cref{eq:app_stokes_lagrangian} with respect to its arguments $w$, $r$, and $\theta$, respectively in directions $u'$, $p'$, and $\gamma$, evaluate the resulting expressions at the point $\pqty{u,p,\tau}$, and require that they vanish. This gives:
 \begin{align}
-    \int_\Omega \nabla u : \nabla u' \dd{x} - \int_\Omega p\,\div\pqty{u'} \dd{x} + \int_{\partial\Omega} \tau\cdot u' \dd{s}
+    \int_\Omega \grad u : \grad u' \dd{x} - \int_\Omega p\,\div\pqty{u'} \dd{x} + \int_{\partial\Omega} \tau\cdot u' \dd{s}
      & = 0 & \forall u'\in W, \label{eq:app_stokes_stationarity_u}         \\
     -\int_\Omega \div\pqty{u}\,p' \dd{x}
      & = 0 & \forall p'\in Q, \label{eq:app_stokes_stationarity_p}         \\

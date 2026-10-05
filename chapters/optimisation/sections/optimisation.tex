@@ -93,7 +93,7 @@ where
 and $M \geq 1$ is the number of constraints.
 Let us state the following theorem, which is introduced as a necessary optimality condition for the constrained optimisation problem \cref{eq:optimisation_problem}.
 \begin{theorem}[Lagrange multipliers]\label{thm:lagrange_multipliers}
-    Let $u \in K$, where $K$ is given by \cref{eq:K}. Suppose that $J$ is Fréchet-differentiable at $u$ and that the functions $\pqty{F_i}_{1 \leq i \leq M}$ are continuously differentiable in a neighbourhood of $u$. Suppose also that the family $\pqty{F_i'(u)}_{1 \leq i \leq M}$ is linearly independent in $V$. Then, if $u$ is a local minimum of $J$ on $K$, there exist $\lambda_1, \dots, \lambda_M \in \mathbb{R}$, called \textbf{Lagrange multipliers}, such that
+    Let $u \in K$, where $K$ is given by \cref{eq:K}. Suppose that $J$ is Fréchet-differentiable at $u$ and that the functions $\pqty{F_i}_{1 \leq i \leq M}$ are continuously differentiable in a neighbourhood of $u$. Suppose also that the family $\pqty{F_i'\pqty{u}}_{1 \leq i \leq M}$ is linearly independent in $V$. Then, if $u$ is a local minimum of $J$ on $K$, there exist $\lambda_1, \dots, \lambda_M \in \mathbb{R}$, called \textbf{Lagrange multipliers}, such that
     \begin{equation}\label{eq:lagrangian}
         J'\pqty{u} + \sum_{i=1}^M \lambda_i F_i'\pqty{u} = 0.
     \end{equation}
@@ -184,14 +184,14 @@ where $\mathcal{M}: \mathbb{R}^M \to \mathbb{R}$.
 \begin{lemma}[Sensitivity interpretation of the Lagrange multipliers]\label{lem:lagrange_multiplier_sensitivity}
     Let $J: V \to \mathbb{R}$ and $F: V \to \mathbb{R}^M$ be functions of class $C^1$. We assume that, for $\varepsilon$ sufficiently small, the problem \cref{eq:perturbed_optimisation_problem} admits a unique solution, denoted by $u_\varepsilon$, and that $u_\varepsilon$ is differentiable with respect to $\varepsilon$ at $\varepsilon=0$.
 
-    For $\varepsilon=0$, we denote this solution by $u$. We also assume that the family $\pqty{F_i'(u)}_{1 \leq i \leq M}$ is linearly independent. Let $\lambda \in \mathbb{R}^M$ be the Lagrange multiplier associated with $u$, given by \cref{thm:lagrange_multipliers}. Then, for $1 \leq i \leq M$, one has
+    For $\varepsilon=0$, we denote this solution by $u$. We also assume that the family $\pqty{F_i'\pqty{u}}_{1 \leq i \leq M}$ is linearly independent. Let $\lambda \in \mathbb{R}^M$ be the Lagrange multiplier associated with $u$, given by \cref{thm:lagrange_multipliers}. Then, for $1 \leq i \leq M$, one has
     \begin{equation}\label{eq:lagrange_multiplier_sensitivity}
-        \lambda_i = - \pdv{\mathcal{M}}{\varepsilon_i}(0).
+        \lambda_i = - \pdv{\mathcal{M}}{\varepsilon_i}\pqty{0}.
     \end{equation}
 \end{lemma}
 
 \begin{proof}
-    We introduce the Lagrangian associated with \cref{eq:perturbed_optimisation_problem}, where the constraint level is explicitly included through the variable $\varepsilon$. Thus, for $(v,\mu,\varepsilon) \in V \times \mathbb{R}^M \times \mathbb{R}^M$, we define
+    We introduce the Lagrangian associated with \cref{eq:perturbed_optimisation_problem}, where the constraint level is explicitly included through the variable $\varepsilon$. Thus, for $\pqty{v,\mu,\varepsilon} \in V \times \mathbb{R}^M \times \mathbb{R}^M$, we define
     \begin{equation}\label{eq:perturbed_lagrangian}
         \Lagr\pqty{v,\mu,\varepsilon} = J\pqty{v} + \mu \cdot \pqty{F\pqty{v} - \varepsilon}.
     \end{equation}
@@ -208,7 +208,7 @@ where $\mathcal{M}: \mathbb{R}^M \to \mathbb{R}$.
     Using the definition of the Lagrangian in \cref{eq:perturbed_lagrangian}, this becomes
     \begin{equation}
         \pdv{\mathcal{M}}{\varepsilon_i}\pqty{0}
-        = \sprod{J'(u) + \sum_{j=1}^M \mu_j F_j'(u)}{\pdv{u_\varepsilon}{\varepsilon_i}\pqty{0}}
+        = \sprod{J'\pqty{u} + \sum_{j=1}^M \mu_j F_j'\pqty{u}}{\pdv{u_\varepsilon}{\varepsilon_i}\pqty{0}}
         - \mu_i.
     \end{equation}
     We now choose $\mu=\lambda$. By the optimality condition in \cref{eq:lagrangian}, the first term on the \ac{RHS} vanishes, and we obtain

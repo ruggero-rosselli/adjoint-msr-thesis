@@ -3,9 +3,9 @@
 \markboth{\MakeUppercase{Notation}}{\MakeUppercase{Notation}}
 
 \begin{longtable}{@{}
-        >{\raggedright\arraybackslash}p{0.12\textwidth}
-        >{\raggedright\arraybackslash}p{0.44\textwidth}
-        >{\raggedright\arraybackslash}p{0.44\textwidth}
+        >{\raggedright\arraybackslash}p{0.18\textwidth}
+        >{\raggedright\arraybackslash}p{0.45\textwidth}
+        >{\raggedright\arraybackslash}p{0.31\textwidth}
         @{}}
     \caption{Main symbols used for spaces and operators in this thesis.}
     \label{tab:function_spaces}                                                                                                                                                                                                                                                  \\
@@ -29,8 +29,8 @@
 
     $\Omega\subset\mathbb{R}^d$       & Spatial domain                                                                                                                                           & Neutronics and fluid mechanics                                                \\
     $\div$                            & $\div u = \sum_{i=1}^d \frac{\partial u_i}{\partial x_i}$ \newline for $u:\Omega\to\mathbb{R}^d$ sufficiently smooth                                     &                                                                               \\
-    $\nabla$                          & $\nabla u = \pqty{\frac{\partial u}{\partial x_1},\ldots,\frac{\partial u}{\partial x_d}}^\top$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth &                                                                               \\
-    $\Delta$                          & $\Delta u = \div\pqty{\nabla u} = \sum_{i=1}^d \frac{\partial^2 u}{\partial x_i^2}$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth             &                                                                               \\
+    $\grad$                          & $\grad u = \pqty{\frac{\partial u}{\partial x_1},\ldots,\frac{\partial u}{\partial x_d}}^\transp$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth &                                                                               \\
+    $\Delta$                          & $\Delta u = \div\pqty{\grad u} = \sum_{i=1}^d \frac{\partial^2 u}{\partial x_i^2}$ \newline for $u:\Omega\to\mathbb{R}$ sufficiently smooth             &                                                                               \\
     $L^2\pqty{\Omega}$                & $\Bqty{v:\Omega\to\mathbb{R},\, \int_\Omega \abs{v}^2 \dd{x}<\infty}$ \newline (square-integrable scalar functions),                                     & Source terms, coefficients, scalar design variables                           \\
     $L^2_0\pqty{\Omega}$              & $\Bqty{v\in L^2\pqty{\Omega},\, \int_\Omega v\dd{x}=0}$ \newline (square-integrable scalar functions with zero mean)                                     & Pressure in a Dirichlet problem                                               \\
     $L^2\pqty{\Omega}^d$              & $\Bqty{v:\Omega\to\mathbb{R}^d,\, v_i\in L^2\pqty{\Omega},\, i\in\bb{1,d}}$ \newline (square-integrable vector fields),                                  & Body forces, momentum source terms                                            \\
@@ -50,3 +50,13 @@
     $\mathcal{A}$                     & Space of admissible design parameters                                                                                                                    & Finite- or infinite-dimensional parameter spaces                              \\
     $K\subset V$                      & Set of admissible elements                                                                                                                               & Constrained optimisation problems                                             \\
 \end{longtable}
+
+\section*{Model parameters and responses}
+\begin{description}
+    \item[$\alpha_T$] Effective temperature-feedback coefficient for the nuclear data in the one-dimensional loop, in \si{\per\kelvin} (\cref{eq:temperature_dependence}).
+    \item[$\alpha_V$] Volumetric thermal expansion coefficient, in \si{\per\kelvin}; it enters both density-dependent nuclear data and buoyancy in the cavity model (\cref{eq:background-linear-density}).
+    \item[$\rho$, $\varrho$] The symbol $\rho$ denotes mass density; $\varrho=1-1/\keff$ denotes reactivity. One \si{\pcm} is a reactivity increment of \num{e-5}.
+    \item[$J$, $\mathcal{J}$, $\widetilde{j}$] The objective $J$ treats the parameters and state as independent arguments. The reduced response $\mathcal{J}$ includes the dependence of the solved state on the parameters. In the loop model, $\widetilde{j}\pqty{\alpha}=j\pqty{\keff\pqty{\alpha}}$ is the corresponding reduced response.
+    \item[$S_\alpha$] Scaled sensitivity $S_\alpha=\alpha\,\dv{\widetilde{j}}{\alpha}$ in \cref{chap:msr1D}, expressed in \si{\pcm}. The units used for the spatial-model comparisons are stated with each table or figure.
+\end{description}
+Some symbols have meanings specific to a physical block. In particular, $\nu$ denotes a neutron yield in neutronics and a kinematic viscosity in fluid mechanics; $k$ denotes thermal conductivity, whereas $\keff$ is the effective multiplication factor.

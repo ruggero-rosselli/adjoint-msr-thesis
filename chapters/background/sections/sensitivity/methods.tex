@@ -32,27 +32,27 @@ This is the direct, or tangent, sensitivity method. One solution of \cref{eq:bac
 
 The response sensitivity is then obtained from
 \begin{equation}\label{eq:background-tangent-response-derivative}
-    s_i=\pdv{J}{\alpha_i}+j^\top u_\alpha'\pqty{e_i},
+    s_i=\pdv{J}{\alpha_i}+j^\transp u_\alpha'\pqty{e_i},
 \end{equation}
 where $j=\partial J/\partial u$ is the column vector of response derivatives with respect to the state. All partial derivatives are evaluated at $\pqty{\alpha,u_\alpha}$. The same state sensitivity can be used for several responses $J$ through \cref{eq:background-tangent-response-derivative}.
 
 \paragraph{Adjoint sensitivities.}
 In the adjoint approach, one instead solves for an adjoint vector $v$:
 \begin{equation}\label{eq:background-adjoint-sensitivity}
-    L^\top v=-j.
+    L^\transp v=-j.
 \end{equation}
 This choice lets us rewrite the contribution of the state variation:
 \begin{equation}\label{eq:background-adjoint-identity}
     \begin{aligned}
-        j^\top u_\alpha'\pqty{e_i}
-         & =\pqty{-L^\top v}^\top u_\alpha'\pqty{e_i} &  & \text{since }L^\top v=-j,           \\
-         & =-v^\top L u_\alpha'\pqty{e_i}        &  & \text{transposing},                 \\
-         & =v^\top b_i                      &  & \text{since }L u_\alpha'\pqty{e_i}=-b_i.
+        j^\transp u_\alpha'\pqty{e_i}
+         & =\pqty{-L^\transp v}^\transp u_\alpha'\pqty{e_i} &  & \text{since }L^\transp v=-j,           \\
+         & =-v^\transp L u_\alpha'\pqty{e_i}        &  & \text{transposing},                 \\
+         & =v^\transp b_i                      &  & \text{since }L u_\alpha'\pqty{e_i}=-b_i.
     \end{aligned}
 \end{equation}
 Substituting this identity into the response derivative in \cref{eq:background-tangent-response-derivative} gives
 \begin{equation}\label{eq:background-adjoint-response-derivative}
-    s_i=\pdv{J}{\alpha_i}+v^\top b_i.
+    s_i=\pdv{J}{\alpha_i}+v^\transp b_i.
 \end{equation}
 The state sensitivity $u_\alpha'\pqty{e_i}$ no longer needs to be computed explicitly. Since the adjoint equation depends on the chosen response through its right-hand side $-j$, but not on the input direction $e_i$, the same $v$ can be used for every input direction. Its components weight the effect of perturbations in the different state equations on the chosen response.
 

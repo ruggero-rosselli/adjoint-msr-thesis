@@ -15,7 +15,7 @@ whose endpoints are identified through periodic boundary conditions. A schematic
 Throughout this chapter, we retain the multidimensional notations $\grad$ and $\div$. On the 1D loop defined in \cref{eq:1D_MSR_domain}, they simply denote differentiation with respect to the curvilinear abscissa $x$ along the loop, with the usual scalar and vector interpretations.
 
 \subsection{Neutronics model}
-With $\phi=(\phi_g)_{g=1,\dots,G}$ the $G$ group fluxes and $c=(c_i)_{i=1,\dots,N}$ the $N$ \ac{DNP} concentrations, we use the criticality convention of \cref{subsec:background-criticality}. The stationary neutron balance is
+With $\phi=\pqty{\phi_g}_{g=1,\dots,G}$ the $G$ group fluxes and $c=\pqty{c_i}_{i=1,\dots,N}$ the $N$ \ac{DNP} concentrations, we use the criticality convention of \cref{subsec:background-criticality}. The stationary neutron balance is
 \begin{equation}\label{eq:1D_MSR_neutron_diffusion}
   \begin{aligned}
     \underbrace{- \div\pqty{D^g\grad{\phi_g}} + \Sigma_t^g \phi_g}_{\coloneqq L\phi} & =
@@ -32,8 +32,8 @@ The notation follows \cref{subsec:background-neutron-balance}: $D^g$ is the neut
 \end{equation}
 Here $D$ is the common effective precursor diffusivity defined in \cref{subsec:background-precursor-transport}, and $u$ is the prescribed incompressible salt velocity. All fields are periodic on the loop, and the nuclear coefficients depend on the local temperature $T$. With the block operators $A$ and $F$ defined in \cref{eq:background-coupled-neutron-operators}, the combined problem reads
 \begin{equation}\label{eq:1D_MSR_matrix_form}
-  A(T,u)\varphi=\frac{1}{\keff}F(T)\varphi,
-  \qquad \varphi=(\phi,c).
+  A\pqty{T,u}\varphi=\frac{1}{\keff}F\pqty{T}\varphi,
+  \qquad \varphi=\pqty{\phi,c}.
 \end{equation}
 At fixed $T$ and $u$, we assume a unique fundamental eigenvalue and an eigenvector defined up to a multiplicative constant. We use the fission-power normalisation of \cref{eq:background-power-normalisation}, recalling
 \begin{equation}\label{eq:local_fission_power_density}
@@ -45,7 +45,7 @@ where $\kappa^g$ is the recoverable energy per fission. The prescribed total fis
 \end{equation}
 
 \subsection{Decay heat model}
-We retain the transported energy inventories $d=(d_i)_{i=1,\dots,N_h}$ defined in \cref{subsec:background-heat-transport}, with the same effective diffusivity $D$ as for the \acp{DNP}. The stationary form of \cref{eq:background-decay-heat-transport} defines the operators $B_h$ and $F_h$ needed below:
+We retain the transported energy inventories $d=\pqty{d_i}_{i=1,\dots,N_h}$ defined in \cref{subsec:background-heat-transport}, with the same effective diffusivity $D$ as for the \acp{DNP}. The stationary form of \cref{eq:background-decay-heat-transport} defines the operators $B_h$ and $F_h$ needed below:
 \begin{equation}\label{eq:decay_heat_balance}
   \underbrace{-\div\pqty{D\grad{d_i}} + u\cdot\grad{d_i} + \lambda^h_i d_i}_{\coloneqq B_hd} = \underbrace{\beta^h_i p_\text{fis}\pqty{\phi}}_{\coloneqq F_h\phi}
   \qquad \text{in }\Omega,\quad \forall i \in \bb{1,N_h},

@@ -20,7 +20,7 @@ Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some 
     \toprule
     Total fuel salt volume & Proportion of fuel salt in the core region & Circulation time & $P_\text{fis}$        \\
     \midrule
-    \SI{18}{\metre\cubed}  & 50\si{\percent}                            & \SI{4}{\second}  & \SI{3000}{\mega\watt} \\
+    \SI{18}{\metre\cubed}  & \SI{50}{\percent}                            & \SI{4}{\second}  & \SI{3000}{\mega\watt} \\
     \bottomrule
   \end{tabularx}
   \label{tab:MSFR_3D_data}
@@ -152,14 +152,14 @@ Let us first consider a simple bilinear form
 with
 \begin{equation}
   \Sigma_f\pqty{x; \ell_\text{core}}
-  = \mathds{1}\pqty{x-x_\text{in}}
-  \mathds{1}\pqty{x_\text{in} + \ell_\text{core} - x}
+  = \Id\pqty{x-x_\text{in}}
+  \Id\pqty{x_\text{in} + \ell_\text{core} - x}
   \widehat{\Sigma}_f\pqty{x},
   \qquad x_\text{out}=x_\text{in}+\ell_\text{core},
 \end{equation}
-where $\mathds{1}$ is the Heaviside step function, defined by
+where $\Id$ is the Heaviside step function, defined by
 \begin{equation}
-  \mathds{1}\pqty{z} =
+  \Id\pqty{z} =
   \begin{cases}
     0, & z < 0, \\
     1, & z > 0.

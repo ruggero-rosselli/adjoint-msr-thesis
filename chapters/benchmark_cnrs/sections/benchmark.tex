@@ -62,39 +62,39 @@ The stationary calculations considered in this chapter are summarised in \cref{t
         0.1
         & Incompressible Navier--Stokes
         & Lid-driven boundary conditions; buoyancy inactive
-        & $u_x(AA')$, $u_y(AA')$;\newline
-        $u_x(BB')$, $u_y(BB')$ \\
+        & $u_x\pqty{AA'}$, $u_y\pqty{AA'}$;\newline
+        $u_x\pqty{BB'}$, $u_y\pqty{BB'}$ \\
         0.2
         & Six-group diffusion eigenproblem
         & Static salt and uniform temperature
-        & $R_\text{fis}(AA')$;\newline
+        & $R_\text{fis}\pqty{AA'}$;\newline
         $\varrho^{0.2}$ \\
         0.3
         & Energy equation
         & $u^{0.1}$ and $p_\text{fis}^{0.2}$ prescribed; no feedback to the other blocks
-        & $T(AA')$, $T(BB')$ \\
+        & $T\pqty{AA'}$, $T\pqty{BB'}$ \\
         1.1
         & Neutronics with eight \ac{DNP} balance equations
         & Precursor diffusion, advection by $u^{0.1}$ and decay
-        & $\sum_i\lambda_i c_i(AA')$, $\sum_i\lambda_i c_i(BB')$;\newline
+        & $\sum_i\lambda_i c_i\pqty{AA'}$, $\sum_i\lambda_i c_i\pqty{BB'}$;\newline
         $\eval{\Delta\varrho}^{1.1}_{0.2}$ \\
         1.2
         & Coupled neutronics and energy equations
         & Temperature feedback and fission heating activated; $u^{0.1}$ remains fixed
-        & $T(AA')$, $T(BB')$;\newline
-        $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}(AA')$, $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}(BB')$;\newline
+        & $T\pqty{AA'}$, $T\pqty{BB'}$;\newline
+        $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}\pqty{AA'}$, $\eval{\Delta R_\text{fis}}^{1.2}_{0.2}\pqty{BB'}$;\newline
         $\eval{\Delta\varrho}^{1.2}_{1.1}$ \\
         1.3
         & Coupled neutronics and thermal hydraulics
         & Buoyancy activated and $u_\text{lid}=0$; partitioned coupling of the neutronics and monolithic thermal-hydraulics solvers
-        & $u_x(AA')$, $u_y(AA')$, $u_x(BB')$, $u_y(BB')$;\newline
-        $T(AA')$, $T(BB')$;\newline
-        $\sum_i\lambda_i c_i(AA')$, $\sum_i\lambda_i c_i(BB')$;\newline
+        & $u_x\pqty{AA'}$, $u_y\pqty{AA'}$, $u_x\pqty{BB'}$, $u_y\pqty{BB'}$;\newline
+        $T\pqty{AA'}$, $T\pqty{BB'}$;\newline
+        $\sum_i\lambda_i c_i\pqty{AA'}$, $\sum_i\lambda_i c_i\pqty{BB'}$;\newline
         $\eval{\Delta\varrho}^{1.3}_{0.2}$ \\
         1.4
         & Coupled parametric calculation
         & Lid velocity and prescribed fission power varied
-        & $\eval{\Delta\varrho}^{1.4}_{0.2}(P_\text{fis},u_\text{lid})$ \\
+        & $\eval{\Delta\varrho}^{1.4}_{0.2}\pqty{P_\text{fis},u_\text{lid}}$ \\
         \bottomrule
     \end{tabularx}
 \end{table}

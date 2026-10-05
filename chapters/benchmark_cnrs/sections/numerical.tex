@@ -61,7 +61,7 @@ As discussed for the Navier--Stokes problem in \cref{subsec:navier_stokes}, when
 
 The temperature equation can optionally use the \ac{SUPG} stabilisation described in \cref{subsec:freefem-supg}. This option acts only on the temperature equation, leaving the momentum and continuity equations unchanged.
 
-The weak residuals of the momentum, continuity and energy balances are combined in a single FreeFEM \texttt{problem}. The iterative Newton method is used to solve simultaneously for $(\delta u,\delta p,\delta T)$. The following schematic excerpt illustrates the 2D case:
+The weak residuals of the momentum, continuity and energy balances are combined in a single FreeFEM \texttt{problem}. The iterative Newton method is used to solve simultaneously for $\pqty{\delta u,\delta p,\delta T}$. The following schematic excerpt illustrates the 2D case:
 \begin{minted}{freefem}
 problem LinNS([dUx, dUy, dp, dT], [Uhx, Uhy, ph, Tp])
     = int2d(Th)(jacobian terms)
@@ -140,7 +140,7 @@ Setting $\tau_K=0$ recovers the unstabilised finite element formulation and prov
 
 For precursor group $i$, \cref{eq:freefem-supg-operator} is recovered with $\varepsilon=D$, $r=\lambda_i$ and the fission source on the \ac{RHS} of \cref{eq:freefem-dnp-balance}. The residual contribution is included consistently in both the transport--loss matrix $A$ and the physical production matrix $F$; consequently, the shifted matrix $F-\sigma A$, stored as \texttt{Fshift}, contains the corresponding combination of stabilised terms.
 
-For the temperature equation (normalised by dividing by $\rho c_p$), the corresponding parameters are $\varepsilon=k/(\rho c_p)$, $r=\gamma\pqty{x}/(\rho c_p)$ and $q=\pqty{p_\text{fis}+\gamma\pqty{x}T_\text{HX}}/(\rho c_p)$. Its \ac{SUPG} residual is linearised with respect to velocity and temperature in the thermal-hydraulics Newton solve; the derivative used for the cavity problem is given in \cref{subsec:cnrs-freefem-implementation}.
+For the temperature equation (normalised by dividing by $\rho c_p$), the corresponding parameters are $\varepsilon=k/\pqty{\rho c_p}$, $r=\gamma\pqty{x}/\pqty{\rho c_p}$ and $q=\pqty{p_\text{fis}+\gamma\pqty{x}T_\text{HX}}/\pqty{\rho c_p}$. Its \ac{SUPG} residual is linearised with respect to velocity and temperature in the thermal-hydraulics Newton solve; the derivative used for the cavity problem is given in \cref{subsec:cnrs-freefem-implementation}.
 
 We note that FreeFEM also provides the \texttt{convect} operator, which offers a characteristic treatment of advection by evaluating a known field at the upstream foot of a characteristic \cite{Hecht2012}, removing the need for an additional stabilisation procedure entirely. This alternative is not retained here, primarily because its standard pseudo-time formulation is not directly compatible with the present \ac{DNP} equations, which are part of the generalised eigenvalue problem.
 

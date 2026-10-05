@@ -58,7 +58,7 @@ Compared with the shifted compound scheme used for the one-dimensional problem i
 
 The implementation therefore follows the partitioned strategy of the direct solver. In practice, it solves the linear adjoint system with a block Gauss--Seidel iteration. At iteration $n$, it performs the following sequence:
 \begin{enumerate}
-    \item solve jointly for $(u^{*,n+1},p^{*,n+1},T^{*,n+1})$ using the current neutronics adjoints and power multiplier;
+    \item solve jointly for $\pqty{u^{*,n+1},p^{*,n+1},T^{*,n+1}}$ using the current neutronics adjoints and power multiplier;
     \item update the scalar power multiplier using \cref{eq:fully-coupled-adjoint-power};
     \item solve the six-group adjoint flux equations using the updated thermal adjoint fields and the current precursor adjoints;
     \item solve the eight adjoint precursor equations using the updated flux adjoints;
