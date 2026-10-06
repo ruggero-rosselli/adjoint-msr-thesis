@@ -27,7 +27,7 @@ A discrete adjoint of the complete stabilised residual would help separate discr
 
 The FreeFEM tool developed in this thesis could first be extended to a complete two-dimensional fuel circuit, including the core and external loop, to study how their geometry and circulation affect reactor responses. Moving to three dimensions would require only limited changes to the variational forms, principally to account for the third spatial direction and velocity component. The larger systems would, however, make parallelisation necessary for adequately resolved reactor configurations. FreeFEM provides parallel solver interfaces that could be used for this extension.
 
-Extending the model to turbulent flows would require introducing a turbulence closure and accounting for its effects in the coupled adjoint formulation.
+Since some reactors operate with turbulent flow, extending the present laminar model would require introducing a turbulence closure and accounting for its effects in the coupled adjoint formulation.
 
 Further applications should consider responses such as the power peaking factor, maximum fuel temperature and temperatures at the walls. Each response requires its own adjoint source terms and any associated scalar conditions. For responses involving spatial maxima, smooth approximations would be used to obtain regular adjoint sources. For example, an integral norm with a large exponent approximates a maximum while distributing the source over the regions with the highest values of the field. The approximation would need to be checked against the actual maximum, since its choice also affects the calculated sensitivities.
 
