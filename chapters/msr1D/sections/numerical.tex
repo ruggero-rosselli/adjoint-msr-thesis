@@ -200,16 +200,14 @@ In this one-dimensional setting, we assume that the direct and adjoint solutions
 
 \subsubsection{Results}
 
-\Cref{tab:sens_various} presents a few examples of sensitivities of the response to some global reactor model parameters. The core length $\ell_\text{core}$ is found to be the most influential parameter, followed by the heat exchanger temperature $T_\text{HX}$.
-All seven relative discrepancies are below \SI{0.01}{\percent}. These comparisons check the sensitivity calculation at the chosen mesh; they do not by themselves measure the spatial discretisation error.
-The common precursor diffusivity $D$, which acts on both \acp{DNP} and \acp{DHP}, has a small positive scaled sensitivity, $S_D\simeq\SI{0.01048}{\pcm}$. Its expression is given in \cref{eq:sensitivity_precursor_diffusivity}. The relative adjoint--FD discrepancy is \SI{0.0091}{\percent}.
+\Cref{tab:sens_various} gives the sensitivities to seven global model parameters. At the reference state, the largest scaled sensitivity magnitude is obtained for the core length $\ell_\text{core}$, followed by the heat exchanger temperature $T_\text{HX}$. The negative sensitivities to the prescribed power and exchanger temperature, and the positive sensitivity to the heat-transfer coefficient, reflect the negative temperature feedback.
 \input{chapters/msr1D/tables/sens_various}
 
 \Cref{tab:sens_beta} shows the sensitivities of $j\pqty{\keff}$ to the six delayed neutron fractions $\beta_i$. The sensitivities are all negative, as expected, since increasing these fractions increases the number of \acp{DNP} transported by the moving fuel and in turn the number of delayed neutrons decaying outside the core region, hence decreasing the reactivity.
-The relative discrepancies are all below \SI{2e-4}{\percent}. The shortest-lived group, $\beta_6$, has the smallest sensitivity magnitude, since its precursors have less time to leave the core before decaying.
+The shortest-lived group, $\beta_6$, has the smallest sensitivity magnitude, since its precursors have less time to leave the core before decaying.
 \input{chapters/msr1D/tables/sens_dnps}
 
-\Cref{tab:sens_beta_dhp} shows the sensitivities of $j\pqty{\keff}$ to the three \ac{DHP} fractions $\beta_i^h$. These sensitivities are all positive: increasing these fractions transports more decay heat outside the core, reducing the core temperature and increasing reactivity through the negative temperature feedback. Their magnitudes lie between \SI{0.058}{\pcm} and \SI{0.111}{\pcm}. The largest adjoint--FD difference is \SI{3.0e-6}{\pcm}, or \SI{0.0052}{\percent}.
+\Cref{tab:sens_beta_dhp} shows the sensitivities of $j\pqty{\keff}$ to the three \ac{DHP} fractions $\beta_i^h$. These sensitivities are all positive: increasing these fractions transports more decay heat outside the core, reducing the core temperature and increasing reactivity through the negative temperature feedback. Their magnitudes are much smaller than those of the sensitivities to the delayed-neutron fractions.
 \input{chapters/msr1D/tables/sens_dhps}
 
-At the reported steps, the $16$ centred FD sensitivities require $32$ perturbed direct calculations. The adjoint method requires one adjoint solve followed by evaluation of the sensitivity expressions.
+All sixteen relative adjoint--FD discrepancies are below \SI{0.01}{\percent}. These comparisons verify the implemented sensitivities at the chosen mesh; they do not by themselves measure the spatial discretisation error. The centred \ac{FD} estimates require $32$ perturbed direct calculations, whereas the adjoint method requires one adjoint solve followed by evaluation of the sensitivity expressions.
