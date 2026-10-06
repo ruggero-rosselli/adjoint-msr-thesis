@@ -177,14 +177,7 @@ Its value at $z=0$ is irrelevant here. The function $\widehat{\Sigma}_f$ is a co
   - \underbrace{\eval{\phi^*\Sigma_f\phi}_{x=x_\text{out}^+}}_{=0\ \text{since}\ \Sigma_f\pqty{x_\text{out}^+}=0} \\
    & = \eval{\phi^*\widehat{\Sigma}_f\phi}_{x=x_\text{out}^-}.
 \end{align}
-The diffusion contribution also requires differentiating the continuity conditions at the moving interface, since the flux gradients can jump there. Write $[v]=v^- -v^+$ and denote the common traces of $D^g\partial_x\phi_g$ and $D^g\partial_x\phi_g^*$ by $q_g$ and $q_g^*$, respectively. For a unit displacement of the outlet, differentiating continuity of the fields gives $[\dot\phi_g]=-[\partial_x\phi_g]$ and $[\dot\phi_g^*]=-[\partial_x\phi_g^*]$, where the dots denote variations at fixed spatial coordinates. Integration by parts then gives the diffusion contribution
-\begin{align}
-    &[D^g\partial_x\phi_g\,\partial_x\phi_g^*]
-      + q_g^*[\dot\phi_g] + q_g[\dot\phi_g^*] \notag\\
-    &\qquad = -[D^g\partial_x\phi_g\,\partial_x\phi_g^*]
-      = q_g q_g^*\pqty{\frac{1}{D^{g,+}}-\frac{1}{D^{g,-}}}.
-\end{align}
-Combining this term with the reaction, production and heat contributions in \cref{eq:1D_MSR_Lagrangian} gives
+Including the diffusion, production and heat contributions in \cref{eq:1D_MSR_Lagrangian} gives the full sensitivity:
 \begin{equation}\label{eq:sensitivity_core_length_full}
   \begin{aligned}
     \dv{\widetilde{j}}{\ell_\text{core}} & =
