@@ -54,8 +54,8 @@ def main() -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import (AutoMinorLocator, FuncFormatter, LogLocator,
-                                  MultipleLocator, NullFormatter, NullLocator)
+    from matplotlib.ticker import (AutoMinorLocator, LogLocator,
+                                  MultipleLocator, NullLocator)
     from model_data import CHI_P, FISSION_ENERGY, NU, SIGMA_F
 
     direct_meta = json.loads((data / "direct.json").read_text())
@@ -140,25 +140,63 @@ def main() -> None:
         ax.yaxis.set_minor_locator(AutoMinorLocator())
         return fig, ax
 
-    def convergence_axes(ax, count):
-        ax.set(xlabel="Iteration", ylabel="Relative change")
-        ax.set_xticks(np.arange(1, count + 1))
-        ax.set_xlim(.8, count + .2)
-        ax.xaxis.set_minor_locator(NullLocator())
-        # Force every decade and its subdivisions even across many log decades.
-        ax.yaxis.set_major_locator(LogLocator(base=10, numticks=100))
-        ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10), numticks=1000))
-        ax.yaxis.set_major_formatter(FuncFormatter(
-            lambda value, _: rf"$10^{{{round(np.log10(value))}}}$"
-            if round(np.log10(value)) % 3 == 0 else ""
-        ))
-        ax.yaxis.set_minor_formatter(NullFormatter())
-        ax.grid(False, which="both", axis="both")
-        ax.grid(True, which="major", axis="x", color="0.72", linewidth=.3)
-        ax.grid(True, which="major", axis="y", color="0.72", linewidth=.3)
-        ax.grid(True, which="minor", axis="y", color="0.84", linewidth=.15)
-        ax.tick_params(axis="both", which="major", width=.5, length=3)
-        ax.tick_params(axis="y", which="minor", width=.35, length=2)
+    # Match the Chapter 5/6 figures: FreeFEM plotting/common.py and
+    # plotting/diagnostics/convergence.py. Keep the style local to these plots.
+    convergence_styles = {
+        "keff": ("#000000", (0, (3, 1, 1, 1))),
+        "flux": ("#CC79A7", ":"),
+        "neutron_precursors": ("#E69F00", (0, (5, 2))),
+        # Decay-heat precursors have no counterpart in the FreeFEM plots.
+        "heat_precursors": ("#0072B2", "-"),
+        "temperature": ("#009E73", "-."),
+    }
+    convergence_limits = (1e-15, 1e1)  # Include the smallest 1D updates.
+
+    def convergence_plot(iteration, series, tolerance, title, name):
+        with plt.rc_context({
+            "font.family": "serif", "font.serif": ["Computer Modern Roman"],
+            "font.size": 12, "axes.titlesize": 12, "axes.labelsize": 12,
+            "xtick.labelsize": 12, "ytick.labelsize": 12, "legend.fontsize": 12,
+            "text.usetex": True,
+            "text.latex.preamble": (
+                r"\usepackage{amsmath}"
+                r"\usepackage[scientific-notation=true,print-unity-mantissa=false]{siunitx}"
+            ),
+            "axes.grid": True, "axes.grid.which": "both", "grid.alpha": .45,
+            "grid.linewidth": .35, "xtick.minor.visible": True,
+            "ytick.minor.visible": True, "legend.handlelength": 1.2,
+            "legend.handletextpad": .4, "legend.columnspacing": .8,
+        }):
+            fig = plt.figure(figsize=(128 / 25.4, 82 / 25.4))
+            ax = fig.add_axes((18.5 / 128, 15 / 82, 54 / 128, 54 / 82))
+            for key, label, values in series:
+                color, linestyle = convergence_styles[key]
+                ax.plot(iteration, values, color=color, linestyle=linestyle,
+                        linewidth=1.1, label=label)
+            ax.axhline(tolerance, color="black", linestyle=(0, (2, 2)),
+                       linewidth=.85, zorder=0)
+            exponent = int(np.floor(np.log10(tolerance)))
+            mantissa = tolerance / 10.0**exponent
+            value = (rf"10^{{{exponent}}}" if np.isclose(mantissa, 1)
+                     else rf"{mantissa:g}\times 10^{{{exponent}}}")
+            ax.text(iteration[0] + .08, tolerance * 1.45,
+                    rf"$\varepsilon={value}$", ha="left", va="bottom", fontsize=10)
+            ax.set_yscale("log")
+            ax.set_xlim(1, iteration[-1])
+            ax.set_ylim(*convergence_limits)
+            ax.set_xticks(iteration)
+            ax.minorticks_on()
+            ax.xaxis.set_minor_locator(NullLocator())
+            ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10), numticks=200))
+            ax.tick_params(axis="x", which="minor", bottom=False, top=False)
+            ax.grid(False, axis="x", which="minor")
+            ax.grid(True, axis="y", which="minor", linestyle="-", alpha=.16, linewidth=.22)
+            ax.grid(True, which="major", alpha=.38, linewidth=.35)
+            ax.set(xlabel="Iteration", ylabel="Relative fixed-point update", title=title)
+            ax.legend(loc="center left", bbox_to_anchor=(1.08, .5), ncol=1,
+                      fontsize=11, frameon=False, borderaxespad=0,
+                      labelspacing=.45, handlelength=1.7, handletextpad=.45)
+            save(fig, name)
 
     def regions(ax, height=.22, core_height=None, hx_height=None):
         ax.set_xlim(0, p["length"])
@@ -180,7 +218,8 @@ def main() -> None:
     def save(fig, name):
         path = output / f"{name}.pdf"
         if not args.convergence_only or name in convergence_names:
-            fig.savefig(path, bbox_inches="tight", pad_inches=.035,
+            crop = {} if name in convergence_names else {"bbox_inches": "tight", "pad_inches": .035}
+            fig.savefig(path, **crop,
                         metadata={"Creator": "msr1d_refresh_figures.py", "CreationDate": None, "ModDate": None})
             print(path)
         plt.close(fig)
@@ -220,34 +259,28 @@ def main() -> None:
               handlelength=1.5, columnspacing=.8)
     save(fig, "msr1d_coupled_power_temperature")
 
-    fig, ax = canvas()
     rows = direct_updates["history_rows"]
     assert direct_updates["initial_comparison"]["temperature"] == p["reference_temperature"]
     iteration = [row["iteration"] for row in rows]
+    series = []
     for key, label in (("keff", r"$k_{\mathrm{eff}}$"), ("flux", r"$\phi$"),
                        ("neutron_precursors", r"$c$"), ("heat_precursors", r"$d$"),
                        ("temperature", r"$T$")):
         values = np.asarray([row["relative_updates_new_norm"][key] for row in rows], dtype=float)
         assert np.isfinite(values).all(), key
         values = np.where(values > 0, values, np.nan)
-        ax.semilogy(iteration, values, "o-", markersize=3, label=label)
+        series.append((key, label, values))
     field_tolerance = direct_updates["field_update_tolerance"]
-    ax.axhline(field_tolerance, color="black", linestyle="--", linewidth=1,
-               label="Field tolerance")
-    convergence_axes(ax, direct_updates["iterations"])
-    ax.legend(loc="upper right", fontsize=9)
-    save(fig, "msr1d_coupled_residuals")
+    convergence_plot(iteration, series, field_tolerance, "Direct problem", "msr1d_coupled_residuals")
 
-    fig, ax = canvas()
-    for column, label in ((1, r"$\phi^*$"), (2, r"$c^*$"), (3, r"$d^*$"), (4, r"$T^*$")):
+    series = []
+    for column, key, label in ((1, "flux", r"$\phi^*$"), (2, "neutron_precursors", r"$c^*$"),
+                                (3, "heat_precursors", r"$d^*$"), (4, "temperature", r"$T^*$")):
         values = np.where(adjoint_history[:, column] > 0, adjoint_history[:, column], np.nan)
-        ax.semilogy(adjoint_history[:, 0], values, "o-", markersize=3, label=label)
+        series.append((key, label, values))
     adjoint_tolerance = adjoint_meta["tolerance"]
-    ax.axhline(adjoint_tolerance, color="black", linestyle="--", linewidth=1,
-               label="Field tolerance")
-    convergence_axes(ax, adjoint_meta["iterations"])
-    ax.legend(loc="upper right", fontsize=9)
-    save(fig, "msr1d_adjoint_results")
+    convergence_plot(adjoint_history[:, 0], series, adjoint_tolerance,
+                     "Adjoint problem", "msr1d_adjoint_results")
 
     fig, ax = canvas()
     for group, values in enumerate(phi_star / -1e-16, 1):
@@ -308,9 +341,19 @@ def main() -> None:
             "field_update_tolerance": adjoint_tolerance, "integer_ticks_only": True,
             "heat_change": "The saved heat_change column already measures the internal manuscript variable d*, before storage as h*=d*-P*."},
         "convergence_axis_style": {
+            "reference": "Chapter 5/6 FreeFEM convergence figures; plotting/common.py and plotting/diagnostics/convergence.py.",
+            "figure_size_mm": [128, 82], "panel_size_mm": [54, 54],
+            "panel_left_bottom_mm": [18.5, 15], "tight_bbox": False,
+            "font": "Computer Modern Roman, LaTeX", "font_size_pt": 12,
+            "legend_font_size_pt": 11, "tolerance_font_size_pt": 10,
+            "legend": "Outside, centre left at (1.08, 0.5), without frame.",
+            "curve_linewidth_pt": 1.1, "quantity_styles": convergence_styles,
             "x": "Integer major ticks and major grid only.",
-            "y": "Logarithmic, with major ticks and grid at every decade and minor ticks and grid at 2 through 9 within each decade; labels every third decade.",
-            "major_grid_linewidth_pt": .3, "minor_grid_linewidth_pt": .15,
+            "y": "Logarithmic, default major locator and labels; minor ticks and grid at 2 through 9 within each decade.",
+            "y_limits": convergence_limits,
+            "y_limits_note": "One decade below the FreeFEM lower limit to retain the smallest 1D updates.",
+            "major_grid_linewidth_pt": .35, "minor_grid_linewidth_pt": .22,
+            "major_grid_alpha": .38, "minor_grid_alpha": .16,
         },
         "outputs": {path.name: digest(path) for path in generated},
     }
