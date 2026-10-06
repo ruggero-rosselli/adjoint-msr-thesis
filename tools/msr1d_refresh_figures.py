@@ -54,7 +54,8 @@ def main() -> None:
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    from matplotlib.ticker import AutoMinorLocator, MultipleLocator, NullLocator
+    from matplotlib.ticker import (AutoMinorLocator, FuncFormatter, LogLocator,
+                                  MultipleLocator, NullFormatter, NullLocator)
     from model_data import CHI_P, FISSION_ENERGY, NU, SIGMA_F
 
     direct_meta = json.loads((data / "direct.json").read_text())
@@ -139,6 +140,26 @@ def main() -> None:
         ax.yaxis.set_minor_locator(AutoMinorLocator())
         return fig, ax
 
+    def convergence_axes(ax, count):
+        ax.set(xlabel="Iteration", ylabel="Relative change")
+        ax.set_xticks(np.arange(1, count + 1))
+        ax.set_xlim(.8, count + .2)
+        ax.xaxis.set_minor_locator(NullLocator())
+        # Force every decade and its subdivisions even across many log decades.
+        ax.yaxis.set_major_locator(LogLocator(base=10, numticks=100))
+        ax.yaxis.set_minor_locator(LogLocator(base=10, subs=np.arange(2, 10), numticks=1000))
+        ax.yaxis.set_major_formatter(FuncFormatter(
+            lambda value, _: rf"$10^{{{round(np.log10(value))}}}$"
+            if round(np.log10(value)) % 3 == 0 else ""
+        ))
+        ax.yaxis.set_minor_formatter(NullFormatter())
+        ax.grid(False, which="both", axis="both")
+        ax.grid(True, which="major", axis="x", color="0.72", linewidth=.3)
+        ax.grid(True, which="major", axis="y", color="0.72", linewidth=.3)
+        ax.grid(True, which="minor", axis="y", color="0.84", linewidth=.15)
+        ax.tick_params(axis="both", which="major", width=.5, length=3)
+        ax.tick_params(axis="y", which="minor", width=.35, length=2)
+
     def regions(ax, height=.22, core_height=None, hx_height=None):
         ax.set_xlim(0, p["length"])
         ax.set_xlabel(r"Position (cm)")
@@ -201,20 +222,19 @@ def main() -> None:
 
     fig, ax = canvas()
     rows = direct_updates["history_rows"]
+    assert direct_updates["initial_comparison"]["temperature"] == p["reference_temperature"]
     iteration = [row["iteration"] for row in rows]
     for key, label in (("keff", r"$k_{\mathrm{eff}}$"), ("flux", r"$\phi$"),
                        ("neutron_precursors", r"$c$"), ("heat_precursors", r"$d$"),
                        ("temperature", r"$T$")):
         values = np.asarray([row["relative_updates_new_norm"][key] for row in rows], dtype=float)
+        assert np.isfinite(values).all(), key
         values = np.where(values > 0, values, np.nan)
         ax.semilogy(iteration, values, "o-", markersize=3, label=label)
     field_tolerance = direct_updates["field_update_tolerance"]
     ax.axhline(field_tolerance, color="black", linestyle="--", linewidth=1,
                label="Field tolerance")
-    ax.set(xlabel="Iteration", ylabel="Relative change")
-    ax.set_xticks(np.arange(1, direct_updates["iterations"] + 1))
-    ax.set_xlim(.8, direct_updates["iterations"] + .2)
-    ax.xaxis.set_minor_locator(NullLocator())
+    convergence_axes(ax, direct_updates["iterations"])
     ax.legend(loc="upper right", fontsize=9)
     save(fig, "msr1d_coupled_residuals")
 
@@ -225,9 +245,7 @@ def main() -> None:
     adjoint_tolerance = adjoint_meta["tolerance"]
     ax.axhline(adjoint_tolerance, color="black", linestyle="--", linewidth=1,
                label="Field tolerance")
-    ax.set(xlabel="Iteration", ylabel="Relative change")
-    ax.set_xticks(np.arange(1, adjoint_meta["iterations"] + 1))
-    ax.xaxis.set_minor_locator(NullLocator())
+    convergence_axes(ax, adjoint_meta["iterations"])
     ax.legend(loc="upper right", fontsize=9)
     save(fig, "msr1d_adjoint_results")
 
@@ -278,7 +296,8 @@ def main() -> None:
         "direct_convergence": {"history_file": str(updates_path), "history_sha256": digest(updates_path),
             "iterations": direct_updates["iterations"],
             "plotted_fields": ["keff", "flux", "neutron_precursors", "heat_precursors", "temperature"],
-            "history": "All ten archived iterations, exactly reproduced. Measured changes across solver calls use the previous completed state. No restart markers or equation residuals are plotted. The axis includes iteration 1, where no complete previous state exists and no update is fabricated.",
+            "history": "All ten archived iterations, exactly reproduced. The first point uses the documented initial comparison; later points use the previous completed state, including across solver calls. No solver startup markers or equation residuals are plotted.",
+            "initial_comparison": direct_updates["initial_comparison"],
             "field_update_tolerance": field_tolerance,
             "criterion_note": "The dashed line shows the final field-update tolerance. Reactivity, power balance and equation residual checks remain in the calculation archive.",
             "integer_ticks_only": True,
@@ -288,6 +307,11 @@ def main() -> None:
             "plotted_columns": ["flux_change", "precursor_change", "heat_change", "temperature_change"],
             "field_update_tolerance": adjoint_tolerance, "integer_ticks_only": True,
             "heat_change": "The saved heat_change column already measures the internal manuscript variable d*, before storage as h*=d*-P*."},
+        "convergence_axis_style": {
+            "x": "Integer major ticks and major grid only.",
+            "y": "Logarithmic, with major ticks and grid at every decade and minor ticks and grid at 2 through 9 within each decade; labels every third decade.",
+            "major_grid_linewidth_pt": .3, "minor_grid_linewidth_pt": .15,
+        },
         "outputs": {path.name: digest(path) for path in generated},
     }
     if args.convergence_only:

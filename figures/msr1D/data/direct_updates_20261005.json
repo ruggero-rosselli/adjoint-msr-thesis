@@ -1,10 +1,10 @@
 {
-  "schema": 2,
+  "schema": 3,
   "purpose": "Separate field updates for the complete accepted nominal calculation, with continuous iteration numbering.",
   "run": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005",
-  "recorded_utc": "2026-10-05T21:25:15.344969+00:00",
+  "recorded_utc": "2026-10-06T07:45:36.711371+00:00",
   "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
-  "helper_sha256": "5ed6e3eafdc82703c48fa34f77bbc318d47c20db5908bfd4383997b0de364f70",
+  "helper_sha256": "7119f48e96001a86643f6b4e5b7c69836438380740d0e996869e12fc0a7e7cf7",
   "reference_direct_json_sha256": "5c4190abee12c50c4324e086ee59cbb5ff8fb8107f9f8b1ab8d173c99327a359",
   "reference_direct_arrays_sha256": "829e330ad19aa21cd6f46a92ec5134052f41599beca250061f0182de5784e048",
   "versions": {
@@ -57,6 +57,14 @@
   },
   "solver": "Frozen Model.solve, observed by a subclass that copies each packed state.",
   "initial_state": null,
+  "initial_comparison": {
+    "flux": 0.0,
+    "neutron_precursors": 0.0,
+    "heat_precursors": 0.0,
+    "temperature": 973.15,
+    "keff": 1.0,
+    "purpose": "Diagnostic reference for the first plotted update, not a solver input. Temperature is the actual cold-start value; zero fields and unit keff are comparison conventions."
+  },
   "solve_calls": 4,
   "calls": [
     {
@@ -90,12 +98,12 @@
   "power_balance_tolerance": 1e-08,
   "max_iterations": 40,
   "iterations": 10,
-  "elapsed_seconds": 75.04711012996268,
+  "elapsed_seconds": 74.65883972001029,
   "definitions": {
     "relative_updates_old_norm": "L2(new-old) / L2(old); absolute value for keff.",
     "relative_updates_new_norm": "L2(new-old) / L2(new); absolute value for keff. Matches the direct solver's field-update criterion.",
     "relative_updates_max_norm": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff.",
-    "first_iteration": "Null: no previous completed iterate exists. It is omitted from the plot.",
+    "first_iteration": "Compared with initial_comparison. New-norm and max-norm updates are defined for every field; old-norm updates are null for zero comparison fields.",
     "fields": "All groups within each field block are included in its norm. On this uniform mesh the cell width cancels.",
     "scope": "All archived nominal calls, including measured differences across call boundaries. No solver first-row markers are used as update data. The accepted state and sensitivity data are unchanged."
   },
@@ -107,22 +115,22 @@
         "flux": null,
         "neutron_precursors": null,
         "heat_precursors": null,
-        "temperature": null,
-        "keff": null
+        "temperature": 0.03652486232751581,
+        "keff": 0.06333747776923215
       },
       "relative_updates_new_norm": {
-        "flux": null,
-        "neutron_precursors": null,
-        "heat_precursors": null,
-        "temperature": null,
-        "keff": null
+        "flux": 1.0,
+        "neutron_precursors": 1.0,
+        "heat_precursors": 1.0,
+        "temperature": 0.03629717154011001,
+        "keff": 0.059564793956202296
       },
       "relative_updates_max_norm": {
-        "flux": null,
-        "neutron_precursors": null,
-        "heat_precursors": null,
-        "temperature": null,
-        "keff": null
+        "flux": 1.0,
+        "neutron_precursors": 1.0,
+        "heat_precursors": 1.0,
+        "temperature": 0.03629717154011001,
+        "keff": 0.059564793956202296
       }
     },
     {

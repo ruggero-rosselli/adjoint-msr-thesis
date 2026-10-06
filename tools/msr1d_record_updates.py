@@ -79,6 +79,14 @@ def main() -> None:
 
     model = RecordingModel(reference_model.parameters, model_n := metadata["n_cells"],
                            metadata["scheme"])
+    # Diagnostic comparison only: this state is never passed to the solver.
+    # Temperature is its actual cold-start value; the other fields use zero
+    # references and keff uses one, since no completed outer iterate exists yet.
+    initial_comparison = Model.pack(
+        model, np.zeros((6, model_n)), np.zeros((6, model_n)),
+        np.zeros((3, model_n)), np.full(model_n, model.parameters.reference_temperature),
+        0.0,
+    )
     tolerance = metadata["raw_tolerance"]
     max_iterations = metadata["raw_max_iterations_per_call"]
     started = time.monotonic()
@@ -117,19 +125,18 @@ def main() -> None:
             old_norm = float(np.linalg.norm(older))
             new_norm = float(np.linalg.norm(newer))
             divisor = {"old": old_norm, "new": new_norm, "max": max(old_norm, new_norm)}[normalization]
-            if divisor <= 0:
-                raise ValueError(f"Undefined update for zero {name} norm")
-            changes[name] = float(np.linalg.norm(newer - older) / divisor)
+            changes[name] = (float(np.linalg.norm(newer - older) / divisor)
+                             if divisor > 0 else None)
         return changes
 
     rows = []
     for index, state in enumerate(model.iterates):
-        empty = {name: None for name in (*FIELD_NAMES, "keff")}
+        previous_state = model.iterates[index - 1] if index else initial_comparison
         rows.append({
             "iteration": index + 1,
             "keff": float(1 / (1 - state[-1])),
             **{f"relative_updates_{normalization}_norm": (
-                relative_updates(state, model.iterates[index - 1], normalization) if index else empty.copy()
+                relative_updates(state, previous_state, normalization)
             ) for normalization in ("old", "new", "max")},
         })
 
@@ -157,7 +164,7 @@ def main() -> None:
     if hashes_after != hashes_before:
         raise RuntimeError("Reference calculation files changed during recording")
     record = {
-        "schema": 2,
+        "schema": 3,
         "purpose": "Separate field updates for the complete accepted nominal calculation, with continuous iteration numbering.",
         "run": str(run),
         "recorded_utc": datetime.now(timezone.utc).isoformat(),
@@ -171,6 +178,11 @@ def main() -> None:
         "parameters": metadata["parameters"],
         "solver": "Frozen Model.solve, observed by a subclass that copies each packed state.",
         "initial_state": None,
+        "initial_comparison": {
+            "flux": 0.0, "neutron_precursors": 0.0, "heat_precursors": 0.0,
+            "temperature": model.parameters.reference_temperature, "keff": 1.0,
+            "purpose": "Diagnostic reference for the first plotted update, not a solver input. Temperature is the actual cold-start value; zero fields and unit keff are comparison conventions.",
+        },
         "solve_calls": len(calls),
         "calls": calls,
         "tolerance": tolerance,
@@ -184,7 +196,7 @@ def main() -> None:
             "relative_updates_old_norm": "L2(new-old) / L2(old); absolute value for keff.",
             "relative_updates_new_norm": "L2(new-old) / L2(new); absolute value for keff. Matches the direct solver's field-update criterion.",
             "relative_updates_max_norm": "L2(new-old) / max(L2(new), L2(old)); absolute value for keff.",
-            "first_iteration": "Null: no previous completed iterate exists. It is omitted from the plot.",
+            "first_iteration": "Compared with initial_comparison. New-norm and max-norm updates are defined for every field; old-norm updates are null for zero comparison fields.",
             "fields": "All groups within each field block are included in its norm. On this uniform mesh the cell width cancels.",
             "scope": "All archived nominal calls, including measured differences across call boundaries. No solver first-row markers are used as update data. The accepted state and sensitivity data are unchanged.",
         },
