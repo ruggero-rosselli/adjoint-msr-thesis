@@ -136,6 +136,8 @@ The source changes are grouped in commits:
   0a80236 — corrected-result discussion and scientific notation.
   4f96dd6 — mathematical LaTeX consistency and notation guide.
   5b6696a — extended French summary and build instructions.
+  29da048 — common alpha_V notation in both models.
+  4983901 — checked precursor-diffusivity sensitivity and supporting discussion.
 
 The user's pre-existing edits to the spatial-neutronics appendix, conclusion
 and loop-figure width are preserved and excluded from these commits. The
@@ -148,10 +150,12 @@ Canonical review commands:
   make latexdiff BASE=1287525   (cumulative manuscript review)
 
 All four PDF builds completed successfully. The manuscript and audit diff
-have 182 pages, the cumulative diff has 184 pages, and the French summary has
+have 184 pages, the cumulative diff has 186 pages, and the French summary has
 10 pages. Their final logs contain no unresolved references or citations.
 The diffs are available at the repository root as main-diff47a75e8.pdf and
 main-diff1287525.pdf. Final checks completed early on 6 October.
 
 Detailed static checks, response-pair verification, build logs and snapshots
 of the preserved user edits are under build/manuscript-audit-20261005/.
+The precursor-diffusivity checks, updated build logs and rendered table and
+formula pages are under build/precursor-diffusivity-20261006/.
