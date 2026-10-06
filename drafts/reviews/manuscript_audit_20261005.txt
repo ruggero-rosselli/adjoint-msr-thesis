@@ -16,7 +16,7 @@ The discussion consistently uses the archived 60,000-cell upwind calculation.
 The two relevant parameter-scaled reactivity sensitivities are:
 
   Parameter     Adjoint [pcm]       Centred FD [pcm]    Relative difference [%]
-  alpha_T       -11.2668421482       -11.2670204222      0.00158226357
+  alpha_V       -11.2668421482       -11.2670204222      0.00158226357
   ell_core       6738.91605661        6738.91475622      0.0000192967214
 
 Relative differences here use the FD value as the denominator, as in the
@@ -49,15 +49,14 @@ were not changed in this audit.
 
 2. Notation and interpretation
 
-The two thermal coefficients retain different symbols deliberately:
-
-  alpha_T: the loop's effective nuclear-data temperature-feedback coefficient.
-  alpha_V: the cavity's volumetric expansion coefficient, used for both
-           density-dependent nuclear data and buoyancy.
-
-Their equal nominal values do not make their roles identical. This distinction
-is now stated in Chapter 4, Chapter 6 and the notation section. No lowercase
-alpha_v or alpha_t variant was found in the active manuscript.
+Following the author's simplification on 6 October, alpha_V is used in both
+models. In the loop it denotes the effective coefficient in the common
+nuclear-data temperature law retained after the OpenMC study. In the cavity
+it is the volumetric expansion coefficient used for both density-dependent
+nuclear data and buoyancy. Each model's assumptions remain stated locally.
+The equations, appendices, tables, table generator, conclusion and French
+summary use the common symbol. The coefficient's values and all numerical
+results are unchanged.
 
 The notation section also clarifies mass density rho versus reactivity
 varrho, unreduced J versus reduced responses, and the meaning of the loop's
@@ -100,7 +99,7 @@ and the beginning, middle and end of the summary.
 4. Extended French summary
 
 The new standalone resume-francais.tex includes
-frontmatter/resume_francais.tex. It has 4,561 body words according to
+frontmatter/resume_francais.tex. It has 4,524 body words according to
 texcount -inc resume-francais.tex, excluding headings and mathematical
 expressions, and produces a 10-page PDF. Its nine sections cover the physical
 motivation, prior-work positioning, mathematical formulation, loop model and

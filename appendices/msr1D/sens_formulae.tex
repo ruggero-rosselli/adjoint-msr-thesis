@@ -1,9 +1,9 @@
 \section{Sensitivity formulae}\label{appendix:sensitivity_formulae}
 Here we provide the formulae for the sensitivities of the reduced reactivity response $\widetilde{j}\pqty{\alpha}=j\pqty{\keff\pqty{\alpha}}$, with $j\pqty{\keff}=1-1/\keff$, to the parameters in \Cref{tab:sens_various,tab:sens_beta,tab:sens_beta_dhp} obtained using \Cref{eq:1D_MSR_sensitivity}.
-The sensitivity to the feedback coefficient $\alpha_T$ is
-\begin{equation}\label{eq:sensitivity_alpha_T}
+The sensitivity to the feedback coefficient $\alpha_V$ is
+\begin{equation}\label{eq:sensitivity_alpha_V}
   \begin{aligned}
-    \dv{\widetilde{j}}{\alpha_T} & = \pdv{a}{\alpha_T}\pqty{\varphi, \varphi^*} - \frac{1}{\keff}\pdv{f}{\alpha_T}\pqty{\varphi, \varphi^*} - \pdv{f_h}{\alpha_T}\pqty{\phi, d^*} - \pdv{\int_\Omega pT^* \dd{x}}{\alpha_T} + P^*\pdv{\int_\Omega p_\text{fis} \dd{x}}{\alpha_T} \\
+    \dv{\widetilde{j}}{\alpha_V} & = \pdv{a}{\alpha_V}\pqty{\varphi, \varphi^*} - \frac{1}{\keff}\pdv{f}{\alpha_V}\pqty{\varphi, \varphi^*} - \pdv{f_h}{\alpha_V}\pqty{\phi, d^*} - \pdv{\int_\Omega pT^* \dd{x}}{\alpha_V} + P^*\pdv{\int_\Omega p_\text{fis} \dd{x}}{\alpha_V} \\
                      & =
     \int_\Omega \sum_{g=1}^{G} \pqty{\frac{\pqty{D^g}^2}{D^g\pqty{T_\text{ref}}}\grad{\phi_g}\cdot\grad{\phi^*_g} - \Sigma_t^g\pqty{T_\text{ref}} \phi_g \phi^*_g + \sum_{g'=1}^G \Sigma_{s,0}^{g'\to g}\pqty{T_\text{ref}} \phi_{g'} \phi^*_g} \pqty{T-T_\text{ref}} \dd{x}
     \\

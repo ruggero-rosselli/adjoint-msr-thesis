@@ -65,7 +65,7 @@ def main():
         r"Scaled reactivity sensitivities $S_\alpha$ (\si{\pcm}) to reactor parameters.",
         [
             ("core_length", r"\ell_\text{core}"),
-            ("alpha", r"\alpha_T"),
+            ("alpha", r"\alpha_V"),
             ("power", r"P_\text{fis}"),
             ("sink_temperature", r"T_\text{HX}"),
             ("heat_transfer", "H"),
