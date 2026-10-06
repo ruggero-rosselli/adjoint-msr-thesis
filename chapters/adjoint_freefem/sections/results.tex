@@ -22,7 +22,7 @@ The convergence of the coupled adjoint iteration is shown in \cref{fig:freefem-a
 The six neutron-flux adjoints are shown in \cref{fig:freefem-adjoint-fluxes}. All six fields are indeed very similar to the direct fluxes, with a central (negative) minimum. Due to \cref{lem:lagrange_multiplier_sensitivity}, these adjoint fluxes are spatial maps that measure the opposite of the sensitivity of the reactivity to the local addition of a single neutron, and are hence negative, compatibly with the physical intuition.
 The sign follows from the chosen Lagrangian convention, $\Lagr=J+\mathcal{R}$. Using instead $\Lagr=J-\mathcal{R}$ would reverse the sign of all the adjoint fields and yield the conventionally positive adjoint fluxes (or \textit{importances}), while leaving the physical sensitivities unchanged when the convention is applied consistently.
 
-\begin{figure}[p]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/adjoint_freefem/fields/neutron_fluxes.pdf}
     \caption[Adjoint neutron-flux fields]{Adjoint neutron-flux fields $\phi_g^*$ for groups 1--6.}
@@ -32,7 +32,7 @@ The sign follows from the chosen Lagrangian convention, $\Lagr=J+\mathcal{R}$. U
 The precursor adjoints in \cref{fig:freefem-adjoint-precursors} reflect the reversed velocity appearing in \cref{eq:fully-coupled-adjoint-form-a}. The longer-lived groups exhibit a flow dependent structure, whereas the fields become increasingly localised towards the cavity centre as the decay constant increases.
 Similarly to the adjoint fluxes, the precursor adjoints are negative, indicating that the addition of a single precursor anywhere in the domain increases the reactivity.
 
-\begin{figure}[p]
+\begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/adjoint_freefem/fields/precursors.pdf}
     \caption[Adjoint precursor fields]{Adjoint precursor fields $c_i^*$ for groups 1--8.}
@@ -42,7 +42,7 @@ Similarly to the adjoint fluxes, the precursor adjoints are negative, indicating
 The thermal-hydraulic adjoints are reported in \cref{fig:freefem-adjoint-velocity,fig:freefem-adjoint-thermal-hydraulic-fields}. The velocity and pressure adjoints show complex patterns. The adjoint velocity, in particular, exhibits more vortices than the direct velocity.
 The adjoint temperature, on the other hand, resembles the long lived adjoint precursor fields, due to the similarity of their adjoint operators in \cref{eq:fully-coupled-adjoint-thermal,eq:fully-coupled-adjoint-neutronics}. The adjoint temperature is positive everywhere, indicating that heating the salt anywhere in the domain decreases the reactivity.
 
-\begin{figure}[p]
+\begin{figure}[htbp]
     \centering
     \begin{minipage}{0.49\linewidth}
         \centering
@@ -52,7 +52,7 @@ The adjoint temperature, on the other hand, resembles the long lived adjoint pre
     \label{fig:freefem-adjoint-velocity}
 \end{figure}
 
-\begin{figure}[p]
+\begin{figure}[htbp]
     \centering
     \begin{minipage}[t]{0.49\linewidth}
         \centering

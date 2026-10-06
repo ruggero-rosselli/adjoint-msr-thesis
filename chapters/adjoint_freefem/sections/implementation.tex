@@ -52,7 +52,7 @@ The adjoint problem is linear by construction, but its physics blocks are couple
      & =S_d^*\phi^{*,n+1}.
     \label{eq:freefem-adjoint-split-precursors}
 \end{align}
-The prompt flux operator in \cref{eq:freefem-adjoint-split-flux} is invertible.
+The prompt flux operator in \cref{eq:freefem-adjoint-split-flux} can be shown to be invertible.
 
 Compared with the shifted compound scheme used for the one-dimensional problem in \cref{eq:1D_MSR_adjoint_neutronic_subiterations}, this splitting offers several practical advantages: it requires no auxiliary shift in the source-adjoint solve and replaces the large composite system by two smaller systems, reducing the matrix sizes and memory requirements. Its block iterations are also consistent with the partitioned multiphysics organisation described above.
 
@@ -98,7 +98,6 @@ The complete initialisation and block iteration are summarised in \cref{fig:free
     \caption[Solution workflow for the coupled adjoint calculation]{Initialisation and block Gauss--Seidel iteration used for the coupled stationary adjoint calculation.}
     \label{fig:freefem-adjoint-solution-workflow}
 \end{figure}
-\FloatBarrier
 
 \subsection{Continuous and discrete adjoints}
 \label{subsec:freefem-adjoint-stabilisation}
@@ -106,3 +105,4 @@ The complete initialisation and block iteration are summarised in \cref{fig:free
 Following the variational construction of \cref{sec:adjoint_operators}, and as for the one-dimensional problem of \cref{sec:nse-lagrangian_formulation}, the adjoint equations are first derived at the continuous level and then discretised. This distinction requires particular attention here because the discretisation additionally introduces \ac{SUPG} stabilisation. In this continuous-adjoint approach, the adjoint precursor and temperature equations are stabilised after their derivation, using streamline directions based on the reversed velocity $-u$ and therefore reversing the upwind direction relative to the direct problem. A discrete-adjoint approach would instead differentiate the complete stabilised discrete residual and transpose its Jacobian. All direct fields and coefficient-dependent quantities are fixed throughout the adjoint solve; in particular, each $\tau_K$ is evaluated from the converged direct state and then held fixed.
 
 The calculation of the adjoint sensitivities follows the same continuous route. A postprocessor evaluates derivatives of the continuous residual but does not include the explicit parameter derivatives of the \ac{SUPG} contributions.
+\FloatBarrier
