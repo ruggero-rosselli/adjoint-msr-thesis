@@ -206,6 +206,8 @@
 \par
 \clearpage
 \end{otherlanguage}
+% Keep end-of-document spacer pages free of headers and page numbers.
+\pagestyle{empty}
 
 % Append the cover after package bookkeeping to avoid a trailing empty page.
 \AtEndDocument{\includepdf{build/covers/back.pdf}}
