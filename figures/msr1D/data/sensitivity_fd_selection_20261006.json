@@ -1,0 +1,627 @@
+{
+  "selection_rule": "Finest available FD-only stable window, including narrow windows; choose relative 10^k (integer k) nearest logarithmic centre inside window; ties choose smaller step; no adjoint values used.",
+  "cold_rule": "Independent default-state solve at the same selected step for all four weak parameters, regardless of outcome; reuse verified existing matching cold pairs.",
+  "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
+  "production_wrapper_sha256": "46a9def756f5f0711afff62452529f9dc0b7eb030a19554946155be7302dfba7",
+  "nominal_direct_id": "5c4190abee12c50c4324e086ee59cbb5ff8fb8107f9f8b1ab8d173c99327a359",
+  "sweep_script_sha256": "2da3e7de78350ccbc786e5f1d07fbdf2e2495568606c65ac2053af16a9a73321",
+  "reference_script_sha256": "fa1c53ec373936e9d191d812d6f740356e0e72fbc7e268e8bcb378a2f1cd6720",
+  "sweep_results_sha256": "24a25ff33232e9b30444abf2968478cb20a32631e658c87af97f7e76057d1077",
+  "assessment_sha256": "96fa2d4fccf11cece75a56b03494bc7ce803ac407896c3bf1e5afdacb2b3694b",
+  "versions": {
+    "python": "3.14.7",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1"
+  },
+  "selection": [
+    {
+      "parameter": "power",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "power__relative_0.0003",
+          "power__relative_0.001",
+          "power__relative_0.003",
+          "power__relative_0.01",
+          "power__relative_0.03"
+        ],
+        "point_count": 5,
+        "low_relative_step": 0.0003,
+        "high_relative_step": 0.03,
+        "step_span_factor": 100.0,
+        "median_scaled_pcm_fd": -143.66128214760022,
+        "spread_relative": 2.8835324300880107e-06,
+        "max_noise_relative": 5.656951206657484e-06,
+        "interior_key": "power__relative_0.003"
+      },
+      "reference_key": "power__relative_0.001",
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 3000000.0,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "alpha",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "alpha__relative_0.01",
+          "alpha__relative_0.03",
+          "alpha__relative_0.1"
+        ],
+        "point_count": 3,
+        "low_relative_step": 0.01,
+        "high_relative_step": 0.1,
+        "step_span_factor": 10.0,
+        "median_scaled_pcm_fd": -11.266861158487627,
+        "spread_relative": 1.3900885517810227e-06,
+        "max_noise_relative": 4.117838084931932e-06,
+        "interior_key": "alpha__relative_0.03"
+      },
+      "reference_key": "alpha__relative_0.01",
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 2.0000000000000003e-06,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "sink_temperature",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "sink_temperature__relative_0.0001",
+          "sink_temperature__relative_0.0003",
+          "sink_temperature__relative_0.001",
+          "sink_temperature__relative_0.003",
+          "sink_temperature__relative_0.01"
+        ],
+        "point_count": 5,
+        "low_relative_step": 0.0001,
+        "high_relative_step": 0.01,
+        "step_span_factor": 100.0,
+        "median_scaled_pcm_fd": -1156.0025138246388,
+        "spread_relative": 6.205179056146373e-06,
+        "max_noise_relative": 3.0617564569463074e-06,
+        "interior_key": "sink_temperature__relative_0.001"
+      },
+      "reference_key": "sink_temperature__relative_0.001",
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 0.87315,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "heat_transfer",
+      "selected_precision_level": "0.01%",
+      "selected_window": {
+        "keys": [
+          "heat_transfer__relative_0.0001",
+          "heat_transfer__relative_0.0003",
+          "heat_transfer__relative_0.001",
+          "heat_transfer__relative_0.003"
+        ],
+        "point_count": 4,
+        "low_relative_step": 0.0001,
+        "high_relative_step": 0.003,
+        "step_span_factor": 30.0,
+        "median_scaled_pcm_fd": 121.7699897665403,
+        "spread_relative": 1.6858426991221854e-05,
+        "max_noise_relative": 4.876342243552317e-05,
+        "interior_key": "heat_transfer__relative_0.0003"
+      },
+      "reference_key": "heat_transfer__relative_0.001",
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 0.005,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "velocity",
+      "selected_precision_level": "0.1%",
+      "selected_window": {
+        "keys": [
+          "velocity__relative_0.0001",
+          "velocity__relative_0.0003",
+          "velocity__relative_0.001",
+          "velocity__relative_0.003",
+          "velocity__relative_0.01"
+        ],
+        "point_count": 5,
+        "low_relative_step": 0.0001,
+        "high_relative_step": 0.01,
+        "step_span_factor": 100.0,
+        "median_scaled_pcm_fd": 9.478162308710717,
+        "spread_relative": 0.00048620739319757406,
+        "max_noise_relative": 0.0006879743813252246,
+        "interior_key": "velocity__relative_0.001"
+      },
+      "reference_key": "velocity__relative_0.001",
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 0.15,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "precursor_diffusion",
+      "selected_precision_level": "0.1%",
+      "selected_window": {
+        "keys": [
+          "precursor_diffusion__relative_0.1",
+          "precursor_diffusion__relative_0.2",
+          "precursor_diffusion__relative_0.3",
+          "precursor_diffusion__relative_0.5"
+        ],
+        "point_count": 4,
+        "low_relative_step": 0.1,
+        "high_relative_step": 0.5,
+        "step_span_factor": 5.0,
+        "median_scaled_pcm_fd": 0.010483683367719838,
+        "spread_relative": 0.00014312926824481997,
+        "max_noise_relative": 0.00014480141554568492,
+        "interior_key": "precursor_diffusion__relative_0.2"
+      },
+      "reference_key": "precursor_diffusion__relative_0.1",
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 1.0,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_1",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "beta_1__relative_0.01",
+          "beta_1__relative_0.03",
+          "beta_1__relative_0.1",
+          "beta_1__relative_0.3"
+        ],
+        "point_count": 4,
+        "low_relative_step": 0.01,
+        "high_relative_step": 0.3,
+        "step_span_factor": 30.0,
+        "median_scaled_pcm_fd": -12.450982043036667,
+        "spread_relative": 2.7564886348259243e-06,
+        "max_noise_relative": 2.3280804154981443e-06,
+        "interior_key": "beta_1__relative_0.1"
+      },
+      "reference_key": "beta_1__relative_0.1",
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 2.5096985047482928e-05,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_2",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "beta_2__relative_0.003",
+          "beta_2__relative_0.01",
+          "beta_2__relative_0.03",
+          "beta_2__relative_0.1",
+          "beta_2__relative_0.3"
+        ],
+        "point_count": 5,
+        "low_relative_step": 0.003,
+        "high_relative_step": 0.3,
+        "step_span_factor": 100.0,
+        "median_scaled_pcm_fd": -33.6805019341968,
+        "spread_relative": 2.6338725744034673e-06,
+        "max_noise_relative": 2.6664133333366824e-06,
+        "interior_key": "beta_2__relative_0.03"
+      },
+      "reference_key": "beta_2__relative_0.01",
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 6.791906712624264e-06,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_3",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "beta_3__relative_0.003",
+          "beta_3__relative_0.01",
+          "beta_3__relative_0.03",
+          "beta_3__relative_0.1",
+          "beta_3__relative_0.3"
+        ],
+        "point_count": 5,
+        "low_relative_step": 0.003,
+        "high_relative_step": 0.3,
+        "step_span_factor": 100.0,
+        "median_scaled_pcm_fd": -26.91304410416355,
+        "spread_relative": 3.258582223169992e-06,
+        "max_noise_relative": 7.4358013902991595e-06,
+        "interior_key": "beta_3__relative_0.03"
+      },
+      "reference_key": "beta_3__relative_0.01",
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 5.4548840363922815e-06,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_4",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "beta_4__relative_0.001",
+          "beta_4__relative_0.003",
+          "beta_4__relative_0.01",
+          "beta_4__relative_0.03",
+          "beta_4__relative_0.1",
+          "beta_4__relative_0.3"
+        ],
+        "point_count": 6,
+        "low_relative_step": 0.001,
+        "high_relative_step": 0.3,
+        "step_span_factor": 300.0,
+        "median_scaled_pcm_fd": -54.09411251372509,
+        "spread_relative": 1.0970310206806387e-06,
+        "max_noise_relative": 5.220053703066501e-06,
+        "interior_key": "beta_4__relative_0.01"
+      },
+      "reference_key": "beta_4__relative_0.01",
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 1.1253177225768614e-05,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_5",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "beta_5__relative_0.003",
+          "beta_5__relative_0.01",
+          "beta_5__relative_0.03",
+          "beta_5__relative_0.1",
+          "beta_5__relative_0.3"
+        ],
+        "point_count": 5,
+        "low_relative_step": 0.003,
+        "high_relative_step": 0.3,
+        "step_span_factor": 100.0,
+        "median_scaled_pcm_fd": -14.636401991230395,
+        "spread_relative": 3.369326117469714e-06,
+        "max_noise_relative": 5.512521063022628e-06,
+        "interior_key": "beta_5__relative_0.03"
+      },
+      "reference_key": "beta_5__relative_0.01",
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 3.735152859941092e-06,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_6",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "beta_6__relative_0.03",
+          "beta_6__relative_0.1",
+          "beta_6__relative_0.3"
+        ],
+        "point_count": 3,
+        "low_relative_step": 0.03,
+        "high_relative_step": 0.3,
+        "step_span_factor": 10.0,
+        "median_scaled_pcm_fd": -2.1831927755622265,
+        "spread_relative": 9.497255764942534e-07,
+        "max_noise_relative": 9.719480602513832e-06,
+        "interior_key": "beta_6__relative_0.1"
+      },
+      "reference_key": "beta_6__relative_0.1",
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 1.4088547475548438e-05,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_heat_1",
+      "selected_precision_level": "0.01%",
+      "selected_window": {
+        "keys": [
+          "beta_heat_1__relative_0.05",
+          "beta_heat_1__relative_0.1",
+          "beta_heat_1__relative_0.2",
+          "beta_heat_1__relative_0.3",
+          "beta_heat_1__relative_0.5"
+        ],
+        "point_count": 5,
+        "low_relative_step": 0.05,
+        "high_relative_step": 0.5,
+        "step_span_factor": 10.0,
+        "median_scaled_pcm_fd": 0.11067484950721962,
+        "spread_relative": 2.376286774812143e-05,
+        "max_noise_relative": 2.6802256861177122e-05,
+        "interior_key": "beta_heat_1__relative_0.2"
+      },
+      "reference_key": "beta_heat_1__relative_0.1",
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 0.00117,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_heat_2",
+      "selected_precision_level": "0.01%",
+      "selected_window": {
+        "keys": [
+          "beta_heat_2__relative_0.1",
+          "beta_heat_2__relative_0.2",
+          "beta_heat_2__relative_0.3",
+          "beta_heat_2__relative_0.5"
+        ],
+        "point_count": 4,
+        "low_relative_step": 0.1,
+        "high_relative_step": 0.5,
+        "step_span_factor": 5.0,
+        "median_scaled_pcm_fd": 0.05783396100448683,
+        "spread_relative": 6.073557915555412e-05,
+        "max_noise_relative": 7.815589139791829e-05,
+        "interior_key": "beta_heat_2__relative_0.2"
+      },
+      "reference_key": "beta_heat_2__relative_0.1",
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 0.0012900000000000001,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "beta_heat_3",
+      "selected_precision_level": "0.01%",
+      "selected_window": {
+        "keys": [
+          "beta_heat_3__relative_0.1",
+          "beta_heat_3__relative_0.2",
+          "beta_heat_3__relative_0.3",
+          "beta_heat_3__relative_0.5"
+        ],
+        "point_count": 4,
+        "low_relative_step": 0.1,
+        "high_relative_step": 0.5,
+        "step_span_factor": 5.0,
+        "median_scaled_pcm_fd": 0.07469410087205622,
+        "spread_relative": 2.019026445685678e-05,
+        "max_noise_relative": 3.394155640483785e-05,
+        "interior_key": "beta_heat_3__relative_0.2"
+      },
+      "reference_key": "beta_heat_3__relative_0.1",
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 0.0018599999999999999,
+      "step_cells": null,
+      "reused_existing_pair": true
+    },
+    {
+      "parameter": "core_length",
+      "selected_precision_level": "0.001%",
+      "selected_window": {
+        "keys": [
+          "core_length__cells_1",
+          "core_length__cells_2",
+          "core_length__cells_4",
+          "core_length__cells_8",
+          "core_length__cells_16",
+          "core_length__cells_32",
+          "core_length__cells_64"
+        ],
+        "point_count": 7,
+        "low_relative_step": 3.3333333333333335e-05,
+        "high_relative_step": 0.0021333333333333334,
+        "step_span_factor": 64.0,
+        "median_scaled_pcm_fd": 6738.917400168909,
+        "spread_relative": 7.437732225320118e-06,
+        "max_noise_relative": 2.2135217692860097e-06,
+        "interior_key": "core_length__cells_8"
+      },
+      "reference_key": "core_length__cells_3",
+      "relative_step_exponent": -4,
+      "relative_step": 9.999999999999999e-05,
+      "step": 0.03,
+      "step_cells": 3,
+      "reused_existing_pair": false
+    }
+  ],
+  "plan": [
+    {
+      "key": "power__relative_0.001",
+      "parameter": "power",
+      "relative_step": 0.001,
+      "step": 3000000.0,
+      "step_cells": null,
+      "nominal_value": 3000000000.0,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/checkpoints/power"
+    },
+    {
+      "key": "alpha__relative_0.01",
+      "parameter": "alpha",
+      "relative_step": 0.01,
+      "step": 2.0000000000000003e-06,
+      "step_cells": null,
+      "nominal_value": 0.0002,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/alpha__relative_0.01/checkpoints"
+    },
+    {
+      "key": "sink_temperature__relative_0.001",
+      "parameter": "sink_temperature",
+      "relative_step": 0.001,
+      "step": 0.87315,
+      "step_cells": null,
+      "nominal_value": 873.15,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/checkpoints/sink_temperature"
+    },
+    {
+      "key": "heat_transfer__relative_0.001",
+      "parameter": "heat_transfer",
+      "relative_step": 0.001,
+      "step": 0.005,
+      "step_cells": null,
+      "nominal_value": 5.0,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/checkpoints/heat_transfer"
+    },
+    {
+      "key": "velocity__relative_0.001",
+      "parameter": "velocity",
+      "relative_step": 0.001,
+      "step": 0.15,
+      "step_cells": null,
+      "nominal_value": 150.0,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/checkpoints/velocity"
+    },
+    {
+      "key": "precursor_diffusion__relative_0.1",
+      "parameter": "precursor_diffusion",
+      "relative_step": 0.1,
+      "step": 1.0,
+      "step_cells": null,
+      "nominal_value": 10.0,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/thesis-60000-upwind-20261005/fd-step-check/checkpoints/precursor_diffusion_10pct"
+    },
+    {
+      "key": "beta_1__relative_0.1",
+      "parameter": "beta_1",
+      "relative_step": 0.1,
+      "step": 2.5096985047482928e-05,
+      "step_cells": null,
+      "nominal_value": 0.00025096985047482926,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_1__relative_0.1/checkpoints"
+    },
+    {
+      "key": "beta_2__relative_0.01",
+      "parameter": "beta_2",
+      "relative_step": 0.01,
+      "step": 6.791906712624264e-06,
+      "step_cells": null,
+      "nominal_value": 0.0006791906712624264,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_2__relative_0.01/checkpoints"
+    },
+    {
+      "key": "beta_3__relative_0.01",
+      "parameter": "beta_3",
+      "relative_step": 0.01,
+      "step": 5.4548840363922815e-06,
+      "step_cells": null,
+      "nominal_value": 0.0005454884036392282,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_3__relative_0.01/checkpoints"
+    },
+    {
+      "key": "beta_4__relative_0.01",
+      "parameter": "beta_4",
+      "relative_step": 0.01,
+      "step": 1.1253177225768614e-05,
+      "step_cells": null,
+      "nominal_value": 0.0011253177225768614,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_4__relative_0.01/checkpoints"
+    },
+    {
+      "key": "beta_5__relative_0.01",
+      "parameter": "beta_5",
+      "relative_step": 0.01,
+      "step": 3.735152859941092e-06,
+      "step_cells": null,
+      "nominal_value": 0.0003735152859941092,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_5__relative_0.01/checkpoints"
+    },
+    {
+      "key": "beta_6__relative_0.1",
+      "parameter": "beta_6",
+      "relative_step": 0.1,
+      "step": 1.4088547475548438e-05,
+      "step_cells": null,
+      "nominal_value": 0.00014088547475548437,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_6__relative_0.1/checkpoints"
+    },
+    {
+      "key": "beta_heat_1__relative_0.1",
+      "parameter": "beta_heat_1",
+      "relative_step": 0.1,
+      "step": 0.00117,
+      "step_cells": null,
+      "nominal_value": 0.0117,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_heat_1__relative_0.1/checkpoints"
+    },
+    {
+      "key": "beta_heat_2__relative_0.1",
+      "parameter": "beta_heat_2",
+      "relative_step": 0.1,
+      "step": 0.0012900000000000001,
+      "step_cells": null,
+      "nominal_value": 0.0129,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_heat_2__relative_0.1/checkpoints"
+    },
+    {
+      "key": "beta_heat_3__relative_0.1",
+      "parameter": "beta_heat_3",
+      "relative_step": 0.1,
+      "step": 0.0018599999999999999,
+      "step_cells": null,
+      "nominal_value": 0.0186,
+      "archive": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/beta_heat_3__relative_0.1/checkpoints"
+    },
+    {
+      "key": "core_length__cells_3",
+      "parameter": "core_length",
+      "relative_step": 9.999999999999999e-05,
+      "step": 0.03,
+      "step_cells": 3,
+      "nominal_value": 300.0
+    },
+    {
+      "key": "precursor_diffusion__relative_0.1",
+      "parameter": "precursor_diffusion",
+      "relative_step": 0.1,
+      "step": 1.0,
+      "step_cells": null,
+      "nominal_value": 10.0,
+      "cold": true,
+      "archive_cold_pair": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/jobs/precursor_diffusion__relative_0.1__cold/pair.json",
+      "archive_cold_sha256": "fa154f47d7af4aa95819e075c3f3e47e1e2674aae6228e1b79001edbb351eaa2"
+    },
+    {
+      "key": "beta_heat_1__relative_0.1",
+      "parameter": "beta_heat_1",
+      "relative_step": 0.1,
+      "step": 0.00117,
+      "step_cells": null,
+      "nominal_value": 0.0117,
+      "cold": true
+    },
+    {
+      "key": "beta_heat_2__relative_0.1",
+      "parameter": "beta_heat_2",
+      "relative_step": 0.1,
+      "step": 0.0012900000000000001,
+      "step_cells": null,
+      "nominal_value": 0.0129,
+      "cold": true
+    },
+    {
+      "key": "beta_heat_3__relative_0.1",
+      "parameter": "beta_heat_3",
+      "relative_step": 0.1,
+      "step": 0.0018599999999999999,
+      "step_cells": null,
+      "nominal_value": 0.0186,
+      "cold": true
+    }
+  ]
+}

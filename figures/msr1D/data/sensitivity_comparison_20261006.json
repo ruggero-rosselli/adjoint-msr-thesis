@@ -1,0 +1,1142 @@
+{
+  "complete": true,
+  "created_utc": "2026-10-06T10:18:44.368041+00:00",
+  "method": {
+    "reference_selection": "Finest available FD-only stable window, including narrow windows; choose relative 10^k (integer k) nearest logarithmic centre inside window; ties choose smaller step; no adjoint values used.",
+    "normalization": "S_p = 1e5 p_0 d(rho)/dp, in pcm; FD is centred at the nominal parameter.",
+    "relative_gap": "100 abs(S_adjoint-S_FD_reference)/abs(S_FD_reference)",
+    "noise": "Saved sum of final endpoint rho jitters, with the sweep roundoff floor, scaled as the FD sensitivity.",
+    "empirical_resolution": "max_j(abs(S_j-S_FD_reference)+eta_j+eta_reference), over selected-window FD points, the reference and its independent cold check where available.",
+    "interpretation": "These are observed variation and repeatability measures, not rigorous error bounds or confidence intervals. No adjoint agreement threshold is imposed. A gap below this resolution is unresolved at this FD variation/noise; a larger gap is a resolved numerical discrepancy, not proof of its cause.",
+    "finite_step": "Flatness supports the FD estimate over the tested window; it cannot rigorously exclude common finite-step bias.",
+    "precision_levels": "Selected precision levels name the original FD-only window criteria, not certified accuracy of the final derivative."
+  },
+  "provenance": {
+    "selection_sha256": "c857588f00bcbfafec5f126309cc2fd83b24a0b76b86b4933f474e5aa3bf97d9",
+    "reference_results_sha256": "baabae1b45349607e9496ec7f346ba872671ef9f5bafde25394196fb83da5775",
+    "sweep_results_sha256": "24a25ff33232e9b30444abf2968478cb20a32631e658c87af97f7e76057d1077",
+    "assessment_sha256": "96fa2d4fccf11cece75a56b03494bc7ce803ac407896c3bf1e5afdacb2b3694b",
+    "adjoint_sensitivities_sha256": "251850b3582a929a9828ec2595fee2ff7a5fe9f25555e0b06d678b92f4e8dadc",
+    "adjoint_metadata_sha256": "9aca667c80b6f6020f634764cb5dde993b53eb02dd4a316cb8ca522c76c8bdcd",
+    "adjoint_arrays_sha256": "a3cc64335f588535e65444ac035269aeec40c2715e2e1a2a611e921947501bdd",
+    "nominal_direct_id": "5c4190abee12c50c4324e086ee59cbb5ff8fb8107f9f8b1ab8d173c99327a359",
+    "source_sha256": "b1c9fa173746eb621cb18d324d912053498e5f7c03d3038188d57f405f05185f",
+    "production_wrapper_sha256": "46a9def756f5f0711afff62452529f9dc0b7eb030a19554946155be7302dfba7",
+    "comparison_script_sha256": "fbdf3a4c3bcd12076e855877faf32284ad2f28985bc0ae254ef7daa7c7f9d72b"
+  },
+  "rows": [
+    {
+      "parameter": "power",
+      "parameter_unit": "W",
+      "nominal_value": 3000000000.0,
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 3000000.0,
+      "step_cells": null,
+      "reference_key": "power__relative_0.001",
+      "scaled_pcm_fd": -143.6614119054713,
+      "scaled_pcm_adjoint": -143.6612733369125,
+      "absolute_gap_pcm": 0.00013856855881044794,
+      "relative_gap_percent": 9.645496098954224e-05,
+      "signed_gap_relative_percent": 9.645496098954224e-05,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.0003,
+      "window_high_relative_step": 0.03,
+      "window_span_factor": 100.0,
+      "window_point_count": 5,
+      "window_spread_percent": 0.00028835324300880105,
+      "window_max_noise_percent": 0.0005656951206657484,
+      "reference_noise_pcm": 0.0003390787650658922,
+      "reference_noise_percent": 0.00023602633481634218,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.0015660139851121357,
+      "empirical_resolution_percent": 0.0010900728068457015,
+      "gap_to_empirical_resolution_ratio": 0.08848487952712991,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "power__relative_0.0003",
+          "relative_step": 0.0003,
+          "scaled_pcm_fd": -143.6609976535053,
+          "noise_scaled_pcm": 0.0008126832540256147
+        },
+        {
+          "kind": "window",
+          "key": "power__relative_0.001",
+          "relative_step": 0.001,
+          "scaled_pcm_fd": -143.6614119054713,
+          "noise_scaled_pcm": 0.0003390787650658922
+        },
+        {
+          "kind": "window",
+          "key": "power__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": -143.66127858989051,
+          "noise_scaled_pcm": 7.130407375655068e-05
+        },
+        {
+          "kind": "window",
+          "key": "power__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -143.66128214760022,
+          "noise_scaled_pcm": 2.4688029398589606e-05
+        },
+        {
+          "kind": "window",
+          "key": "power__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -143.66139314492267,
+          "noise_scaled_pcm": 1.884511065715818e-05
+        }
+      ]
+    },
+    {
+      "parameter": "alpha",
+      "parameter_unit": "1/K",
+      "nominal_value": 0.0002,
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 2.0000000000000003e-06,
+      "step_cells": null,
+      "reference_key": "alpha__relative_0.01",
+      "scaled_pcm_fd": -11.266861158487627,
+      "scaled_pcm_adjoint": -11.266842148241132,
+      "absolute_gap_pcm": 1.9010246495199112e-05,
+      "relative_gap_percent": 0.00016872708581198932,
+      "signed_gap_relative_percent": 0.00016872708581198932,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.01,
+      "window_high_relative_step": 0.1,
+      "window_span_factor": 10.0,
+      "window_point_count": 3,
+      "window_spread_percent": 0.00013900885517810228,
+      "window_max_noise_percent": 0.0004117838084931932,
+      "reference_noise_pcm": 4.639510997606066e-05,
+      "reference_noise_percent": 0.00041178380849319317,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 9.279021995212132e-05,
+      "empirical_resolution_percent": 0.0008235676169863863,
+      "gap_to_empirical_resolution_ratio": 0.2048733854172151,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "alpha__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -11.266861158487627,
+          "noise_scaled_pcm": 4.639510997606066e-05
+        },
+        {
+          "kind": "window",
+          "key": "alpha__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -11.26684693801098,
+          "noise_scaled_pcm": 1.8588834175640535e-05
+        },
+        {
+          "kind": "window",
+          "key": "alpha__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": -11.266862599945691,
+          "noise_scaled_pcm": 2.1599388944082416e-06
+        }
+      ]
+    },
+    {
+      "parameter": "sink_temperature",
+      "parameter_unit": "K",
+      "nominal_value": 873.15,
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 0.87315,
+      "step_cells": null,
+      "reference_key": "sink_temperature__relative_0.001",
+      "scaled_pcm_fd": -1156.0025138246388,
+      "scaled_pcm_adjoint": -1156.0019759057382,
+      "absolute_gap_pcm": 0.0005379189005907392,
+      "relative_gap_percent": 4.653267567827621e-05,
+      "signed_gap_relative_percent": 4.653267567827621e-05,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.0001,
+      "window_high_relative_step": 0.01,
+      "window_span_factor": 100.0,
+      "window_point_count": 5,
+      "window_spread_percent": 0.0006205179056146373,
+      "window_max_noise_percent": 0.00030617564569463074,
+      "reference_noise_pcm": 0.00048386294970725885,
+      "reference_noise_percent": 4.185656552825274e-05,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.0063612726198272185,
+      "empirical_resolution_percent": 0.0005502819019641163,
+      "gap_to_empirical_resolution_ratio": 0.08456152294339964,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "sink_temperature__relative_0.0001",
+          "relative_step": 0.0001,
+          "scaled_pcm_fd": -1156.0001758059711,
+          "noise_scaled_pcm": 0.003539391002504999
+        },
+        {
+          "kind": "window",
+          "key": "sink_temperature__relative_0.0003",
+          "relative_step": 0.0003,
+          "scaled_pcm_fd": -1156.0021798695532,
+          "noise_scaled_pcm": 0.0008348322033668866
+        },
+        {
+          "kind": "window",
+          "key": "sink_temperature__relative_0.001",
+          "relative_step": 0.001,
+          "scaled_pcm_fd": -1156.0025138246388,
+          "noise_scaled_pcm": 0.00048386294970725885
+        },
+        {
+          "kind": "window",
+          "key": "sink_temperature__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": -1156.002557950453,
+          "noise_scaled_pcm": 0.00012038333293181343
+        },
+        {
+          "kind": "window",
+          "key": "sink_temperature__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -1156.0073490085588,
+          "noise_scaled_pcm": 3.329281295094688e-05
+        }
+      ]
+    },
+    {
+      "parameter": "heat_transfer",
+      "parameter_unit": "W/(cm3 K)",
+      "nominal_value": 5.0,
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 0.005,
+      "step_cells": null,
+      "reference_key": "heat_transfer__relative_0.001",
+      "scaled_pcm_fd": 121.7698760325181,
+      "scaled_pcm_adjoint": 121.76970677071976,
+      "absolute_gap_pcm": 0.0001692617983337641,
+      "relative_gap_percent": 0.00013900137197196742,
+      "signed_gap_relative_percent": -0.00013900137197196742,
+      "selected_precision_level": "0.01%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.0001,
+      "window_high_relative_step": 0.003,
+      "window_span_factor": 30.0,
+      "window_point_count": 4,
+      "window_spread_percent": 0.0016858426991221854,
+      "window_max_noise_percent": 0.004876342243552317,
+      "reference_noise_pcm": 0.0002490174733082995,
+      "reference_noise_percent": 0.0002044984206453495,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.0073063888272884014,
+      "empirical_resolution_percent": 0.006000161177249834,
+      "gap_to_empirical_resolution_ratio": 0.023166273015965636,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "heat_transfer__relative_0.0001",
+          "relative_step": 0.0001,
+          "scaled_pcm_fd": 121.76875652247787,
+          "noise_scaled_pcm": 0.005937861313753956
+        },
+        {
+          "kind": "window",
+          "key": "heat_transfer__relative_0.0003",
+          "relative_step": 0.0003,
+          "scaled_pcm_fd": 121.77010350056251,
+          "noise_scaled_pcm": 0.002600142323672117
+        },
+        {
+          "kind": "window",
+          "key": "heat_transfer__relative_0.001",
+          "relative_step": 0.001,
+          "scaled_pcm_fd": 121.7698760325181,
+          "noise_scaled_pcm": 0.0002490174733082995
+        },
+        {
+          "kind": "window",
+          "key": "heat_transfer__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": 121.77080937296007,
+          "noise_scaled_pcm": 0.00010182225433178853
+        }
+      ]
+    },
+    {
+      "parameter": "velocity",
+      "parameter_unit": "cm/s",
+      "nominal_value": 150.0,
+      "relative_step_exponent": -3,
+      "relative_step": 0.001,
+      "step": 0.15,
+      "step_cells": null,
+      "reference_key": "velocity__relative_0.001",
+      "scaled_pcm_fd": 9.477602069818403,
+      "scaled_pcm_adjoint": 9.477843991515307,
+      "absolute_gap_pcm": 0.00024192169690451237,
+      "relative_gap_percent": 0.0025525622950019864,
+      "signed_gap_relative_percent": 0.0025525622950019864,
+      "selected_precision_level": "0.1%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.0001,
+      "window_high_relative_step": 0.01,
+      "window_span_factor": 100.0,
+      "window_point_count": 5,
+      "window_spread_percent": 0.048620739319757404,
+      "window_max_noise_percent": 0.06879743813252245,
+      "reference_noise_pcm": 0.00016869838859179254,
+      "reference_noise_percent": 0.001779969103461472,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.007990197392617304,
+      "empirical_resolution_percent": 0.08430610753391128,
+      "gap_to_empirical_resolution_ratio": 0.030277311687949105,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "velocity__relative_0.0001",
+          "relative_step": 0.0001,
+          "scaled_pcm_fd": 9.476300022459581,
+          "noise_scaled_pcm": 0.006519451645203843
+        },
+        {
+          "kind": "window",
+          "key": "velocity__relative_0.0003",
+          "relative_step": 0.0003,
+          "scaled_pcm_fd": 9.478450524458284,
+          "noise_scaled_pcm": 0.001602662447197645
+        },
+        {
+          "kind": "window",
+          "key": "velocity__relative_0.001",
+          "relative_step": 0.001,
+          "scaled_pcm_fd": 9.477602069818403,
+          "noise_scaled_pcm": 0.00016869838859179254
+        },
+        {
+          "kind": "window",
+          "key": "velocity__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": 9.478162308710717,
+          "noise_scaled_pcm": 0.0002739253268657649
+        },
+        {
+          "kind": "window",
+          "key": "velocity__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": 9.480908375048003,
+          "noise_scaled_pcm": 2.2979951275203803e-05
+        }
+      ]
+    },
+    {
+      "parameter": "precursor_diffusion",
+      "parameter_unit": "cm2/s",
+      "nominal_value": 10.0,
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 1.0,
+      "step_cells": null,
+      "reference_key": "precursor_diffusion__relative_0.1",
+      "scaled_pcm_fd": 0.010484527857013148,
+      "scaled_pcm_adjoint": 0.010483575745609316,
+      "absolute_gap_pcm": 9.52111403832584e-07,
+      "relative_gap_percent": 0.009081109009555565,
+      "signed_gap_relative_percent": -0.009081109009555565,
+      "selected_precision_level": "0.1%",
+      "selected_window_status": "provisional narrow window",
+      "window_low_relative_step": 0.1,
+      "window_high_relative_step": 0.5,
+      "window_span_factor": 5.0,
+      "window_point_count": 4,
+      "window_spread_percent": 0.014312926824481997,
+      "window_max_noise_percent": 0.014480141554568492,
+      "reference_noise_pcm": 1.5181744750236703e-06,
+      "reference_noise_percent": 0.014480141554568492,
+      "cold_scaled_pcm_fd": 0.010485620982603194,
+      "cold_noise_percent": 0.07372064608486627,
+      "cold_warm_difference_pcm": 1.0931255900459291e-06,
+      "cold_warm_difference_percent": 0.010426083128910116,
+      "empirical_resolution_pcm": 1.0340561740207477e-05,
+      "empirical_resolution_percent": 0.09862687076834488,
+      "gap_to_empirical_resolution_ratio": 0.09207540438837711,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "precursor_diffusion__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.010484527857013148,
+          "noise_scaled_pcm": 1.5181744750236703e-06
+        },
+        {
+          "kind": "window",
+          "key": "precursor_diffusion__relative_0.2",
+          "relative_step": 0.2,
+          "scaled_pcm_fd": 0.010483027335084216,
+          "noise_scaled_pcm": 6.850353617693372e-07
+        },
+        {
+          "kind": "window",
+          "key": "precursor_diffusion__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": 0.010483816241061797,
+          "noise_scaled_pcm": 7.818190539410352e-07
+        },
+        {
+          "kind": "window",
+          "key": "precursor_diffusion__relative_0.5",
+          "relative_step": 0.5,
+          "scaled_pcm_fd": 0.01048355049437788,
+          "noise_scaled_pcm": 8.200662371393719e-07
+        },
+        {
+          "kind": "cold reference",
+          "key": "precursor_diffusion__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.010485620982603194,
+          "noise_scaled_pcm": 7.729261675137877e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_1",
+      "parameter_unit": "1",
+      "nominal_value": 0.00025096985047482926,
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 2.5096985047482928e-05,
+      "step_cells": null,
+      "reference_key": "beta_1__relative_0.1",
+      "scaled_pcm_fd": -12.450984364198447,
+      "scaled_pcm_adjoint": -12.450982330540807,
+      "absolute_gap_pcm": 2.0336576405100004e-06,
+      "relative_gap_percent": 1.633330812267003e-05,
+      "signed_gap_relative_percent": 1.633330812267003e-05,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.01,
+      "window_high_relative_step": 0.3,
+      "window_span_factor": 30.0,
+      "window_point_count": 4,
+      "window_spread_percent": 0.0002756488634825924,
+      "window_max_noise_percent": 0.00023280804154981444,
+      "reference_noise_pcm": 3.2296387786345804e-06,
+      "reference_noise_percent": 2.5938822860633267e-05,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 6.653744222262503e-05,
+      "empirical_resolution_percent": 0.0005343950347728872,
+      "gap_to_empirical_resolution_ratio": 0.030564109057659064,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_1__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -12.450950043207953,
+          "noise_scaled_pcm": 2.8986812949938212e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_1__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -12.450982692831701,
+          "noise_scaled_pcm": 8.577027976741649e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_1__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": -12.450984364198447,
+          "noise_scaled_pcm": 3.2296387786345804e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_1__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": -12.450981393241635,
+          "noise_scaled_pcm": 1.096289725666111e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_2",
+      "parameter_unit": "1",
+      "nominal_value": 0.0006791906712624264,
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 6.791906712624264e-06,
+      "step_cells": null,
+      "reference_key": "beta_2__relative_0.01",
+      "scaled_pcm_fd": -33.68051602392619,
+      "scaled_pcm_adjoint": -33.680503617595384,
+      "absolute_gap_pcm": 1.2406330803571564e-05,
+      "relative_gap_percent": 3.683533469249186e-05,
+      "signed_gap_relative_percent": 3.683533469249186e-05,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.003,
+      "window_high_relative_step": 0.3,
+      "window_span_factor": 100.0,
+      "window_point_count": 5,
+      "window_spread_percent": 0.00026338725744034673,
+      "window_max_noise_percent": 0.00026664133333366825,
+      "reference_noise_pcm": 3.965883177414753e-05,
+      "reference_noise_percent": 0.00011775007172091552,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.00021817492257270032,
+      "empirical_resolution_percent": 0.0006477778500118934,
+      "gap_to_empirical_resolution_ratio": 0.056864146700625146,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_2__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": -33.68042731377585,
+          "noise_scaled_pcm": 8.980594046192891e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_2__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -33.68051602392619,
+          "noise_scaled_pcm": 3.965883177414753e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_2__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -33.68049930581781,
+          "noise_scaled_pcm": 1.333821941784663e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_2__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": -33.6805019341968,
+          "noise_scaled_pcm": 2.6150193122020933e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_2__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": -33.68050341597447,
+          "noise_scaled_pcm": 8.874937821682731e-07
+        }
+      ]
+    },
+    {
+      "parameter": "beta_3",
+      "parameter_unit": "1",
+      "nominal_value": 0.0005454884036392282,
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 5.4548840363922815e-06,
+      "step_cells": null,
+      "reference_key": "beta_3__relative_0.01",
+      "scaled_pcm_fd": -26.913064532507747,
+      "scaled_pcm_adjoint": -26.913043325809046,
+      "absolute_gap_pcm": 2.120669870109282e-05,
+      "relative_gap_percent": 7.879704176935212e-05,
+      "signed_gap_relative_percent": 7.879704176935212e-05,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.003,
+      "window_high_relative_step": 0.3,
+      "window_span_factor": 100.0,
+      "window_point_count": 5,
+      "window_spread_percent": 0.00032585822231699917,
+      "window_max_noise_percent": 0.0007435801390299159,
+      "reference_noise_pcm": 7.600309270827665e-05,
+      "reference_noise_percent": 0.0002824022237098791,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.0003638210103578861,
+      "empirical_resolution_percent": 0.001351837914699138,
+      "gap_to_empirical_resolution_ratio": 0.058288823617503725,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_3__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": -26.912976834140657,
+          "noise_scaled_pcm": 0.00020011955056039216
+        },
+        {
+          "kind": "window",
+          "key": "beta_3__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -26.913064532507747,
+          "noise_scaled_pcm": 7.600309270827665e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_3__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -26.91304185009624,
+          "noise_scaled_pcm": 1.4346116887035501e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_3__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": -26.91304547858264,
+          "noise_scaled_pcm": 4.422240351686923e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_3__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": -26.91304410416355,
+          "noise_scaled_pcm": 1.4925283231548294e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_4",
+      "parameter_unit": "1",
+      "nominal_value": 0.0011253177225768614,
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 1.1253177225768614e-05,
+      "step_cells": null,
+      "reference_key": "beta_4__relative_0.01",
+      "scaled_pcm_fd": -54.09410866408226,
+      "scaled_pcm_adjoint": -54.094118902921515,
+      "absolute_gap_pcm": 1.0238839251996978e-05,
+      "relative_gap_percent": 1.8927826901777615e-05,
+      "signed_gap_relative_percent": -1.8927826901777615e-05,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.001,
+      "window_high_relative_step": 0.3,
+      "window_span_factor": 300.0,
+      "window_point_count": 6,
+      "window_spread_percent": 0.00010970310206806387,
+      "window_max_noise_percent": 0.0005220053703066501,
+      "reference_noise_pcm": 4.6958548161057934e-05,
+      "reference_noise_percent": 8.680898774516227e-05,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.0003347278010323862,
+      "empirical_resolution_percent": 0.0006187879037087098,
+      "gap_to_empirical_resolution_ratio": 0.030588553506514182,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_4__relative_0.001",
+          "relative_step": 0.001,
+          "scaled_pcm_fd": -54.094103268953475,
+          "noise_scaled_pcm": 0.0002823741240831623
+        },
+        {
+          "kind": "window",
+          "key": "beta_4__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": -54.09406119705196,
+          "noise_scaled_pcm": 0.00017233806974085533
+        },
+        {
+          "kind": "window",
+          "key": "beta_4__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -54.09410866408226,
+          "noise_scaled_pcm": 4.6958548161057934e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_4__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -54.09411697798738,
+          "noise_scaled_pcm": 7.951602339536143e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_4__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": -54.09412053997142,
+          "noise_scaled_pcm": 3.95167232269955e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_4__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": -54.094116363367924,
+          "noise_scaled_pcm": 1.3611334281904421e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_5",
+      "parameter_unit": "1",
+      "nominal_value": 0.0003735152859941092,
+      "relative_step_exponent": -2,
+      "relative_step": 0.01,
+      "step": 3.735152859941092e-06,
+      "step_cells": null,
+      "reference_key": "beta_5__relative_0.01",
+      "scaled_pcm_fd": -14.636376926557837,
+      "scaled_pcm_adjoint": -14.636402747524592,
+      "absolute_gap_pcm": 2.5820966754963592e-05,
+      "relative_gap_percent": 0.0001764163828557272,
+      "signed_gap_relative_percent": -0.0001764163828557272,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.003,
+      "window_high_relative_step": 0.3,
+      "window_span_factor": 100.0,
+      "window_point_count": 5,
+      "window_spread_percent": 0.0003369326117469714,
+      "window_max_noise_percent": 0.0005512521063022628,
+      "reference_noise_pcm": 4.289291144488061e-05,
+      "reference_noise_percent": 0.0002930568928369905,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.00017289133088264447,
+      "empirical_resolution_percent": 0.0011812440452317922,
+      "gap_to_empirical_resolution_ratio": 0.1493479552915837,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_5__relative_0.003",
+          "relative_step": 0.003,
+          "scaled_pcm_fd": -14.636426241369332,
+          "noise_scaled_pcm": 8.068360794292555e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_5__relative_0.01",
+          "relative_step": 0.01,
+          "scaled_pcm_fd": -14.636376926557837,
+          "noise_scaled_pcm": 4.289291144488061e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_5__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -14.636415024416038,
+          "noise_scaled_pcm": 9.81992265280951e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_5__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": -14.636401991230395,
+          "noise_scaled_pcm": 4.251710095104499e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_5__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": -14.63640163186971,
+          "noise_scaled_pcm": 2.0929369348721143e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_6",
+      "parameter_unit": "1",
+      "nominal_value": 0.00014088547475548437,
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 1.4088547475548438e-05,
+      "step_cells": null,
+      "reference_key": "beta_6__relative_0.1",
+      "scaled_pcm_fd": -2.1831915045233963,
+      "scaled_pcm_adjoint": -2.1831908731069487,
+      "absolute_gap_pcm": 6.314164475718087e-07,
+      "relative_gap_percent": 2.89217160411061e-05,
+      "signed_gap_relative_percent": 2.89217160411061e-05,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.03,
+      "window_high_relative_step": 0.3,
+      "window_span_factor": 10.0,
+      "window_point_count": 3,
+      "window_spread_percent": 9.497255764942533e-05,
+      "window_max_noise_percent": 0.0009719480602513831,
+      "reference_noise_pcm": 4.083677840327482e-06,
+      "reference_noise_percent": 0.0001870508304867636,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 2.7376619490186254e-05,
+      "empirical_resolution_percent": 0.0012539724267644004,
+      "gap_to_empirical_resolution_ratio": 0.023064076548901653,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_6__relative_0.03",
+          "relative_step": 0.03,
+          "scaled_pcm_fd": -2.1831935779574136,
+          "noise_scaled_pcm": 2.1219507632489847e-05
+        },
+        {
+          "kind": "window",
+          "key": "beta_6__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": -2.1831915045233963,
+          "noise_scaled_pcm": 4.083677840327482e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_6__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": -2.1831927755622265,
+          "noise_scaled_pcm": 1.8101261230659325e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_heat_1",
+      "parameter_unit": "1",
+      "nominal_value": 0.0117,
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 0.00117,
+      "step_cells": null,
+      "reference_key": "beta_heat_1__relative_0.1",
+      "scaled_pcm_fd": 0.11067455973901019,
+      "scaled_pcm_adjoint": 0.1106757245369868,
+      "absolute_gap_pcm": 1.1647979766132854e-06,
+      "relative_gap_percent": 0.0010524532280589876,
+      "signed_gap_relative_percent": 0.0010524532280589876,
+      "selected_precision_level": "0.01%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 0.05,
+      "window_high_relative_step": 0.5,
+      "window_span_factor": 10.0,
+      "window_point_count": 5,
+      "window_spread_percent": 0.002376286774812143,
+      "window_max_noise_percent": 0.002680225686117712,
+      "reference_noise_pcm": 2.8670954499432355e-06,
+      "reference_noise_percent": 0.002590564133893411,
+      "cold_scaled_pcm_fd": 0.11067327754243905,
+      "cold_noise_percent": 0.0030173509103130717,
+      "cold_warm_difference_pcm": 1.2821965711395933e-06,
+      "cold_warm_difference_percent": 0.001158528729785088,
+      "empirical_resolution_pcm": 7.488731856852837e-06,
+      "empirical_resolution_percent": 0.006766443773991571,
+      "gap_to_empirical_resolution_ratio": 0.15554008327156146,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_heat_1__relative_0.05",
+          "relative_step": 0.05,
+          "scaled_pcm_fd": 0.11067328742342397,
+          "noise_scaled_pcm": 2.9662938771934932e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_1__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.11067455973901019,
+          "noise_scaled_pcm": 2.8670954499432355e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_1__relative_0.2",
+          "relative_step": 0.2,
+          "scaled_pcm_fd": 0.11067484950721962,
+          "noise_scaled_pcm": 2.204236793090786e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_1__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": 0.11067591737523585,
+          "noise_scaled_pcm": 2.4783323541536597e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_1__relative_0.5",
+          "relative_step": 0.5,
+          "scaled_pcm_fd": 0.11067582902368756,
+          "noise_scaled_pcm": 3.940292536697143e-07
+        },
+        {
+          "kind": "cold reference",
+          "key": "beta_heat_1__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.11067327754243905,
+          "noise_scaled_pcm": 3.3394398357700084e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_heat_2",
+      "parameter_unit": "1",
+      "nominal_value": 0.0129,
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 0.0012900000000000001,
+      "step_cells": null,
+      "reference_key": "beta_heat_2__relative_0.1",
+      "scaled_pcm_fd": 0.05783165396566758,
+      "scaled_pcm_adjoint": 0.05783465347766438,
+      "absolute_gap_pcm": 2.9995119968026507e-06,
+      "relative_gap_percent": 0.0051866266847276155,
+      "signed_gap_relative_percent": 0.0051866266847276155,
+      "selected_precision_level": "0.01%",
+      "selected_window_status": "provisional narrow window",
+      "window_low_relative_step": 0.1,
+      "window_high_relative_step": 0.5,
+      "window_span_factor": 5.0,
+      "window_point_count": 4,
+      "window_spread_percent": 0.006073557915555412,
+      "window_max_noise_percent": 0.007815589139791829,
+      "reference_noise_pcm": 4.519884466702705e-06,
+      "reference_noise_percent": 0.007815589139791827,
+      "cold_scaled_pcm_fd": 0.05783440021334129,
+      "cold_noise_percent": 0.006455062501527341,
+      "cold_warm_difference_pcm": 2.7462476737127872e-06,
+      "cold_warm_difference_percent": 0.004748692948230615,
+      "empirical_resolution_pcm": 1.0999201549566351e-05,
+      "empirical_resolution_percent": 0.019019344589549788,
+      "gap_to_empirical_resolution_ratio": 0.2727027033085786,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_heat_2__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.05783165396566758,
+          "noise_scaled_pcm": 4.519884466702705e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_2__relative_0.2",
+          "relative_step": 0.2,
+          "scaled_pcm_fd": 0.05783427650674077,
+          "noise_scaled_pcm": 1.4688528171546975e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_2__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": 0.05783364550223288,
+          "noise_scaled_pcm": 1.0561181558917574e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_2__relative_0.5",
+          "relative_step": 0.5,
+          "scaled_pcm_fd": 0.057835166544784045,
+          "noise_scaled_pcm": 4.2924552801082427e-07
+        },
+        {
+          "kind": "cold reference",
+          "key": "beta_heat_2__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.05783440021334129,
+          "noise_scaled_pcm": 3.733069409150857e-06
+        }
+      ]
+    },
+    {
+      "parameter": "beta_heat_3",
+      "parameter_unit": "1",
+      "nominal_value": 0.0186,
+      "relative_step_exponent": -1,
+      "relative_step": 0.1,
+      "step": 0.0018599999999999999,
+      "step_cells": null,
+      "reference_key": "beta_heat_3__relative_0.1",
+      "scaled_pcm_fd": 0.07469329349474306,
+      "scaled_pcm_adjoint": 0.07469459410053553,
+      "absolute_gap_pcm": 1.3006057924674908e-06,
+      "relative_gap_percent": 0.001741261807606633,
+      "signed_gap_relative_percent": 0.001741261807606633,
+      "selected_precision_level": "0.01%",
+      "selected_window_status": "provisional narrow window",
+      "window_low_relative_step": 0.1,
+      "window_high_relative_step": 0.5,
+      "window_span_factor": 5.0,
+      "window_point_count": 4,
+      "window_spread_percent": 0.0020190264456856778,
+      "window_max_noise_percent": 0.003394155640483785,
+      "reference_noise_pcm": 1.5181189638724388e-06,
+      "reference_noise_percent": 0.0020324702431005863,
+      "cold_scaled_pcm_fd": 0.07469092105916174,
+      "cold_noise_percent": 0.004863347237028641,
+      "cold_warm_difference_pcm": 2.372435581321497e-06,
+      "cold_warm_difference_percent": 0.003176236406670794,
+      "empirical_resolution_pcm": 7.523148770616217e-06,
+      "empirical_resolution_percent": 0.010072053886800023,
+      "gap_to_empirical_resolution_ratio": 0.1728805094945582,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "beta_heat_3__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.07469329349474306,
+          "noise_scaled_pcm": 1.5181189638724388e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_3__relative_0.2",
+          "relative_step": 0.2,
+          "scaled_pcm_fd": 0.0746937471596265,
+          "noise_scaled_pcm": 2.53522203230716e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_3__relative_0.3",
+          "relative_step": 0.3,
+          "scaled_pcm_fd": 0.07469445458448595,
+          "noise_scaled_pcm": 1.8239113922883616e-06
+        },
+        {
+          "kind": "window",
+          "key": "beta_heat_3__relative_0.5",
+          "relative_step": 0.5,
+          "scaled_pcm_fd": 0.07469480158839303,
+          "noise_scaled_pcm": 8.998579659191819e-07
+        },
+        {
+          "kind": "cold reference",
+          "key": "beta_heat_3__relative_0.1",
+          "relative_step": 0.1,
+          "scaled_pcm_fd": 0.07469092105916174,
+          "noise_scaled_pcm": 3.6325942254222805e-06
+        }
+      ]
+    },
+    {
+      "parameter": "core_length",
+      "parameter_unit": "cm",
+      "nominal_value": 300.0,
+      "relative_step_exponent": -4,
+      "relative_step": 9.999999999999999e-05,
+      "step": 0.03,
+      "step_cells": 3,
+      "reference_key": "core_length__cells_3",
+      "scaled_pcm_fd": 6738.91571295604,
+      "scaled_pcm_adjoint": 6738.916056610957,
+      "absolute_gap_pcm": 0.0003436549168327474,
+      "relative_gap_percent": 5.099558021953689e-06,
+      "signed_gap_relative_percent": 5.099558021953689e-06,
+      "selected_precision_level": "0.001%",
+      "selected_window_status": "established",
+      "window_low_relative_step": 3.3333333333333335e-05,
+      "window_high_relative_step": 0.0021333333333333334,
+      "window_span_factor": 64.0,
+      "window_point_count": 7,
+      "window_spread_percent": 0.0007437732225320118,
+      "window_max_noise_percent": 0.00022135217692860097,
+      "reference_noise_pcm": 0.002548294908422122,
+      "reference_noise_percent": 3.781461316577748e-05,
+      "cold_scaled_pcm_fd": null,
+      "cold_noise_percent": null,
+      "cold_warm_difference_pcm": null,
+      "cold_warm_difference_percent": null,
+      "empirical_resolution_pcm": 0.04892311816086092,
+      "empirical_resolution_percent": 0.0007259790780110632,
+      "gap_to_empirical_resolution_ratio": 0.007024387033197639,
+      "gap_exceeds_empirical_resolution": false,
+      "resolution_contributors": [
+        {
+          "kind": "window",
+          "key": "core_length__cells_1",
+          "relative_step": 3.3333333333333335e-05,
+          "scaled_pcm_fd": 6738.914756221348,
+          "noise_scaled_pcm": 0.014916734514258678
+        },
+        {
+          "kind": "window",
+          "key": "core_length__cells_2",
+          "relative_step": 6.666666666666667e-05,
+          "scaled_pcm_fd": 6738.91172864316,
+          "noise_scaled_pcm": 0.0048606951796870135
+        },
+        {
+          "kind": "window",
+          "key": "core_length__cells_4",
+          "relative_step": 0.00013333333333333334,
+          "scaled_pcm_fd": 6738.915036996751,
+          "noise_scaled_pcm": 0.0022660207044111758
+        },
+        {
+          "kind": "window",
+          "key": "core_length__cells_8",
+          "relative_step": 0.0002666666666666667,
+          "scaled_pcm_fd": 6738.917400168909,
+          "noise_scaled_pcm": 0.002254321729289188
+        },
+        {
+          "kind": "window",
+          "key": "core_length__cells_16",
+          "relative_step": 0.0005333333333333334,
+          "scaled_pcm_fd": 6738.918779024272,
+          "noise_scaled_pcm": 0.0007875367025178548
+        },
+        {
+          "kind": "window",
+          "key": "core_length__cells_32",
+          "relative_step": 0.0010666666666666667,
+          "scaled_pcm_fd": 6738.927234432521,
+          "noise_scaled_pcm": 0.0007317896288938641
+        },
+        {
+          "kind": "window",
+          "key": "core_length__cells_64",
+          "relative_step": 0.0021333333333333334,
+          "scaled_pcm_fd": 6738.961850906271,
+          "noise_scaled_pcm": 0.00023687302119768106
+        },
+        {
+          "kind": "new reference",
+          "key": "core_length__cells_3",
+          "relative_step": 9.999999999999999e-05,
+          "scaled_pcm_fd": 6738.91571295604,
+          "noise_scaled_pcm": 0.002548294908422122
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "description": "October 6 FD references at parameter-specific integer powers of ten, selected from the FD-only plateaux; the October 5 adjoint is unchanged.",
+  "origin_directory": "/home/catB/rr270828/Studies/MSR_1D/results/fd-plateau-60000-upwind-20261006/power-ten-reference",
+  "cells": 60000,
+  "scheme": "upwind",
+  "preserved_previous_archive": {
+    "path": "figures/msr1D/data/sensitivity_comparison_20261005.json",
+    "sha256": "81107017086e3d70ee3aa070f3dac9a7196a1ec6da2c1c998643c0a14e757558"
+  },
+  "files": {
+    "comparison.json": {
+      "archive": "sensitivity_comparison_20261006.json",
+      "sha256": "305b21b194ad4e5e8194a0c6b585ea605532ea8fb13edbd95d2f2e1030187c51"
+    },
+    "results.json": {
+      "archive": "sensitivity_fd_references_20261006.json",
+      "sha256": "baabae1b45349607e9496ec7f346ba872671ef9f5bafde25394196fb83da5775"
+    },
+    "selection.json": {
+      "archive": "sensitivity_fd_selection_20261006.json",
+      "sha256": "c857588f00bcbfafec5f126309cc2fd83b24a0b76b86b4933f474e5aa3bf97d9"
+    }
+  }
+}
