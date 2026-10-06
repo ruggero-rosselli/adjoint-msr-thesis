@@ -36,13 +36,13 @@ The final document is written to `main.pdf`; auxiliary files remain under `build
 
 ### Extended French summary
 
-The extended French summary appears after the bibliography, before the back cover, as an unnumbered chapter with a table-of-contents entry. Its shared text is in `frontmatter/resume_francais.tex`; the standalone entry point `resume-francais.tex` remains available for separate review.
+The extended French summary appears after the bibliography, before the back cover, as continuous text without headings, with a table-of-contents entry. Its shared text is in `frontmatter/resume_francais.tex`; the standalone entry point `resume-francais.tex` remains available for separate review.
 
 ```bash
 make pdf ROOT_TEX=resume-francais.tex
 ```
 
-This produces `resume-francais.pdf`, with auxiliary files under `build/latex/`. To count the prose separately from headings and mathematical expressions, run `texcount -inc resume-francais.tex`.
+This produces `resume-francais.pdf`, with auxiliary files under `build/latex/`. To count the prose separately from mathematical expressions, run `texcount -inc resume-francais.tex`.
 
 ### Covers
 
