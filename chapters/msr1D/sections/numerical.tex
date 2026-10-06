@@ -88,7 +88,7 @@ The produced and exchanged power profiles and the salt temperature profile obtai
 \end{figure}
 
 \subsection{Adjoint Problem Solution}\label{subsec:adjoint_problem_solution}
-The continuous adjoint equations are discretised on the same finite-volume mesh and solved by a fixed-point scheme. Advection uses the reversed velocity, and the temperature-adjoint diffusion source in \cref{eq:1D_MSR_thermal_diffusion_source} is evaluated from reconstructed direct and adjoint flux gradients.
+The continuous adjoint equations are discretised on the same finite-volume mesh and solved by a fixed-point scheme. Advection uses the reversed velocity. The neutron-diffusion contribution to the thermal source $s_T$ in \cref{eq:1D_MSR_thermal_diffusion_source} is evaluated from reconstructed direct and adjoint flux gradients.
 First, we perform a preliminary calculation of the adjoint \textit{eigenvalue} problem
 \begin{equation}
   A^*\varphi^*_0 = \frac{1}{\keff^*}F^*\varphi^*_0

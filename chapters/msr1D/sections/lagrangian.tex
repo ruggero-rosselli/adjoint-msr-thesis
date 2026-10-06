@@ -78,23 +78,22 @@ The resulting equations are
 \begin{align}
     \pqty{A^* - \frac{1}{\keff} F^*} \varphi^*   & = \pdv{p}{\varphi} T^* - \pdv{p_\text{fis}}{\varphi} P^* + F_h^* d^*, \label{eq:1D_MSR_adjoint_neutronic}                                                                           \\
     B_h^* d^*                                    & = \pdv{p}{d}T^*, \label{eq:1D_MSR_adjoint_dhp}                                                                                                                                      \\
-    \Theta^* T^*                                 & = \pdv{p}{T} T^* - \pdv{p_\text{fis}}{T} P^* - s_{n,T} + s_{h,T}, \label{eq:1D_MSR_adjoint_thermal} \\
+    \Theta^* T^*                                 & = s_T, \label{eq:1D_MSR_adjoint_thermal} \\
     \frac{1}{\keff^2} f\pqty{\varphi, \varphi^*} & = -j^\prime\pqty{\keff}, \label{eq:1D_MSR_adjoint_keff}
 \end{align}
-For the local temperature dependence used here, the source densities $s_{n,T}$ and $s_{h,T}$ are defined by
-\begin{align}
-    \int_\Omega s_{n,T}T'\dd{x}
-      & = \sprod{\pdv{a}{T}\pqty{\varphi,\varphi^*}}{T'}
-        - \frac{1}{\keff}\sprod{\pdv{f}{T}\pqty{\varphi,\varphi^*}}{T'}, \\
-    \int_\Omega s_{h,T}T'\dd{x}
-      & = \sprod{\pdv{f_h}{T}\pqty{\phi,d^*}}{T'},
-\end{align}
-for every $T'\in H^1_\text{per}\pqty{\Omega}$, with the other direct and adjoint variables fixed. In particular, the neutron diffusion contribution is
+For the local temperature dependence used here, the thermal source $s_T$ is defined through its action on a temperature variation:
+% Keep the existing equation label stable for review diffs.
 \begin{equation}\label{eq:1D_MSR_thermal_diffusion_source}
-    s_{n,T}^{\mathrm{diff}}
-    = \sum_{g=1}^{G}\pdv{D^g}{T}\grad{\phi_g}\cdot\grad{\phi_g^*}.
+    \begin{aligned}
+        s_T\pqty{T'}
+         & \coloneqq \int_\Omega s_T T'\dd{x} \\
+         & = -\sprod{\pdv{a}{T}\pqty{\varphi,\varphi^*}}{T'}
+        + \frac{1}{\keff}\sprod{\pdv{f}{T}\pqty{\varphi,\varphi^*}}{T'} \\
+         & \quad + \sprod{\pdv{f_h}{T}\pqty{\phi,d^*}}{T'}
+        + \int_\Omega\pqty{\pdv{p}{T}T^*-\pdv{p_\text{fis}}{T}P^*}T'\dd{x},
+    \end{aligned}
 \end{equation}
-This gradient product follows directly from the temperature derivative of the weak diffusion form in \cref{eq:1D_MSR_variational_bilinear_forms_absorption}.
+for every $T'\in H^1_\text{per}\pqty{\Omega}$, with the other direct and adjoint variables fixed.
 \Cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal,eq:1D_MSR_adjoint_keff} constitute the strong form of the adjoint problem defined by \cref{eq:1D_MSR_Lagrangian_adjoint}.
 The source terms on the \acf{RHS} of \cref{eq:1D_MSR_adjoint_neutronic,eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} arise when the multiphysics coupling terms in the Lagrangian are differentiated. They can therefore be present even for linear couplings; nonlinearity of the coupled problem is not required.
 \begin{remark}\label{rem:1D_MSR_adjoint_neutronic_kernel}
