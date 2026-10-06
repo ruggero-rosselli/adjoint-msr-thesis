@@ -118,13 +118,15 @@ and the beginning, middle and end of the summary.
 
 4. Extended French summary
 
-The new standalone resume-francais.tex includes
+The manuscript and standalone resume-francais.tex share the text in
 frontmatter/resume_francais.tex. It has 4,590 body words according to
 texcount -inc resume-francais.tex, excluding headings and mathematical
 expressions, and produces a 10-page PDF. Its nine sections cover the physical
 motivation, prior-work positioning, mathematical formulation, loop model and
 results, spatial model, direct benchmark, coupled adjoint results, and limits
-and perspectives. It is separate from main.tex for review.
+and perspectives. On 6 October it was included after the manuscript's
+bibliography, before the back cover, as an unnumbered chapter with a
+table-of-contents entry. Its standalone version remains available for review.
 
 Build with:
   make pdf ROOT_TEX=resume-francais.tex

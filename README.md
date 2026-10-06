@@ -36,7 +36,7 @@ The final document is written to `main.pdf`; auxiliary files remain under `build
 
 ### Extended French summary
 
-The extended French summary is kept separate from the manuscript for review. Its text is in `frontmatter/resume_francais.tex`; the standalone entry point is `resume-francais.tex`.
+The extended French summary appears after the bibliography, before the back cover, as an unnumbered chapter with a table-of-contents entry. Its shared text is in `frontmatter/resume_francais.tex`; the standalone entry point `resume-francais.tex` remains available for separate review.
 
 ```bash
 make pdf ROOT_TEX=resume-francais.tex

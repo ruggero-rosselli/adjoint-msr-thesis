@@ -2,7 +2,7 @@
 \usepackage{emptypage}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[english]{babel}
+\usepackage[french,english]{babel}
 \usepackage{lmodern}
 \usepackage{microtype}
 \usepackage{geometry}
@@ -194,6 +194,18 @@
 \backmatter
 
 \printbibliography
+
+\cleardoublepage
+\begin{otherlanguage}{french}
+\sisetup{locale=FR}
+\chapter{Résumé détaillé en français}
+\markboth{\MakeUppercase{Résumé détaillé en français}}{\MakeUppercase{Résumé détaillé en français}}
+% Keep the shared summary's headings unnumbered in the manuscript.
+\let\resumesection\section
+\renewcommand{\section}[1]{\resumesection*{#1}}
+\input{frontmatter/resume_francais}
+\clearpage
+\end{otherlanguage}
 
 % Append the cover after package bookkeeping to avoid a trailing empty page.
 \AtEndDocument{\includepdf{build/covers/back.pdf}}
