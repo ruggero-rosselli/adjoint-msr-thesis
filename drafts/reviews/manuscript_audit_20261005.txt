@@ -38,14 +38,34 @@ of small errors. A separate speculative sentence in the direct cavity
 benchmark discussion was also replaced by a factual comparison of the coupled
 profiles; it concerned differences between codes, not adjoint versus FD.
 
-All fifteen tabulated loop sensitivities were checked by reconstructing
+All sixteen tabulated loop sensitivities were checked by reconstructing
 centred differences from the saved positive and negative response values.
-The six global and six delayed-neutron comparisons are below 0.003%. The
-three decay-heat comparisons use the documented 5% perturbation and remain
-below 0.016%; changing that step to 1% changes each FD estimate by less than
-0.07%. The extra precursor-diffusivity comparison in the archive is not one
-of the fifteen reported table entries. Numerical archives, tables and figures
-were not changed in this audit.
+The six original global and six delayed-neutron comparisons are below
+0.003%. The three decay-heat comparisons use the documented 5% perturbation
+and remain below 0.016%; changing that step to 1% changes each FD estimate
+by less than 0.07%.
+
+On 6 October, the precursor-diffusivity result was added at the author's
+request. D is common to both delayed-neutron and decay-heat precursors, at
+D=1e-3 m^2/s. Its scaled adjoint sensitivity is +0.0104835757456093 pcm. The
+10% centred-FD estimate is +0.0104845278570131 pcm, giving a relative
+adjoint-FD discrepancy of 0.0090811% with FD as denominator. Doubling the
+step to 20% changes the FD estimate by about 0.0143%. The 10% step is the
+smaller step that passes the archived noise-separation check; it was not
+selected by minimising the discrepancy with the adjoint. The original 0.1%
+comparison remains archived but is not the table value.
+
+The source and data provenance were checked against the frozen 60,000-cell
+upwind run. Reconstructing the adjoint gradient integrals from the saved
+fields independently reproduced the result: DNP contribution +0.01049918516
+pcm, DHP contribution -0.00001560941 pcm. The four perturbed states in the
+10%/20% check satisfy the archived acceptance criteria. These checks support
+inclusion without claiming a rigorous error bound. The added expression in
+the sensitivity appendix includes both precursor families; the data appendix
+now states D and its units. Counts and bounds were updated in Chapter 4 and
+the French summary: sixteen parameters, 32 perturbed direct calculations,
+plus eight for alternative-step checks. Existing sensitivity values and
+figures are unchanged; no new solver run was required.
 
 2. Notation and interpretation
 
@@ -99,7 +119,7 @@ and the beginning, middle and end of the summary.
 4. Extended French summary
 
 The new standalone resume-francais.tex includes
-frontmatter/resume_francais.tex. It has 4,524 body words according to
+frontmatter/resume_francais.tex. It has 4,590 body words according to
 texcount -inc resume-francais.tex, excluding headings and mathematical
 expressions, and produces a 10-page PDF. Its nine sections cover the physical
 motivation, prior-work positioning, mathematical formulation, loop model and

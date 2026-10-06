@@ -630,5 +630,7 @@
     }
   ],
   "dhp_relative_step_for_tables": 0.05,
-  "selection_note": "Use a uniform 5% centered step for DHP fractions: it gives a larger response-to-jitter ratio than 1%, while the two FD estimates differ by less than 0.07%. This selection does not depend on agreement with the adjoint. The step check is not an error bound."
+  "selection_note": "Use a uniform 5% centered step for DHP fractions: it gives a larger response-to-jitter ratio than 1%, while the two FD estimates differ by less than 0.07%. This selection does not depend on agreement with the adjoint. The step check is not an error bound.",
+  "precursor_diffusion_relative_step_for_tables": 0.1,
+  "precursor_diffusion_selection_note": "Use the 10% centered step, the smaller of two steps that pass the empirical noise-separation check. The 10% and 20% FD estimates differ by about 0.0143%. This selection does not depend on agreement with the adjoint, and the step check is not an error bound."
 }

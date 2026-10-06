@@ -54,15 +54,24 @@ def write_table(filename, label, caption, parameters, comparisons):
 def main():
     data = json.loads(DATA.read_text())
     comparisons = {r["parameter"]: r for r in data["main_comparisons"]}
-    for row in data["weak_sensitivity_step_check"]:
-        if row["parameter"].startswith("beta_heat_") and math.isclose(
-            row["relative_step"], data["dhp_relative_step_for_tables"]
-        ):
-            comparisons[row["parameter"]] = row
+    selected_steps = {
+        "precursor_diffusion": data["precursor_diffusion_relative_step_for_tables"],
+        **{f"beta_heat_{i}": data["dhp_relative_step_for_tables"] for i in range(1, 4)},
+    }
+    for parameter, relative_step in selected_steps.items():
+        matches = [
+            row
+            for row in data["weak_sensitivity_step_check"]
+            if row["parameter"] == parameter
+            and math.isclose(row["relative_step"], relative_step)
+        ]
+        if len(matches) != 1:
+            raise ValueError(f"Expected one checked FD result for {parameter}")
+        comparisons[parameter] = matches[0]
     write_table(
         "sens_various.tex",
         "tab:sens_various",
-        r"Scaled reactivity sensitivities $S_\alpha$ (\si{\pcm}) to reactor parameters.",
+        r"Scaled reactivity sensitivities $S_\alpha$ (\si{\pcm}) to reactor parameters. The centred FD step for $D$ is \SI{10}{\percent}.",
         [
             ("core_length", r"\ell_\text{core}"),
             ("alpha", r"\alpha_V"),
@@ -70,6 +79,7 @@ def main():
             ("sink_temperature", r"T_\text{HX}"),
             ("heat_transfer", "H"),
             ("velocity", "u"),
+            ("precursor_diffusion", "D"),
         ],
         comparisons,
     )

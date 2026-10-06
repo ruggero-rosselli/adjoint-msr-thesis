@@ -35,6 +35,15 @@ Furthermore, the sensitivity to the circulation velocity $u$ is
   \end{aligned}
 \end{equation}
 where the gradient operator $\grad$ in 1D reduces to the spatial derivative $\dv{x}$.
+The common diffusivity $D$ enters both the \ac{DNP} and \ac{DHP} transport equations. Its sensitivity is
+\begin{equation}\label{eq:sensitivity_precursor_diffusivity}
+  \begin{aligned}
+    \dv{\widetilde{j}}{D}
+      & = \pdv{a}{D}\pqty{\varphi,\varphi^*} + \pdv{b_h}{D}\pqty{d,d^*} \\
+      & = \int_\Omega \sum_{i=1}^{N} \grad{c_i}\cdot\grad{c_i^*}\dd{x}
+        + \int_\Omega \sum_{i=1}^{N_h} \grad{d_i}\cdot\grad{d_i^*}\dd{x}.
+  \end{aligned}
+\end{equation}
 Finally, the sensitivities to the delayed neutron fractions $\beta_i$ and decay heat fractions $\beta^h_i$ are respectively
 \begin{align}
   \dv{\widetilde{j}}{\beta_i}   & = -\frac{1}{\keff} \pdv{f}{\beta_i}\pqty{\varphi, \varphi^*} = \frac{1}{\keff} \int_\Omega \pqty{\sum_{g=1}^G \chi_p^g \phi^*_g - c^*_i} \pqty{\sum_{g'=1}^G \pqty{\nu\Sigma_f}^{g'} \phi_{g'}} \dd{x}, \label{eq:sensitivity_beta_i} \\
