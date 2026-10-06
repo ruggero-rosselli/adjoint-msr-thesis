@@ -61,10 +61,10 @@ while the thermal operator is given by
 \subsection{Proof of the adjoint sensitivity identity}\label{sec:appendix_1D_MSR_sensitivity_proof}
 
 \begin{proof}[Proof of \cref{thm:1D_MSR_sensitivity}]
-    Let the direct solution depend on the model parameter $\alpha$, and define the composite response $\widetilde{j}\pqty{\alpha}=j\pqty{\keff\pqty{\alpha}}$.
+    Let the direct solution depend on the model parameter $\alpha$, and define the reduced response $\mathcal{J}\pqty{\alpha}=j\pqty{\keff\pqty{\alpha}}$.
     For any fixed set of test functions $\pqty{\hat{\varphi},\hat{d},\hat{T},\hat{P}}$, feasibility of the direct solution and the definition of the Lagrangian in \cref{eq:1D_MSR_Lagrangian} give
     \begin{equation}\label{eq:appendix_1D_MSR_sensitivity_feasibility}
-        \widetilde{j}\pqty{\alpha}
+        \mathcal{J}\pqty{\alpha}
         = j\pqty{\keff\pqty{\alpha}}
         = \Lagr\pqty{\alpha;
             \pqty{\keff,\varphi,d,T},
@@ -72,7 +72,7 @@ while the thermal operator is given by
     \end{equation}
     Taking the total derivative of \cref{eq:appendix_1D_MSR_sensitivity_feasibility} with respect to $\alpha$ in a direction $\alpha'$ yields
     \begin{equation}\label{eq:appendix_1D_MSR_sensitivity_chain_rule}
-        \sprod{\dv{\widetilde{j}}{\alpha}}{\alpha'}
+        \sprod{\dv{\mathcal{J}}{\alpha}}{\alpha'}
         = \underbrace{\sprod{\pdv{\Lagr}{\alpha}}{\alpha'}}_{\text{direct term}}
         + \underbrace{
             \sprod{
@@ -165,7 +165,7 @@ while the thermal operator is given by
     \end{equation*}
     makes the indirect term in \cref{eq:appendix_1D_MSR_sensitivity_chain_rule} vanish. The remaining identity is
     \begin{equation*}
-        \sprod{\dv{\widetilde{j}}{\alpha}}{\alpha'}
+        \sprod{\dv{\mathcal{J}}{\alpha}}{\alpha'}
         = \sprod{\pdv{\Lagr}{\alpha}}{\alpha'}.
     \end{equation*}
     Since this holds for every direction $\alpha'$, it is precisely \cref{eq:1D_MSR_sensitivity}.

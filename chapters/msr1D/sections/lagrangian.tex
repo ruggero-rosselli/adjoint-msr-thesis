@@ -152,19 +152,19 @@ If the response depended explicitly on $\varphi$, $d$ or $T$, its derivatives wo
 \subsection{Adjoint sensitivity}
 The function $j$ is a function of the eigenvalue, not directly of the optimisation variable $\alpha$. We therefore introduce the reduced response
 \begin{equation}
-    \widetilde{j}\pqty{\alpha}
+    \mathcal{J}\pqty{\alpha}
     \coloneqq j\pqty{\keff\pqty{\alpha}},
 \end{equation}
 whose total derivative satisfies
 \begin{equation}
-    \dv{\widetilde{j}}{\alpha}
+    \dv{\mathcal{J}}{\alpha}
     =j'\pqty{\keff}\dv{\keff}{\alpha}.
 \end{equation}
 The general adjoint sensitivity identity of \cref{eq:adjoint_cost_sensitivity_infinite_dim} specializes to the present coupled problem as follows.
 \begin{theorem}[Adjoint sensitivity for the 1D MSR model]\label{thm:1D_MSR_sensitivity}
     If $\pqty{\keff, \varphi, d, T}$ is the solution of the direct problem and $\pqty{\varphi^*, d^*, T^*, P^*}$ is the solution of the adjoint problem, we have
     \begin{equation}\label{eq:1D_MSR_sensitivity}
-        \dv{\widetilde{j}}{\alpha}
+        \dv{\mathcal{J}}{\alpha}
         = \pdv{\Lagr}{\alpha}
         \pqty{\alpha;
             \pqty{\keff,\varphi,d,T},

@@ -135,16 +135,16 @@ The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown i
 \end{remark}
 
 \subsection{Sensitivity Calculation}\label{subsec:sensitivity_calculation}
-The adjoint sensitivities of the response function $j\pqty{\keff} = 1 - \frac{1}{\keff}$ are calculated using \cref{eq:1D_MSR_sensitivity} and compared with centred \acf{FD} estimates. Each relative perturbation is selected from a plateau of the FD sensitivity and reported in \cref{tab:sens_various,tab:sens_beta,tab:sens_beta_dhp}. For the core length, the outlet is moved by three cells, $\delta\ell_\text{core}=\SI{3e-4}{\metre}$, in each direction.
-To be able to compare sensitivities to different parameters (with different units), we write $\widetilde{j}\pqty{\alpha}=j\pqty{\keff\pqty{\alpha}}$ and define the normalised sensitivity $S_\alpha$ by multiplying its derivative by the nominal parameter value:
+For the reactivity response $j\pqty{\keff}=\varrho\pqty{\keff}=1-\frac{1}{\keff}$, the adjoint sensitivities are calculated using \cref{eq:1D_MSR_sensitivity} and compared with centred \acf{FD} estimates. Each relative perturbation is selected from a plateau of the FD sensitivity and reported in \cref{tab:sens_various,tab:sens_beta,tab:sens_beta_dhp}. For the core length, the outlet is moved by three cells, $\delta\ell_\text{core}=\SI{3e-4}{\metre}$, in each direction.
+To compare the effects of relative variations in different parameters, we define the scaled sensitivity
 \begin{equation}
-  S_\alpha \coloneq \dv{\widetilde{j}}{\alpha}\cdot \alpha.
+  S_\alpha \coloneq \alpha\,\dv{\mathcal{J}}{\alpha},
 \end{equation}
-For all parameters $\alpha$, then, $S_\alpha$ has the same unit as the response function $j\pqty{\keff}$. In this case, since $j\pqty{\keff}$ is a reactivity, we express $S_\alpha$ in \si{\pcm}.
+with $\alpha$ evaluated at its nominal value. These sensitivities have the units of the response and are reported here in \si{\pcm}.
 The tables report the signed difference $S_\alpha^\mathrm{Adj}-S_\alpha^\mathrm{FD}$ and its magnitude relative to $\abs{S_\alpha^\mathrm{FD}}$.
 
 \subsubsection{Example of sensitivity calculation: core length}\label{subsubsec:example_sensitivity_core_length}
-To demonstrate an example of a sensitivity calculation using \cref{eq:1D_MSR_sensitivity}, let us consider the particular case of the sensitivity of the reactivity $\widetilde{j}$ to the core length $\ell_\text{core}$. To perturb this parameter, we assume for simplicity that only the position of the core outlet $x_\text{out}$ is perturbed, while the position of its inlet $x_\text{in}$ and the total length of the circuit $\ell_\text{tot}$ are left unchanged, so that $\pdv{\ell_\text{core}} = \pdv{x_\text{out}}$. The exchanger position and prescribed power also remain fixed. In our model, moving the outlet displaces the discontinuity in the fission cross sections and, through \cref{eq:sigma_t}, the discontinuities in the total cross sections and diffusion coefficients.
+To demonstrate an example of a sensitivity calculation using \cref{eq:1D_MSR_sensitivity}, let us consider the particular case of the sensitivity of the reduced reactivity response $\mathcal{J}$ to the core length $\ell_\text{core}$. To perturb this parameter, we assume for simplicity that only the position of the core outlet $x_\text{out}$ is perturbed, while the position of its inlet $x_\text{in}$ and the total length of the circuit $\ell_\text{tot}$ are left unchanged, so that $\pdv{\ell_\text{core}} = \pdv{x_\text{out}}$. The exchanger position and prescribed power also remain fixed. In our model, moving the outlet displaces the discontinuity in the fission cross sections and, through \cref{eq:sigma_t}, the discontinuities in the total cross sections and diffusion coefficients.
 Let us first consider a simple bilinear form
 \begin{equation}
   m\pqty{\ell_\text{core}; \phi, \phi^*} \coloneq \int_\Omega \phi^* \Sigma_f \phi \dd{x}
@@ -180,7 +180,7 @@ Its value at $z=0$ is irrelevant here. The function $\widehat{\Sigma}_f$ is a co
 Including the diffusion, production and heat contributions in \cref{eq:1D_MSR_Lagrangian} gives the full sensitivity:
 \begin{equation}\label{eq:sensitivity_core_length_full}
   \begin{aligned}
-    \dv{\widetilde{j}}{\ell_\text{core}} & =
+    \dv{\mathcal{J}}{\ell_\text{core}} & =
     -\sum_{g=1}^{G} \pqty{\eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^-} - \eval{D^g \grad{\phi_g} \cdot \grad{\phi^*_g}}_{x=x_\text{out}^+}} + \sum_{g=1}^{G} \eval{\Sigma_f^g \phi_g \phi^*_g}_{x=x_\text{out}^-}
     \\
                              & \quad - \frac{1}{\keff}
