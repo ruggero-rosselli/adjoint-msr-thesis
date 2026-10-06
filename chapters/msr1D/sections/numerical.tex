@@ -25,6 +25,7 @@ Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some 
   \end{tabularx}
   \label{tab:MSFR_3D_data}
 \end{table}
+
 To model the ``active'' and inactive regions of the circuit, the homogeneous-salt fission cross sections $\pqty{\widehat{\Sigma}_f^g}_{g=1,\dots,G}$ are restricted to the core according to
 \begin{equation}\label{eq:sigma_f_piecewise}
   \Sigma_f^g\pqty{x}
@@ -54,13 +55,18 @@ so that they are also discontinuous.
 An updated version of \cref{fig:simple_loop} taking into account these modelling choices is shown in \cref{fig:loop}.
 \begin{figure}[htbp]
   \centering
-  \includegraphics[width=0.6\linewidth]{loop.pdf}
+  \includegraphics[width=0.8\linewidth]{loop.pdf}
   \caption{Schematic of the 1D fuel salt loop.}
   \label{fig:loop}
 \end{figure}
+
 The following calculations use a uniform mesh of \num{60000} cells, with the core and heat-exchanger interfaces aligned with cell faces, yielding $\keff = \num{1.06321349}$.
-\Cref{fig:MSFR_fluxes} shows the calculated neutron fluxes, which are centered in the core region and decrease in the inactive regions. \Cref{fig:MSFR_DNP_activities} shows the calculated \ac{DNP} activities; the shorter lived groups are more concentrated in the core region, while the longer lived groups are transported by the flow and are more skewed towards the outlet of the core region.
+\Cref{fig:MSFR_fluxes} shows the calculated neutron fluxes, which are centered in the core region and decrease in the inactive regions.
+
+\Cref{fig:MSFR_DNP_activities} shows the calculated \ac{DNP} activities; the shorter lived groups are more concentrated in the core region, while the longer lived groups are transported by the flow and are more skewed towards the outlet of the core region.
+
 The produced and exchanged power profiles and the salt temperature profile obtained are shown in \cref{fig:MSFR_profiles}. The power produced greatly resembles the neutron flux distributions from \cref{fig:MSFR_fluxes}, but drops abruptly at the core interfaces, since the fission cross section drops to zero. Outside the core region, however, the power is small but not zero, due to the decay of the \acp{DHP}. The power exchanged at the heat exchanger follows a spatial negative exponential profile, as expected from \cref{eq:energy_conservation}. The temperature increases greatly in the core region, where most of the power is produced, keeps increasing slightly in the ``hot leg'', due to the decay of the \acp{DHP}, and then decreases in the heat exchanger region, where the heat is transferred to the secondary loop.
+
 \Cref{fig:MSFR_convergence} shows the relative changes in $\keff$ and the field variables between successive fixed-point iterations, using the $L^2$ norm for the fields. These changes decrease by several orders of magnitude within a few iterations.
 \begin{figure}[htb]
   \centering
@@ -83,12 +89,14 @@ The produced and exchanged power profiles and the salt temperature profile obtai
 \begin{figure}[htb]
   \centering
   \includegraphics[width=\linewidth]{msr1d_coupled_residuals}
-  \caption{Convergence of the direct problem solution. The first point uses $T=T_\text{ref}$, zero fields $\phi,c,d$ and $\keff=1$ as comparison values. The dashed line marks the field-update tolerance of \num{e-10}.}
+  \caption{Convergence of the direct problem solution.}
   \label{fig:MSFR_convergence}
 \end{figure}
+\FloatBarrier
 
 \subsection{Adjoint Problem Solution}\label{subsec:adjoint_problem_solution}
 The continuous adjoint equations are discretised on the same finite-volume mesh and solved by a fixed-point scheme. Advection uses the reversed velocity. The neutron-diffusion contribution to the thermal adjoint source $s_T$ in \cref{eq:1D_MSR_thermal_diffusion_source} is evaluated by reconstructing the direct and adjoint flux gradients and integrating their product with the differentiated diffusion coefficient. In the cell-centred finite-volume code used here, this requires a dedicated discretisation of the differentiated weak-form terms.
+
 First, we perform a preliminary calculation of the adjoint \textit{eigenvalue} problem
 \begin{equation}
   A^*\varphi^*_0 = \frac{1}{\keff^*}F^*\varphi^*_0
@@ -100,16 +108,20 @@ Since the operator $\pqty{A^* - \frac{1}{\keff}F^*}$ is non-invertible, the neut
   \pqty{A^* - \frac{\pqty{1-\varepsilon}}{\keff}F^*} \varphi^{*,\pqty{n+1}} = \frac{\varepsilon}{\keff}F^*\varphi^{*,\pqty{n}} + \textcolor{black}{\pdv{p}{\varphi}s^*\pqty{T^*} + F_h^* d^*}.
 \end{equation}
 where $\varepsilon \in \left(0,1\right]$ is an eigenvalue shift that makes the LHS operator invertible. In particular, for $\varepsilon=1$, the LHS operator simply becomes $A^*$. This choice leads to a slow but stable convergence. On the other hand, for $\varepsilon\rightarrow 0$, while the LHS operator becomes singular, the convergence is achieved faster. A value of $\varepsilon = \num{1.0e-2}$ is retained for a good balance between convergence speed and numerical precision.
+
 Then \cref{eq:1D_MSR_adjoint_dhp,eq:1D_MSR_adjoint_thermal} are solved for $d^*$ and $T^*$, respectively.
 The normalisation constraint \cref{eq:1D_MSR_adjoint_keff} is imposed at each iteration by multiplying the current values of $\pqty{\varphi^*,d^*,T^*,P^*}$ by a common constant.
+
 In practice, the response function $j\pqty{\keff}$ must be defined to evaluate $j^\prime\pqty{\keff}$ in \cref{eq:1D_MSR_adjoint_keff}. Choosing the reactivity $j\pqty{\keff}=1-\frac{1}{\keff}$ gives $j^\prime\pqty{\keff}=\frac{1}{\keff^2}$, so the normalisation becomes $f\pqty{\varphi,\varphi^*}=-1$.
+
 The adjoint problem is solved for the \ac{MSFR} case, using the problem data and the direct problem solution $\pqty{\keff, \varphi, d, T}$ obtained previously. Its convergence is shown in \cref{fig:MSFR_adjoint_convergence}.
 With one shifted neutronics update per coupled iteration, the relative adjoint field updates fall below \num{e-10} after eight iterations.
+
 The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown in \cref{fig:MSFR_adjoint_fluxes,fig:MSFR_adjoint_DNP_activities}, while the adjoint temperature and \acp{DHP} profiles are shown in \cref{fig:MSFR_adjoint_temperature}.
 \begin{figure}[htb]
   \centering
   \includegraphics[width=\linewidth]{msr1d_adjoint_results}
-  \caption{Convergence of the adjoint problem solution. The dashed line marks the field-update tolerance of \num{e-10}.}
+  \caption{Convergence of the adjoint problem solution.}
   \label{fig:MSFR_adjoint_convergence}
 \end{figure}
 \begin{figure}[htb]
@@ -130,9 +142,11 @@ The calculated adjoint neutron fluxes and \ac{DNP} groups activities are shown i
   \caption{Calculated adjoint temperature and \ac{DHP} concentrations profiles.}
   \label{fig:MSFR_adjoint_temperature}
 \end{figure}
+
 \begin{remark}
   According to \cref{lem:lagrange_multiplier_sensitivity}, the adjoint variables express the sensitivity of the response function $j\pqty{\keff}$ to changes of the levels of the constraints, \cref{eq:1D_MSR_neutron_diffusion,eq:1D_MSR_delayed_neutron_precursors,eq:1D_MSR_power_constraint,eq:decay_heat_balance,eq:energy_conservation}. Their units in \cref{fig:MSFR_adjoint_fluxes,fig:MSFR_adjoint_DNP_activities,fig:MSFR_adjoint_temperature} reflect this.
 \end{remark}
+\FloatBarrier
 
 \subsection{Sensitivity Calculation}\label{subsec:sensitivity_calculation}
 For the reactivity response $j\pqty{\keff}=\varrho\pqty{\keff}=1-\frac{1}{\keff}$, the adjoint sensitivities are calculated using \cref{eq:1D_MSR_sensitivity} and compared with centred \acf{FD} estimates. Each relative perturbation is selected from a plateau of the FD sensitivity and reported in \cref{tab:sens_various,tab:sens_beta,tab:sens_beta_dhp}. For the core length, the outlet is moved by three cells, $\delta\ell_\text{core}=\SI{3e-4}{\metre}$, in each direction.
