@@ -1,0 +1,66 @@
+Adela: perspectives feedback, supplied by the author on 7 October 2026
+==================================================================
+
+Source: email text pasted by the author in the conversation. No mailbox was
+accessed. Presentation-only line wrapping, italics and HTML spacing were removed
+in the transcription below.
+
+Bonjour Ruggero,
+
+J'ai lu les perspectives. Voici quelques petites suggestions, uniquement des
+remarques de forme (si tu as encore le temps de les prendre en compte) :
+
+- Eventuellement rajoute quelques sauts de paragraphe pour aérer un peu, par
+  moment c’est très dense.
+- Dans "Their spatial contributions", je ne sais pas trop à quoi se rapporte
+  « leurs » : les sensibilités ou les réponses ? Il vaudrait mieux reprendre
+  le nom explicitement.
+- La phrase "These uses remain local" est importante, mais comme elle arrive
+  juste après l'incertitude, on a l'impression qu'elle ne concerne que ce point.
+  Or elle vaut aussi pour l'optimisation de forme. Tu pourrais la déplacer à
+  la fin des applications.
+
+Bonne soirée,
+
+Adela
+
+Disposition
+-----------
+Baseline: 287010e, including the completed second introduction review from Nathan.
+Only the Perspectives section in chapters/conclusions/main.tex is modified.
+
+1. Added paragraph breaks between the industrial tools and their implementation
+   requirements, and between the shape-optimisation application and its numerical
+   implementation. These breaks separate distinct ideas without adding headings.
+2. Replaced "Their spatial contributions" with "The spatial contributions to
+   the sensitivities".
+3. Moved the local-validity limitation to a standalone paragraph after all the
+   applications, including the separate PWR perspective, and before the closing
+   outlook. It explicitly names shape optimisation and uncertainty analysis.
+   The wording qualifies sensitivities evaluated at a reference state rather
+   than suggesting that iterative optimisation cannot move far from its initial
+   geometry. The existing need for further calculations after large changes is
+   retained.
+
+An independent read-only review confirmed these choices. No clarification was
+needed. No scientific results, citations or bibliography entries were changed.
+The unfinished spectrum appendix remains excluded and untouched.
+
+Validation
+----------
+- Manuscript change committed as 4f65010.
+- make pdf and make pdf-print pass, with 194 pages and identical extracted text
+  between the two editions. Only PDF pages 164–165 (printed pages 150–151) differ
+  from the pre-edit manuscript. Nathan's introduction changes are preserved.
+- make latexdiff BASE=287010e passes: main-diff287010e.pdf, 194 pages. This
+  comparison isolates Adela's changes from the preceding introduction review.
+- Revised perspectives and their change markings were visually inspected.
+- Final normal, print and diff logs have no unresolved citations/references,
+  multiply defined labels, LaTeX errors or Biber warnings/errors. Existing
+  Chapter 4 and bibliography layout warnings remain.
+- The excluded spectrum appendix retains its pre-task SHA256 checksum.
+- git diff --check passes.
+
+The email feedback is recorded here; no PDF feedback manifest row is needed.
+No outgoing email draft, message, supervisor snapshot or remote publication was
+created for this revision.
