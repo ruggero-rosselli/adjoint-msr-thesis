@@ -283,3 +283,24 @@ introduction change markings were visually checked; the final log has no undefin
 references/citations, multiply defined labels or Biber diagnostics. The supplied
 PDFs retain their original checksums, and the excluded spectrum appendix retains
 its pre-task checksum. Organisation/reference metadata are committed as dded37e.
+
+Follow-up: unpublished doctoral project (7 October 2026)
+------------------------------------------------------
+The user clarified that the supplied doctoral project is not public and should
+not be referenced explicitly. The conclusions now retain only a general
+perspective on extending the approach to solid-fuel reactor models, with no
+reference to the CEA project. The CEA2026AdjointCoreProject bibliography entry is
+removed. The supplied PDF remains in the local papers collection, and its index
+entry identifies it as private background that is not cited. Ayoub's submitted
+manuscript and its citation are unaffected.
+
+The user's existing wording change about differentiating the Lagrangian
+functional is preserved and remains outside this follow-up's commit. The
+excluded spectrum appendix is also left untouched and unstaged.
+
+Validation: make pdf and make latexdiff BASE=ebc4e8d both pass (196 and 198 pages,
+respectively). The general perspective is present in both PDFs, and the explicit
+project mention and citation are absent. The normal conclusions page was visually
+checked. Final LaTeX/Biber logs have no undefined references/citations, multiply
+defined labels or errors. The local project PDF and excluded spectrum appendix
+retain their pre-task SHA256 checksums.
