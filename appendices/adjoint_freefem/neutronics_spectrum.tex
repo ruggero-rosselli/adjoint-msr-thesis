@@ -1,13 +1,15 @@
 \section[Prompt-block invertibility]{Prompt-block invertibility and effective delayed-neutron fraction}
 \label{sec:appendix_prompt_block_invertibility}
 
-This section establishes the invertibility of the prompt adjoint operator used in \cref{eq:freefem-adjoint-split-flux} and relates its spectral separation from the complete problem to an effective delayed-neutron fraction. Here, this separation is distinct from the numerical shift $\sigma$ used by the ARPACK shift--invert solver.
+The partitioned solve in \cref{subsec:freefem-coupled-adjoint-solve} holds the adjoint precursors fixed while solving for the adjoint flux. We first explain why removing the delayed feedback from this flux solve makes its operator invertible, under the positivity assumptions stated below. We then distinguish the effective delayed-neutron fraction obtained from a small perturbation from the exact change caused by removing delayed production altogether. Throughout, the velocity, temperature and material data are fixed.
 
-Let $A_n=L-H$. At a fixed velocity and temperature, the complete direct neutronics eigenproblem can be written as
+\subsection{Eliminating the stationary precursors}
+
+We retain the operators of \cref{eq:background-neutron-operators} and write $A_n=L-H$. In particular, $B$ denotes precursor transport and decay; it is denoted by $U$ in \cref{eq:freefem-adjoint-split-precursors}. The complete direct eigenproblem is
 \begin{equation}
     \begin{bmatrix}
         A_n & -S_d \\
-        0   & U
+        0   & B
     \end{bmatrix}
     \begin{bmatrix}
         \phi \\
@@ -24,93 +26,219 @@ Let $A_n=L-H$. At a fixed velocity and temperature, the complete direct neutroni
     \end{bmatrix}.
     \label{eq:appendix_complete_neutronics_pencil}
 \end{equation}
-The precursor equation gives $c=k^{-1}U^{-1}F_d\phi$. Eliminating $c$ therefore yields the complete flux-only pencil
+Assuming that $B$ is invertible, the second row gives $c=k^{-1}B^{-1}F_d\phi$. Substituting this expression into the first row yields an eigenvalue problem for the flux alone:
 \begin{equation}
     A_n\phi
     =\frac{1}{k}\pqty{F_p+D_\mathrm{eff}}\phi,
     \qquad
-    D_\mathrm{eff}\coloneqq S_dU^{-1}F_d,
+    D_\mathrm{eff}\coloneqq S_dB^{-1}F_d,
     \label{eq:appendix_complete_flux_pencil}
 \end{equation}
-whereas the prompt-only pencil is
+The three factors in $D_\mathrm{eff}$ have a direct meaning: $F_d$ produces precursors, $B^{-1}$ determines their stationary distribution after transport and decay, and $S_d$ converts this distribution into a delayed neutron source. For brevity, we write
+\begin{equation}
+    F_t\coloneqq F_p+D_\mathrm{eff}.
+\end{equation}
+This is the effective total production operator after eliminating the precursors; it is not the block operator $F$ acting on $(\phi,c)$.
+
+Removing the delayed source while retaining the same prompt production $F_p$ gives
 \begin{equation}
     A_n\phi_p=\frac{1}{k_p}F_p\phi_p.
     \label{eq:appendix_prompt_flux_pencil}
 \end{equation}
-The corresponding propagation operators are
+Here $k=\keff>0$ and $k_p>0$ denote the fundamental multiplication factors with and without delayed neutrons, respectively. If $A_n$ is invertible, the two problems are equivalently
 \begin{equation}
-    \mathscr{K}
-    =A_n^{-1}\pqty{F_p+D_\mathrm{eff}},
+    A_n^{-1}F_t\phi=k\phi,
     \qquad
-    \mathscr{K}_p=A_n^{-1}F_p.
-    \label{eq:appendix_neutronics_propagation_operators}
+    A_n^{-1}F_p\phi_p=k_p\phi_p.
+    \label{eq:appendix_neutronics_multiplication}
 \end{equation}
+These products play the same role as $\mathcal{H}^{-1}\mathcal{F}$ in \cref{lem:krein_rutman}: fission creates a source, and the inverse loss operator gives the resulting flux.
 
-The adjoint prompt block
-\begin{equation}
-    M_p^*=A_n^*-\frac{1}{\keff}F_p^*
-\end{equation}
-is singular exactly when a prompt eigenvalue equals $\keff$. Under the usual positivity and irreducibility assumptions for the neutronics eigenproblem, consistent with \cref{lem:krein_rutman}, $A_n^{-1}D_\mathrm{eff}$ is nonnegative and nonzero. Strict monotonicity of the spectral radius then gives
-\begin{equation}
-    \abs{k_{p,j}}
-    \leq r\pqty{\mathscr{K}_p}
-    <r\pqty{\mathscr{K}}
-    =\keff
-    \qquad\forall k_{p,j}\in\operatorname{spec}\pqty{\mathscr{K}_p}.
-    \label{eq:appendix_prompt_spectrum_bound}
-\end{equation}
-Thus, no prompt eigenmode, including a higher or complex mode, can coincide with $\keff$. Since the prompt adjoint pencil is the exact algebraic transpose of the direct one, $M_p^*$ is nonsingular.
+\subsection{Invertibility of the prompt adjoint block}
 
-The fundamental prompt-to-total separation also admits an exact interpretation. Define the effective total production operator
+We state the result for finite-dimensional matrices, where $^*$ denotes the exact transpose. A nonnegative matrix is \emph{irreducible} if every component can influence every other component through a sequence of nonzero entries. Equivalently, no reordering of the unknowns makes the matrix block triangular with two nonempty diagonal blocks. This is a connectivity assumption. It is distinct from the compactness used in \cref{lem:krein_rutman}: every finite-dimensional linear map is compact, including reducible matrices. In the continuous setting, positivity and suitable irreducibility or strong-positivity hypotheses supply the corresponding positive-eigenmode properties; compactness alone does not imply simplicity or strict spectral comparison.
+
+\begin{theorem}[Invertibility of the prompt adjoint block]
+    \label{thm:appendix_prompt_block_invertibility}
+    Assume that $A_n$ and $B$ are invertible, that $A_n^{-1}$, $F_p$ and $D_\mathrm{eff}$ are entrywise nonnegative, and that $D_\mathrm{eff}\neq0$. Assume also that $A_n^{-1}F_t$ is irreducible. Then every prompt eigenvalue $k_{p,j}$ satisfies
+    \begin{equation}
+        \abs{k_{p,j}}\leq k_p<\keff.
+        \label{eq:appendix_prompt_spectrum_bound}
+    \end{equation}
+    Consequently, the matrices
+    \begin{equation}
+        M_p=A_n-\frac{1}{\keff}F_p,
+        \qquad
+        M_p^*=A_n^*-\frac{1}{\keff}F_p^*
+    \end{equation}
+    are invertible.
+\end{theorem}
+
+\begin{proof}
+    The assumptions give the entrywise comparison
+    \begin{equation*}
+        0\leq A_n^{-1}F_p\leq A_n^{-1}F_t,
+        \qquad A_n^{-1}F_t-A_n^{-1}F_p=A_n^{-1}D_\mathrm{eff}\neq0.
+    \end{equation*}
+    Let $r$ denote the spectral radius, i.e. the largest modulus of the eigenvalues. The Perron--Frobenius theorem and its strict comparison property for an irreducible nonnegative matrix give
+    \begin{equation*}
+        k_p=r\pqty{A_n^{-1}F_p}<r\pqty{A_n^{-1}F_t}=\keff.
+    \end{equation*}
+    This bounds every prompt eigenvalue, including complex or higher modes. Finally,
+    \begin{equation*}
+        M_p=A_n\pqty{I-\frac{1}{\keff}A_n^{-1}F_p}.
+    \end{equation*}
+    The second factor is invertible because all eigenvalues of $\keff^{-1}A_n^{-1}F_p$ have modulus less than one. Thus $M_p$ is invertible, as is its transpose $M_p^*$.
+\end{proof}
+
+The mechanism is therefore a strict reduction of the dominant multiplication factor when delayed production is removed. This conclusion is conditional on the stated positivity and connectivity properties; \ac{SUPG} stabilisation does not by itself guarantee them for the discrete matrices. The numerical check below complements this argument for the present calculation.
+
+\subsection{Effective delayed-neutron fractions}
+
+Here $\phi^*$ is the adjoint \emph{neutronics eigenmode} at fixed velocity and temperature, satisfying
 \begin{equation}
-    F_t\coloneqq F_p+D_\mathrm{eff},
+    F_t^*\phi^*=kA_n^*\phi^*.
+    \label{eq:appendix_total_adjoint_eigenmode}
 \end{equation}
-and let the total adjoint eigenmode and prompt direct eigenmode satisfy
+It is not the coupled response adjoint, which also contains thermal-hydraulic contributions. The pairings below use this eigenmode to weight neutron production by its importance to the chain reaction. Their ratios do not depend on the normalisation of either eigenmode.
+
+\paragraph{An infinitesimal change in delayed production.}
+Introduce a scalar $\eta$ that multiplies only the delayed contribution, with all other operators fixed:
 \begin{equation}
-    F_t^*\phi^*=kA_n^*\phi^*,
-    \qquad
-    F_p\phi_p=k_pA_n\phi_p.
-    \label{eq:appendix_cross_eigenmodes}
+    F_t(\eta)=F_p+\eta D_\mathrm{eff},
+    \qquad F_t(\eta)\phi(\eta)=k(\eta)A_n\phi(\eta).
+    \label{eq:appendix_delayed_scaling}
 \end{equation}
-Pairing both production operators applied to $\phi_p$ with $\phi^*$ gives
+Thus $\eta=1$ is the complete problem and $\eta=0$ is the prompt problem. This is an auxiliary change to the delayed source, not a change to the material fractions $\beta_i$, which would also modify $F_p$.
+
+Differentiating at $\eta=1$, and pairing with $\phi^*$, gives
 \begin{equation}
-    \sprod{\phi^*}{F_t\phi_p}
-    =k\sprod{\phi^*}{A_n\phi_p},
-    \qquad
-    \sprod{\phi^*}{F_p\phi_p}
-    =k_p\sprod{\phi^*}{A_n\phi_p}.
+    \sprod{\phi^*}{D_\mathrm{eff}\phi}
+    +\underbrace{\sprod{\phi^*}{(F_t-kA_n)\left.\pdv{\phi}{\eta}\right|_{\eta=1}}}_{=0\text{ by }\cref{eq:appendix_total_adjoint_eigenmode}}
+    =k'(1)\sprod{\phi^*}{A_n\phi}.
 \end{equation}
-Subtracting these identities and dividing by the total-production pairing proves
+Since $k\sprod{\phi^*}{A_n\phi}=\sprod{\phi^*}{F_t\phi}$, division yields
 \begin{equation}
     \boxed{
-        \beta_\mathrm{eff}^\mathrm{fin}
-        \coloneqq
+        \beta_\mathrm{eff}^\mathrm{loc}
+        \coloneqq\frac{\sprod{\phi^*}{D_\mathrm{eff}\phi}}
+                            {\sprod{\phi^*}{F_t\phi}}
+        =\frac{k'(1)}{k}
+        =\left.\dv{\log k(\eta)}{\eta}\right|_{\eta=1}
+    }.
+    \label{eq:appendix_local_beta_effective}
+\end{equation}
+The superscript $\mathrm{loc}$ means local \emph{in the parameter $\eta$}, not local in space: a small change $\delta\eta$ gives $\delta k/k=\beta_\mathrm{eff}^\mathrm{loc}\delta\eta+o(\delta\eta)$. This is the delayed share of total production when both contributions are evaluated with the same complete direct mode $\phi$.
+
+\paragraph{Removing delayed production altogether.}
+The change from $\eta=1$ to $\eta=0$ is finite: the delayed contribution is removed completely, and the direct mode changes from $\phi$ to $\phi_p$. The word \emph{finite} here refers to this full change, not to finite elements or to the precision of the calculation.
+
+\begin{proposition}[Exact prompt-to-total separation]
+    \label{prop:appendix_finite_beta_effective}
+    Let $\phi^*$ be the complete adjoint eigenmode and $\phi_p$ the prompt direct eigenmode. Provided $\sprod{\phi^*}{F_t\phi_p}\neq0$, the delayed fraction defined by the following ratio satisfies
+    \begin{equation}
+        \boxed{
+            \beta_\mathrm{eff}^\mathrm{fin}
+            \coloneqq
+            \frac{\sprod{\phi^*}{D_\mathrm{eff}\phi_p}}
+                 {\sprod{\phi^*}{F_t\phi_p}}
+            =1-\frac{k_p}{k}
+        }.
+        \label{eq:appendix_finite_beta_effective}
+    \end{equation}
+\end{proposition}
+
+\begin{proof}
+    The complete adjoint equation and the prompt direct equation give, respectively,
+    \begin{align*}
+        \sprod{\phi^*}{F_t\phi_p}
+        &=\sprod{F_t^*\phi^*}{\phi_p}
+          =k\sprod{\phi^*}{A_n\phi_p},\\
+        \sprod{\phi^*}{F_p\phi_p}
+        &=k_p\sprod{\phi^*}{A_n\phi_p}.
+    \end{align*}
+    Subtract the second identity from the first and use $D_\mathrm{eff}=F_t-F_p$. Dividing by the first pairing then gives
+    \begin{equation*}
         \frac{\sprod{\phi^*}{D_\mathrm{eff}\phi_p}}
              {\sprod{\phi^*}{F_t\phi_p}}
-        =1-\frac{k_p}{k}
-    }.
-    \label{eq:appendix_finite_beta_effective}
-\end{equation}
-Thus, the finite prompt-to-total eigenvalue separation is exactly an adjoint-weighted effective delayed-neutron fraction; no small-delayed-fraction approximation is required. Normalisation by the prompt production instead gives the equally exact relation
+        =\frac{(k-k_p)\sprod{\phi^*}{A_n\phi_p}}
+              {k\sprod{\phi^*}{A_n\phi_p}}
+        =1-\frac{k_p}{k}.
+    \end{equation*}
+\end{proof}
+
+Thus $\beta_\mathrm{eff}^\mathrm{fin}$ is an exact relative eigenvalue separation, expressed as a delayed-production fraction using the \emph{prompt} direct shape. In contrast, $\beta_\mathrm{eff}^\mathrm{loc}$ uses the \emph{complete} direct shape and describes the slope at $\eta=1$. Replacing $\phi_p$ by $\phi$ in the finite identity is an approximation. The two fractions coincide if the two direct shapes are proportional, but need not coincide otherwise. In particular, the spectral separation is not, in general, exactly the same-mode fraction appearing in \cref{eq:appendix_local_beta_effective,eq:appendix_point_kinetics}.
+
+The coefficient in $M_p^*$ is $1/k$, so the corresponding relative separation in inverse eigenvalues is instead
 \begin{equation}
     \frac{\sprod{\phi^*}{D_\mathrm{eff}\phi_p}}
          {\sprod{\phi^*}{F_p\phi_p}}
-    =\frac{k}{k_p}-1.
+    =\frac{k}{k_p}-1
+    =\frac{\beta_\mathrm{eff}^\mathrm{fin}}
+           {1-\beta_\mathrm{eff}^\mathrm{fin}}.
     \label{eq:appendix_delayed_to_prompt_ratio}
 \end{equation}
 
-The finite quantity in \cref{eq:appendix_finite_beta_effective} is distinct from the local, or differential, effective delayed-neutron fraction. Scaling the delayed production according to $F_t\pqty{\eta}=F_p+\eta D_\mathrm{eff}$ gives
+\subsection{Connection with point kinetics}
+To see where such an importance-weighted fraction enters kinetics, return to the physical transient balances \cref{eq:background-time-dependent-diffusion,eq:background-precursor-transport}, with no external source:
 \begin{equation}
-    \beta_\mathrm{eff}^\mathrm{loc}
-    \coloneqq
-    \left.\dv{\log k\pqty{\eta}}{\eta}\right|_{\eta=1}
-    =\frac{\sprod{\phi^*}{D_\mathrm{eff}\phi}}
-           {\sprod{\phi^*}{F_t\phi}}.
-    \label{eq:appendix_local_beta_effective}
+    \begin{aligned}
+        v^{-1}\pdv{\phi(t)}{t}&=(F_p-A_n)\phi(t)+S_dc(t),\\
+        \pdv{c(t)}{t}&=F_d\phi(t)-Bc(t).
+    \end{aligned}
+    \label{eq:appendix_transient_neutronics}
 \end{equation}
-The two definitions differ because suppressing the delayed branch changes the direct eigenmode from $\phi$ to $\phi_p$.
+Here $v^{-1}$ acts groupwise as multiplication by $1/v^g$. As explained in \cref{subsec:background-criticality}, these physical equations do not divide production by the stationary eigenvalue $k$.
 
-For the $100\times100$ P1 discretisation used in this work, with \ac{SUPG} stabilisation of the precursor transport, eight modes were computed for each pencil using ARPACK shift--invert about $k=1$ with a tolerance of $10^{-12}$. The complete and prompt direct spectra nearest the shift are reported in \cref{tab:appendix_neutronics_spectra}.
+Approximate the time-dependent flux by $\phi(x,t)\simeq n(t)\phi(x)$, with the stationary shape held fixed. Choose the adjoint normalisation $\sprod{\phi^*}{v^{-1}\phi}=1$, and recover its precursor component from $B^*c^*=S_d^*\phi^*$. Define the generation time $\Lambda$, weighted precursor inventories $C_i(t)$, and groupwise delayed fractions by
+\begin{equation}
+    \begin{aligned}
+        \Lambda^{-1}&=\sprod{\phi^*}{F_t\phi},\\
+        C_i(t)&=\sprod{c_i^*}{c_i(t)},
+        &\beta_{\mathrm{eff},i}&=\Lambda\sprod{c_i^*}{(F_d\phi)_i}.
+    \end{aligned}
+    \label{eq:appendix_kinetics_parameters}
+\end{equation}
+The $C_i$ are scalar weighted inventories, distinct from the spatial concentrations $c_i$. The adjoint precursor equation gives
+\begin{equation*}
+    \sum_i\beta_{\mathrm{eff},i}
+    =\Lambda\sprod{c^*}{F_d\phi}
+    =\Lambda\sprod{\phi^*}{D_\mathrm{eff}\phi}
+    =\beta_\mathrm{eff}^\mathrm{loc}.
+\end{equation*}
+Pairing the neutron equation with $\phi^*$ and each precursor equation with $c_i^*$ gives
+\begin{align*}
+    \dot n
+    &=\frac{\varrho-\beta_\mathrm{eff}^\mathrm{loc}}{\Lambda}n
+      +\sum_i\sprod{(S_d^*\phi^*)_i}{c_i(t)},\\
+    \dot C_i
+    &=\frac{\beta_{\mathrm{eff},i}}{\Lambda}n
+      -\sprod{(S_d^*\phi^*)_i}{c_i(t)},
+\end{align*}
+where $\varrho=1-1/k$. The first coefficient follows from $\sprod{\phi^*}{(F_p-A_n)\phi}=(\varrho-\beta_\mathrm{eff}^\mathrm{loc})/\Lambda$, and the precursor loss term uses $B^*c^*=S_d^*\phi^*$.
+
+For immobile precursors, $B$ reduces to multiplication by $\lambda_i$ in each group, so $(S_d^*\phi^*)_i=\lambda_i c_i^*$. The source pairings then equal $\lambda_i C_i(t)$, and we recover the usual point-kinetics equations. With precursor transport, closing the system additionally requires an approximation to the precursor shapes. For example, holding each shape proportional to its stationary distribution $c_i(x)$ gives the constant effective rate
+\begin{equation}
+    \lambda_{\mathrm{eff},i}
+    \coloneqq\frac{\sprod{(S_d^*\phi^*)_i}{c_i}}
+                       {\sprod{c_i^*}{c_i}},
+    \label{eq:appendix_effective_precursor_rates}
+\end{equation}
+and hence the closed approximation
+\begin{equation}
+    \boxed{\begin{aligned}
+        \dot n&=\frac{\varrho-\beta_\mathrm{eff}^\mathrm{loc}}{\Lambda}n
+                 +\sum_i\lambda_{\mathrm{eff},i}C_i,\\
+        \dot C_i&=\frac{\beta_{\mathrm{eff},i}}{\Lambda}n
+                    -\lambda_{\mathrm{eff},i}C_i.
+    \end{aligned}}
+    \label{eq:appendix_point_kinetics}
+\end{equation}
+In the immobile case, $\lambda_{\mathrm{eff},i}=\lambda_i$. For flowing fuel, these effective rates reflect the chosen shape approximation; they are not new nuclear decay constants. This reduction explains the appearance of $\beta_\mathrm{eff}^\mathrm{loc}$ in an amplitude model, but it does not replace the spatial precursor dynamics of the benchmark. In particular, the exact stationary elimination $B^{-1}$ does not amount to an exact elimination of the time-dependent precursors.
+
+\subsection{Numerical check}
+
+For the $100\times100$ P1 discretisation used in this work, with \ac{SUPG} stabilisation of the precursor transport, eight modes were computed for each eigenproblem using ARPACK shift--invert about $k=1$ with a tolerance of $10^{-12}$. This numerical shift is distinct from the physical prompt-to-total separation. The complete and prompt direct spectra nearest the shift are reported in \cref{tab:appendix_neutronics_spectra}.
 \begin{table}[htbp]
     \centering
     \caption{Complete and prompt-only eigenvalues nearest $k=1$ for the $100\times100$ P1 discretisation.}
@@ -130,7 +258,7 @@ For the $100\times100$ P1 discretisation used in this work, with \ac{SUPG} stabi
         \bottomrule
     \end{tabular}
 \end{table}
-The nearest prompt eigenvalue is therefore the fundamental one. The relevant delayed fractions and inverse-eigenvalue separation are
+The nearest computed prompt eigenvalue is the fundamental one. The relevant delayed fractions and inverse-eigenvalue separation are
 \begin{align}
     \sum_i\beta_i
      & =6.882528000\times10^{-3}, \\
@@ -144,6 +272,6 @@ The nearest prompt eigenvalue is therefore the fundamental one. The relevant del
      & =6.110935155\times10^{-3}.
     \label{eq:appendix_spectral_separation_values}
 \end{align}
-In particular, $\beta_\mathrm{eff}^\mathrm{fin}=0.882498\sum_i\beta_i$. A centred finite-difference calculation of \cref{eq:appendix_local_beta_effective}, using $\eta=1\pm10^{-3}$, gives $6.076135829\times10^{-3}$ and agrees with the adjoint contraction to a relative difference of $1.12\times10^{-7}$.
+In particular, $\beta_\mathrm{eff}^\mathrm{fin}=0.882498\sum_i\beta_i$: importance weighting, precursor redistribution and the delayed emission spectrum distinguish the effective fraction from the raw yield. The finite and local values differ by about \SI{0.038}{\percent}, illustrating their numerical proximity without making them identical. A centred finite-difference calculation of \cref{eq:appendix_local_beta_effective}, using $\eta=1\pm10^{-3}$, gives $6.076135829\times10^{-3}$ and agrees with the adjoint contraction to a relative difference of $1.12\times10^{-7}$.
 
-For an exact algebraic transpose, the direct and adjoint pencils have identical spectra. The prompt spectra computed here agree to a maximum absolute difference of $1.78\times10^{-15}$. The complete coupled spectra instead differ by at most $3.32\times10^{-7}$ in $k$, because the \ac{SUPG} adjoint precursor forms are assembled as formal adjoint equations rather than as the literal transpose of the stabilised direct matrix. This distinction does not affect the prompt-block conclusion: the prompt-only pencil contains no precursor \ac{SUPG} block and is nonsingular by \cref{eq:appendix_prompt_spectrum_bound}.
+For an exact algebraic transpose, the direct and adjoint eigenproblems have identical spectra, and the identities above use adjoints of the same operators. The prompt spectra computed here agree to a maximum absolute difference of $1.78\times10^{-15}$. The complete coupled spectra instead differ by at most $3.32\times10^{-7}$ in $k$, because the \ac{SUPG} adjoint precursor forms are assembled as formal adjoint equations rather than as the literal transpose of the stabilised direct matrix. As discussed in \cref{subsec:freefem-adjoint-stabilisation}, this distinction matters when checking an exact identity numerically. The prompt block contains no precursor \ac{SUPG} contribution, and its computed spectrum supports the separation established under the assumptions of \cref{thm:appendix_prompt_block_invertibility}.
