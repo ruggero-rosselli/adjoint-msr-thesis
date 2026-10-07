@@ -357,8 +357,8 @@ Final checks supersede the intermediate page counts above:
   checked, together with the introduction and conclusion change markings.
 - The excluded spectrum appendix retains its pre-closeout SHA256 checksum.
 
-The email draft and exact attachment paths are recorded in
-drafts/reviews/supervisors_20261007_resubmission_email.txt.
+The local email draft was subsequently removed at the author's request.
+Correspondence is handled by the author from the CEA address.
 The archive is prepared for resubmission; no email or remote publication was
 performed. The workflow's historical event_type=sent records the prepared
 snapshot, not confirmation that an email has been sent.
