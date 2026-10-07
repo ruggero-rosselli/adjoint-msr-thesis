@@ -3,7 +3,7 @@
 
 \section{Conclusions}
 
-This thesis derived and implemented continuous adjoint sensitivity methods for stationary circulating-fuel reactor models coupling neutronics, precursor transport, heat transfer and fluid dynamics. A variational Lagrangian formulation treats the multiplication factor, coupled fields and prescribed fission power together. Its differentiation gives the adjoint equations, boundary conditions and scalar conditions, together with expressions for the response derivatives. At a given reference state, one coupled adjoint solution for each response allows its sensitivities to the model inputs to be evaluated without further state solves.
+This thesis derived and implemented continuous adjoint sensitivity methods for stationary circulating-fuel reactor models coupling neutronics, precursor transport, heat transfer and fluid dynamics. A variational Lagrangian formulation treats the multiplication factor, coupled fields and prescribed fission power together. Its differentiation gives the adjoint equations, boundary conditions and scalar conditions, together with expressions for the sensitivities to model parameters. At a given reference state, one coupled adjoint solution for each response allows its sensitivities to the model inputs to be evaluated without further state solves.
 
 The one-dimensional loop provided the first implementation, using finite volumes in Python. With circulation prescribed, it includes delayed-neutron and decay-heat precursor transport and temperature feedback. Sixteen reactivity sensitivities were compared with centred finite differences, with all relative discrepancies below \SI{0.01}{\percent}. These comparisons verified the implemented sensitivities, including the effect of moving the core outlet.
 
