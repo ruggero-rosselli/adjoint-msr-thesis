@@ -21,6 +21,6 @@ Discrete adjoints give the derivatives of the numerical response, up to errors i
 \end{figure}
 
 \paragraph{Approach adopted in this thesis.}
-In this thesis, we adopt the continuous approach with the adaptation of existing industrial codes in mind, particularly for multiphysics calculations. We can derive the adjoint equations for each physical model and the terms that couple them, then implement these equations using the numerical methods available in the respective codes.
+In this thesis, we adopt the continuous approach to derive the adjoint equations, boundary conditions and coupling terms from the physical models before choosing their discretisation. This allows the formulation to be implemented with the numerical methods available in each application and supports our aim of adapting separate solvers for the coupled physics. The resulting derivatives still require numerical verification.
 
 \FloatBarrier
