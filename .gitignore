@@ -1,6 +1,7 @@
 # LaTeX build artifacts
 /build/
 /main.pdf
+/*-print.pdf
 /resume-francais.pdf
 /chapter2_sample_preview.pdf
 /main-diff*.pdf

@@ -310,3 +310,19 @@ as the intended application, explain its relevance to the existing reactor fleet
 and mention the new doctoral project starting at CEA. The perspective now states
 this in one sentence. The unpublished project description remains uncited and its
 bibliography entry is not restored.
+
+Follow-up: screen and print hyperlink styles
+------------------------------------------
+The user revisited Nathan's optional blue-link suggestion and requested a
+dedicated print build. The normal main.pdf now uses dark-blue links without
+boxes. make pdf-print (or python tools/thesis_build.py pdf --print) produces
+main-print.pdf with black clickable links and separate auxiliaries in build/print.
+The manuscript sources, figures and intentional figure colours are shared.
+This replaces the earlier decision to retain hidelinks for the normal PDF.
+Both builds pass at 196 pages, with identical extracted text, page dimensions and
+all 1545 hyperlink positions and destinations. The chosen dark blue is absent
+from the print PDF, and embedded images are unchanged. Representative pages were
+visually checked in both versions. Final LaTeX/Biber logs have no undefined
+references/citations, multiply defined labels or errors.
+The canonical latexdiff against 3a3819aa1ea7b280f86d2c67f71e5f2582eee03f also
+passes (198 pages), with no final reference/citation or LaTeX/Biber errors.

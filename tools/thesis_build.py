@@ -108,12 +108,22 @@ def resolve_root_document(value: str | Path) -> Path:
 
 
 def compile_pdf(
-    root_document: Path, output_directory: Path, auxiliary_directory: Path
+    root_document: Path,
+    output_directory: Path,
+    auxiliary_directory: Path,
+    *,
+    print_version: bool = False,
 ) -> Path:
     latexmk = required_command("LATEXMK", "latexmk")
-    output_pdf = output_directory / f"{root_document.stem}.pdf"
+    output_stem = root_document.stem + ("-print" if print_version else "")
+    output_pdf = output_directory / f"{output_stem}.pdf"
     output_directory.mkdir(parents=True, exist_ok=True)
     auxiliary_directory.mkdir(parents=True, exist_ok=True)
+    variant_options = (
+        [f"-jobname={output_stem}", r"-usepretex=\def\ThesisPrintVersion{1}"]
+        if print_version
+        else []
+    )
 
     run(
         [
@@ -126,6 +136,7 @@ def compile_pdf(
             "-emulate-aux-dir",
             f"-outdir={output_directory}",
             f"-auxdir={auxiliary_directory}",
+            *variant_options,
             str(root_document),
         ]
     )
@@ -145,16 +156,24 @@ def build_covers() -> list[Path]:
     ]
 
 
-def build_pdf(root_document: str | Path = DEFAULT_ROOT_DOCUMENT) -> Path:
+def build_pdf(
+    root_document: str | Path = DEFAULT_ROOT_DOCUMENT, *, print_version: bool = False
+) -> Path:
     root_document = resolve_root_document(root_document)
     if root_document in COVER_DOCUMENTS:
         return compile_pdf(
-            root_document, COVER_OUTPUT_DIRECTORY, COVER_AUXILIARY_DIRECTORY
+            root_document,
+            COVER_OUTPUT_DIRECTORY,
+            COVER_AUXILIARY_DIRECTORY,
+            print_version=print_version,
         )
     if root_document == DEFAULT_ROOT_DOCUMENT:
         build_covers()
     return compile_pdf(
-        root_document, REPOSITORY_ROOT, REPOSITORY_ROOT / "build" / "latex"
+        root_document,
+        REPOSITORY_ROOT,
+        REPOSITORY_ROOT / "build" / ("print" if print_version else "latex"),
+        print_version=print_version,
     )
 
 
@@ -318,6 +337,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     pdf_parser = subparsers.add_parser("pdf", help="build a manuscript or cover PDF")
     pdf_parser.add_argument("--root", default=str(DEFAULT_ROOT_DOCUMENT))
+    pdf_parser.add_argument(
+        "--print",
+        dest="print_version",
+        action="store_true",
+        help="build a separate PDF with black links, keeping figure colours",
+    )
 
     subparsers.add_parser("covers", help="build both standalone cover PDFs")
 
@@ -337,7 +362,7 @@ def main() -> int:
     args = build_parser().parse_args()
     try:
         if args.command == "pdf":
-            outputs = [build_pdf(args.root)]
+            outputs = [build_pdf(args.root, print_version=args.print_version)]
         elif args.command == "covers":
             outputs = build_covers()
         elif args.command == "latexdiff":

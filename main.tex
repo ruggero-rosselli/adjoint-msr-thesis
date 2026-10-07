@@ -24,7 +24,13 @@
 \usepackage{acro}
 \usepackage[table]{xcolor}
 \usepackage{stmaryrd}
-\usepackage[hidelinks]{hyperref}
+\usepackage{hyperref}
+\definecolor{thesislink}{HTML}{174A7E}
+\ifdefined\ThesisPrintVersion
+    \hypersetup{hidelinks}
+\else
+    \hypersetup{colorlinks=true,allcolors=thesislink}
+\fi
 \acsetup{make-links = true}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{minted}

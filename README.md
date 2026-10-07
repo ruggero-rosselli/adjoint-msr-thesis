@@ -32,7 +32,15 @@ If GNU Make is installed, the equivalent convenience target is:
 make pdf
 ```
 
-The final document is written to `main.pdf`; auxiliary files remain under `build/latex/`. Both cover PDFs are rebuilt first through the same driver, so the manuscript uses the current cover sources.
+The final document is written to `main.pdf`, with dark-blue clickable links and no boxes; auxiliary files remain under `build/latex/`. Both cover PDFs are rebuilt first through the same driver, so the manuscript uses the current cover sources.
+
+For a separate version with black clickable links, suitable for printing, run:
+
+```bash
+make pdf-print
+```
+
+The equivalent Python command is `python tools/thesis_build.py pdf --print`. This produces `main-print.pdf`, with separate auxiliary files under `build/print/`, without replacing `main.pdf`. Both versions use the same manuscript sources. Only hyperlink styling changes: figures and other intentional colours are preserved.
 
 ### Extended French summary
 

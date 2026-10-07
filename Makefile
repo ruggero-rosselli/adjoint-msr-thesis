@@ -19,11 +19,14 @@ export PYTHON LATEXMK LATEXDIFF LATEXPAND SCOPE NOTE PUBLISH ALLOW_PUBLIC FILE S
 
 .DEFAULT_GOAL := help
 
-.PHONY: help pdf covers latexdiff supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
+.PHONY: help pdf pdf-print covers latexdiff supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
 
 define HELP_TEXT
 make pdf [ROOT_TEX=main.tex]
     Build the manuscript and its covers; auxiliary files stay under build/.
+
+make pdf-print [ROOT_TEX=main.tex]
+    Build main-print.pdf with black links; figure colours are preserved.
 
 make covers
     Build front.pdf and back.pdf under build/covers/.
@@ -53,6 +56,9 @@ help:
 
 pdf:
 	@$(PYTHON) tools/thesis_build.py pdf --root "$(ROOT_TEX)"
+
+pdf-print:
+	@$(PYTHON) tools/thesis_build.py pdf --root "$(ROOT_TEX)" --print
 
 covers:
 	@$(PYTHON) tools/thesis_build.py covers
