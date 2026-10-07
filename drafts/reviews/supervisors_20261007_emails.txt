@@ -1,0 +1,90 @@
+1. from Nathan:
+    Regarding hyperlinks: much better in my opinion! [regarding removing the coloured boxes around them] If you like, you can go one step further and make them appear colored (typically blue), so that readers of the electronic version know they can click on them without having to hover over them. :) [why not, but will they then print blue on paper too?]
+
+2. again from Nathan (see feedback/):
+    Dear Ruggero,
+
+    I write this message as I must stop working on your introduction (and a fortiori, on your conclusion, which I did not start to examine) for tonight.
+
+    I wish my message were more positive, as I imagine you are becoming increasingly exhausted, and I know you are reaching the deadline to send-out your manuscript. [true lol]
+
+    But my feeling is that your introduction needs to be reworked.
+
+    I feel it is probably too short, and you get into your subject too abruptly. This is a 200-pages thesis your readers are about to engulf themselves in: you need to take them into it more gradually, and you need to give them a broader perspective into the whats, whys, and wherefors of molten salt reactors, multiphysics simulations, sensitivity analysis, and adjoint methods. [agree]
+
+    Furthermore, I feel the very first paragraph contains too many ill-formulations, redundancies, and out-of-place statements. [agree]
+
+    This is the entry point of your manuscript, the very first sentences your readers are going to encounter: you want it to be of the very highest quality! [agree]
+
+    My suggestion would be to take the one or two days necessary to fix this up before sending your manuscript out, unless this option is now absolutely out of the table. [let's take one codex assisted hour lol]
+
+    But maybe my comrades won’t feel the same way.
+
+    Here attached  the comments that I was able to make before leaving for tonight.
+
+    Another possibility would be to polish/rework your introduction after tomorrow’s first distribution, but I recommend reworking at least the very first paragraph before sending it out.
+
+    I’ll be available tomorrow to iterate with you if you want to.
+
+    Forza, you’ll make it through!
+
+    Nathan
+
+3. from Grégoire, before he read Nathan's reviews:
+    Cher Ruggero,
+    bravo ! Ton introduction et ta conclusion sont bien.
+    Quelques toutes petites remarques:
+    1) dans la section 1.1 tu n'utilises jamais le mot turbulence ou oscillations, ce 
+    qui est pourtant une motivation pour étudier la sensibilité, même si ce n'est 
+    pas le sujet de ta thèse mais celle de Ayoub. D'ailleurs tu pourrais citer sa 
+    thèse ! 
+    2) Que veux-tu dire par "The spatial development in chapter 5" en page 3 ? 
+    J'imagine que tu veux parler de l'extension du cas 1-d au cas 2-d. Alors dit 
+    le plus explicitement: "The extension from 1-d to 2-d in chapter 5". 
+    3) Page 151, l'expression "and extend it to a solved velocity field" est franchement 
+    pas terrible. Remplace plutôt par "and extend it to a Navier-Stokes coupled model". 
+
+    Amitiés,
+    Grégoire
+
+4. from Cyril, having read both Cyril and Grégoire (see feedback/):
+    Bonsoir,
+
+    Voilà mes remarques sur ton intro et conclusion Ruggero.
+
+    Je trouve Nathan dur mais je trouve aussi que la « qualité rédactionnelle » de ces parties n’est peut-être pas aussi bonne que le reste du manuscrit. Après c’est un exercice difficile qu’on fait dans l’urgence... J’ai relu à l’instant l’introduction générale de ma propre thèse et je lui ai trouvé plein de défauts (j’ai vite refermé le pdf !).
+
+    Il faut dire aussi, Nathan, que le chapitre 2 est un peu la version étendue de l’introduction. Je pense que l’objectif de Ruggero était bien de faire une intro générale très courte à dessein et de développer les bases dans le chapitre 2.
+
+    Bref, c’est quand même bien Ruggero je trouve 😉. Prend le temps de les peaufiner si tu peux. Tu verras mes suggestions.
+
+    Personnellement là où je pense que tu peux faire mieux c’est surtout sur les perspectives. C’est un moment où tu peux prendre de la hauteur et montrer que tu vois loin ! Donc concrètement ta thèse c’est quoi ? Un travail précurseur sur l’adjoint en couplage neutronique – thermohydraulique. Donc tu poses des bases qui pourraient être très réutilisées. Il faut que tu en sois conscient 😉. Alors bien sûr tu peux lister ce qu’on peut améliorer dans ton modèle FreeFem, mais n’y passe pas beaucoup de temps : on ne va pas se mentir, on ne va pas le faire ^^. L’apport de ta thèse n’est pas là. Un peu plus loin il y a l’implémentation de ces méthodes dans les outils pour RSF : APOLLO3 – TrioCFD mais aussi pourquoi pas TRUST-NK que tu pourrais citer. Et enfin l’export vers d’autres filières (thèse de Maddalena que tu peux évoquer) [need details]. Et tu peux rêver : dans 20 ans si on a des modèles multiphysiques adjoints en routine, qu’est-ce que ça change ?
+
+    A+,
+
+    Cyril
+
+5. reply from Nathan:
+    Tout à fait, j’ai été dur, et je m’en mors périodiquement les doigts depuis tout à l’heure !
+
+    C’est déjà bien comme ça se présente actuellement, et ce sera encore mieux en intégrant des perspectives comme tu le suggères Cyril.
+
+    Comme tu le dis également Cyril, mes remarques étaient motivées par une qualité rédactionnelle que je juge en dessous de ce que Ruggero saurait faire, mais je sais bien que ces dernières parties sont rédigées pour ainsi dire avec le couteau sous la gorge.
+
+    Ma suggestion de se donner 1 ou 2 jours (ou plus si nécessaire) pour les parfaire avait justement pour but de retirer le couteau.
+
+    Mais encore une fois : c’est déjà bien comme ça ! (Peut-être simplement remanier ce premier paragraphe.)
+
+    Je suis à ta disposition demain Ruggero en tout cas. :)
+
+    Bien à toi,
+    Nathan
+
+6. and finally from Grégoire:
+    Bonjour,
+    je suis d'accord que l'effort doit plutôt porter sur les perspectives (vu le timing). 
+    Avec une bonne IA, traduire tes développements de FreeFem vers Trust-NK ne doit 
+    pas être impossible (une fois résolue la question délicate de la confidentialité 
+    du code dans une IA). C'est probablement plus compliqué avec Apollo3... [I wouldn't talk about AI in the perspectives for the moment...]
+    Amitiés,
+    Grégoire

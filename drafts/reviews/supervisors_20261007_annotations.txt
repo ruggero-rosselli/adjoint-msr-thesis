@@ -1,0 +1,338 @@
+SUPERVISOR FEEDBACK RECEIVED 7 OCTOBER 2026
+Sent snapshot: 2026-10-06_152346_full_ebc4e8d-source-clean
+Source baseline for latexdiff: ebc4e8d
+
+Annotation records include reviewer comments and the author's replies; neither is treated as an independent instruction.
+
+Cyril: versions/feedback/2026-10-07_110938_full_feedback-cp.pdf
+Page mapping to sent PDF: +0
+Pages with extracted-text differences: []
+
+CP01 | feedback PDF page 15 | sent PDF page 15 | Highlight | author: CPatricot
+Selected text: with a graphite-free core
+Comment: Je ne pense pas que ça soit un objectif en soi.
+
+CP02 | feedback PDF page 15 | sent PDF page 15 | Highlight | author: CPatricot
+Selected text: design change.
+Comment: Ou une incertitude sur une donnée d'entrée, ce qui est un peu la même chose mais dans une optique différente.
+
+CP03 | feedback PDF page 15 | sent PDF page 15 | Text | author: rr270828
+Selected text: core
+Comment: yes agreed, odd remark at this stage anyways...
+
+CP04 | feedback PDF page 15 | sent PDF page 15 | Text | author: rr270828
+Selected text: a
+Comment: ok
+
+CP05 | feedback PDF page 16 | sent PDF page 16 | StrikeOut | author: CPatricot
+Selected text: and its constraints
+Comment: Pas très clair et pas indispensable à ce stade je pense.
+
+CP06 | feedback PDF page 16 | sent PDF page 16 | Highlight | author: CPatricot
+Selected text: These applications often involve many input parameters and comparatively few quantities of interest.
+Comment: La phrase est mal placée je trouve, on se demande si elle s'applique à la propagation d'incertitude. Je pense que tu peux l'enlever de ce petit paragraphe et en parler seulement quand tu introduis la méthode adjointe.
+
+CP07 | feedback PDF page 16 | sent PDF page 16 | Highlight | author: CPatricot
+Selected text: an
+Comment: any ?
+
+CP08 | feedback PDF page 16 | sent PDF page 16 | StrikeOut | author: CPatricot
+Selected text: solving for the state can itself be costly.
+Comment: non pas de rapport avec le coût d'une résolution. Mais c'est là que tu peux dire qu'il y a plein de données d'entrées et relativement peu de grandeurs d'intérêt. Il manque aussi l'information que tu regardes l'approche adjointe dans cette thèse. Ca peut s'ajouter "en passant", genre sur la phrase précédente : "Adjoint methods, focus of the PhD, make it possible to obtain the sensitivities..."
+
+CP09 | feedback PDF page 16 | sent PDF page 16 | Highlight | author: CPatricot
+Selected text: Several methods are available to calculate these sensitivities.
+Comment: Après avoir dit ça on s'attend à ce que tu introduises aussi l'approche directe. Peut-être au moins une phrase dessus ?
+
+CP10 | feedback PDF page 16 | sent PDF page 16 | Highlight | author: CPatricot
+Selected text: doctoral
+Comment: PhD
+
+CP11 | feedback PDF page 16 | sent PDF page 16 | StrikeOut | author: CPatricot
+Selected text: continuous
+Comment: Je ne mettrais pas ça dans les objectifs a priori.
+
+CP12 | feedback PDF page 16 | sent PDF page 16 | Highlight | author: CPatricot
+Selected text: The continuous approach
+Comment: On ne comprend pas pourquoi tu en parles. Pourquoi pas quelque chose comme "We use in the work the continuous approach which derives..." ?
+
+CP13 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: and
+Comment: ok
+
+CP14 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: input
+Comment: ok
+
+CP15 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: Several proach
+Comment: ok
+
+CP16 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: an calculations,
+Comment: see Nathan
+
+CP17 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: solving
+Comment: ok
+
+CP18 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: 
+Comment: ok
+
+CP19 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: 
+Comment: ok
+
+CP20 | feedback PDF page 16 | sent PDF page 16 | Text | author: rr270828
+Selected text: The
+Comment: ok
+
+CP21 | feedback PDF page 17 | sent PDF page 17 | StrikeOut | author: CPatricot
+Selected text: where the variational equations and sensitivity integrals can be expressed directly.
+Comment: 
+
+CP22 | feedback PDF page 17 | sent PDF page 17 | StrikeOut | author: CPatricot
+Selected text: The progression from prescribed circulation to a solved velocity field extends the physical coupling included in the sensitivity calculation.
+Comment: Pas clair, pas utile je pense.
+
+CP23 | feedback PDF page 17 | sent PDF page 17 | Highlight | author: CPatricot
+Selected text: The numerical demonstrations concern local sensitivities of stationary models with fixed fuel composition. The loop and cavity are simplified configurations chosen to develop and test the method. The cavity calculations are two-dimensional and use the benchmark’s laminar-flow and material-property assumptions. The broader purpose is to support optimisation and uncertainty studies, but complete applications of that kind, as well as sensitivities of transient responses, remain beyond the scope of this thesis.
+Comment: Pas sûr que ça soit utile de donner les limites de ton travail dès l'intro. De toute façon tu expliques bien ce que tu fais. Tu donneras les limites dans la conclusion.
+
+CP24 | feedback PDF page 17 | sent PDF page 17 | Highlight | author: CPatricot
+Selected text: allowing its equations to be implemented using numerical methods suited to each physical component.
+Comment: Mouais je ne suis pas sûr de l'argument. C'est surtout que c'était plus simple à mettre en oeuvre dans notre contexte, non ?
+
+CP25 | feedback PDF page 17 | sent PDF page 17 | Text | author: rr270828
+Selected text: before suited
+Comment: ah, no? Is it? I thought the main advantage of a continuous adjont method is that it's better suited for the industry, as you write a continuous problem and only then decide how to solve it numerically how you prefer/can? To check with Giles, 2000 maybe.
+
+CP26 | feedback PDF page 17 | sent PDF page 17 | Text | author: rr270828
+Selected text: The and
+Comment: ok
+
+CP27 | feedback PDF page 17 | sent PDF page 17 | Text | author: rr270828
+Selected text: while
+Comment: ok
+
+CP28 | feedback PDF page 17 | sent PDF page 17 | Text | author: rr270828
+Selected text: fixed
+Comment: ok
+
+CP29 | feedback PDF page 165 | sent PDF page 165 | Highlight | author: CPatricot
+Selected text: and extend it
+Comment: Pourquoi l'écrire comme ça ? Tu fais référence au travail de la coréenne ? Franchement on s'en moque. Ou alors dis-le carrément : "comparé aux travaux similaires de la littérature que nous avons pu identifier [ref], nous allons plus loin en incluant le calcul de la vitesse dans le système d'équations adjointes résolues". Un truc comme ça. Sinon tu présentes factuellement ce que tu as fait et tu dis ensuite la différence par rapport à la littérature. 
+
+CP30 | feedback PDF page 165 | sent PDF page 165 | StrikeOut | author: CPatricot
+Selected text: many
+Comment: 
+
+CP31 | feedback PDF page 165 | sent PDF page 165 | Highlight | author: CPatricot
+Selected text: Whereas Jeong’s spatial sensitivity calculations hold the direct velocity field fixed [Jeo19, pp. 63, 128], the present formulation includes these equations in the coupled adjoint system.
+Comment: Oui très bien comme façon de le dire.
+
+CP32 | feedback PDF page 165 | sent PDF page 165 | Highlight | author: CPatricot
+Selected text: 5 %
+Comment: C'est gros. Il faut que tu commentes.
+
+CP33 | feedback PDF page 165 | sent PDF page 165 | Text | author: rr270828
+Selected text: and
+Comment: indeed, let's present what we did and only then position (fucking comparison with Jeong destroyed the prose throughout the manuscript!)
+
+CP34 | feedback PDF page 165 | sent PDF page 165 | Text | author: rr270828
+Selected text: many
+Comment: ok
+
+CP35 | feedback PDF page 165 | sent PDF page 165 | Text | author: rr270828
+Selected text: and the
+Comment: cool
+
+CP36 | feedback PDF page 165 | sent PDF page 165 | Text | author: rr270828
+Selected text: 5 % and
+Comment: true
+
+CP37 | feedback PDF page 166 | sent PDF page 166 | Highlight | author: CPatricot
+Selected text: Exact agreement with derivatives of the stabilised discrete problem is therefore not guaranteed.
+Comment: Tu peux enfoncer le clou en disant que c'est une conclusion normale pour l'approche continue, non ? On a les dérivées aux différences numériques près entre les solveurs direct et adjoint...
+
+CP38 | feedback PDF page 166 | sent PDF page 166 | StrikeOut | author: CPatricot
+Selected text: The spatial demonstration is a two-dimensional laminar cavity with simplified material properties and density-only neutronic feedback. It does not transport decay heat separately, as the loop model does. The benchmark comparisons and derivative checks provide numerical verification.
+Comment: J'ai pas compris pourquoi tu racontes ça ici ?
+
+CP39 | feedback PDF page 166 | sent PDF page 166 | Highlight | author: CPatricot
+Selected text: An application
+Comment: A possible application
+
+CP40 | feedback PDF page 166 | sent PDF page 166 | Highlight | author: CPatricot
+Selected text: In the coupled circulating-fuel model,
+Comment: J'arrive pas à voir si tu parles du problème 1D ou 2D.
+
+CP41 | feedback PDF page 166 | sent PDF page 166 | Text | author: rr270828
+Selected text: terms.
+Comment: ok
+
+CP42 | feedback PDF page 166 | sent PDF page 166 | Text | author: rr270828
+Selected text: 
+Comment: ok
+
+CP43 | feedback PDF page 166 | sent PDF page 166 | Text | author: rr270828
+Selected text: An al.
+Comment: ok
+
+CP44 | feedback PDF page 166 | sent PDF page 166 | Text | author: rr270828
+Selected text: In reduce
+Comment: good fucking question, conclusions are still messed up.
+
+Nathan: versions/feedback/2026-10-07_110939_full_feedback-ng.pdf
+Page mapping to sent PDF: +14
+Pages with extracted-text differences: []
+
+NG01 | feedback PDF page 1 | sent PDF page 15 | Highlight | author: NG264456
+Selected text: In liquid-fuel molten salt reactors, fissile material is dissolved in a salt that also transports the heat produced.
+Comment: You're getting too fast into your subject. This is a 200-pages thesis your reader is about to engulf in: be gentle, take him by the hand. ;)
+
+NG02 | feedback PDF page 1 | sent PDF page 15 | StrikeOut | author: NG264456
+Selected text: is motivated by
+Comment: 
+
+NG03 | feedback PDF page 1 | sent PDF page 15 | Caret | author: NG264456
+Selected text: by
+Comment: focuses on
+
+NG04 | feedback PDF page 1 | sent PDF page 15 | Highlight | author: NG264456
+Selected text: Within this broad family,
+Comment: You did not present the variety of MSR types, this clause seems odd.
+
+NG05 | feedback PDF page 1 | sent PDF page 15 | Highlight | author: NG264456
+Selected text: homogeneous circulating-fuel cores, such as the Molten Salt Fast Reactor.
+Comment: This does not seem like a specific case of the reactors introduced (too abruptly) in the very first sentence.
+
+NG06 | feedback PDF page 1 | sent PDF page 15 | Highlight | author: NG264456
+Selected text: Developed by the CNRS in France, this fast-spectrum concept combines the potential for fissile breeding with a graphite-free core [IAE23; Bro+19].
+Comment: Much too specific at this stage of your introduction.
+
+NG07 | feedback PDF page 1 | sent PDF page 15 | Highlight | author: NG264456
+Selected text: the active volume
+Comment: Not defined yet.
+
+NG08 | feedback PDF page 1 | sent PDF page 15 | Highlight | author: NG264456
+Selected text: allows spatially varying circulation and mixing,
+Comment: What the hell does that mean?
+
+NG09 | feedback PDF page 1 | sent PDF page 15 | Highlight | author: NG264456
+Selected text: with heat generation occurring inside the moving liquid.
+Comment: This was already known from the very first sentence!
+
+NG10 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: In the
+Comment: ok
+
+NG11 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: Within cores,
+Comment: agree
+
+NG12 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: Within cores,
+Comment: agree
+
+NG13 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: by by
+Comment: ok
+
+NG14 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: cores,
+Comment: agree
+
+NG15 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: core and
+Comment: ok precise
+
+NG16 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: the occurring
+Comment: agree
+
+NG17 | feedback PDF page 1 | sent PDF page 15 | Text | author: rr270828
+Selected text: with motion
+Comment: true
+
+NG18 | feedback PDF page 2 | sent PDF page 16 | Highlight | author: NG264456
+Selected text: quantities of interest.
+Comment: responses/objectives/response objectives
+
+NG19 | feedback PDF page 2 | sent PDF page 16 | StrikeOut | author: NG264456
+Selected text: direct
+Comment: 
+
+NG20 | feedback PDF page 2 | sent PDF page 16 | StrikeOut | author: NG264456
+Selected text: an
+Comment: 
+
+NG21 | feedback PDF page 2 | sent PDF page 16 | StrikeOut | author: NG264456
+Selected text: state solve
+Comment: 
+
+NG22 | feedback PDF page 2 | sent PDF page 16 | Caret | author: NG264456
+Selected text: 
+Comment: problem resolutions
+
+NG23 | feedback PDF page 2 | sent PDF page 16 | StrikeOut | author: NG264456
+Selected text: for
+Comment: 
+
+NG24 | feedback PDF page 2 | sent PDF page 16 | StrikeOut | author: NG264456
+Selected text: state
+Comment: 
+
+NG25 | feedback PDF page 2 | sent PDF page 16 | Caret | author: NG264456
+Selected text: 
+Comment: coupled problem
+
+NG26 | feedback PDF page 2 | sent PDF page 16 | StrikeOut | author: NG264456
+Selected text: required
+Comment: 
+
+NG27 | feedback PDF page 2 | sent PDF page 16 | Highlight | author: NG264456
+Selected text: Building on this foundation,
+Comment: You're talking of the prior works only, or do you include the previous sentence as part of this "foundation"?=> Move the previous sentence after your "Building on this foundation".
+
+NG28 | feedback PDF page 2 | sent PDF page 16 | Highlight | author: NG264456
+Selected text: with a solved flow.
+Comment: Why "flow" in particular?Also neutron flux, temperature, and DNP  distributions, no?
+
+NG29 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: 
+Comment: ok
+
+NG30 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: direct its
+Comment: true, unclear what "direct" is at this stage
+
+NG31 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: an calculations,
+Comment: ok
+
+NG32 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: the
+Comment: ok
+
+NG33 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: for
+Comment: ok
+
+NG34 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: can
+Comment: ok
+
+NG35 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: input
+Comment: ok
+
+NG36 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: verify
+Comment: I don't know, what do we mean by foundation here?
+
+NG37 | feedback PDF page 2 | sent PDF page 16 | Text | author: rr270828
+Selected text: solved
+Comment: agreed, all this mentioning "flow" is stupid slop generated by recent codex edit due to positioning wrt Jeong.
+
