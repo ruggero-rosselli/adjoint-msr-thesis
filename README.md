@@ -119,6 +119,7 @@ If a Python installation exposes only the Windows launcher, `py -3.14` may be us
 - `appendices/`: optimisation and one-dimensional-model appendices
 - `frontmatter/`: acronyms, notation, and the IP Paris cover sources and assets in `covers/`
 - `bibliography/`: BibLaTeX databases
+- `papers/`: local reference PDFs, including submitted manuscripts in `theses/` and doctoral project descriptions in `thesis_projects/`; files remain outside Git, with supplied filenames and checksums recorded in `bibliography/local_sources.tsv`
 - `figures/`: manuscript figures grouped by chapter
 - `drafts/`: preserved exploratory manuscript material not included in the thesis build
 - `versions/`: sent manuscripts, returned annotated PDFs, and their manifest
