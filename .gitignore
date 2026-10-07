@@ -2,8 +2,6 @@
 /build/
 /main.pdf
 /*-print.pdf
-/resume-francais.pdf
-/chapter2_sample_preview.pdf
 /main-diff*.pdf
 *.aux
 *.acn
@@ -55,5 +53,3 @@ versions/*
 _minted/
 papers/
 scripts/
-!chapters/adjoint_freefem/scripts/
-!chapters/adjoint_freefem/scripts/*.py
