@@ -1,0 +1,12 @@
+# FreeFEM Adjoint
+- publier les résultats numériques et le code!
+
+# Deferred WIPs from the Chapters 5--6 review
+- [WIP][Chapter 6 implementation] After eqs. `eq:freefem-adjoint-split-flux` and `eq:freefem-adjoint-split-precursors`, complete and cite the proof that the prompt flux operator is exactly one total effective delayed-neutron fraction away from singularity. The manuscript currently retains only the basic invertibility statement.
+- [WIP][Chapter 6 results] In `subsec:freefem-adjoint-convergence-results`, add a quantitative direct-versus-adjoint performance comparison once timings are available. For now, the text only explains why the adjoint solves become faster after the first iteration.
+- [WIP][Chapter 4 results] Update `chapters/msr1D/sections/numerical.tex` and `chapters/msr1D/tables/sens_various.tex` with the corrected derivative of the harmonic-averaged finite-volume diffusion operator and the corrected `alpha_T` sensitivity. Then revisit the temporary explanation in Chapter 6 around `tab:sens_various`.
+
+
+# Audit
+- write all vectors with bold symbols?...
+- lid velocity 1D sensitivity profile for chapter 6
