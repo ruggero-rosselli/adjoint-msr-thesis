@@ -1,0 +1,209 @@
+SUPERVISOR REVISION — 7 OCTOBER 2026
+
+Baseline and evidence
+---------------------
+Sent source: ebc4e8d82ee205c0b7636b02f368731b06a1f4fe.
+Sent PDF: versions/sent/2026-10-06_152346_full_ebc4e8d-source-clean.pdf.
+Revision branch: review/supervisors-20261007.
+
+The email exchanges are preserved in supervisors_20261007_emails.txt, alongside
+this assessment. Cyril's full annotated manuscript and Nathan's three-page
+extract are archived through the project's supervisor-feedback workflow:
+  versions/feedback/2026-10-07_110938_full_feedback-cp.pdf
+  versions/feedback/2026-10-07_110939_full_feedback-ng.pdf
+
+Both archived PDFs match the received files byte for byte. Extracted page text
+matches the sent manuscript: Cyril's pages correspond directly, and Nathan's
+pages 1–3 correspond to sent PDF pages 15–17. The manifest records this provenance.
+supervisors_20261007_annotations.txt preserves all 81 annotations, including the
+author's replies (44 in Cyril's PDF and 37 in Nathan's). CP and NG identifiers
+below refer to those records, not to the repaginated revised manuscript.
+
+Assessment and revision decisions
+---------------------------------
+The reviewers' main recommendations are compatible. Nathan asks for a clearer,
+more gradual introduction; Cyril points out that Chapter 2 already supplies the
+detailed background. The appropriate change is to improve the argument and its
+connections, without turning the introduction into another literature review.
+Cyril and Gregoire identify the perspectives as the place for greater ambition.
+Their advice calls for explaining what the method could enable in reactor work,
+beyond listing extensions of the FreeFEM demonstration.
+
+The revision therefore makes four connected changes:
+
+1. Rebuild the introduction's opening around reactor design, simulation and
+   uncertainty, then introduce molten-salt configurations and circulating fuel.
+   Explain the neutron/precursor/temperature/flow interactions before discussing
+   their derivatives. Remove undefined or distracting expressions such as
+   "active volume", "spatially varying circulation" and the graphite-free detail.
+
+2. Explain finite differences, direct/tangent sensitivities and adjoints in a
+   common comparison. Define the direct problem before using the term. Associate
+   the many-input/few-response argument with adjoints. State the objective before
+   positioning the work, and confine the Jeong comparison to one explicit passage.
+   Give a contextual reason for the continuous formulation, with the corresponding
+   numerical consistency limitation. Apply the same qualification to two short
+   Chapter 2 paragraphs.
+
+3. Present the conclusions through the actual achievements and verified results.
+   Replace "solved velocity field" by the coupled Navier–Stokes formulation.
+   Explain the approximately 5% lid-velocity discrepancy without claiming that
+   its cause has been established. Distinguish expected continuous/discrete
+   differences from an explanation of any particular discrepancy magnitude.
+
+4. Lead the perspectives with possible application to APOLLO3–TRUST/TrioCFD and
+   TRUST-NK, then other reactor families. Retain concise, connected discussions
+   of the FreeFEM tool, complete circuits, 3D, turbulence, new responses and shape
+   optimisation. Close with concrete uses of routine coupled derivatives for
+   optimisation, uncertainty assessment, data prioritisation and interpretation.
+   These are possible developments, not promised implementations or completed
+   applications. There is no AI discussion.
+
+No numerical results, solvers or figures are changed by this revision. Existing
+verification supports the reported demonstrations; it does not establish a
+universal superiority of continuous adjoints, a measured runtime speedup, or
+dynamic stability of a turbulent reactor.
+
+Comment dispositions
+---------------------
+Introduction, chapters/introduction/main.tex:
+
+NG01–NG09, CP01: accepted. A broader opening now precedes the selected circulating
+fuel architecture. MSFR is a motivating example, not the model claimed to have
+been simulated in full. Removed early graphite/breeding detail and redundant
+heat-generation statements; replaced vague flow language with transport and
+feedback mechanisms. NG02–NG03 are incorporated through a direct statement of
+the thesis's subject rather than mechanical substitution of the suggested words.
+
+NG18, CP02, CP05–CP09: accepted or adapted. Responses are defined; uncertainty is
+explicit alongside deliberate design changes. Optimisation is introduced without
+the unnecessary discussion of constraints. The method comparison now includes
+direct/tangent sensitivities, and places the input/output-count argument with
+the adjoint. Additional sensitivities still require evaluating expressions;
+"no further state solve" does not mean no further computation.
+
+NG19–NG26: clarity concern accepted. "Direct problem" is defined before use;
+finite differences are described as solving the model again. Removed "required"
+and avoided literal use of the awkward suggested phrase "problem resolutions".
+
+NG27–NG28, CP10–CP12, CP21–CP23: accepted or adapted. Removed the ambiguous
+"Building on this foundation" and repeated emphasis on a "solved flow". The
+objective is coupled sensitivity analysis; continuous differentiation is the
+chosen formulation. Prior work is compared explicitly once. The roadmap states
+the extension from one to two spatial dimensions, and omits the redundant
+FreeFEM aside and detached catalogue of exclusions. Stationary and laminar scope
+remain clear where the actual applications are described. "PhD thesis" also follows Cyril's
+minor stylistic suggestion.
+
+CP24–CP25: qualified after checking Giles and Pierce (2000), pp. 407–410.
+Model-level derivation, interpretable coupling/boundary terms and freedom to
+choose a consistent discretisation support the implementation rationale.
+The paper does not establish a general industrial advantage for continuous
+adjoints; it also discusses discrete gradient consistency and pragmatic reasons
+to prefer discrete adjoints. The revised text makes a contextual choice and
+retains numerical verification. Consistency edits are in:
+  chapters/background/sections/sensitivity/adjoint_routes.tex
+  chapters/background/sections/choices.tex
+
+Gregoire's introduction email: accepted. The roadmap explicitly says one to two
+spatial dimensions. The physical motivation now includes turbulent-flow-induced
+power fluctuations, supported by verified work by Ayoub Ouazzani. "Fluctuations"
+is used rather than claiming that turbulence establishes unstable or sustained
+power oscillations. Stationary parameter sensitivities are clearly distinguished
+from this broader time-dependent research motivation.
+
+Conclusions, chapters/conclusions/main.tex:
+
+CP29–CP31 and Gregoire's Navier–Stokes wording: accepted. Begin with the coupled
+formulation and implementations, then identify the difference from Jeong's
+spatial sensitivity system. Remove "many" from the opening per-response claim.
+The numerical comparison still quantifies 103 sensitivities from one adjoint.
+
+CP32: accepted with a scientific qualification. The lid boundary integral depends
+on adjoint velocity gradients near corners with discontinuous velocity data.
+Chapter 6 also reports a discrepancy on refined uncoupled flow meshes. Corner
+treatment is a plausible contributor, but refinement alone does not identify
+the cause. The conclusion preserves this uncertainty.
+
+CP37–CP40: accepted or adapted. Explain why discretising a continuous adjoint need
+not reproduce the derivative of the discrete calculation. Retain the concrete
+SUPG-derivative omission; do not use it as a blanket explanation of the observed
+errors. Remove the detached limitation paragraph. Describe shape optimisation
+as a possible application to a two- or three-dimensional circulating-fuel circuit,
+with shape derivatives still to be developed.
+
+Cyril's and Gregoire's perspective emails: accepted. The outlook now emphasises
+transfer of coupled-adjoint methodology and its uses in reactor studies. Existing
+papers support the named direct calculation schemes, not an already implemented
+adjoint or a technical implementation plan. Other reactor families are discussed
+through concrete changes in heat-transfer interfaces and material feedbacks.
+The FreeFEM extensions remain supporting examples. AI is omitted as requested.
+
+NG10–NG17, NG29–NG37, CP03–CP04, CP13–CP20, CP26–CP28, CP33–CP36 and CP41–CP44
+are the author's replies, not additional supervisor comments. Their agreements
+and cautions have been incorporated in the corresponding decisions above.
+
+References and unresolved examples
+----------------------------------
+Added one reference, Ouazzani2026PowerDynamics, to bibliography/references.bib:
+Ayoub Ouazzani, Andre Bergeron, Nathan Greiner, Yannick Gorsse and Gregoire Allaire,
+"Power dynamics in a homogenous unmoderated molten salt reactor with turbulent
+flow", FR26, Beijing, 19 May 2026, paper FR26-358.
+Official contribution and paper:
+https://conferences.iaea.org/event/436/contributions/38391/
+https://conferences.iaea.org/event/436/contributions/38391/attachments/22729/39462/FR26-358.pdf
+
+The title, authors, event and date were verified against the IAEA record and
+paper. The title's "homogenous" spelling is preserved. The paper supports the
+claim about turbulent flow, temperature and power fluctuations. Ayoub's thesis
+registration was identified, but a completed-thesis record and manuscript were
+not verified; the published conference work is used instead of inventing thesis
+metadata. This is a deliberate substitution for Gregoire's suggested citation.
+
+Greiner2023 and Ouazzani2024TRUSTNK were checked against the local primary papers
+and reused. They support the distinction between external solver coupling and
+models implemented within TRUST. No duplicate entry was introduced.
+
+Maddalena's surname and thesis remain unidentified. The author will provide more
+information later. No guessed citation or placeholder is inserted; the broader
+perspective concerning other reactor families is included without that example.
+
+Nathan's optional blue hyperlinks
+--------------------------------
+The manuscript retains black clickable links with hidelinks. Ordinary blue link
+text is part of the PDF page content and can print blue on a colour printer.
+The existing choice answers the earlier request to remove boxes and is suitable
+for both print and screen. Adopting a separate screen-colour edition would be a
+presentation choice, not a necessary response to the scientific feedback.
+
+Validation
+----------
+- make pdf: passed, main.pdf, 196 pages. No undefined citations or references,
+  multiply defined labels, outstanding cross-reference rerun request, or Biber
+  warnings/errors in the final logs. Two overfull-box warnings remain in the
+  unchanged Chapter 4 Lagrangian section; none occur in the revised prose.
+- Visually reviewed all three introduction pages, all three conclusions pages,
+  and the bibliography page containing the new reference. The blank pages after
+  the introduction, conclusions and French resume contain no text or nonwhite
+  pixels in a raster check.
+- Compared extracted text on PDF pages 53–164 (Chapters 3–6) with the sent PDF:
+  no differences. The French resume source is unchanged.
+- The excluded, already modified appendix
+  appendices/adjoint_freefem/neutronics_spectrum.tex matches its pre-revision
+  backup byte for byte and is not staged or committed.
+- make supervisor-check: passed, 22 manifest rows and all PDF checksums match.
+- Manuscript and bibliography changes pass git diff --check. The exact email
+  archive preserves its original whitespace; it has not been reformatted.
+- Source commits: 4fdd575 (feedback archive), 4d6769d (introduction, references
+  and Chapter 2 consistency), 1f20294 (conclusions and perspectives).
+- make latexdiff BASE=ebc4e8d: passed, main-diffebc4e8d.pdf, 196 pages. No
+  undefined references/citations, multiply defined labels or Biber errors in the
+  final logs. Change markings in the introduction and conclusions were inspected
+  visually. The canonical CFONT recipe displays additions in blue and deletions
+  in smaller red text. The diff has one additional minor bibliography overfull-box
+  warning (5.73 pt) and a minitoc hint, neither present as a blocking error; no
+  manuscript-source workaround was introduced for generated review formatting.
+- Independent final review found no material scientific or comment-disposition
+  mismatch. Maddalena's reference remains the only deferred example. The normal
+  and diff PDFs are local review outputs; this revision has not been sent or
+  published to supervisors.
