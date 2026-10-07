@@ -326,3 +326,39 @@ visually checked in both versions. Final LaTeX/Biber logs have no undefined
 references/citations, multiply defined labels or errors.
 The canonical latexdiff against 3a3819aa1ea7b280f86d2c67f71e5f2582eee03f also
 passes (198 pages), with no final reference/citation or LaTeX/Biber errors.
+
+Review closed and resubmission prepared (7 October 2026)
+------------------------------------------------------
+The author closed this review. The remaining author edits to the introduction,
+conclusions and French summary title were committed as 629e249. The completed
+review was fast-forward merged into master, and review/supervisors-20261007 was
+deleted after verifying that its tip was contained in master. The spectrum
+appendix remains uncommitted, unchanged and excluded from the manuscript.
+
+The final presentation uses the restrained book style, dark-blue links in the
+screen edition and black links in main-print.pdf. Cyril's cover affiliation is
+CEA Saclay (SERMA). The direct convergence criterion label is clear of the curves.
+
+The supervisor workflow archived the committed manuscript sources at:
+versions/sent/2026-10-07_150446_full_629e249-source-clean.pdf
+Source commit: 629e24925acc6562dc388239ec6da5bb407e18f7
+SHA256: 90c0eff07dd5af4665af44833da199b0f545d8ed68654bc5884cdefc6c7c34bc
+
+Final checks supersede the intermediate page counts above:
+- make supervisor-snapshot: passed; 194 pages, manuscript source state clean.
+- make pdf-print: passed; 194 pages, text identical to the screen edition.
+- make supervisor-check: 23 manifest rows, all archived checksums valid.
+- make latexdiff BASE=3a3819aa1ea7b280f86d2c67f71e5f2582eee03f: passed;
+  main-diff3a3819aa1ea7b280f86d2c67f71e5f2582eee03f.pdf, 196 pages.
+- Final normal, print and diff logs have no unresolved citations or references,
+  multiply defined labels, LaTeX errors or Biber warnings/errors. Existing
+  overfull-box and package notices remain.
+- The introduction, conclusions and French-summary opening were visually
+  checked, together with the introduction and conclusion change markings.
+- The excluded spectrum appendix retains its pre-closeout SHA256 checksum.
+
+The email draft and exact attachment paths are recorded in
+drafts/reviews/supervisors_20261007_resubmission_email.txt.
+The archive is prepared for resubmission; no email or remote publication was
+performed. The workflow's historical event_type=sent records the prepared
+snapshot, not confirmation that an email has been sent.
