@@ -1,0 +1,205 @@
+Nathan Greiner: second introduction review, 7 October 2026
+
+Archived PDF: versions/feedback/2026-10-07_174734_full_feedback-ng.pdf
+Original filename: introduction_Nathan.pdf
+Reviewed snapshot: 2026-10-07_150446_full_629e249-source-clean
+All four pages match the text of pages 15–18 in that snapshot.
+SHA256: e32e7ab27a5840580d2577fd1480dd7ff50be710583f8237538322f3b64dffa1
+
+47 annotation objects: 27 by Nathan and 20 author replies.
+PDF xrefs identify reply threads and replacement insertions.
+Selected text is recovered from word centres inside markup quadrilaterals.
+The PDF remains authoritative for exact selection boundaries.
+
+Page 1, xref 161, Highlight, author NG264456
+Selected text: The benefits that can be obtained depend on the reactor architecture, the salt and the chosen fuel cycle [IAE23, pp. 14–19].
+Comment: Add one sentence about safety features?
+
+Page 1, xref 163, Highlight, author NG264456
+Selected text: irradiated
+Comment: But more importantly, irradiating!
+i.e.: materials are being irradiated!
+
+Page 1, xref 165, StrikeOut, author NG264456
+Reply/replacement parent: 167 0 R
+Selected text: a proposed reactor
+Comment: [No comment text; see markup.]
+
+Page 1, xref 167, Caret, author NG264456
+Comment: reactor designs
+
+Page 1, xref 169, StrikeOut, author NG264456
+Reply/replacement parent: 171 0 R
+Selected text: circulating liquid fuel.
+Comment: [No comment text; see markup.]
+
+Page 1, xref 171, Caret, author NG264456
+Comment: circulating-fuel MSRs
+
+Page 1, xref 173, StrikeOut, author NG264456
+Reply/replacement parent: 175 0 R
+Selected text: concerns
+Comment: [No comment text; see markup.]
+
+Page 1, xref 175, Caret, author NG264456
+Comment: focuses on
+
+Page 1, xref 177, Highlight, author NG264456
+Selected text: the core,
+Comment: Here you can introduce "an active region".
+
+Page 1, xref 179, Highlight, author NG264456
+Selected text: a fast-spectrum concept whose core is a cavity filled with circulating fuel
+Comment: "the reference (fast-spectrum) MSR retained by the GIF"
+
+Page 1, xref 181, Highlight, author NG264456
+Selected text: core.
+Comment: [No comment text; see markup.]
+
+Page 1, xref 183, Highlight, author NG264456
+Selected text: core.
+Comment: [No comment text; see markup.]
+
+Page 1, xref 185, Text, author rr270828
+Reply/replacement parent: 161 0 R
+Comment: of course!
+
+Page 1, xref 187, Text, author rr270828
+Reply/replacement parent: 163 0 R
+Comment: true, irradiated -> irradiating?
+
+Page 1, xref 189, Text, author rr270828
+Reply/replacement parent: 167 0 R
+Comment: ok
+
+Page 1, xref 191, Text, author rr270828
+Reply/replacement parent: 177 0 R
+Comment: yes
+
+Page 1, xref 193, Text, author rr270828
+Reply/replacement parent: 175 0 R
+Comment: yes (why do we keep using fucking "concerns")
+
+Page 1, xref 195, Text, author rr270828
+Reply/replacement parent: 171 0 R
+Comment: ok
+
+Page 1, xref 197, Text, author rr270828
+Reply/replacement parent: 183 0 R
+Comment: ? active region?
+
+Page 1, xref 199, Text, author rr270828
+Reply/replacement parent: 179 0 R
+Comment: ok
+
+Page 1, xref 201, Text, author rr270828
+Reply/replacement parent: 181 0 R
+Comment: same as above... ?
+
+Page 2, xref 41, Highlight, author NG264456
+Selected text: must be mutually consistent with the exchanges between these physical models.
+Comment: You mean mutually consistent AND consistent with the exchanges [...]?
+
+Page 2, xref 43, StrikeOut, author NG264456
+Reply/replacement parent: 45 0 R
+Selected text: proposed configurations.
+Comment: [No comment text; see markup.]
+
+Page 2, xref 45, Caret, author NG264456
+Comment: reactor designs
+
+Page 2, xref 47, Highlight, author NG264456
+Selected text: model
+Comment: reactor model?
+
+Page 2, xref 49, StrikeOut, author NG264456
+Reply/replacement parent: 51 0 R
+Selected text: cavity
+Comment: [No comment text; see markup.]
+
+Page 2, xref 51, Caret, author NG264456
+Comment: pool-type MSR
+
+Page 2, xref 53, Highlight, author NG264456
+Selected text: The coupling matters for both stationary and time-dependent behaviour. In turbulent fuel flows, temperature fluctuations can affect the neutron balance and produce power fluctuations, as studied by Ouazzani [Oua26]. Such questions require time-dependent models of the interactions between flow and neutron kinetics. Even when the objective is a stationary operating state, however, the power distribution, fuel temperatures and circulation must still satisfy the coupled equations.
+Comment: Le sens que ça pourrait avoir, de parler des fluctuations de puissance liées à la turbulence, c'est de dire que les analyses de sensibilité pourraient permettre, comme pour d'autres grandeurs, d'estimer les sensibilités par exemple de l'amplitude et de la fréquence des oscillations de puissance.
+
+Mais là, pour l'instant, la mention de cette problématique en particulier semble tomber comme un cheveu sur la soupe.
+
+Je veux dire : pourquoi parler des oscillations de puissance, et pas des transitoires accidentels (qui nécessitent aussi des time-dependent calculations) ?
+
+Page 2, xref 55, StrikeOut, author NG264456
+Reply/replacement parent: 57 0 R
+Selected text: study.
+Comment: [No comment text; see markup.]
+
+Page 2, xref 57, Caret, author NG264456
+Comment: model analysis
+
+Page 2, xref 59, Highlight, author NG264456
+Selected text: quantity
+Comment: I know this is late, but I wanted to remind you that there exists another nice phrase to designate such a "quantity", "response" or "objective", which might be appropriate in some places of your manuscript.
+
+That is "figure of merit (FoM)".
+
+Page 2, xref 61, StrikeOut, author NG264456
+Reply/replacement parent: 63 0 R
+Selected text: and
+Comment: [No comment text; see markup.]
+
+Page 2, xref 63, Caret, author NG264456
+Comment: or
+
+Page 2, xref 65, Caret, author NG264456
+Comment: , among many others
+
+Page 2, xref 67, Caret, author NG264456
+Comment: s
+
+Page 2, xref 69, Caret, author NG264456
+Comment:  and can be highly computationally costly
+
+Page 2, xref 71, Text, author rr270828
+Reply/replacement parent: 41 0 R
+Comment: rephrase, don't know what we wanted to say with mutually consistent......
+
+Page 2, xref 73, Text, author rr270828
+Reply/replacement parent: 45 0 R
+Comment: ok
+
+Page 2, xref 75, Text, author rr270828
+Reply/replacement parent: 51 0 R
+Comment: it's not necessarily "pool" in the sense of SFRs for instance, but rather actually "active zone = big open cavity".... uhm...
+
+Page 2, xref 77, Text, author rr270828
+Reply/replacement parent: 47 0 R
+Comment: ok
+
+Page 2, xref 79, Text, author rr270828
+Reply/replacement parent: 53 0 R
+Comment: Uhm, indeed we need to improve this bit, as it is it seems out of place.
+
+Page 2, xref 81, Text, author rr270828
+Reply/replacement parent: 57 0 R
+Comment: ok
+
+Page 2, xref 83, Text, author rr270828
+Reply/replacement parent: 59 0 R
+Comment: ah, too late indeed... but response is always nice.
+
+Page 2, xref 85, Text, author rr270828
+Reply/replacement parent: 65 0 R
+Comment: ok
+
+Page 2, xref 87, Text, author rr270828
+Reply/replacement parent: 63 0 R
+Comment: ok
+
+Page 2, xref 89, Text, author rr270828
+Reply/replacement parent: 67 0 R
+Comment: ok
+
+Page 2, xref 91, Text, author rr270828
+Reply/replacement parent: 69 0 R
+Comment: ok
+
