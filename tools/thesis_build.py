@@ -249,9 +249,18 @@ def build_latexdiff(
         old_flat = temporary_root / f"{root_stem}-baseline-flat.tex"
         new_flat = temporary_root / f"{root_stem}-working-flat.tex"
 
+        print(f"[latexdiff] Preparing baseline {baseline_commit[:12]}...", flush=True)
         extract_revision_tree(git, baseline_commit, baseline_tree, archive_path)
+        print("[latexdiff] Expanding the baseline's included files...", flush=True)
         flatten_document(latexpand, root_relative, baseline_tree, old_flat)
+        print("[latexdiff] Expanding the working tree's included files...", flush=True)
         flatten_document(latexpand, root_relative, REPOSITORY_ROOT, new_flat)
+
+        print(
+            "[latexdiff] Generating change markup; this can take a few minutes "
+            "without further output...",
+            flush=True,
+        )
 
         with diff_tex.open("wb") as diff_stream:
             run(
@@ -273,6 +282,7 @@ def build_latexdiff(
                 stdout=diff_stream,
             )
 
+    print("[latexdiff] Compiling the comparison PDF...", flush=True)
     layout_options = [
         "-emulate-aux-dir",
         f"-outdir={REPOSITORY_ROOT}",
