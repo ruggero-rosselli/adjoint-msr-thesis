@@ -1,0 +1,115 @@
+Nathan Greiner: second introduction review, 7 October 2026
+========================================================
+
+Reviewed PDF: versions/feedback/2026-10-07_174734_full_feedback-ng.pdf
+Original filename: versions/feedback/introduction_Nathan.pdf
+Linked snapshot: 2026-10-07_150446_full_629e249-source-clean
+Pre-revision Git baseline: 908ad27
+
+The four annotated pages match the text of pages 15–18 of the linked snapshot.
+The PDF was renamed through the supervisor-feedback archive workflow, with its
+bytes and annotations preserved. All 47 annotation objects are transcribed in
+nathan_introduction_20261007_annotations.txt: 27 by Nathan and 20 author replies.
+There are no annotations on extract pages 3–4.
+
+Interpretation and changes
+--------------------------
+The comments refine the existing progression from MSRs to coupled models and
+sensitivity analysis. The principal structural change moves the turbulence
+example into the sensitivity discussion, where amplitude and characteristic
+frequency become examples of possible responses in time-dependent studies.
+The text explicitly limits this thesis to stationary operating states. It does
+not claim that turbulence sensitivities were calculated here.
+
+Page 1, xref 161; author reply 185: added one sentence on proposed safety
+features, covering negative temperature feedback and fuel drainage to subcritical
+tanks with residual-heat removal. This is qualified as a proposed design feature,
+not a universal property or guarantee of safety. Existing reference
+Brovchenko2013DesignSafety, printed pp.331–332, supports these mechanisms.
+
+Page 1, xref 163; reply 187: changed the materials requirement to withstand
+irradiation and remain compatible with hot salt. This makes the material exposure
+explicit without the awkward phrase "irradiating salt".
+
+Page 1, xrefs 165/167, 169/171 and 173/175; replies 189, 195 and 193:
+accepted "reactor designs" and "focuses on circulating-fuel MSRs". The opening
+now expands MSRs on first use.
+
+Page 1, xrefs 177, 181 and 183; replies 191, 201 and 197: introduced an active
+region, or core, and used active region consistently for the return circuit and
+precursor emissions in this introductory explanation. The defined term core
+remains available elsewhere in the chapter.
+
+Page 1, xref 179; reply 199: identified the MSFR as a reference fast-spectrum
+concept selected for study by the Generation IV International Forum. The existing
+Brovchenko2019 reference, section 2, supports selection for further study since
+2008. IAEA2023MSR, printed pp.133 and 229, also supports its reference status.
+The indefinite article avoids claiming it is GIF's unique current MSR concept.
+
+Page 2, xref 41; reply 71: replaced "mutually consistent with the exchanges"
+with an explicit requirement that the neutronics, precursor-transport,
+heat-transfer and fluid-dynamics equations be satisfied together. This describes
+the coupled model without prescribing a monolithic solution algorithm.
+
+Page 2, xrefs 43/45 and 47; replies 73 and 77: accepted "reactor designs" and
+"reactor model assessment".
+
+Page 2, xrefs 49/51; reply 75: used "fast-spectrum reactors with an open fuel
+cavity", consistent with Chapter 2 and the author's distinction. A cavity in the
+active region does not by itself specify a pool-type primary-system arrangement.
+
+Page 2, xref 53; reply 79: moved and rewrote the turbulence example as described
+above. Ayoub's existing thesis citation is retained. The example now explains a
+possible sensitivity application, rather than merely stating that time-dependent
+models exist. No transient or turbulence result is attributed to this thesis.
+
+Page 2, xrefs 55/57; reply 81: accepted "reactor model analysis".
+
+Page 2, xref 59; reply 83: retained "response", following the author's preference;
+did not introduce figure of merit or change terminology across the manuscript.
+
+Page 2, xrefs 61/63 and 65; replies 87 and 85: presented reactivity and maximum
+temperature as alternative examples among many possible responses.
+
+Page 2, xrefs 67 and 69; replies 89 and 91: recast the finite-difference
+description to make both perturbation-size dependence and repeated coupled-solve
+cost explicit. The proposed added "s" was integrated through a grammatical
+rewrite rather than producing "does ... requires".
+
+All comments and replies were reviewed independently after the edit. No material
+ambiguity or unresolved scientific concern was identified. Research positioning,
+results, and the later chapter roadmap are unchanged.
+
+Scope and delivery
+------------------
+Only chapters/introduction/main.tex changes the manuscript. No bibliography entry
+was added or modified; existing references were reused. The unfinished spectrum
+appendix is excluded from this work and from the manuscript build.
+
+The previously prepared local email draft was removed at the author's request.
+Correspondence remains with the author using the CEA address. No email account
+was accessed and no message was sent.
+
+Validation
+----------
+- Manuscript revision committed as bc15704 on review/nathan-introduction-20261007.
+- make pdf and make pdf-print pass: 194 pages each, with identical extracted text
+  between the screen and print editions.
+- Against the reviewed snapshot, only PDF pages 15–16 have changed extracted
+  text. The introduction remains four pages and the rest of the manuscript is
+  unchanged.
+- make latexdiff BASE=908ad27 passes: main-diff908ad27.pdf, 194 pages. This is a
+  comparison against the manuscript before this second review, not the earlier
+  cumulative comparison against 3a3819a.
+- Revised introduction pages and the first three introduction pages of the
+  latexdiff were visually checked. Change markings are visible and text fits.
+- Final normal, print and diff logs contain no unresolved references/citations,
+  multiply defined labels, LaTeX errors or Biber warnings/errors. The existing
+  Chapter 4 and bibliography overfull-box warnings remain; none were introduced
+  in the revised introduction.
+- make supervisor-check passes: all 24 archived PDF checksums match.
+- The spectrum appendix retains its pre-task SHA256 checksum and is not staged.
+- git diff --check passes for the current changes.
+
+The revised PDFs are local review outputs. No new supervisor submission snapshot
+or remote publication was made during this revision.
