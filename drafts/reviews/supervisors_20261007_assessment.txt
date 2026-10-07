@@ -31,8 +31,8 @@ beyond listing extensions of the FreeFEM demonstration.
 
 The revision therefore makes four connected changes:
 
-1. Rebuild the introduction's opening around reactor design, simulation and
-   uncertainty, then introduce molten-salt configurations and circulating fuel.
+1. Rebuild the introduction's opening around molten-salt configurations and
+   circulating fuel, following the author's subsequent request to start with MSRs.
    Explain the neutron/precursor/temperature/flow interactions before discussing
    their derivatives. Remove undefined or distracting expressions such as
    "active volume", "spatially varying circulation" and the graphite-free detail.
@@ -135,8 +135,8 @@ with shape derivatives still to be developed.
 Cyril's and Gregoire's perspective emails: accepted. The outlook now emphasises
 transfer of coupled-adjoint methodology and its uses in reactor studies. Existing
 papers support the named direct calculation schemes, not an already implemented
-adjoint or a technical implementation plan. Other reactor families are discussed
-through concrete changes in heat-transfer interfaces and material feedbacks.
+adjoint or a technical implementation plan. The author's subsequent addition of
+the CEA doctoral project description supplies a concrete solid-fuel example.
 The FreeFEM extensions remain supporting examples. AI is omitted as requested.
 
 NG10–NG17, NG29–NG37, CP03–CP04, CP13–CP20, CP26–CP28, CP33–CP36 and CP41–CP44
@@ -145,7 +145,7 @@ and cautions have been incorporated in the corresponding decisions above.
 
 References and unresolved examples
 ----------------------------------
-Added one reference, Ouazzani2026PowerDynamics, to bibliography/references.bib:
+The turbulence discussion uses the new reference Ouazzani2026PowerDynamics:
 Ayoub Ouazzani, Andre Bergeron, Nathan Greiner, Yannick Gorsse and Gregoire Allaire,
 "Power dynamics in a homogenous unmoderated molten salt reactor with turbulent
 flow", FR26, Beijing, 19 May 2026, paper FR26-358.
@@ -164,9 +164,16 @@ Greiner2023 and Ouazzani2024TRUSTNK were checked against the local primary paper
 and reused. They support the distinction between external solver coupling and
 models implemented within TRUST. No duplicate entry was introduced.
 
-Maddalena's surname and thesis remain unidentified. The author will provide more
-information later. No guessed citation or placeholder is inserted; the broader
-perspective concerning other reactor families is included without that example.
+The author subsequently supplied SujetThese_Adjoint_coeur_2026.pdf as Maddalena's
+thesis topic. The three-page CEA/SERMA proposal describes adjoint sensitivities for
+industrial solid-fuel core models coupling neutronics, thermal hydraulics,
+fuel-rod heat transfer and isotopic depletion. The generic other-reactor-family
+paragraph is replaced by one sentence citing CEA2026AdjointCoreProject. The PDF
+names institutional contacts but no doctoral candidate; the reference therefore
+credits CEA and identifies a research proposal, not a completed PhD thesis. Its
+year follows the document's 2026 heading. The supplied file remains at its
+original path. SHA256:
+e38c69faed9109a3467d15031442ad4eaeda64abcfbc3e302d0e599669336e16
 
 Nathan's optional blue hyperlinks
 --------------------------------
@@ -203,7 +210,22 @@ Validation
   in smaller red text. The diff has one additional minor bibliography overfull-box
   warning (5.73 pt) and a minitoc hint, neither present as a blocking error; no
   manuscript-source workaround was introduced for generated review formatting.
-- Independent final review found no material scientific or comment-disposition
-  mismatch. Maddalena's reference remains the only deferred example. The normal
-  and diff PDFs are local review outputs; this revision has not been sent or
-  published to supervisors.
+- Independent review of the initial revision found no material scientific or comment-disposition
+  mismatch. The initially deferred Maddalena example is now supported by the
+  supplied project description, as recorded above. The normal and diff PDFs are
+  local review outputs; this revision has not been sent or published to supervisors.
+
+Author follow-up: MSR opening and solid-fuel example
+--------------------------------------------------
+The general reactor-studies opening was removed so that the introduction starts
+with MSRs, their configurations, motivations and challenges. The solid-fuel
+perspective now consists of one sentence citing the supplied CEA proposal.
+The new key is unique across both loaded bibliographies and is cited once.
+The normal build passes (196 pages), with no undefined citations/references or
+Biber errors. The opening, new sentence and bibliography entry were visually
+checked. The bibliography has minor overfull boxes of 0.46 pt (new entry) and
+5.73 pt (existing Jaradat entry); no text is clipped.
+The refreshed latexdiff against ebc4e8d also passes (196 pages), with resolved
+citations and references. Its updated opening and project sentence were visually
+checked. The supplied PDF and excluded spectrum appendix retain their initial
+SHA256 hashes.
