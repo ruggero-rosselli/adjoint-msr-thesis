@@ -145,7 +145,7 @@ and cautions have been incorporated in the corresponding decisions above.
 
 References and unresolved examples
 ----------------------------------
-The turbulence discussion uses the new reference Ouazzani2026PowerDynamics:
+The initial turbulence discussion used the verified reference Ouazzani2026PowerDynamics:
 Ayoub Ouazzani, Andre Bergeron, Nathan Greiner, Yannick Gorsse and Gregoire Allaire,
 "Power dynamics in a homogenous unmoderated molten salt reactor with turbulent
 flow", FR26, Beijing, 19 May 2026, paper FR26-358.
@@ -157,8 +157,9 @@ The title, authors, event and date were verified against the IAEA record and
 paper. The title's "homogenous" spelling is preserved. The paper supports the
 claim about turbulent flow, temperature and power fluctuations. Ayoub's thesis
 registration was identified, but a completed-thesis record and manuscript were
-not verified; the published conference work is used instead of inventing thesis
-metadata. This is a deliberate substitution for Gregoire's suggested citation.
+not verified at that stage; the published conference work was used instead of
+inventing thesis metadata. The later supplied submitted manuscript now supports
+the introduction directly, as recorded in the latest follow-up below.
 
 Greiner2023 and Ouazzani2024TRUSTNK were checked against the local primary papers
 and reused. They support the distinction between external solver coupling and
@@ -171,8 +172,8 @@ fuel-rod heat transfer and isotopic depletion. The generic other-reactor-family
 paragraph is replaced by one sentence citing CEA2026AdjointCoreProject. The PDF
 names institutional contacts but no doctoral candidate; the reference therefore
 credits CEA and identifies a research proposal, not a completed PhD thesis. Its
-year follows the document's 2026 heading. The supplied file remains at its
-original path. SHA256:
+year follows the document's 2026 heading. The supplied file is now organised at
+papers/thesis_projects/cea_2026_adjoint_industrial_core_models.pdf. SHA256:
 e38c69faed9109a3467d15031442ad4eaeda64abcfbc3e302d0e599669336e16
 
 Nathan's optional blue hyperlinks
@@ -229,3 +230,56 @@ The refreshed latexdiff against ebc4e8d also passes (196 pages), with resolved
 citations and references. Its updated opening and project sentence were visually
 checked. The supplied PDF and excluded spectrum appendix retain their initial
 SHA256 hashes.
+
+Latest follow-up: gradual introduction and supplied reference files
+-----------------------------------------------------------------
+The author requested a more gradual introduction following Nathan's email and
+provided Ayoub Ouazzani's submitted manuscript as a prose reference. Its opening
+(PDF pages 11–12) develops MSR motivation, then a specific coupled-physics problem,
+research questions and approach. Its chapter on industrial context follows the
+introduction; its general energy-policy discussion was not imported here.
+
+The revised introduction follows that progression in original wording:
+- MSR definition and brief experimental origins;
+- reasons for interest and engineering challenges;
+- the selected circulating-fuel configuration;
+- temperature feedback and precursor transport, then coupled numerical modelling;
+- practical questions about design changes and uncertain inputs;
+- state, response and sensitivity definitions;
+- finite differences, direct/tangent sensitivities and adjoints;
+- research objective, positioning and chapter progression.
+
+The new Multiphysics modelling section gives this transition room. The opening
+still starts with MSRs, as requested, and detailed reactor history/model review
+remain in Chapter 2. Precursor terminology is explained before it is used. The
+continuous-adjoint rationale and factual literature positioning are retained.
+Stationary response derivatives remain distinct from Ayoub's transient/turbulent
+research problem. No sentences are copied from the supplied manuscript.
+
+Both supplied PDFs were moved into the existing local papers collection:
+- manuscrit-2026-09-17.pdf ->
+  papers/theses/ouazzani_2026_power_fluctuations_submitted_2026-09-17.pdf
+- SujetThese_Adjoint_coeur_2026.pdf ->
+  papers/thesis_projects/cea_2026_adjoint_industrial_core_models.pdf
+
+Their bytes were preserved and checked by SHA256. bibliography/local_sources.tsv
+records the original filenames, current paths and checksums. The repository
+README describes these local reference folders. The PDFs remain ignored, as do
+other local reference PDFs. The CEA2026AdjointCoreProject attachment path was
+updated. The new Ouazzani2026Thesis entry records the title, author and institution
+from the cover, with an explicit submitted-manuscript note; the version date is
+from the supplied filename, not a claimed defence or publication date. The
+introduction now cites this manuscript for the power-fluctuation discussion.
+
+The normal build passes (196 pages). The revised introduction occupies four
+pages and was visually inspected, together with the new thesis entry. There are
+no undefined citations/references or Biber errors, and no overfull boxes in the
+introduction. Existing Chapter 4 and minor bibliography layout warnings remain.
+A concurrent edit in chapters/conclusions/main.tex clarifies differentiation of
+the Lagrangian functional; it is included in the working PDF but is left outside
+this task's commits. The excluded spectrum appendix is not edited or staged.
+The refreshed canonical latexdiff against ebc4e8d passes (198 pages). Its
+introduction change markings were visually checked; the final log has no undefined
+references/citations, multiply defined labels or Biber diagnostics. The supplied
+PDFs retain their original checksums, and the excluded spectrum appendix retains
+its pre-task checksum. Organisation/reference metadata are committed as dded37e.
