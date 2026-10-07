@@ -41,9 +41,8 @@
 \usepackage{minitoc}
 \dominitoc
 
-% Number subsubsections and include them in the TOC
+% Number subsubsections; contents depth is set in preamble/style.tex.
 \setcounter{secnumdepth}{3} % subsubsection numbering
-\setcounter{tocdepth}{3}    % show subsubsections in table of contents
 
 \geometry{margin=2.5cm}
 \addbibresource{bibliography/references.bib}
@@ -158,6 +157,8 @@
 \newcolumntype{D}{S[round-mode=places, round-precision=2, table-format=1.2, drop-zero-decimal=false]}
 \newcolumntype{F}{S[round-mode=places, round-precision=3]}
 \newcolumntype{P}{S[round-mode=figures, round-precision=2]}
+
+\input{preamble/style}
 
 \begin{document}
 

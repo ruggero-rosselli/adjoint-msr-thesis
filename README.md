@@ -42,6 +42,10 @@ make pdf-print
 
 The equivalent Python command is `python tools/thesis_build.py pdf --print`. This produces `main-print.pdf`, with separate auxiliary files under `build/print/`, without replacing `main.pdf`. Both versions use the same manuscript sources. Only hyperlink styling changes: figures and other intentional colours are preserved.
 
+### Presentation
+
+The shared layout settings are in `preamble/style.tex`: compact chapter openings, normal-case running headers, heading spacing, contents styling and captions. The body remains 12-point Latin Modern, with the existing mathematics fonts, text width and figure sizing. The global contents lists chapters, sections and subsections; subsubsections remain numbered in the chapters. Contents page numbers are clickable. Institutional cover PDFs retain their own layout.
+
 ### Extended French summary
 
 The extended French summary appears after the bibliography, before the back cover, as continuous text without headings, with a table-of-contents entry. Its shared text is in `frontmatter/resume_francais.tex`; the standalone entry point `resume-francais.tex` remains available for separate review.
@@ -123,6 +127,7 @@ If a Python installation exposes only the Windows launcher, `py -3.14` may be us
 ## Repository layout
 
 - `main.tex`: root document and chapter selection
+- `preamble/style.tex`: shared manuscript presentation settings
 - `chapters/`: thesis chapters, with prose in per-chapter `sections/` directories
 - `appendices/`: optimisation and one-dimensional-model appendices
 - `frontmatter/`: acronyms, notation, and the IP Paris cover sources and assets in `covers/`
