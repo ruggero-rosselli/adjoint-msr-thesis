@@ -304,3 +304,9 @@ project mention and citation are absent. The normal conclusions page was visuall
 checked. Final LaTeX/Biber logs have no undefined references/citations, multiply
 defined labels or errors. The local project PDF and excluded spectrum appendix
 retain their pre-task SHA256 checksums.
+
+Subsequent wording request: the user asked to identify pressurised water reactors
+as the intended application, explain its relevance to the existing reactor fleet,
+and mention the new doctoral project starting at CEA. The perspective now states
+this in one sentence. The unpublished project description remains uncited and its
+bibliography entry is not restored.
