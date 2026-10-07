@@ -152,7 +152,7 @@ def main() -> None:
     }
     convergence_limits = (1e-15, 1e1)  # Include the smallest 1D updates.
 
-    def convergence_plot(iteration, series, tolerance, title, name):
+    def convergence_plot(iteration, series, tolerance, title, name, *, tolerance_label_side="left"):
         with plt.rc_context({
             "font.family": "serif", "font.serif": ["Computer Modern Roman"],
             "font.size": 12, "axes.titlesize": 12, "axes.labelsize": 12,
@@ -179,8 +179,10 @@ def main() -> None:
             mantissa = tolerance / 10.0**exponent
             value = (rf"10^{{{exponent}}}" if np.isclose(mantissa, 1)
                      else rf"{mantissa:g}\times 10^{{{exponent}}}")
-            ax.text(iteration[0] + .08, tolerance * 1.45,
-                    rf"$\varepsilon={value}$", ha="left", va="bottom", fontsize=10)
+            label_x = (iteration[-1] - .08 if tolerance_label_side == "right"
+                       else iteration[0] + .08)
+            ax.text(label_x, tolerance * 1.45,
+                    rf"$\varepsilon={value}$", ha=tolerance_label_side, va="bottom", fontsize=10)
             ax.set_yscale("log")
             ax.set_xlim(1, iteration[-1])
             ax.set_ylim(*convergence_limits)
@@ -271,7 +273,8 @@ def main() -> None:
         values = np.where(values > 0, values, np.nan)
         series.append((key, label, values))
     field_tolerance = direct_updates["field_update_tolerance"]
-    convergence_plot(iteration, series, field_tolerance, "Direct problem", "msr1d_coupled_residuals")
+    convergence_plot(iteration, series, field_tolerance, "Direct problem", "msr1d_coupled_residuals",
+                     tolerance_label_side="right")
 
     series = []
     for column, key, label in ((1, "flux", r"$\phi^*$"), (2, "neutron_precursors", r"$c^*$"),
@@ -333,6 +336,7 @@ def main() -> None:
             "initial_comparison": direct_updates["initial_comparison"],
             "field_update_tolerance": field_tolerance,
             "criterion_note": "The dashed line shows the final field-update tolerance. Reactivity, power balance and equation residual checks remain in the calculation archive.",
+            "tolerance_label": "Right-aligned above the right end of the criterion line, clear of the curves.",
             "integer_ticks_only": True,
             "reference_checks": direct_updates["reference_checks"]},
         "adjoint_convergence": {"iterations": adjoint_meta["iterations"], "accepted_tolerance": adjoint_meta["tolerance"],
