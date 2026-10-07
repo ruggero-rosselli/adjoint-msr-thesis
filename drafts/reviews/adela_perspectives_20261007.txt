@@ -64,3 +64,15 @@ Validation
 The email feedback is recorded here; no PDF feedback manifest row is needed.
 No outgoing email draft, message, supervisor snapshot or remote publication was
 created for this revision.
+
+Author follow-up
+----------------
+The author subsequently requested removing the local-validity paragraph entirely.
+It has been removed. The closing sentence now explicitly refers to "sensitivities
+to model parameters" instead of "these derivatives", whose antecedent was unclear
+after the deletion. The paragraph breaks and explicit reference to the spatial
+contributions to sensitivities remain.
+
+The normal and print PDFs and the comparison against 287010e were rebuilt after
+this follow-up. All remain 194 pages, with resolved references and citations and
+no LaTeX/Biber errors. The rendered closing paragraph was checked.
