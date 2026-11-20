@@ -1,6 +1,6 @@
 # Jean Ragusa review: defense preparation tracker
 
-Created: 2026-11-16. Last updated: 2026-11-16.
+Created: 2026-11-16. Last updated: 2026-11-20.
 
 Purpose: track preparation to answer Jean's report and email, including manuscript corrections and optional additional calculations. Completion means having an adequate defense answer; implementing every suggested extension is not required.
 
@@ -16,7 +16,7 @@ Sources: Jean's five-page report dated 2026-11-10, received 2026-11-15; his Gmai
 | 4 | Study finite-difference step size for selected weak 2D sensitivities and delayed-neutron fractions. | Both: your general procedure and 1D practice; his 2D extension | 5 | 3 | ½–2 days, plus runtime | Identify stable derivative estimates; distinguish FD uncertainty from adjoint discrepancies. | Pending |
 | 5 | Prepare explanation of lid-velocity discrepancy. | Your observation, reiterated by Jean | 5 | 2 | 2–4 h | Present existing three-mesh uncoupled tests, corner issue and limits of the diagnosis. | Pending |
 | 6 | Compare full and frozen-velocity sensitivities. | Jean | 4 | 4 | 1–3 days | Quantify the contribution of differentiating flow for informative parameters. | Pending |
-| 7 | Reconsider supercritical admissible-core wording in Example 3.1. | Jean | 4 | 2 | 1–2 h | Correct or qualify the example; distinguish illustrative design constraints from the studied operating-state family. | Pending |
+| 7 | Reconsider supercritical admissible-core wording in Example 3.1. | Jean | 4 | 2 | 1–2 h | Correct or qualify the example; distinguish illustrative design constraints from the studied operating-state family. | Done: approved wording applied in LaTeX, 2026-11-20; PDF rebuild pending. |
 | 8 | Assess explanation for close 1D agreement. | Jean's explanation; your fixed-mesh qualification | 4 | 3 | ½–1 day | Check transpose relationships and effects of coefficients, interfaces and gradient reconstruction. | Pending |
 | 9 | Explain strong/weak constraint enforcement after discretization. | Jean, connecting existing thesis material | 4 | 3 | ½–1 day | Relate continuous equivalence, boundary multipliers, penalization and implemented boundary sensitivity. | Pending |
 | 10 | Limited mesh-refinement study of coupled benchmark reactivity changes. | Jean | 3 | 3 | ½–1 day setup, plus runtime | Convergence evidence for representative benchmark states; distinguish from existing uncoupled sensitivity refinement. | Pending |
@@ -43,5 +43,7 @@ The strong adjoint equation is `M p = g(phi)`, with `M = -div(D^n grad(.)) + Sig
 Changed only `\mathcal{A}` to `\mathcal{M}` in that sentence in `chapters/optimisation/sections/neutronics.tex`. This is a notation correction; the argument is unchanged. Verified the surrounding definition, kernel remark and normalization condition. PDF not rebuilt yet; batch with subsequent manuscript corrections.
 
 ## Update log
+
+- 2026-11-20: Completed task 7. Replaced the supercritical-core clause in Example 3.1 with a requirement for minimum excess reactivity in a specified reference configuration with the control rods withdrawn. This expresses the intended available reactivity margin, rather than a requirement for supercritical steady operation. PDF rebuild pending.
 
 - 2026-11-16: Saved the agreed 21-task ranking; completed task 1 in the LaTeX source.
