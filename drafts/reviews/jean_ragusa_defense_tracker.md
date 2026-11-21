@@ -1,8 +1,10 @@
 # Jean Ragusa review: defense preparation tracker
 
-Created: 2026-11-16. Last updated: 2026-11-20.
+Created: 2026-11-16. Last updated: 2026-11-21.
 
 Purpose: track preparation to answer Jean's report and email, including manuscript corrections and optional additional calculations. Completion means having an adequate defense answer; implementing every suggested extension is not required.
+
+Original feedback archive: `versions/reviewers/` (excluded from Git under the existing archive policy). The tracked inventory `drafts/reviews/reviewer_feedback_archive.tsv` records source information, document/receipt dates and SHA-256 checksums. Both reports are also indexed in `versions/manifest.tsv`. The archive contains Jean's and Adrien's original PDFs, Jean's original correction email, and searchable text copies. This tracker currently covers Jean's feedback; Adrien's discussion points have not yet been added to the task ranking.
 
 Importance: 5 essential, 4 high, 3 useful, 2 secondary, 1 optional before the defense. Complexity: 1 straightforward to 5 substantial development. Time estimates are provisional working time, assuming reproducible solvers; runtime is additional where indicated. Origin describes the idea's attribution, not who will perform the work. Both includes suggestions that Jean makes more specific than the thesis. IDs remain stable when priorities change.
 
@@ -43,6 +45,8 @@ The strong adjoint equation is `M p = g(phi)`, with `M = -div(D^n grad(.)) + Sig
 Changed only `\mathcal{A}` to `\mathcal{M}` in that sentence in `chapters/optimisation/sections/neutronics.tex`. This is a notation correction; the argument is unchanged. Verified the surrounding definition, kernel remark and normalization condition. PDF not rebuilt yet; batch with subsequent manuscript corrections.
 
 ## Update log
+
+- 2026-11-21: Archived both reviewer reports and Jean's correction email, with text copies, checksums and source metadata.
 
 - 2026-11-20: Completed task 7. Replaced the supercritical-core clause in Example 3.1 with a requirement for minimum excess reactivity in a specified reference configuration with the control rods withdrawn. This expresses the intended available reactivity margin, rather than a requirement for supercritical steady operation. PDF rebuild pending.
 
