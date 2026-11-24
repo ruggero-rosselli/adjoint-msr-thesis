@@ -1,6 +1,6 @@
 # Jean Ragusa review: defense preparation tracker
 
-Created: 2026-11-16. Last updated: 2026-11-21.
+Created: 2026-11-16. Last updated: 2026-11-24.
 
 Purpose: track preparation to answer Jean's report and email, including manuscript corrections and optional additional calculations. Completion means having an adequate defense answer; implementing every suggested extension is not required.
 
@@ -28,7 +28,7 @@ Sources: Jean's five-page report dated 2026-11-10, received 2026-11-15; his Gmai
 | 14 | Prepare a short uncertainty-propagation example. | Both: your perspective; his worked-example request | 3 | 3–4 | ½–2 days if suitable covariance data exist | Illustrate use of sensitivities with defensible uncertainties and correlations. | Pending |
 | 15 | Position a state-dependent response as the next extension. | Both, already explicit in your perspectives | 3 | 2 explanation; 5 implementation | 2–4 h preparation; several days or more implementation | Explain smoothed maximum-temperature sources and scalar conditions; numerical demonstration is separate. | Pending |
 | 16 | Correct duplicated phrases and "undistinguishable". | Jean | 2 | 1 | 30 min | Fix "First, we first…", "Equations eqs." and "indistinguishable"; check similar occurrences. | Pending |
-| 17 | Make British/American spelling consistent. | Jean | 2 | 1–2 | 1–3 h | Apply one convention, preserving titles and quotations where appropriate. | Pending |
+| 17 | Make British/American spelling consistent. | Jean | 2 | 1–2 | 1–3 h | Apply one convention, preserving titles and quotations where appropriate. | Done: standardised manuscript prose to British English, 2026-11-24. |
 | 18 | Prepare overview of automated/discrete-adjoint frameworks. | Jean's request for broader coverage | 2 | 2 | ½–1 day | Relate these approaches to the continuous, partitioned formulation and intended use. | Pending |
 | 19 | Understand connection to goal-oriented error estimation. | Jean | 2 | 3 | ½–1 day | Distinguish response discretization-error estimation from parameter-derivative implementation verification. | Pending |
 | 20 | Plan release of FreeFEM adjoint solver. | Jean | 1 | 3–4 | 1–3 days or more | Identify permissions, documentation and reproducible example required for release. | Pending |

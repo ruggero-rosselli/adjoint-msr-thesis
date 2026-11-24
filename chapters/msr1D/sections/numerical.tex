@@ -7,13 +7,13 @@ On the other hand, the source problems given by \cref{eq:decay_heat_balance,eq:e
 The neutronics and thermal hydraulics are coupled via a fixed-point iteration scheme, which runs until convergence of all the problem's variables $\keff, \varphi, d, T$.
 
 \subsubsection{MSFR data}\label{subsubsec:MSFR_data}
-For the numerical application, the generic 1D model is specialized using data representative of the \ac{MSFR} concept \cite{Brovchenko2019}. Using the fuel salt composition and properties provided, six energy group cross sections \cite{Fiorina2012TransportModels} and six \ac{DNP} groups were calculated for the homogeneous reflective salt at a reference temperature $T_\text{ref}=\SI{700}{\degreeCelsius}$, using the Monte Carlo code OpenMC version 0.15.1 and the ENDF/B-VIII.0 nuclear data library. Additional calculations were also performed with varying salt temperatures (and densities $\rho\pqty{T}$) to study the Doppler and density feedback mechanisms.
+For the numerical application, the generic 1D model is specialised using data representative of the \ac{MSFR} concept \cite{Brovchenko2019}. Using the fuel salt composition and properties provided, six energy group cross sections \cite{Fiorina2012TransportModels} and six \ac{DNP} groups were calculated for the homogeneous reflective salt at a reference temperature $T_\text{ref}=\SI{700}{\degreeCelsius}$, using the Monte Carlo code OpenMC version 0.15.1 and the ENDF/B-VIII.0 nuclear data library. Additional calculations were also performed with varying salt temperatures (and densities $\rho\pqty{T}$) to study the Doppler and density feedback mechanisms.
 It has been verified that the macroscopic cross sections are linearly dependent on the density via the same coefficient. On the other hand, the temperature effect is more complex, with different coefficients for the different reaction types and energy groups. Ultimately, however, a single averaged linear temperature dependence is retained for all cross sections $\pqty{\Sigma^g_r}_{r=f,s,c}^{g=1,\dots,G}$:
 \begin{equation}\label{eq:temperature_dependence}
   \Sigma^g_r\pqty{T} = \Sigma^g_r\pqty{T_\text{ref}}\pqty{1 - \alpha_V\pqty{T - T_\text{ref}}} \quad \text{with } \alpha_V = \SI{2.0e-4}{\per\kelvin}.
 \end{equation}
 Here, $\alpha_V$ is the effective coefficient retained for the temperature dependence of the nuclear data.
-Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some reasonable 1D-equivalent fuel circuit parameters were chosen, in order to reproduce some of the actually known 3D parameters. For instance, the 1D core length and circulation velocity $u$ are chosen to yield the 3D circulation time of \SI{4}{\second}. Some of the reference parameters are summarized in \cref{tab:MSFR_3D_data}.
+Three groups of \acp{DHP} were also used \cite{Fiorina2014}. Additionally, some reasonable 1D-equivalent fuel circuit parameters were chosen, in order to reproduce some of the actually known 3D parameters. For instance, the 1D core length and circulation velocity $u$ are chosen to yield the 3D circulation time of \SI{4}{\second}. Some of the reference parameters are summarised in \cref{tab:MSFR_3D_data}.
 \begin{table}[htb]
   \caption{Known MSFR data \cite{Brovchenko2019}.}
   \begin{tabularx}{\columnwidth}{XXXX}
@@ -61,7 +61,7 @@ An updated version of \cref{fig:simple_loop} taking into account these modelling
 \end{figure}
 
 The following calculations use a uniform mesh of \num{60000} cells, with the core and heat-exchanger interfaces aligned with cell faces, yielding $\keff = \num{1.06321349}$.
-\Cref{fig:MSFR_fluxes} shows the calculated neutron fluxes, which are centered in the core region and decrease in the inactive regions.
+\Cref{fig:MSFR_fluxes} shows the calculated neutron fluxes, which are centred in the core region and decrease in the inactive regions.
 
 \Cref{fig:MSFR_DNP_activities} shows the calculated \ac{DNP} activities; the shorter lived groups are more concentrated in the core region, while the longer lived groups are transported by the flow and are more skewed towards the outlet of the core region.
 

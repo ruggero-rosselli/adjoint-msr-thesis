@@ -40,5 +40,5 @@
     "latex-workshop.latex.recipe.default": "thesis: PDF",
     "latex-workshop.latex.outDir": "%WORKSPACE_FOLDER%",
     "latex-workshop.latex.auxDir": "%WORKSPACE_FOLDER%/build/latex",
-    "python-envs.defaultEnvManager": "ms-python.python:pyenv"
+    "python-envs.defaultEnvManager": "ms-python.python:system"
 }
