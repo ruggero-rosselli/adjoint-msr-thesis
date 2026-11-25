@@ -2,6 +2,7 @@
 \label{sec:freefem-adjoint-results}
 
 The adjoint calculation is performed for the highest lid velocity, highest power of the Step~1.4 parameter sweep of \cref{chap:freefem-model}, namely $u_\mathrm{lid}=\SI{0.5}{\metre\per\second}$ and $P_\text{fis}=\SI{1}{\giga\watt}$. All direct and adjoint scalar fields use \texttt{P1} elements on the same structured $100\times100$ mesh, with \ac{SUPG} stabilisation for the transported precursor and temperature fields, both direct and adjoint. At this calculation point, the reactivity $\varrho^{1.4}=1-1/\keff^{1.4}$ is \SI{-726.7}{\pcm}.
+The field plots and sensitivity figures below use the Galerkin form with the derivative on the adjoint precursor field. The effect of putting this derivative on the test function is examined in \cref{subsec:freefem-precursor-advection-comparison}.
 
 \subsection{Coupled convergence}
 \label{subsec:freefem-adjoint-convergence-results}
@@ -153,6 +154,30 @@ real drhodalphav = int2d(Th)(
 
 The agreement for the neutronics operator data in \cref{fig:freefem-adjoint-fd-operators} is excellent, with a maximum relative discrepancy of \SI{0.0582}{\percent}. As for the scalar parameters, the relative discrepancies tend to increase for quantities to which the reactivity is less sensitive, as illustrated by the fission energies $\kappa^g$ in \cref{fig:freefem-adjoint-fd-production}. The delayed-neutron results in \cref{fig:freefem-adjoint-fd-delayed} similarly show that the reactivity becomes increasingly insensitive to the shortest-lived precursor groups. Some of the discrepancies obtained for the delayed-neutron fractions are nevertheless unusually high compared with the other neutronics data and should be investigated further.
 
-Overall, these results support the implemented continuous adjoint sensitivity method.
-Finally, we again stress the advantage of the adjoint method over direct methods: the finite difference method required 103 additional perturbed calculations, whereas the adjoint provides all the sensitivities after one adjoint solve and some cheap post-processing.
+\subsection{Effect of the precursor advection form}
+\label{subsec:freefem-precursor-advection-comparison}
+
+To isolate the effect of the Galerkin advection term, we repeated the adjoint calculation with the derivative on the precursor test function in \cref{eq:freefem-precursor-advection-parts}. The two calculations use the same converged direct fields, \ac{SUPG} terms and sensitivity integrals. With a relative update tolerance of $10^{-10}$, the change reduced the largest scaled neutron-flux residual from \num{2.21e-5} to \num{4.04e-6}. For each group, the scale is the Euclidean norm of the componentwise sum of the absolute assembled term vectors. The difference between the direct and frozen-field adjoint eigenvalues also decreased, from \SI{0.0337}{\pcm} to \SI{0.00050}{\pcm} when expressed in reactivity units.
+
+Both upper corner nodes carry the prescribed lid velocity in the finite-element solution, so the velocity has a non-zero normal component on the adjoining side-wall edges. Evaluating \cref{eq:freefem-precursor-advection-parts} with the original adjoint solution and testing with the direct precursor fields $c'_{i,h}=c_{i,h}$ gives contributions of $-\num{3.28e-7}$ from the boundary term and $-\num{2.43e-8}$ from the divergence term to the original form minus the revised form. The boundary trace accounts for most of the difference in this projection.
+
+\Cref{tab:freefem-precursor-advection-comparison} gives representative sensitivity comparisons against the same finite differences. Over the 103 sensitivities, the mean relative discrepancy decreases from \SI{0.551}{\percent} to \SI{0.445}{\percent}, with the largest reductions for the first precursor decay constant and the Schmidt number. The maximum discrepancies are nearly unchanged for the decay constants (\SI{9.14}{\percent}), the delayed-neutron fractions (\SI{2.16}{\percent}) and the fission energies (\SI{9.85}{\percent}).
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{l S[table-format=1.3] S[table-format=1.3]}
+        \toprule
+        Sensitivity & {On adjoint field} & {On test function} \\
+        \midrule
+        First precursor decay constant, $\lambda_1$ & 8.46  & 3.78 \\
+        Schmidt number, $\mathrm{Sc}$                & 5.27  & 0.97 \\
+        Gravitational acceleration, $g$              & 0.124 & 0.010 \\
+        Lid velocity, $u_\mathrm{lid}$               & 5.05  & 4.77 \\
+        \bottomrule
+    \end{tabular}
+    \caption{Relative discrepancies with finite differences, in percent, according to the placement of the Galerkin advection derivative on the $100\times100$ mesh.}
+    \label{tab:freefem-precursor-advection-comparison}
+\end{table}
+
+The remaining neutron imbalance can be examined by testing the adjoint neutronics residual with the direct flux and precursor fields. In this projection, the use of the interpolated fission-power field in the update of $P^*$ and of the unprojected power expression in the adjoint flux equation accounts for \num{4.86e-8} of the remaining \num{5.36e-8}. The effect of using a common representation of power on the sensitivities remains to be quantified.
 \FloatBarrier
