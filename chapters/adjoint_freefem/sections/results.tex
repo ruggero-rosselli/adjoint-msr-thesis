@@ -119,12 +119,14 @@ At fixed $\nu$, the thermal and precursor diffusivities are proportional to $1/\
 
 \input{chapters/adjoint_freefem/tables/fd_steps}
 
-\Cref{fig:freefem-forward-centred-fd} compares the two sets of finite differences. For $\beta_8$ and $\lambda_8$, the forward values differ by \SI{2.21}{\percent} and \SI{10.05}{\percent}, respectively. At the uniform step, the saved temperatures and velocities are identical to their nominal values. The slopes change when the perturbations are large enough for the coupled solver to update these fields. For $\mathrm{Sc}$, the uniform-step reactivity change is close to the numerical noise level, and the slope differs from the adapted value by \SI{230}{\percent}.
+\Cref{fig:freefem-forward-centred-fd} compares forward differences at the uniform and adapted steps against the reference. With the uniform step, the discrepancies for $\beta_8$ and $\lambda_8$ are \SI{2.21}{\percent} and \SI{10.05}{\percent}, respectively. The saved temperatures and velocities are identical to their nominal values for these perturbations. The slopes change when the perturbations are large enough for the coupled solver to update these fields. For $\mathrm{Sc}$, the uniform-step reactivity change is close to the numerical noise level, and the discrepancy is \SI{230}{\percent}.
+
+Using forward differences at the adapted steps reduces the largest discrepancy to \SI{0.060}{\percent}, for $\lambda_8$. These slopes use the nominal and positive-side solutions from the adapted reference calculation. Where both perturbations are admissible, centring uses the opposite-side solution to cancel the leading first-order truncation error.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/adjoint_freefem/forward-fd-vs-centred-fd.pdf}
-    \caption[Uniform-step and adapted finite differences]{Relative discrepancy $100\abs{S-S_\mathrm{FD}}/\abs{S_\mathrm{FD}}$ in percent, where $S$ is the uniform-step forward difference and $S_\mathrm{FD}$ is the adapted reference. The figure shows the largest discrepancy in each group-dependent family (left) and the discrepancies for the scalar parameters (right).}
+    \caption[Forward differences at uniform and adapted steps]{Relative discrepancy $100\abs{S-S_\mathrm{FD}}/\abs{S_\mathrm{FD}}$ in percent, where $S$ is a forward difference and $S_\mathrm{FD}$ is the adapted reference. Each family on the left shows the group with the largest discrepancy across the two series. The scalar parameters are shown on the right.}
     \label{fig:freefem-forward-centred-fd}
 \end{figure}
 \FloatBarrier

@@ -14,6 +14,11 @@
     "smooth": 1.204e-12
   },
   "sharp_fd_reference": "Cavity_FreeFEM/archive/reactivity-validation-20261127/sharp-lid-references.csv",
+  "adapted_forward": {
+    "sharp_samples_directory": "reactivity-centred-20261126.khABgs/cases",
+    "formula": "Use the nominal and positive-side samples at the adapted reference step and solver tolerance. Use a first-order quotient for all parameters, including zero scattering. For Pr and Sc, take the positive side in the reciprocal variable and convert the slope by the chain rule.",
+    "solver_level": "L2 for BETA[7], LAMBDA[7] and SIGMA_S[3,5]. L1 for all other parameters, including the reciprocal Pr estimate."
+  },
   "smooth_fd_reference": "reactivity-fd-summary.IoDqds/comparison.csv",
   "uniform_forward_reference": "adjoint-precursor-advection-20261125.werUel/archived-fd.csv",
   "uniform_forward_exceptions": {

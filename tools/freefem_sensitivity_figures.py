@@ -15,7 +15,8 @@ from matplotlib.ticker import FuncFormatter, LogLocator, MaxNLocator, NullFormat
 
 ROOT = Path(__file__).resolve().parents[1]
 FIGURES = ROOT / "figures/adjoint_freefem"
-FORWARD = ("forward_gap", "", "s", "#9D4E86")
+FORWARD = ("forward_gap", "Uniform forward FD", "s", "#9D4E86")
+ADAPTED_FORWARD = ("adapted_forward_gap", "Adapted forward FD", "o", "#0072A8")
 SHARP = ("sharp_gap", "Sharp lid", "o", "#0072A8")
 SMOOTH = ("smooth_gap", "Smooth lid", "D", "#A15532")
 BAR_SERIES = (("sharp_fd", "FD", "#525252"), ("sharp_adjoint", "Adjoint", "#0072A8"))
@@ -60,7 +61,7 @@ def render_discrepancies(name, rows, series):
                      key=largest_gap, reverse=True)
     assert len(families) == len(BAR_FAMILIES) and len(scalars) == 9
     fields = ("family", "index_zero_based", "label", *(key for key, *_ in series))
-    if series == (FORWARD,):
+    if FORWARD in series:
         fields += ("uniform_forward_source",)
     with (FIGURES / "data" / f"{name}.csv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction="ignore", lineterminator="\n")
@@ -178,12 +179,13 @@ def main():
         rows = list(csv.DictReader(stream))
     assert len(rows) == len({(row["family"], row["index_zero_based"]) for row in rows}) == 103
     for row in rows:
-        for field in ("uniform_forward", "sharp_fd", "smooth_fd", "sharp_adjoint", "smooth_adjoint"):
+        for field in ("uniform_forward", "adapted_forward", "sharp_fd", "smooth_fd", "sharp_adjoint", "smooth_adjoint"):
             row[field] = float(row[field])
         row["forward_gap"] = discrepancy(row["uniform_forward"], row["sharp_fd"])
+        row["adapted_forward_gap"] = discrepancy(row["adapted_forward"], row["sharp_fd"])
         row["sharp_gap"] = discrepancy(row["sharp_adjoint"], row["sharp_fd"])
         row["smooth_gap"] = discrepancy(row["smooth_adjoint"], row["smooth_fd"])
-    render_discrepancies("forward-fd-vs-centred-fd", rows, (FORWARD,))
+    render_discrepancies("forward-fd-vs-centred-fd", rows, (FORWARD, ADAPTED_FORWARD))
     render_bars(rows)
     render_discrepancies("sharp-vs-smooth-lid-sensitivities", rows, (SHARP, SMOOTH))
 
