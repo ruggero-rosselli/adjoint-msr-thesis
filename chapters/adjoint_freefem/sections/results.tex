@@ -115,7 +115,7 @@ We first used forward differences with a uniform relative step of $10^{-4}$ and 
 
 We selected each step by comparing the finite-difference slopes at $\delta\alpha$ and $2\delta\alpha$, with reactivity changes above the numerical noise level. The direct Newton and coupled field-update tolerances are $10^{-11}$, with tighter checks for four sensitivities. The FD slopes differ by less than \SI{0.004}{\percent} for all 103 parameters. The default relative step is $5\times10^{-5}$. \Cref{tab:freefem-fd-steps} gives the exceptions. For a zero scattering coefficient, the step is scaled by the total cross-section of the source group.
 
-At fixed $\nu$, the thermal and precursor diffusivities are proportional to $1/\mathrm{Pr}$ and $1/\mathrm{Sc}$, respectively. We evaluate the slopes in these variables and convert them by the chain rule. For $\mathrm{Pr}$, we fit a quadratic in $1/\mathrm{Pr}$ to the reactivities at nominal $\mathrm{Pr}$ and at $\mathrm{Pr}$ shifted by $\pm\SI{0.25}{\percent}$. We take its slope at the nominal point.
+At fixed $\nu$, the thermal and precursor diffusivities are proportional to $1/\mathrm{Pr}$ and $1/\mathrm{Sc}$, respectively. We centre the perturbations in these variables and convert the resulting slopes by the chain rule.
 
 \input{chapters/adjoint_freefem/tables/fd_steps}
 

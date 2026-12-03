@@ -9,7 +9,12 @@
     "smooth-lid-study/smooth-100"
   ],
   "maximum_relative_nominal_field_difference_from_fd_reference": {
-    "fields": ["Ux", "Uy", "T", "power"],
+    "fields": [
+      "Ux",
+      "Uy",
+      "T",
+      "power"
+    ],
     "sharp": 1.214e-14,
     "smooth": 1.204e-12
   },
@@ -17,7 +22,8 @@
   "adapted_forward": {
     "sharp_samples_directory": "reactivity-centred-20261126.khABgs/cases",
     "formula": "Use the nominal and positive-side samples at the adapted reference step and solver tolerance. Use a first-order quotient for all parameters, including zero scattering. For Pr and Sc, take the positive side in the reciprocal variable and convert the slope by the chain rule.",
-    "solver_level": "L2 for BETA[7], LAMBDA[7] and SIGMA_S[3,5]. L1 for all other parameters, including the reciprocal Pr estimate."
+    "solver_level": "L2 for BETA[7], LAMBDA[7] and SIGMA_S[3,5]. L1 for all other parameters, including the reciprocal Pr estimate.",
+    "sharp_samples_directory_Pr": "reactivity-sharp-reciprocal-pr-20261204.syjI1D/cases"
   },
   "smooth_fd_reference": "reactivity-fd-summary.IoDqds/comparison.csv",
   "uniform_forward_reference": "adjoint-precursor-advection-20261125.werUel/archived-fd.csv",
@@ -48,46 +54,6 @@
   },
   "reciprocal_Pr": {
     "nominal_Pr": 307500.0,
-    "sharp_samples_directory": "reactivity-centred-20261126.khABgs/cases",
-    "sharp_samples": {
-      "Pr_+0.0025_L1": {
-        "Pr_delta": 768.75,
-        "reactivity": -0.007267042072663488
-      },
-      "Pr_+0.0025_L2": {
-        "Pr_delta": 768.75,
-        "reactivity": -0.007267042072659047
-      },
-      "Pr_+0.005_L1": {
-        "Pr_delta": 1537.5,
-        "reactivity": -0.007267042141899882
-      },
-      "Pr_-0.0025_L1": {
-        "Pr_delta": -768.75,
-        "reactivity": -0.007267041933137097
-      },
-      "Pr_-0.0025_L2": {
-        "Pr_delta": -768.75,
-        "reactivity": -0.007267041933137985
-      },
-      "Pr_-0.005_L1": {
-        "Pr_delta": -1537.5,
-        "reactivity": -0.007267041862852652
-      },
-      "nominal_+0_L1": {
-        "Pr_delta": 0.0,
-        "reactivity": -0.007267042003070046
-      },
-      "nominal_+0_L2": {
-        "Pr_delta": 0.0,
-        "reactivity": -0.007267042003071378
-      }
-    },
-    "sharp_formula": "Apply the second-order three-point difference to q = Pr0/Pr - 1 at q = 0, then multiply by -1/Pr0. Case names show the original relative offsets in Pr.",
-    "sharp_check_derivatives": [
-      -9.074482288247342e-14,
-      -9.074484862452871e-14
-    ],
     "smooth_samples_directory": "tmax-fd-refinement-20261202.SNuZmw/cases",
     "smooth_samples": [
       {
@@ -115,6 +81,114 @@
         "reactivity": -0.007268966046531711
       }
     ],
-    "smooth_check_derivative": -8.391769663986208e-14
+    "smooth_check_derivative": -8.391769663986208e-14,
+    "sharp": {
+      "samples_directory": "reactivity-sharp-reciprocal-pr-20261204.syjI1D/cases",
+      "solver_source": "reactivity-fd-convergence-20261126.li3UAl/src",
+      "source_sha256_file": "reactivity-sharp-reciprocal-pr-20261204.syjI1D/source-sha256.txt",
+      "solve_py_sha256": "b3b1a283cc79e1434d16c513da0a2bf5766891fd329e43e67d88cde8d5cf39bd",
+      "formula": "For q = Pr0/Pr - 1, use a centred two-point stencil at +/- step in q, then multiply by -1/Pr0. The forward value uses the positive q case and the matching nominal reference.",
+      "selected_relative_step": 0.0025,
+      "nominal_case": "/data/Cavity_FreeFEM/runs/reactivity-fd-convergence-20261126.li3UAl/cases/nominal_+0_L1",
+      "nominal_reactivity": -0.007267042003070046,
+      "cases": [
+        {
+          "parameter": "Pr",
+          "relative_step": -0.005,
+          "level": 1,
+          "h": 1545.2261306532891,
+          "reactivity": -0.007267042142593327,
+          "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+          "outer_tolerance": 1e-11,
+          "inner_tolerance": 1e-11,
+          "step_coordinate": "relative change in 1/Pr",
+          "seed": "/data/Cavity_FreeFEM/runs/reactivity-fd-convergence-20261126.li3UAl/cases/Pr_+0.005_L1",
+          "case": "Pr_-0.005_L1",
+          "iterations": 2,
+          "final_reactivity_update": 8.215650382226158e-15
+        },
+        {
+          "parameter": "Pr",
+          "relative_step": -0.0025,
+          "level": 1,
+          "h": 770.6766917292844,
+          "reactivity": -0.00726704207283646,
+          "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+          "outer_tolerance": 1e-11,
+          "inner_tolerance": 1e-11,
+          "step_coordinate": "relative change in 1/Pr",
+          "seed": "/data/Cavity_FreeFEM/runs/reactivity-fd-convergence-20261126.li3UAl/cases/Pr_+0.0025_L1",
+          "case": "Pr_-0.0025_L1",
+          "iterations": 2,
+          "final_reactivity_update": 2.886579864025407e-15
+        },
+        {
+          "parameter": "Pr",
+          "relative_step": 0.0025,
+          "level": 1,
+          "h": -766.8329177057021,
+          "reactivity": -0.007267041933310958,
+          "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+          "outer_tolerance": 1e-11,
+          "inner_tolerance": 1e-11,
+          "step_coordinate": "relative change in 1/Pr",
+          "seed": "/data/Cavity_FreeFEM/runs/reactivity-fd-convergence-20261126.li3UAl/cases/Pr_-0.0025_L1",
+          "case": "Pr_+0.0025_L1",
+          "iterations": 2,
+          "final_reactivity_update": 6.661338147750939e-16
+        },
+        {
+          "parameter": "Pr",
+          "relative_step": 0.005,
+          "level": 1,
+          "h": -1529.8507462686393,
+          "reactivity": -0.007267041863552315,
+          "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+          "outer_tolerance": 1e-11,
+          "inner_tolerance": 1e-11,
+          "step_coordinate": "relative change in 1/Pr",
+          "seed": "/data/Cavity_FreeFEM/runs/reactivity-fd-convergence-20261126.li3UAl/cases/Pr_-0.005_L1",
+          "case": "Pr_+0.005_L1",
+          "iterations": 3,
+          "final_reactivity_update": 1.3322676295501878e-15
+        },
+        {
+          "parameter": "Pr",
+          "relative_step": -0.0025,
+          "level": 2,
+          "h": 770.6766917292844,
+          "reactivity": -0.007267042072831353,
+          "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+          "outer_tolerance": 2e-12,
+          "inner_tolerance": 1e-12,
+          "step_coordinate": "relative change in 1/Pr",
+          "seed": "/data/Cavity_FreeFEM/runs/reactivity-sharp-reciprocal-pr-20261204.syjI1D/cases/Pr_-0.0025_L1",
+          "case": "Pr_-0.0025_L2",
+          "iterations": 3,
+          "final_reactivity_update": 1.7763568394002505e-15
+        },
+        {
+          "parameter": "Pr",
+          "relative_step": 0.0025,
+          "level": 2,
+          "h": -766.8329177057021,
+          "reactivity": -0.00726704193331118,
+          "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+          "outer_tolerance": 2e-12,
+          "inner_tolerance": 1e-12,
+          "step_coordinate": "relative change in 1/Pr",
+          "seed": "/data/Cavity_FreeFEM/runs/reactivity-sharp-reciprocal-pr-20261204.syjI1D/cases/Pr_+0.0025_L1",
+          "case": "Pr_+0.0025_L2",
+          "iterations": 2,
+          "final_reactivity_update": 0.0
+        }
+      ],
+      "previous_sharp_estimate": -9.074833492137162e-14,
+      "double_step_derivative": -9.074504472150656e-14,
+      "tighter_solver_derivative": -9.074482809262371e-14
+    }
+  },
+  "sharp_fd_reference_exceptions": {
+    "Pr": "reciprocal_Pr.sharp"
   }
 }
