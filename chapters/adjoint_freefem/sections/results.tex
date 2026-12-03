@@ -2,7 +2,6 @@
 \label{sec:freefem-adjoint-results}
 
 The adjoint calculation is performed for the highest lid velocity, highest power of the Step~1.4 parameter sweep of \cref{chap:freefem-model}, namely $u_\mathrm{lid}=\SI{0.5}{\metre\per\second}$ and $P_\text{fis}=\SI{1}{\giga\watt}$. All direct and adjoint scalar fields use \texttt{P1} elements on the same structured $100\times100$ mesh, with \ac{SUPG} stabilisation for the transported precursor and temperature fields, both direct and adjoint. At this calculation point, the reactivity $\varrho^{1.4}=1-1/\keff^{1.4}$ is \SI{-726.7}{\pcm}.
-The field plots use the original Galerkin form, with the derivative on the adjoint precursor field. The sensitivity comparisons examine changes to this form, to the representation of fission power and to the lid profile.
 
 \subsection{Coupled convergence}
 \label{subsec:freefem-adjoint-convergence-results}
@@ -99,9 +98,6 @@ real drhodulid = mu * int1d(Th, 3)([1, 0]' * Grad(Us) * normal);
 \end{minted}
 where \texttt{Ts} and \texttt{Us} contain $T^*$ and $u^*$, \texttt{pfis} contains $p_\mathrm{fis}$, and boundary label~3 denotes the third face of the square cavity, i.e. $\Gamma_\mathrm{lid}$. Parameters occurring in several forms similarly lead to a sum of domain or boundary integrals, all evaluated using the same direct and adjoint solutions.
 
-The scaled sensitivities $\partial\varrho/\partial\alpha\cdot\alpha$ for the two parameters $P_\mathrm{fis}$ and $\alpha_V$ are nearly equal at this reference state.
-Heuristically, the temperature rise scales with the prescribed power, while the density feedback depends on the product $\alpha_V\pqty{T-T_\mathrm{ref}}$; the reactivity therefore depends predominantly on the combined scale $\alpha_VP_\mathrm{fis}$, leading to very close scaled sensitivities.
-
 The diffusion contribution to the $\alpha_V$ sensitivity has the same gradient-product structure as the one-dimensional expression, \cref{eq:sensitivity_alpha_T}. FreeFEM provides the gradients of the finite-element fields and the numerical integration routines, allowing the differentiated weak form to be implemented directly. This avoids the separate gradient reconstruction required in the finite-volume implementation of \cref{subsec:adjoint_problem_solution}. The contribution to the scaled sensitivity is assembled as
 \begin{minted}{freefem}
 real drhodalphav = int2d(Th)(
@@ -115,63 +111,81 @@ real drhodalphav = int2d(Th)(
 
 \subsection{Finite-difference reference}
 
-We first used the forward difference in \cref{eq:finite_difference_forward}, with a relative step of $10^{-4}$ and an absolute step of \SI{e-4}{\per\metre} for zero scattering coefficients. We then used the centred difference in \cref{eq:finite_difference_centered} with a step chosen separately for each parameter. At the lower bound of the 15 zero scattering coefficients, we used the second-order forward formula with points at $0$, $h$ and $2h$. A change in $\rho$ rescales the pressure at fixed kinematic viscosity and volumetric heat capacity. A change in $T_\mathrm{ref}$ shifts the temperature by the same amount. Both leave the reactivity invariant, giving 103 sensitivities to compare.
+We first used forward differences with a uniform relative step of $10^{-4}$ and an absolute step of \SI{e-4}{\per\metre} for zero scattering coefficients. For the reference, we used centred differences with a step chosen separately for each parameter. The 15 scattering coefficients at zero use a second-order forward stencil at $0$, $\delta\Sigma_{s,0}^{g\to g'}$ and $2\delta\Sigma_{s,0}^{g\to g'}$. A change in $\rho$ rescales the pressure at fixed kinematic viscosity and volumetric heat capacity, while a change in $T_\mathrm{ref}$ shifts the temperature by the same amount. Both leave the reactivity invariant, reducing the total from 105 sensitivities to 103.
 
-We selected $h$ by comparing the finite-difference slopes at $h$ and $2h$, with reactivity changes above the numerical noise level. The direct Newton and coupled field-update tolerances are $10^{-11}$, with tighter checks for four sensitivities. The slopes at the selected and doubled steps differ by less than \SI{0.004}{\percent} for all 103 parameters on the sharp-lid mesh. The default step is $h/|\alpha_0|=5\times10^{-5}$, where $\alpha_0$ is the nominal parameter. \Cref{tab:freefem-fd-steps} gives the exceptions. For a zero scattering coefficient, the default step is scaled by the total cross-section of the source group. For $\mathrm{Sc}$, the perturbations are centred in $1/\mathrm{Sc}$, which sets the precursor diffusivity at fixed $\nu$. The resulting slope is converted to the derivative with respect to $\mathrm{Sc}$ by the chain rule.
+We selected each step by comparing the finite-difference slopes at $\delta\alpha$ and $2\delta\alpha$, with reactivity changes above the numerical noise level. The direct Newton and coupled field-update tolerances are $10^{-11}$, with tighter checks for four sensitivities. The FD slopes differ by less than \SI{0.004}{\percent} for all 103 parameters. The default relative step is $5\times10^{-5}$. \Cref{tab:freefem-fd-steps} gives the exceptions. For a zero scattering coefficient, the step is scaled by the total cross-section of the source group.
+
+At fixed $\nu$, the thermal and precursor diffusivities are proportional to $1/\mathrm{Pr}$ and $1/\mathrm{Sc}$, respectively. We evaluate the slopes in these variables and convert them by the chain rule. For $\mathrm{Pr}$, we fit a quadratic in $1/\mathrm{Pr}$ to the reactivities at nominal $\mathrm{Pr}$ and at $\mathrm{Pr}$ shifted by $\pm\SI{0.25}{\percent}$. We take its slope at the nominal point.
 
 \input{chapters/adjoint_freefem/tables/fd_steps}
 
-\Cref{fig:freefem-forward-centred-fd} shows where the uniform-step forward differences depart from the adapted reference. For $\beta_8$ and $\lambda_8$, the forward values differ by \SI{2.21}{\percent} and \SI{10.05}{\percent}, respectively. At the small steps, the saved temperatures and velocities are identical to their nominal values. The slopes change when the perturbations become large enough for the coupled solver to update those fields. Both sensitivities agree with the original adjoint within \SI{0.002}{\percent} when compared with the adapted reference. For $\mathrm{Sc}$, the uniform-step reactivity change is close to the numerical noise level, and the slope differs from the adapted value by \SI{230}{\percent}.
+\Cref{fig:freefem-forward-centred-fd} compares the two sets of finite differences. For $\beta_8$ and $\lambda_8$, the forward values differ by \SI{2.21}{\percent} and \SI{10.05}{\percent}, respectively. At the uniform step, the saved temperatures and velocities are identical to their nominal values. The slopes change when the perturbations are large enough for the coupled solver to update these fields. For $\mathrm{Sc}$, the uniform-step reactivity change is close to the numerical noise level, and the slope differs from the adapted value by \SI{230}{\percent}.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/adjoint_freefem/forward-fd-vs-centred-fd.pdf}
-    \caption[Uniform-step and adapted finite differences]{Relative discrepancy $100\abs{S-S_\mathrm{FD}}/\abs{S_\mathrm{FD}}$ in percent, where $S$ is the uniform-step forward difference and $S_\mathrm{FD}$ is the adapted reference on the sharp-lid mesh. The left panel shows the largest discrepancy in each group-dependent family. The right panel shows the scalar parameters. The dagger marks a forward calculation repeated at the original step for $\kappa^4$.}
+    \caption[Uniform-step and adapted finite differences]{Relative discrepancy $100\abs{S-S_\mathrm{FD}}/\abs{S_\mathrm{FD}}$ in percent, where $S$ is the uniform-step forward difference and $S_\mathrm{FD}$ is the adapted reference. The figure shows the largest discrepancy in each group-dependent family (left) and the discrepancies for the scalar parameters (right).}
     \label{fig:freefem-forward-centred-fd}
 \end{figure}
 \FloatBarrier
 
-\subsection{Effect of the precursor advection form}
-\label{subsec:freefem-precursor-advection-comparison}
+\subsection{Comparison with the adjoint}
 
-We repeated the adjoint calculation with the derivative on the precursor test function, as on the left-hand side of \cref{eq:freefem-precursor-advection-parts}. Both calculations use the same converged direct fields, \ac{SUPG} terms and sensitivity integrals. Each group residual is scaled by the Euclidean norm of the componentwise sum of the absolute assembled terms. The largest neutron-flux residual decreases from \num{2.21e-5} to \num{4.04e-6}. The difference between the direct and frozen-field adjoint eigenvalues decreases from \SI{0.0337}{\pcm} to \SI{0.00050}{\pcm} in reactivity units.
+\Cref{fig:freefem-sensitivity-operators,fig:freefem-sensitivity-production,fig:freefem-sensitivity-precursors} show the signed group sensitivities from the adjoint and the adapted finite differences. With these steps, the discrepancies for $\beta_8$ and $\lambda_8$ are below \SI{0.002}{\percent}.
 
-Both upper corner nodes carry the lid velocity, so the discrete velocity has a non-zero normal component on the adjoining side-wall edges. Testing \cref{eq:freefem-precursor-advection-parts} with the direct precursor fields gives a boundary contribution of $-\num{3.28e-7}$ and a divergence contribution of $-\num{2.43e-8}$ to the original form minus the revised form. The wall trace accounts for most of the difference in this projection.
-
-Against the adapted finite differences, the relative discrepancy decreases from \SI{4.54}{\percent} to \SI{0.024}{\percent} for $\lambda_1$ and from \SI{4.27}{\percent} to \SI{0.078}{\percent} for $\mathrm{Sc}$. For gravity it decreases from \SI{0.128}{\percent} to \SI{0.015}{\percent}. Gravity enters the momentum equation, so this sensitivity tests the coupling through the velocity field and the resulting heat and precursor transport.
-
-\subsection{Interpolation of the fission power}
-\label{subsec:freefem-power-interpolation}
-
-The direct calculation interpolates the fission power density in the \texttt{P1} space before passing it to the heat equation. The update of $P^*$ already uses this interpolated field. The original adjoint flux equation evaluates the corresponding product of flux and temperature-dependent cross-section at the quadrature points. To use the same representation throughout, we apply the nodal interpolant $I_h$ to the variation of the power density in the Galerkin heat and power terms. The flux and temperature adjoint equations use the transpose of this interpolated variation. The same interpolation is applied to explicit parameter variations in the sensitivity integrals. For example, the derivative with respect to $\kappa^g$ uses $I_h(\Sigma_f^g(T)\phi_g)$ in the pairing with $P^*-T^*$.
-
-\Cref{fig:freefem-adjoint-fd-variants} compares the two changes on the sharp-lid mesh. The interpolation mainly affects the sensitivities to the fission energies. For $\kappa^3$, the relative discrepancy decreases from \SI{10.22}{\percent} to \SI{0.11}{\percent}.
+The largest discrepancies are \SI{5.04}{\percent} for the lid speed, \SI{4.54}{\percent} for $\lambda_1$ and \SI{4.27}{\percent} for $\mathrm{Sc}$.
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=\linewidth]{figures/adjoint_freefem/adjoints-vs-centred-fd.pdf}
-    \caption[Adjoint variants on the sharp-lid mesh]{Discrepancies of the three adjoint calculations against the adapted finite differences on the sharp-lid mesh, using the relative measure of \cref{fig:freefem-forward-centred-fd}. Each row on the left uses the group with the largest discrepancy across the three calculations in its family. The right panel shows the scalar parameters.}
-    \label{fig:freefem-adjoint-fd-variants}
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/diffusion_coefficients.pdf}\hfill
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/total_cross_sections.pdf}
+    \par\smallskip
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/fission_cross_sections.pdf}\hfill
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/sigma_s_matrix_3d.pdf}
+    \caption[Reactivity sensitivities to diffusion and cross-sections]{Adjoint and adapted finite-difference sensitivities for diffusion coefficients, total cross-sections, fission cross-sections and scattering cross-sections, in reading order.}
+    \label{fig:freefem-sensitivity-operators}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/neutron_yield.pdf}\hfill
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/fission_energy.pdf}
+    \par\smallskip
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/prompt_spectrum.pdf}\hfill
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/delayed_spectrum.pdf}
+    \caption[Reactivity sensitivities to neutron production and fission energy]{Adjoint and adapted finite-difference sensitivities for neutron yields, fission energies, prompt spectrum and delayed spectrum, in reading order.}
+    \label{fig:freefem-sensitivity-production}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/delayed_neutron_decay_constants.pdf}\hfill
+    \includegraphics[width=0.49\linewidth]{figures/adjoint_freefem/sensitivities/delayed_neutron_fractions.pdf}
+    \caption[Reactivity sensitivities to precursor decay constants and delayed-neutron fractions]{Adjoint and adapted finite-difference sensitivities for precursor decay constants (left) and delayed-neutron fractions (right).}
+    \label{fig:freefem-sensitivity-precursors}
 \end{figure}
 \FloatBarrier
 
 \subsection{Effect of smoothing the lid velocity}
 \label{subsec:freefem-lid-profile-comparison}
 
-The prescribed sharp-lid velocity jumps to zero at the side walls. This discontinuity produces corner singularities \cite{Botella1998}, where the gradient in the boundary integral of \cref{eq:freefem-lid-velocity-sensitivity} is difficult to resolve. A discrepancy persisted in uncoupled Navier--Stokes calculations on $100\times100$, $200\times200$ and $300\times300$ meshes. In the coupled calculation, we replaced the sharp profile with $u_\mathrm{lid}f(x)e_1$, where $x\in[0,L]$ measures distance along the lid. The profile tapers to zero over the outer tenth at each end:
+The uniform lid velocity used so far jumps to zero at the side walls. This discontinuity produces corner singularities \cite{Botella1998}, where the gradient in the boundary integral of \cref{eq:freefem-lid-velocity-sensitivity} is difficult to resolve. We replaced this sharp profile with a smooth profile $u_\mathrm{lid}f(x)e_1$, where $x\in[0,L]$ measures distance along the lid. The velocity tapers to zero over the outer tenth at each end,
 \begin{equation}
     f(x)=10s^3-15s^4+6s^5,
     \qquad s=\min\left(1,\frac{\min(x,L-x)}{0.1L}\right).
     \label{eq:freefem-smooth-lid-profile}
 \end{equation}
-The value and the first two derivatives match the zero and constant data at the ends of each ramp. We kept the peak speed at \SI{0.5}{\metre\per\second}, the imposed power at \SI{1}{\giga\watt} and both adjoint changes described above. The lid sensitivity is the derivative with respect to the amplitude at fixed profile. Its boundary integral uses the finite-element interpolant of $f$ as a weight, and the finite differences vary the amplitude of the same profile.
+with continuous value and first two derivatives. The peak speed remains \SI{0.5}{\metre\per\second} and the imposed power \SI{1}{\giga\watt}. The lid sensitivity is the derivative with respect to the amplitude at fixed profile. Its boundary integral uses the finite-element interpolant of $f$ as a weight, and the finite differences vary the amplitude of the same profile.
 
-We recomputed the 103 finite-difference sensitivities for the smooth lid with the steps selected on the sharp lid. We checked the step again for the lid amplitude, $\mathrm{Pr}$, $\mathrm{Sc}$, $\beta_8$, $\lambda_8$, $\kappa^3$ and $\kappa^4$. Only $\mathrm{Sc}$ required a change. Its relative step in $1/\mathrm{Sc}$ was halved to \num{3.125e-2}. As shown in \cref{fig:freefem-smooth-lid-sensitivities}, the relative discrepancy for the lid amplitude decreases from \SI{4.76}{\percent} to \SI{0.35}{\percent}. The two derivatives refer to different velocity profiles. For the smooth lid, the largest remaining discrepancy is \SI{0.53}{\percent}, for $\mathrm{Pr}$.
+For the smooth lid, we used centred relative steps of \num{1e-2} in $1/\mathrm{Pr}$ and \num{3.125e-2} in $1/\mathrm{Sc}$, and kept the previous steps for the other parameters. \Cref{fig:freefem-smooth-lid-sensitivities} compares each adjoint with its own finite-difference reference. The discrepancy for the lid amplitude decreases from \SI{5.04}{\percent} to \SI{0.35}{\percent}. The discrepancies for $\lambda_1$ and $\mathrm{Sc}$ decrease to \SI{0.038}{\percent} and \SI{0.054}{\percent}. The largest remaining discrepancy is \SI{0.36}{\percent}, for $\mathrm{Pr}$.
+
+The scaled sensitivities to $P_\mathrm{fis}$ and $\alpha_V$ are nearly equal in \cref{tab:freefem-adjoint-fd-smooth-scalars}. The temperature rise scales approximately with $P_\mathrm{fis}$, so the density feedback $\alpha_V\pqty{T-T_\mathrm{ref}}$ depends mainly on the product $\alpha_V P_\mathrm{fis}$.
 
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=\linewidth]{figures/adjoint_freefem/sharp-vs-smooth-lid-sensitivities.pdf}
-    \caption[Adjoint sensitivities with sharp and smooth lids]{Relative discrepancies for the adjoint with the revised precursor advection and interpolated power, using the adapted finite differences for each lid profile. The groups and order are those of \cref{fig:freefem-adjoint-fd-variants}.}
+    \caption[Adjoint sensitivities with sharp and smooth lids]{Relative discrepancies between the adjoint sensitivities and the adapted finite differences for each lid profile, using the measure in \cref{fig:freefem-forward-centred-fd}. For each family, both markers show the same group, selected by the largest discrepancy across the two profiles. Scalar parameters are shown on the right.}
     \label{fig:freefem-smooth-lid-sensitivities}
 \end{figure}
+\input{chapters/adjoint_freefem/tables/scalars_reactivity}
 \FloatBarrier

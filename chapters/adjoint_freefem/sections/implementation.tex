@@ -38,7 +38,7 @@ so that the largest-magnitude eigenvalue of
     \pqty{F^*-\sigma A^*}^{-1}A^*
 \end{equation*}
 corresponds to the physical eigenvalue closest to $\sigma$. A single eigenpair is requested with a tolerance of $10^{-12}$.
-The continuous direct and adjoint eigenproblems share the same spectrum. At finite mesh resolution, their independently stabilised discretisations can yield slightly different eigenvalues. This preliminary solve supplies the adjoint eigenvector $\varphi^*_0=\pqty{\phi^*_0,c^*_0}$, which is scaled using \cref{eq:fully-coupled-adjoint-keff} to initialise the coupled iteration. The subsequent source-adjoint systems use the effective multiplication factor of the converged direct solution. The other adjoint fields $u^*_0$, $p^*_0$ and $T^*_0$, together with $P^*_0$, are initialised to zero.
+We scale the resulting eigenvector $\varphi^*_0=\pqty{\phi^*_0,c^*_0}$ using \cref{eq:fully-coupled-adjoint-keff} to initialise the coupled iteration. The source-adjoint systems use the effective multiplication factor of the converged direct solution. The other adjoint fields $u^*_0$, $p^*_0$ and $T^*_0$, together with $P^*_0$, are initialised to zero.
 
 \subsection{Partitioned coupled adjoint solve}
 \label{subsec:freefem-coupled-adjoint-solve}
@@ -106,14 +106,4 @@ Following the variational construction of \cref{sec:adjoint_operators}, and as f
 
 The calculation of the adjoint sensitivities follows the same continuous route. The postprocessor evaluates derivatives of the continuous residual, so the sensitivity integrals omit the explicit parameter derivatives of the \ac{SUPG} terms.
 
-Even the Galerkin part of the precursor equation admits two discretisations of the same continuous adjoint. In \cref{eq:fully-coupled-adjoint-form-a}, integration by parts places the advective derivative on the adjoint concentration, using $\div u=0$ in the cavity and $u\cdot n=0$ at its boundary. For finite-element fields, the integration-by-parts identity reads
-\begin{align}
-    \int_\Omega c_{i,h}^* (u_h\cdot\grad c'_{i,h})\dd{x}
-    &=-\int_\Omega (u_h\cdot\grad c_{i,h}^*)c'_{i,h}\dd{x}
-      -\int_\Omega (\div u_h)c_{i,h}^*c'_{i,h}\dd{x}
-      \notag\\
-    &\quad +\int_{\partial\Omega}(u_h\cdot n)c_{i,h}^*c'_{i,h}\dd{s}.
-    \label{eq:freefem-precursor-advection-parts}
-\end{align}
-The original calculation uses the first term on the right. The discrete continuity equation makes $\div u_h$ orthogonal to the piecewise-linear pressure test space. The product $c_{i,h}^*c'_{i,h}$ is piecewise quadratic and can therefore give a non-zero divergence integral. The boundary term depends on how the incompatible lid and side-wall velocities are imposed at their common vertices. The variant examined in \cref{subsec:freefem-precursor-advection-comparison} assembles the left-hand side for all eight groups in both the shifted eigenproblem and the coupled adjoint. The \ac{SUPG} terms use the reversed velocity in both calculations.
 \FloatBarrier

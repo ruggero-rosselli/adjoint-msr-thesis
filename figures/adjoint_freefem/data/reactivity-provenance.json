@@ -1,0 +1,115 @@
+{
+  "cavity_checkout": "573cf6ed7746678293bb9a3509a5cacb8c617b29",
+  "contraction_change": "8e44ac754b245c420b17d9e7a9dd7f16aa4dd34e",
+  "saved_adjoint_base": "6f90368",
+  "mesh_sha256": "019de371f5e796de492cc6411cdcb574a43794a65d3b4388abfe3330a2836b9b",
+  "runs_root": "/data/Cavity_FreeFEM/runs",
+  "adjoint_fields_and_nominal_direct_fields": [
+    "smooth-lid-study/sharp-100",
+    "smooth-lid-study/smooth-100"
+  ],
+  "maximum_relative_nominal_field_difference_from_fd_reference": {
+    "fields": ["Ux", "Uy", "T", "power"],
+    "sharp": 1.214e-14,
+    "smooth": 1.204e-12
+  },
+  "sharp_fd_reference": "Cavity_FreeFEM/archive/reactivity-validation-20261127/sharp-lid-references.csv",
+  "smooth_fd_reference": "reactivity-fd-summary.IoDqds/comparison.csv",
+  "uniform_forward_reference": "adjoint-precursor-advection-20261125.werUel/archived-fd.csv",
+  "uniform_forward_exceptions": {
+    "Sc": {
+      "source": "historical",
+      "relative_step_percent": "0.01",
+      "h": "20000.0",
+      "nominal_Sc": "200000000.0",
+      "reactivity_reference": "-0.007267042003087809",
+      "reactivity_perturbed": "-0.007267042003062052",
+      "derivative_pcm": "1.2878587085651816e-13",
+      "snr": "",
+      "signal_pass": "",
+      "solution_dir": "/home/catB/rr270828/Studies/freefem/Results/FiniteDiff/PerturbedSolutions_step13_100x100_P1_1e-04/parameters_dict__Sc__rel_1d000000000000em04"
+    },
+    "E_FISS[3]": {
+      "parameter": "E_FISS[3]",
+      "relative_step": 0.0001,
+      "h": 3.2407219999991953e-15,
+      "nominal": 3.240722e-11,
+      "nominal_reactivity": -0.007267042003087587,
+      "perturbed_reactivity": -0.007267042003069824,
+      "derivative": 5.481093729196434,
+      "reference": "adaptive-fd-production-20260907/study/calibration.json",
+      "thermal_state_file": "/home/catB/rr270828/Studies/freefem/runs/adaptive-fd-production-20260907/study/solutions/8e7221d42f2ee7ee8381f47db48d4c596e51a24cf797637f40ba37f89a7b4109"
+    }
+  },
+  "reciprocal_Pr": {
+    "nominal_Pr": 307500.0,
+    "sharp_samples_directory": "reactivity-centred-20261126.khABgs/cases",
+    "sharp_samples": {
+      "Pr_+0.0025_L1": {
+        "Pr_delta": 768.75,
+        "reactivity": -0.007267042072663488
+      },
+      "Pr_+0.0025_L2": {
+        "Pr_delta": 768.75,
+        "reactivity": -0.007267042072659047
+      },
+      "Pr_+0.005_L1": {
+        "Pr_delta": 1537.5,
+        "reactivity": -0.007267042141899882
+      },
+      "Pr_-0.0025_L1": {
+        "Pr_delta": -768.75,
+        "reactivity": -0.007267041933137097
+      },
+      "Pr_-0.0025_L2": {
+        "Pr_delta": -768.75,
+        "reactivity": -0.007267041933137985
+      },
+      "Pr_-0.005_L1": {
+        "Pr_delta": -1537.5,
+        "reactivity": -0.007267041862852652
+      },
+      "nominal_+0_L1": {
+        "Pr_delta": 0.0,
+        "reactivity": -0.007267042003070046
+      },
+      "nominal_+0_L2": {
+        "Pr_delta": 0.0,
+        "reactivity": -0.007267042003071378
+      }
+    },
+    "sharp_formula": "Apply the second-order three-point difference to q = Pr0/Pr - 1 at q = 0, then multiply by -1/Pr0. Case names show the original relative offsets in Pr.",
+    "sharp_check_derivatives": [
+      -9.074482288247342e-14,
+      -9.074484862452871e-14
+    ],
+    "smooth_samples_directory": "tmax-fd-refinement-20261202.SNuZmw/cases",
+    "smooth_samples": [
+      {
+        "relative_step": 0.001,
+        "h": -307.1928071927978,
+        "level": 2,
+        "reactivity": -0.007268965762672552
+      },
+      {
+        "relative_step": -0.001,
+        "h": 307.8078078078106,
+        "level": 2,
+        "reactivity": -0.007268965814281936
+      },
+      {
+        "relative_step": 0.01,
+        "h": -3044.5544554455555,
+        "level": 2,
+        "reactivity": -0.007268965530428328
+      },
+      {
+        "relative_step": -0.01,
+        "h": 3106.060606060608,
+        "level": 2,
+        "reactivity": -0.007268966046531711
+      }
+    ],
+    "smooth_check_derivative": -8.391769663986208e-14
+  }
+}

@@ -1,20 +1,20 @@
-family,index_zero_based,label,fd_derivative,fd_method,uniform_forward_derivative,uniform_forward_source,uniform_forward
-E_FISS,3,Fission energy $\kappa^{4}$,4312.178428137195,centred,5.481093729196434,Archived uniform-step rerun,99.87289269633575
-LAMBDA,7,Precursor decay constant $\lambda_{8}$,1.226980560151301e-07,centred,1.350308050948474e-07,Original uniform-step run,10.051299491001341
-BETA,7,Delayed-neutron fraction $\beta_{8}$,-0.011588999404813085,centred,-0.011844857742628868,Original uniform-step run,2.2077690133414096
-CHI_D,5,Delayed spectrum $\chi_d^{6}$,0.0062815929895831514,centred,0.006271634814999792,Original uniform-step run,0.1585294462706055
-SIGMA_T,5,Total cross-section $\Sigma_t^{6}$,-0.0722880965029444,centred,-0.0722460373430366,Original uniform-step run,0.05818269112410901
-SIGMA_S,"5,5","Scattering cross-section $\Sigma_{s,0}^{6\to 6}$",0.07228809505581367,centred,0.07232487857457277,Original uniform-step run,0.05088461486044693
-CHI_P,1,Prompt spectrum $\chi_p^{2}$,0.9943924099656664,centred,0.994341008559451,Original uniform-step run,0.005169126966397819
-SIGMA_F,4,Fission cross-section $\Sigma_f^{5}$,0.577176690239689,centred,0.5771589518806084,Original uniform-step run,0.003073297896560856
-NU_neut,4,Neutron yield $\nu^{5}$,0.1272161928150933,centred,0.12721228317106964,Original uniform-step run,0.0030732282873313643
-D,0,Neutron diffusion coefficient $D^{1}$,-0.28207302001125945,centred,-0.28207085002078885,Original uniform-step run,0.0007693009669962336
-Sc,,Schmidt number $\mathrm{Sc}$,3.8968828164342957e-19,centred in 1/Sc,1.2878587085651815e-18,Original uniform-step run,230.4843304843308
-Pr,,Prandtl number $\mathrm{Pr}$,-9.074540576964465e-14,centred,-9.1272969309021e-14,Original uniform-step run,0.5813666652343397
-gamma,,Heat transfer coefficient $\gamma$,1.141216102951148e-08,centred,1.1410971334502307e-08,Original uniform-step run,0.010424800404551515
-ulid,,Lid speed $u_{\mathrm{lid}}$,0.0002707664714660175,centred,0.00027075004016552384,Original uniform-step run,0.006068439864326258
-cp,,Volumetric heat capacity $\rho c_p$,9.280803948297674e-11,centred,9.280297867122514e-11,Original uniform-step run,0.005452988533960479
-nuvisc,,Kinematic viscosity $\nu$,-0.004843525402970657,centred,-0.004843299628021214,Original uniform-step run,0.00466137638722719
-g,,Gravity $g$,1.2833218234837567e-05,centred,1.2832633132584017e-05,Original uniform-step run,0.004559279230220703
-alpha,,Thermal expansion $\alpha_V$,-59.91465221736097,centred,-59.91505638296319,Original uniform-step run,0.0006745688863496468
-Pfis,,Fission power $P_{\mathrm{fis}}$,-1.1982930447906881e-11,centred,-1.1983011276592639e-11,Original uniform-step run,0.0006745318777312548
+family,index_zero_based,label,forward_gap,uniform_forward_source
+E_FISS,3,Fission energy $\kappa^{4}$,99.87289269633575,Archived uniform-step rerun
+LAMBDA,7,Precursor decay constant $\lambda_{8}$,10.051299491001341,Original uniform-step run
+BETA,7,Delayed-neutron fraction $\beta_{8}$,2.207769013341408,Original uniform-step run
+CHI_D,5,Delayed spectrum $\chi_d^{6}$,0.15852944627060114,Original uniform-step run
+SIGMA_T,5,Total cross-section $\Sigma_t^{6}$,0.05818269112410942,Original uniform-step run
+SIGMA_S,"5,5","Scattering cross-section $\Sigma_{s,0}^{6\to 6}$",0.05088461486044571,Original uniform-step run
+CHI_P,1,Prompt spectrum $\chi_p^{2}$,0.0051691269664031194,Original uniform-step run
+SIGMA_F,4,Fission cross-section $\Sigma_f^{5}$,0.0030732978965629407,Original uniform-step run
+NU_neut,4,Neutron yield $\nu^{5}$,0.003073228287335026,Original uniform-step run
+D,0,Neutron diffusion coefficient $D^{1}$,0.0007693009669992984,Original uniform-step run
+Sc,,Schmidt number $\mathrm{Sc}$,230.48433048433083,Original uniform-step run
+Pr,,Prandtl number $\mathrm{Pr}$,0.5781201254038999,Original uniform-step run
+gamma,,Heat transfer coefficient $\gamma$,0.010424800404555873,Original uniform-step run
+ulid,,Lid speed $u_{\mathrm{lid}}$,0.006068439864326049,Original uniform-step run
+cp,,Volumetric heat capacity $\rho c_p$,0.005452988533960558,Original uniform-step run
+nuvisc,,Kinematic viscosity $\nu$,0.00466137638722991,Original uniform-step run
+g,,Gravity $g$,0.004559279230221882,Original uniform-step run
+alpha,,Thermal expansion $\alpha_V$,0.0006745688863559115,Original uniform-step run
+Pfis,,Fission power $P_{\mathrm{fis}}$,0.0006745318777311137,Original uniform-step run
