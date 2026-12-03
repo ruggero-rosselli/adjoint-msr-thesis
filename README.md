@@ -104,14 +104,23 @@ Uncommitted changes are intentionally accepted. Included files are flattened in 
 
 Table bodies (`tabular`, `tabularx`, and `longtable`) show the current version without inline change markup, which would interfere with numeric columns and table rules. Captions outside these environments and the surrounding prose remain marked.
 
+Use the following command for the full review redline against the 7 October submission (`cf11a17`).
+
+```bash
+python tools/thesis_build.py latexdiff --submitted
+```
+
+`make latexdiff-submitted` runs the same command. It writes `main-diffcf11a17-full.pdf`, showing added and removed equations, the original and revised figures, and the deleted scalar sensitivity table. The first run caches the flattened submitted source under `build/latexdiff/`.
+
 ### LaTeX Workshop
 
-The tracked `.vscode/settings.json` provides two recipes:
+The tracked `.vscode/settings.json` provides three recipes.
 
 - `thesis: PDF`, which is the default recipe used on save;
-- `latexdiff: HEAD -> working tree`.
+- `latexdiff: HEAD -> working tree`;
+- `latexdiff: submitted -> working tree`.
 
-These recipes call `tools/thesis_build.py`; they do not duplicate the `latexmk` or `latexdiff` options. The cover entry files point LaTeX Workshop to `main.tex`, so saving a cover updates its PDF and the manuscript through the default recipe. The editor recipe uses the default `HEAD` baseline, while arbitrary baselines can be selected through the Python or Make commands above. The same driver is used by the Make targets and by the supervisor archive workflow.
+These recipes call `tools/thesis_build.py`. The cover entry files point LaTeX Workshop to `main.tex`, so saving a cover updates its PDF and the manuscript through the default recipe. Use the Python or Make commands to select another baseline. The same driver is used by the Make targets and by the supervisor archive workflow.
 
 ### Windows
 

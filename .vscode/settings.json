@@ -21,6 +21,16 @@
                 "%DOC%"
             ],
             "cwd": "%WORKSPACE_FOLDER%"
+        },
+        {
+            "name": "latexdiff-submitted",
+            "command": "python",
+            "args": [
+                "%WORKSPACE_FOLDER%/tools/thesis_build.py",
+                "latexdiff",
+                "--submitted"
+            ],
+            "cwd": "%WORKSPACE_FOLDER%"
         }
     ],
     "latex-workshop.latex.recipes": [
@@ -35,6 +45,10 @@
             "tools": [
                 "latexdiff-head"
             ]
+        },
+        {
+            "name": "latexdiff: submitted -> working tree",
+            "tools": ["latexdiff-submitted"]
         }
     ],
     "latex-workshop.latex.recipe.default": "thesis: PDF",

@@ -19,7 +19,7 @@ export PYTHON LATEXMK LATEXDIFF LATEXPAND SCOPE NOTE PUBLISH ALLOW_PUBLIC FILE S
 
 .DEFAULT_GOAL := help
 
-.PHONY: help pdf pdf-print covers latexdiff supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
+.PHONY: help pdf pdf-print covers latexdiff latexdiff-submitted supervisor-snapshot supervisor-snapshot-publish supervisor-feedback supervisor-publish supervisor-check supervisor-manifest-check
 
 define HELP_TEXT
 make pdf [ROOT_TEX=main.tex]
@@ -33,6 +33,9 @@ make covers
 
 make latexdiff [BASE=HEAD] [ROOT_TEX=main.tex]
     Compare BASE with the working tree and build main-diff<BASE>.pdf.
+
+make latexdiff-submitted
+    Build the full redline against the 7 October submission.
 
 make supervisor-snapshot SCOPE=full [NOTE="..."] [PUBLISH=1]
     Build and archive the current manuscript; dirty trees are allowed.
@@ -65,6 +68,9 @@ covers:
 
 latexdiff:
 	@$(PYTHON) tools/thesis_build.py latexdiff --root "$(ROOT_TEX)" --baseline "$(BASE)"
+
+latexdiff-submitted:
+	@$(PYTHON) tools/thesis_build.py latexdiff --submitted
 
 supervisor-snapshot:
 	@$(PYTHON) tools/supervisor_archive.py snapshot
