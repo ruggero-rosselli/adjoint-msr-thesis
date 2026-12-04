@@ -85,6 +85,6 @@ The first two terms on the second line of \cref{eq:freefem-linearised-navier-sto
 
 When temperature \ac{SUPG} is active, the stabilising contribution in \cref{eq:freefem-supg-residual} is included in the Newton linearisation. Its dependence on temperature and velocity is differentiated, while $\tau_K$ is held fixed during each Newton step. The fission-power source is also frozen during the inner solve and therefore contributes no derivative.
 
-Equations \cref{eq:freefem-linearised-navier-stokes,eq:freefem-linearised-energy}, supplemented by this \ac{SUPG} derivative when active, therefore describe the implemented monolithic thermal-hydraulics Jacobian.
+\Cref{eq:freefem-linearised-navier-stokes,eq:freefem-linearised-energy}, supplemented by this \ac{SUPG} derivative when active, therefore describe the implemented monolithic thermal-hydraulics Jacobian.
 
 Finally, the \texttt{on} term is applied to the velocity increments with the default large-penalty value of \texttt{tgv}. The initial velocity must therefore satisfy \cref{eq:cnrs-velocity-boundary}, while homogeneous boundary values for $\delta u$ preserve that trace under the Newton updates. This is a different discrete enforcement mechanism from the boundary multiplier in the continuous weak formulation, but both impose the same prescribed velocity trace.
